@@ -5,7 +5,7 @@ import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
-import type { MapBounds, Vehicle } from '../src/lib/types';
+import type { MapBounds, RidePricing, Vehicle } from '../src/lib/types';
 import type { BikeType } from '../src/lib/vehicleKinds';
 import { Pacer, SweepProgress, nearestFirst } from './sweeps';
 
@@ -252,8 +252,43 @@ export function atomMapViews(bounds: MapBounds): { center: [number, number]; cel
   });
 }
 
-interface AtomScooter { id: number; lat: number; lng: number; battery: number | null; vehicle_type?: BikeType }
-interface AtomView { vehicles: AtomScooter[]; unavailable: number[]; closed: boolean }
+interface AtomScooter {
+  id: number; lat: number; lng: number; battery: number | null; range_m: number | null; pricing?: RidePricing; vehicle_type?: BikeType;
+}
+interface AtomView { vehicles: AtomScooter[]; unavailable: number[]; closed: boolean; unreadPrices: string[] }
+
+/** The currency of each country with a region on ATOM's map, and the sign its prices carry there. */
+const CURRENCIES: Readonly<Partial<Record<string, readonly [currency: string, sign: string]>>> = {
+  CA: ['CAD', '$'], DE: ['EUR', '€'], SE: ['SEK', 'kr'], ZA: ['ZAR', 'R'],
+};
+/** A text without the marks that keep its direction, which ATOM puts before each amount, and with plain spaces. */
+const plainText = (value: unknown) => typeof value === 'string' && value.length <= 200
+  ? value.replace(/[\u200e\u200f\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim() : '';
+
+/**
+ * The price on a vehicle's card, `price_info`: an unlock fee and a price by the minute, as "0,50 € + 0,25 €/min" in
+ * Kassel, "5 kr + 2,50 kr/min" in Örebro and "$1.99 + $0.45/min" in New Brunswick on 25 December 2026. Both must be
+ * there, with the sign of the country's own currency: any other text gives no price.
+ */
+export function atomPrice(text: unknown, country: string): RidePricing | undefined {
+  const [currency, sign] = CURRENCIES[country] ?? [];
+  const parts = plainText(text).split(' + ');
+  if (!currency || !sign || parts.length !== 2 || !parts[1].endsWith('/min')) return undefined;
+  const minorUnits = (part: string) => {
+    const amount = part.startsWith(sign) ? part.slice(sign.length) : part.endsWith(sign) ? part.slice(0, -sign.length) : '';
+    const digits = /^(\d{1,4})(?:[.,](\d{1,2}))?$/.exec(amount.trim());
+    return digits ? Number(digits[1]) * 100 + Number((digits[2] ?? '').padEnd(2, '0')) : undefined;
+  };
+  const unlock = minorUnits(parts[0]), minute = minorUnits(parts[1].slice(0, -'/min'.length));
+  return unlock === undefined || !minute ? undefined
+    : { currency, unlock_fee_minor_units: unlock, minute_fee_minor_units: minute };
+}
+
+/** The range on a vehicle's card, `battery_info`, in metres: whole kilometres, as "34 km"; 0 and any other text give none. */
+export function atomRange(text: unknown): number | null {
+  const km = Number(/^(\d{1,3}) ?km$/.exec(plainText(text))?.[1] ?? 0);
+  return km ? km * 1000 : null;
+}
 
 /**
  * What a vehicle of the map is kept as: an electric SCOOTER, as before, and since bikes came in beta a BIKE
@@ -272,14 +307,14 @@ function atomKind(vehicle: Record<string, unknown>): 'scooter' | BikeType | unde
  * The standing vehicles of a view, and the ids of those that are not, ridden, active or hidden, which every type
  * shares: one id space. A scooter that fails the checks fails the view; such a bike is left out.
  */
-export function parseAtomVehicles(payload: unknown): AtomView {
+export function parseAtomVehicles(payload: unknown, country: string): AtomView {
   feedFields.noteReply('atom/vehicles', payload);
   const data = object(payload);
   if (!data || !Array.isArray(data.vehicles) || typeof data.currently_not_operating !== 'boolean' ||
     !Array.isArray(data.active_vehicle_ids) || !Array.isArray(data.hidden_vehicles)) throw new Error('Invalid ATOM map response');
   const unavailable = [...data.active_vehicle_ids, ...data.hidden_vehicles.map(value => object(value)?.id)];
   if (!unavailable.every(id => Number.isSafeInteger(id) && (id as number) > 0)) throw new Error('Invalid ATOM unavailable vehicle');
-  const vehicles: AtomScooter[] = [];
+  const vehicles: AtomScooter[] = [], unreadPrices = new Set<string>();
   for (const entry of data.vehicles) {
     const vehicle = object(entry);
     const kind = vehicle && atomKind(vehicle);
@@ -296,35 +331,22 @@ export function parseAtomVehicles(payload: unknown): AtomView {
     // A pedal bike has no battery.
     const battery = kind !== 'bike' && typeof vehicle.battery_level === 'number' && Number.isFinite(vehicle.battery_level) &&
       vehicle.battery_level >= 0 && vehicle.battery_level <= 100 ? Math.round(vehicle.battery_level) : null;
+    const pricing = atomPrice(vehicle.price_info, country);
+    if (!pricing && plainText(vehicle.price_info)) unreadPrices.add(plainText(vehicle.price_info));
     vehicles.push({ id: vehicle.id as number, lat: location.latitude, lng: location.longitude, battery,
+      range_m: kind === 'bike' ? null : atomRange(vehicle.battery_info), ...pricing && { pricing },
       ...kind !== 'scooter' && { vehicle_type: kind } });
   }
-  return { vehicles, unavailable: unavailable as number[], closed: data.currently_not_operating };
+  return { vehicles, unavailable: unavailable as number[], closed: data.currently_not_operating, unreadPrices: [...unreadPrices] };
 }
 
-/** When each region's words were last written to the log. */
-const wordsNoted = new Map<string, number>();
-const WORDS_EVERY_MS = 20 * 3_600_000;
-/**
- * Once a day for each region, the words ATOM's app shows on a vehicle's card in the log: `price_info` and `battery_info`,
- * filled on every vehicle of the map, are texts made for the rider, and what they say decides whether a price or a
- * range can be read from them. Counted by text, at most eight of each, a battery's with the charge beside it.
- */
-export function noteAtomWords(payload: unknown, system: RegionalScooterSystem, now: number, noted = wordsNoted) {
-  if (now - (noted.get(system.id) ?? -Infinity) < WORDS_EVERY_MS) return;
-  const found = object(payload)?.vehicles;
-  if (!Array.isArray(found) || !found.length) return;
+/** When each region's unread prices were last written to the log. */
+const pricesNoted = new Map<string, number>();
+/** Texts on the cards of a region that atomPrice() cannot read, in the log at most once a day. */
+export function noteUnreadPrices(texts: readonly string[], system: RegionalScooterSystem, now: number, noted = pricesNoted) {
+  if (!texts.length || now - (noted.get(system.id) ?? -Infinity) < 20 * 3_600_000) return;
   noted.set(system.id, now);
-  const prices = new Map<string, number>(), batteries = new Map<string, number>();
-  const count = (texts: Map<string, number>, text: string) => {
-    if (texts.has(text) || texts.size < 8) texts.set(text, (texts.get(text) ?? 0) + 1);
-  };
-  for (const vehicle of found.map(object)) {
-    if (typeof vehicle?.price_info === 'string') count(prices, `${vehicle.type}: ${vehicle.price_info}`.slice(0, 200));
-    if (typeof vehicle?.battery_info === 'string') count(batteries, `${vehicle.battery_level}: ${vehicle.battery_info}`.slice(0, 200));
-  }
-  console.log(JSON.stringify({ event: 'atom_words', system: system.id, vehicles: found.length,
-    prices: Object.fromEntries(prices), batteries: Object.fromEntries(batteries) }));
+  console.warn(JSON.stringify({ event: 'atom_prices_unread', system: system.id, texts: texts.slice(0, 8) }));
 }
 
 const client = new AtomClient({ startHoldMs: ATOM_START_HOLD_MS });
@@ -342,14 +364,15 @@ export async function collectAtomRegion(system: RegionalScooterSystem, api: Pick
   const published = (): Vehicle[] => [...vehicles.values()].filter(vehicle => !unavailable.has(vehicle.id) &&
     bounds.some(area => boundsContainPoint(area, vehicle.lat, vehicle.lng))).map(vehicle => ({
     provider: system.provider, vehicle_id: `${system.id}:${vehicle.id}`, lat: vehicle.lat, lng: vehicle.lng,
-    battery: vehicle.battery, range_m: null, deep_link: null, distance_m: null,
+    battery: vehicle.battery, range_m: vehicle.range_m, deep_link: null, distance_m: null,
+    ...vehicle.pricing && { pricing: vehicle.pricing },
     ...vehicle.vehicle_type && { vehicle_type: vehicle.vehicle_type },
   }));
   const progress = new SweepProgress(published);
   for (const { center, cell } of views) {
     const payload = await api.vehicles(system.atomAppAccount, center);
-    noteAtomWords(payload, system, Date.now());
-    const view = parseAtomVehicles(payload);
+    const view = parseAtomVehicles(payload, system.country);
+    noteUnreadPrices(view.unreadPrices, system, Date.now());
     closed &&= view.closed;
     for (const id of view.unavailable) unavailable.add(id);
     if (!view.closed) for (const vehicle of view.vehicles) vehicles.set(vehicle.id, vehicle);

@@ -155,12 +155,23 @@ excluded. Since bikes came in beta ([bikes-beta.md](bikes-beta.md)) a
 `"bike"`, with no battery, when it has neither; and not at all with another
 fuel. Its id is of the same numeric space as a scooter's, which the active and
 hidden lists share, and a bike that fails the checks is left out, where a
-scooter's fails the view. Charge is preserved; range and price remain unknown. Qick's
+scooter's fails the view. Charge is preserved. Qick's
 app link is its publisher-claimed universal link.
 
-Every vehicle of the map also has two texts made for the rider's card, `price_info`
-and `battery_info`, found on 25 December 2026 by the cache's list of unread fields.
-What they say goes to the cache's log once a day for each region (`atom_words`).
+Each vehicle also carries two texts made for the rider's card, which the cache's list
+of unread fields found on 25 December 2026. `price_info` is its unlock fee and price by
+the minute, and `battery_info` its range in whole kilometres:
+
+| Region | `price_info` | `battery_info` at a charge |
+| --- | --- | --- |
+| Kassel | `0,50 € + 0,25 €/min` | `34 km` at 84 % |
+| Örebro | `5 kr + 2,50 kr/min` | `44 km` at 87 % |
+| New Brunswick, 101 scooters | `$1.99 + $0.45/min` | `40 km` at 100 % |
+| New Brunswick, 109 scooters | `$1.79 + $0.41/min` | the same |
+
+The map shows both. A price needs both parts and the sign of the country's own money
+(`atomPrice`); any other text gives none, and goes to the log once a day as
+`atom_prices_unread`. The texts don't say whether New Brunswick's tax is in the price.
 
 A failed or malformed view rejects the complete collection, leaving the
 existing snapshot to expire normally rather than publishing an incomplete

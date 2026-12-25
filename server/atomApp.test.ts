@@ -2,8 +2,8 @@ import { mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promise
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ATOM_INTERVAL_MS, ATOM_OPENING_TURNS, ATOM_ROUTINE_EVERY, AtomClient, atomMapCenters, collectAtomRegion, noteAtomWords,
-  parseAtomVehicles, withAtomAppCollectors } from './atomApp';
+import { ATOM_INTERVAL_MS, ATOM_OPENING_TURNS, ATOM_ROUTINE_EVERY, AtomClient, atomMapCenters, atomPrice, atomRange, collectAtomRegion,
+  noteUnreadPrices, parseAtomVehicles, withAtomAppCollectors } from './atomApp';
 import { Pacer, withinCollection } from './sweeps';
 import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
 import { REGIONAL_SCOOTER_SYSTEMS } from '../src/lib/regionalScooterSystems';
@@ -50,22 +50,22 @@ describe('ATOM map coverage and availability', () => {
 
   it('keeps electric standing scooters, including the offered reservation time, and preserves unknown charge', () => {
     const result = parseAtomVehicles(map([scooter(1), scooter(2, { battery_level: null }), scooter(3, { type: 'CAR' }),
-      scooter(4, { type: 'E_MOPED' }), scooter(5, { fuel_type: 'PETROL' }), scooter(6, { is_active_ride: true })]));
+      scooter(4, { type: 'E_MOPED' }), scooter(5, { fuel_type: 'PETROL' }), scooter(6, { is_active_ride: true })]), 'SE');
     expect(result.vehicles.map(v => [v.id, v.battery])).toEqual([[1, 73], [2, null]]);
     expect(result.unavailable).toEqual([6]);
-    expect(parseAtomVehicles(map()).vehicles).toEqual([]);
+    expect(parseAtomVehicles(map(), 'SE').vehicles).toEqual([]);
   });
 
   it('keeps the bikes beside the scooters, an e-bike when electric or charged, a pedal bike otherwise, and no moped', () => {
     const result = parseAtomVehicles(map([scooter(1), scooter(2, { type: 'BIKE' }), scooter(3, { type: 'BIKE', fuel_type: undefined }),
       scooter(4, { type: 'BIKE', fuel_type: null, battery_level: null }), scooter(5, { type: 'BIKE', fuel_type: 'PETROL' }),
       scooter(6, { type: 'BIKE', is_active_ride: true }), scooter(7, { type: 'BIKE', coordinates: null }),
-      scooter(8, { type: 'E_MOPED', fuel_type: 'ELECTRIC' })]));
+      scooter(8, { type: 'E_MOPED', fuel_type: 'ELECTRIC' })]), 'SE');
     expect(result.vehicles).toEqual([
-      { id: 1, lat: 59.27, lng: 15.21, battery: 73 },
-      { id: 2, lat: 59.27, lng: 15.21, battery: 73, vehicle_type: 'ebike' },
-      { id: 3, lat: 59.27, lng: 15.21, battery: 73, vehicle_type: 'ebike' },
-      { id: 4, lat: 59.27, lng: 15.21, battery: null, vehicle_type: 'bike' },
+      { id: 1, lat: 59.27, lng: 15.21, battery: 73, range_m: null },
+      { id: 2, lat: 59.27, lng: 15.21, battery: 73, range_m: null, vehicle_type: 'ebike' },
+      { id: 3, lat: 59.27, lng: 15.21, battery: 73, range_m: null, vehicle_type: 'ebike' },
+      { id: 4, lat: 59.27, lng: 15.21, battery: null, range_m: null, vehicle_type: 'bike' },
     ]);
     expect(result.vehicles[0]).not.toHaveProperty('vehicle_type');
     // A ridden bike is no more shown than a ridden scooter, from another view either.
@@ -73,30 +73,55 @@ describe('ATOM map coverage and availability', () => {
   });
 
   it('rounds a fractional charge to a whole percent, which the iPhone app needs to read the answer', () => {
-    expect(parseAtomVehicles(map([scooter(1, { battery_level: 57.5 })])).vehicles[0].battery).toBe(58);
+    expect(parseAtomVehicles(map([scooter(1, { battery_level: 57.5 })]), 'SE').vehicles[0].battery).toBe(58);
   });
 
-  it('writes the card texts of a region to the log once a day, counted by text and never more than eight', () => {
-    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+  it('reads the price on a card, an unlock fee and a price by the minute in the money of the country', () => {
+    // Each amount follows a left-to-right mark, as ATOM sent them on 25 December 2026.
+    expect(atomPrice('\u200e0,50 € + \u200e0,25 €/min', 'DE')).toEqual({ currency: 'EUR', unlock_fee_minor_units: 50, minute_fee_minor_units: 25 });
+    expect(atomPrice('\u200e5\u00a0kr + \u200e2,50\u00a0kr/min', 'SE')).toEqual({ currency: 'SEK', unlock_fee_minor_units: 500, minute_fee_minor_units: 250 });
+    expect(atomPrice('\u200e$1.99 + \u200e$0.45/min', 'CA')).toEqual({ currency: 'CAD', unlock_fee_minor_units: 199, minute_fee_minor_units: 45 });
+    expect(atomPrice('0 € + 0,2 €/min', 'DE')).toEqual({ currency: 'EUR', unlock_fee_minor_units: 0, minute_fee_minor_units: 20 });
+  });
+
+  it.each([['the sign of another money', '0,50 € + 0,25 €/min', 'SE'], ['a country without a region', '0,50 € + 0,25 €/min', 'FR'],
+    ['no unlock fee', '0,25 €/min', 'DE'], ['a price by the hour', '0,50 € + 3 €/h', 'DE'], ['a third part', '0,50 € + 0,25 €/min + 1 €', 'DE'],
+    ['no sign', '0,50 + 0,25/min', 'DE'], ['a sign on both sides', '€0,50 € + 0,25 €/min', 'DE'], ['thousands or three decimals', '1.500 € + 0,25 €/min', 'DE'],
+    ['nothing by the minute', '0,50 € + 0 €/min', 'DE'], ['words', 'Free + 0,25 €/min', 'DE'], ['no text', null, 'DE'],
+  ])('gives no price for a card with %s', (_name, text, country) => { expect(atomPrice(text, country)).toBeUndefined(); });
+
+  it('reads the range on a card in whole kilometres, and none from 0 or other words', () => {
+    expect(['34 km', '\u200e7\u00a0km', '100km', '0 km', '12 mi', '3,5 km', '', null].map(atomRange)).toEqual([34_000, 7000, 100_000, null, null, null, null, null]);
+  });
+
+  it('publishes each scooter with the price and range of its own card, and a pedal bike without a range', async () => {
+    const api = { vehicles: vi.fn(async () => map([scooter(1, { price_info: '5 kr + 2,50 kr/min', battery_info: '36 km' }),
+      scooter(2, { price_info: '5 kr + 3 kr/min', battery_info: 'low' }), scooter(3),
+      scooter(4, { type: 'BIKE', fuel_type: undefined, battery_level: undefined, price_info: '5 kr + 1 kr/min', battery_info: '9 km' })])) };
+    const { vehicles } = await collectAtomRegion(region, api);
+    expect(vehicles.map(vehicle => [vehicle.range_m, vehicle.pricing?.unlock_fee_minor_units, vehicle.pricing?.minute_fee_minor_units]))
+      .toEqual([[36_000, 500, 250], [null, 500, 300], [null, undefined, undefined], [null, 500, 100]]);
+    expect('pricing' in vehicles[2]).toBe(false);
+  });
+
+  it('writes the prices it cannot read to the log once a day', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const noted = new Map<string, number>();
-    const reply = map([scooter(1, { price_info: 'A', battery_info: 'x' }), scooter(2, { price_info: 'A' }), scooter(3),
-      ...Array.from({ length: 12 }, (_, i) => scooter(10 + i, { price_info: `B${i}` }))]);
-    noteAtomWords(map(), region, 0, noted); noteAtomWords(null, region, 0, noted);
-    expect(log).not.toHaveBeenCalled();
-    noteAtomWords(reply, region, 0, noted); noteAtomWords(reply, region, 3_600_000, noted);
-    expect(log).toHaveBeenCalledTimes(1);
-    const line = JSON.parse(log.mock.calls[0][0]);
-    expect(line).toMatchObject({ event: 'atom_words', system: region.id, vehicles: 15, batteries: { '73: x': 1 } });
-    expect(line.prices['SCOOTER: A']).toBe(2); expect(Object.keys(line.prices)).toHaveLength(8);
-    noteAtomWords(reply, region, 21 * 3_600_000, noted);
-    expect(log).toHaveBeenCalledTimes(2);
-    log.mockRestore();
+    const { unreadPrices } = parseAtomVehicles(map([scooter(1, { price_info: 'Free' }), scooter(2, { price_info: 'Free' }), scooter(3),
+      scooter(4, { price_info: '5 kr + 2,50 kr/min' })]), 'SE');
+    expect(unreadPrices).toEqual(['Free']);
+    noteUnreadPrices([], region, 0, noted); expect(warn).not.toHaveBeenCalled();
+    noteUnreadPrices(unreadPrices, region, 0, noted); noteUnreadPrices(unreadPrices, region, 3_600_000, noted);
+    expect(warn.mock.calls.map(([line]) => JSON.parse(line))).toEqual([{ event: 'atom_prices_unread', system: region.id, texts: ['Free'] }]);
+    noteUnreadPrices(unreadPrices, region, 21 * 3_600_000, noted);
+    expect(warn).toHaveBeenCalledTimes(2);
+    warn.mockRestore();
   });
 
   it('rejects errors disguised as success and malformed availability or scooter coordinates', () => {
     for (const payload of [{ message: 'Unauthorized' }, map([], { hidden_vehicles: null }),
       map([], { active_vehicle_ids: ['bad-id'] }), map([scooter(1, { coordinates: { latitude: NaN, longitude: 15 } })]),
-      map([scooter(1, { is_active_ride: undefined })])]) expect(() => parseAtomVehicles(payload)).toThrow('Invalid ATOM');
+      map([scooter(1, { is_active_ride: undefined })])]) expect(() => parseAtomVehicles(payload, 'SE')).toThrow('Invalid ATOM');
   });
 
   it('deduplicates overlapping views and excludes active, hidden and out-of-area scooters across the whole sweep', async () => {

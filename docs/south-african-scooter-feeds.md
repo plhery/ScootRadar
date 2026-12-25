@@ -34,7 +34,8 @@ The [ATOM collector](atom-app-map.md) uses `atomAppFullMap` to read this
 verified account-wide response once. Requests centred at both Langebaan
 and Cape Town returned the resort fleet. Only electric standing scooters
 inside the reviewed envelope are published; hidden vehicles and active
-rides are excluded. Battery is retained and range remains unknown. Zone
+rides are excluded. Battery is retained, and since
+25 December 2026 the range and price on each scooter's card. Zone
 and parking guidance are not published by this adapter.
 
 The source is verified from the production cache container on Netcup using

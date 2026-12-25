@@ -492,7 +492,9 @@ overlapping views across reviewed city bounds, preserving battery charge,
 deduplicating scooters and excluding hidden or active vehicles. All views
 must succeed before a city's snapshot changes. Rate limiting requires
 four seconds between reads across all accounts, so concurrent watched
-cities can refresh more slowly than once a minute. See the
+cities can refresh more slowly than once a minute. Since 25 December 2026
+each vehicle has the price and range that its card in the operator's app
+gives, at Qick, MoVe and Zippy alike. See the
 [protocol, coverage and session guide](docs/atom-app-map.md). Other ATOM
 brands require their own verified app/account access.
 

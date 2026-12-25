@@ -19,14 +19,13 @@
   "atom/vehicles": {
     "read": [
       "currently_not_operating", "active_vehicle_ids[]", "hidden_vehicles[].id", "vehicles[].id", "vehicles[].type", "vehicles[].fuel_type",
-      "vehicles[].coordinates.latitude", "vehicles[].coordinates.longitude", "vehicles[].battery_level", "vehicles[].is_active_ride"
+      "vehicles[].coordinates.latitude", "vehicles[].coordinates.longitude", "vehicles[].battery_level", "vehicles[].is_active_ride",
+      "vehicles[].price_info", "vehicles[].battery_info"
     ],
     "left": {
       "vehicles[].battery_mode": "how the app draws the battery",
       "vehicles[].reservation_minutes": "how long a rider may reserve it",
       "vehicles[].night_mode.**": "night setting of the vehicle",
-      "vehicles[].price_info": "a text for the rider, in the log once a day until it is known what it says",
-      "vehicles[].battery_info": "a text for the rider, in the log once a day until it is known what it says",
       "vehicles[].nr": "number on the vehicle; the app claims no link with it",
       "vehicles[].model_id": "operator's number of the model",
       "vehicles[].name": "model name, not shown",
