@@ -991,6 +991,7 @@ test('a page asks for its reader\'s language alone, and for the map\'s code befo
   expect(languages).toEqual([expect.stringMatching(/^fr\./)]);
 });
 
+// Winterthur in this test and in that of the kept map: every page brings the cities it opens on, Zurich among them.
 test('every link gets the same page, without the parameters of the link in it', async ({ request }) => {
   const shell = async (path: string, headers: Record<string, string> = {}) => {
     const response = await request.get(path, { headers });
@@ -1007,8 +1008,8 @@ test('every link gets the same page, without the parameters of the link in it', 
   expect(plain).toContain('class="app-shell"');
   const banner = async (path: string) =>
     (await (await request.get(path)).text()).match(/<meta name="apple-itunes-app" content="([^"]*)"/)?.[1];
-  expect(await banner('/map?origin=47.3769,8.5417&theme=dark')).toBe(
-    'app-id=6823614854, app-argument=https://scootradar.com/map?origin=47.3769%2C8.5417&amp;theme=dark, affiliate-data=pt=129628155&amp;ct=web-banner',
+  expect(await banner('/map?origin=47.4988,8.7237&theme=dark')).toBe(
+    'app-id=6823614854, app-argument=https://scootradar.com/map?origin=47.4988%2C8.7237&amp;theme=dark, affiliate-data=pt=129628155&amp;ct=web-banner',
   );
   expect(await banner('/map')).toBe('app-id=6823614854, app-argument=https://scootradar.com/map, affiliate-data=pt=129628155&amp;ct=web-banner');
   // A render shared between requests that arrive together would hand a visitor
@@ -1020,21 +1021,21 @@ test('every link gets the same page, without the parameters of the link in it', 
   const rounds = await Promise.all(Array.from({ length: 4 }, async (_, round) => {
     const [first, link, , second, crawler, , third] = await Promise.all([
       shell('/map'),
-      shell(`/map?origin=47.3769,8.5417&theme=dark&run=${round}`),
-      shell(`/map?origin=47.3769,8.5417&_rsc=${checked}`, router),
+      shell(`/map?origin=47.4988,8.7237&theme=dark&run=${round}`),
+      shell(`/map?origin=47.4988,8.7237&_rsc=${checked}`, router),
       shell('/map'),
-      shell('/map?origin=47.3769,8.5417', { 'User-Agent': 'Twitterbot/1.0' }),
+      shell('/map?origin=47.4988,8.7237', { 'User-Agent': 'Twitterbot/1.0' }),
       shell(`/map?_rsc=${checked}`, router),
       shell('/map'),
     ]);
     return [first, link, second, crawler, third];
   }));
   expect(rounds.flat().filter(html => html !== plain)).toHaveLength(0);
-  expect(plain).not.toContain('47.3769');
+  expect(plain).not.toContain('47.4988');
   expect(plain).not.toContain('_rsc');
   // What the router is sent says nothing of the link either.
-  const flight = await shell(`/map?origin=47.3769,8.5417&_rsc=${checked}`, router);
-  expect(flight).not.toContain('47.3769');
+  const flight = await shell(`/map?origin=47.4988,8.7237&_rsc=${checked}`, router);
+  expect(flight).not.toContain('47.4988');
   expect(flight).not.toContain('class="app-shell"');
 });
 
@@ -1099,20 +1100,20 @@ test('the map the service worker keeps holds no place of a link it was opened wi
   // under way shares its answer.
   await expect.poll(() => asked.filter(url => new URL(url).pathname === '/map').length >= 2 && pending === 0).toBe(true);
   const before = asked.length;
-  await page.goto('/map?origin=47.3769,8.5417');
+  await page.goto('/map?origin=47.4988,8.7237');
   // The worker writes the address it serves, scootradar.com's in production.
   await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveAttribute(
     'content',
-    /^app-id=6823614854, app-argument=[^,]*\/map\?origin=47\.3769%2C8\.5417, /,
+    /^app-id=6823614854, app-argument=[^,]*\/map\?origin=47\.4988%2C8\.7237, /,
   );
   // The launch asks for the map again and keeps it, as does the page's update check.
   await expect.poll(async () => asked.length > before && pending === 0 &&
     nonceOf((await kept()).find(entry => entry.url.endsWith('/map'))?.policy) === lastMap).toBe(true);
   for (const entry of await kept()) {
-    expect(entry.url).not.toContain('47.3769');
-    expect(entry.body).not.toContain('47.3769');
+    expect(entry.url).not.toContain('47.4988');
+    expect(entry.body).not.toContain('47.4988');
   }
-  expect(asked.filter(url => url.includes('47.3769'))).toEqual([]);
+  expect(asked.filter(url => url.includes('47.4988'))).toEqual([]);
 });
 
 test('a page opened from a link has one Smart App Banner, which opens the app on the link, and a page opened from there its own', async ({

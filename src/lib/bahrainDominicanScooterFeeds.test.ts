@@ -6,6 +6,7 @@ import { systemServesPoint } from './townOutlines';
 import { formatRegion } from './formatLocale';
 import { saysScooter } from './i18n';
 import { COVERED_CITIES } from './coveredCities';
+import { START_PLACES } from './firstScootersScript';
 import { startCentre } from './startPlace';
 import { timeZoneCountry } from './timeZoneCountry';
 import { namedCities } from '@/app/api/geocode/cities';
@@ -61,8 +62,8 @@ describe('Bahrain and the Dominican Republic', () => {
     expect(timeZoneCountry('Asia/Bahrain')).toBe('BH');
     expect(timeZoneCountry('America/Santo_Domingo')).toBe('DO');
     // The town nearest the zone's point, which the time-zone database puts off the north coast, at 26.38° N.
-    expect(startCentre('Asia/Bahrain')).toEqual(COVERED_CITIES.find(city => city.id === 'bh:Amwaj Islands')!.center);
-    expect(startCentre('America/Santo_Domingo')).toEqual(COVERED_CITIES.find(city => city.id === 'do:Punta Cana')!.center);
+    expect(startCentre('Asia/Bahrain', START_PLACES)).toEqual(COVERED_CITIES.find(city => city.id === 'bh:Amwaj Islands')!.center);
+    expect(startCentre('America/Santo_Domingo', START_PLACES)).toEqual(COVERED_CITIES.find(city => city.id === 'do:Punta Cana')!.center);
   });
 
   it('reads Hopp Bahrain: US$0.80 to start and 26¢ a minute with no "+ tax", in each of its three towns', async () => {

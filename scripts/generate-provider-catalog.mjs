@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import {
   appBikesProblem, bikeCities, bikeSeasons, bikesOnlyProblem, binbinAreasProblem, birdAreasProblem, catalogSystems, coverageAreas, curfewZoneProblem, kotlinCountries, scooterCities, swissCatalogProblem, swiftCityFeeds, swiftCityPauses, swiftCountries,
   systemsWithBikes, townOutlinesProblem,
-  typescriptCatalogs, typescriptCountries, typescriptMapStart, validateCountries,
+  typescriptCatalogs, typescriptCountries, typescriptMapStart, typescriptStartCities, validateCountries,
 } from './country-catalog.mjs';
 import { rentalProblem, siteProblem } from './rental-links.mjs';
 import { swiftZoneDownloads, ZONE_DOWNLOAD_DIRECTORY, zoneDownloadFiles } from './zone-downloads.mjs';
@@ -52,6 +52,7 @@ const countriesPath = resolve(root, 'src/generated/countries.ts');
 const catalogsPath = resolve(root, 'src/generated/countryCatalogs.ts');
 const coveredCitiesPath = resolve(root, 'src/generated/coveredCities.ts');
 const mapStartPath = resolve(root, 'src/generated/mapStart.ts');
+const startCitiesPath = resolve(root, 'src/generated/startCities.ts');
 const appBikesPath = resolve(root, 'src/generated/appBikes.ts');
 const { landingFirst, countries } = readJson('data/countries.json');
 // Every catalog's systems, in the order of data/countries.json, each with its country. Those of bikes alone
@@ -1263,6 +1264,7 @@ if (androidDirectory) {
   writeOrCheck(catalogsPath, typescriptCatalogs(countries));
   writeOrCheck(coveredCitiesPath, typescriptCoveredCities());
   writeOrCheck(mapStartPath, typescriptMapStart(countries, scooterCities(swissAreas, regionalSystems, countries)));
+  writeOrCheck(startCitiesPath, typescriptStartCities(scooterCities(swissAreas, regionalSystems, countries)));
   writeOrCheck(appBikesPath, typescriptAppBikes());
   writeOrCheck(swiftPath, swift);
   writeOrCheck(swiftCityZonesPath, swiftCityZonesData());

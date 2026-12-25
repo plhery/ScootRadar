@@ -65,7 +65,7 @@ import { useRuleCatalogs } from '@/lib/useRuleCatalogs';
 import { loadCatalogCoverage, useCatalogCoverage, useCatalogCoverageFailed, useCities } from '@/lib/useCatalogCoverage';
 import { viewportFetchBounds } from '@/lib/scooterDataState';
 import { useScooterData, type ScooterDataQuery } from '@/lib/useScooterData';
-import { askFirstScooters, LINK_ZOOM, startQuery } from '@/lib/useFirstScooters';
+import { askFirstScooters, CITY_ZOOM, LINK_ZOOM, startQuery } from '@/lib/useFirstScooters';
 import { useZoneData, zoneArea, zoneAreaKey } from '@/lib/useZoneData';
 import { groupCityTotals } from '@/lib/clustering';
 import { CITY_OVERVIEW_MAX_ZOOM, mapRepresentationsMatch } from '@/lib/mapCoverage';
@@ -99,8 +99,6 @@ const SWITZERLAND_CENTER: [number, number] = [46.8182, 8.2275];
 const INITIAL_ZOOM = 8;
 // About 350 m across on a phone, as the iOS app shows after locating.
 const LOCATE_ZOOM = 17;
-// Where a city's scooters show as clusters, the same as a tap on its total.
-const CITY_ZOOM = 13;
 // Parking bays show from street level, where the server starts to send them.
 const PARKING_MIN_ZOOM = 16;
 // "Cities with scooters" in the open search: the covered cities nearest to the map centre.

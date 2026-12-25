@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parseClientParams, parseStoredClientParams, startingClientParams } from '@/lib/clientParams';
+import { START_CITIES } from '@/generated/startCities';
 import { FIRST_SCOOTERS_SCRIPT } from '@/lib/firstScootersScript';
 import { noteRefusal, recentRequests, VIEW_PACE } from '@/lib/requestPace';
 import { scooterQueryKey } from '@/lib/scooterDataState';
-import { askFirstScooters, LINK_ZOOM, resetFirstScooters, startQuery, takeFirstScooters } from '@/lib/useFirstScooters';
+import { deviceTimeZone, startCentre } from '@/lib/startPlace';
+import { askFirstScooters, CITY_ZOOM, LINK_ZOOM, resetFirstScooters, startQuery, takeFirstScooters } from '@/lib/useFirstScooters';
 
 const sent = vi.fn<(url: string, init: RequestInit) => Promise<Response>>();
 const PHONE = { width: 412, height: 839 };
@@ -25,11 +27,19 @@ function open(search: string, size = PHONE): string | null {
 /** What the app asks for first at the same address, as the page works it out once it has started. */
 function appQuery(search: string, size = PHONE) {
   const params = startingClientParams(parseClientParams(new URLSearchParams(search)), parseStoredClientParams(localStorage.getItem('scooters-params')));
-  return startQuery(params.origin!, LINK_ZOOM, size, params.vehicles);
+  return params.origin
+    ? startQuery(params.origin, LINK_ZOOM, size, params.vehicles)
+    : startQuery(startCentre(deviceTimeZone())!, CITY_ZOOM, size, params.vehicles);
+}
+
+/** A device on that clock. */
+function onClock(timeZone: string | undefined) {
+  vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({ timeZone } as Intl.ResolvedDateTimeFormatOptions);
 }
 
 beforeEach(() => {
   localStorage.clear();
+  onClock('UTC');
   sent.mockImplementation(() => Promise.resolve(new Response('{}')));
   vi.stubGlobal('fetch', sent);
 });
@@ -39,6 +49,7 @@ afterEach(() => {
   document.body.innerHTML = '';
   window.history.replaceState(null, '', '/');
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('the scooters asked for before the app starts', () => {
@@ -53,6 +64,23 @@ describe('the scooters asked for before the app starts', () => {
       expect(open(search, size)).toBe(`/api/scooters?${scooterQueryKey(appQuery(search, size))}`);
       localStorage.clear();
     }
+  });
+
+  it('are those around the city of the device\'s time zone where no link names a place', () => {
+    for (const [index, [latitude, longitude, timeZones]] of START_CITIES.entries()) {
+      for (const timeZone of timeZones.split(' ')) {
+        onClock(timeZone);
+        const size = { width: 320 + index * 20, height: 480 + index * 10 };
+        const asked = open('', size);
+        expect(startCentre(timeZone), timeZone).toEqual([latitude, longitude]);
+        // The Chatham Islands' city is the one near the date line, where the script leaves the scooters to the app.
+        expect(asked, timeZone).toBe(longitude > 175 ? null : `/api/scooters?${scooterQueryKey(appQuery('', size))}`);
+        localStorage.clear();
+      }
+    }
+    onClock('Europe/Berlin');
+    localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'bike', zones: '0' }));
+    expect(open('?theme=dark')).toBe(`/api/scooters?${scooterQueryKey(appQuery('?theme=dark'))}`);
   });
 
   it('are taken up by the app, which then sends none', async () => {
@@ -99,6 +127,18 @@ describe('the scooters asked for before the app starts', () => {
     }
     localStorage.setItem('scooters-params', '{not json');
     expect(open('?origin=52.52,13.405')).toBeNull();
+    localStorage.clear();
+    // A clock with no covered city near, and none; a least range, which is asked for with a city's scooters.
+    for (const timeZone of ['UTC', undefined, 'constructor']) {
+      onClock(timeZone);
+      expect(open('')).toBeNull();
+    }
+    onClock('Europe/Berlin');
+    expect(open('?minRange=5000')).toBeNull();
+    localStorage.setItem('scooters-params', JSON.stringify({ minRange: '5000' }));
+    expect(open('')).toBeNull();
+    // The app still finds the places where it opens.
+    expect(startCentre('Europe/Berlin')).not.toBeNull();
   });
 
   it('wait with the app while a refusal lasts, and after a minute of many requests', () => {

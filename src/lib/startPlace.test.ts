@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { TIME_ZONES, TIME_ZONE_ALIASES, TZDATA_VERSION } from '@/generated/timeZones';
 import { COVERED_CITIES } from '@/lib/coveredCities';
-import { startCentre } from '@/lib/startPlace';
+import { START_PLACES } from '@/lib/firstScootersScript';
+import { startCentre as startCentreAmong } from '@/lib/startPlace';
 import { timeZoneCountry } from '@/lib/timeZoneCountry';
 
+const startCentre = (timeZone: string | undefined) => startCentreAmong(timeZone, START_PLACES);
 const centre = (id: string) => COVERED_CITIES.find(city => city.id === id)!.center;
 
 // Which city a zone opens on is the generator's to pick: startCities in scripts/country-catalog.test.mjs.
@@ -33,6 +35,8 @@ describe('startCentre', () => {
     for (const timeZone of [undefined, '', ' ', 'UTC', 'Etc/UTC', 'Factory', 'Etc/GMT+5', 'Europe', 'Europe/Ber', 'constructor', '__proto__']) {
       expect(startCentre(timeZone), String(timeZone)).toBeNull();
     }
+    // Nor does a page without the places keep the map from opening.
+    expect(startCentreAmong('Europe/Zurich', '')).toBeNull();
   });
 });
 

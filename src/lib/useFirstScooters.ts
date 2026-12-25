@@ -9,11 +9,13 @@ import type { VehicleMode } from '@/lib/vehicleMode';
 // on its way meanwhile. The page knows where the map opens (a link's place, or the time zone's city) and how big
 // it is, so the box is the one the map asks for (startViewBounds); useScooterData takes this request for its
 // first load when the keys are the same, and cancels it otherwise, so a box that came out different costs one
-// request and never shows the scooters of another view. A map opened at a link's place has mostly asked before that, by
-// the page's own script (firstScootersScript.ts): that request is then this one.
+// request and never shows the scooters of another view. The page's own script has mostly asked before that
+// (firstScootersScript.ts): that request is then this one.
 
 /** Where a shared link's place opens: street level, where a flight to it from further out lands (MapComponent). */
 export const LINK_ZOOM = 16;
+/** Where a city's scooters show as clusters, the same as a tap on its total: the zoom of the time zone's city. */
+export const CITY_ZOOM = 13;
 
 // Leaflet's EPSG:3857, as L.CRS.EPSG3857 projects and unprojects: its sphere, the latitude it stops at, and the
 // transformation onto the 256-pixel tile of zoom 0.

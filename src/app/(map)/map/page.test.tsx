@@ -9,6 +9,7 @@ import Home from './page';
 import { track as sendEvent } from '@/lib/analytics';
 import { I18nProvider } from '@/lib/i18n';
 import { COVERED_CITIES } from '@/lib/coveredCities';
+import { START_PLACES } from '@/lib/firstScootersScript';
 import { RECENT_PLACE_STORAGE_KEY, recentPlace } from '@/lib/places';
 import { formatClockTime } from '@/lib/uiText';
 import { UNSUPPORTED_AREAS } from '@/lib/unsupportedProviders';
@@ -151,6 +152,8 @@ beforeEach(() => {
   // The visitor is in Switzerland, where the fixtures are; jsdom's browser asks for en-US.
   vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['en-CH']);
   device.timeZone = 'UTC';
+  // As the page's own script leaves them.
+  window.scooterStarts = START_PLACES;
 });
 afterEach(() => {
   // Unmount first: the location watch is stopped through the stub removed below.
