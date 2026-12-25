@@ -61,7 +61,7 @@ import { focusSearchBar } from '@/lib/useFocusHandover';
 import { useRecentPlace } from '@/lib/useRecentPlace';
 import { useCityZones } from '@/lib/useCityZones';
 import { useRuleCatalogs } from '@/lib/useRuleCatalogs';
-import { useCatalogCoverage, useCatalogCoverageFailed } from '@/lib/useCatalogCoverage';
+import { loadCatalogCoverage, useCatalogCoverage, useCatalogCoverageFailed } from '@/lib/useCatalogCoverage';
 import { viewportFetchBounds } from '@/lib/scooterDataState';
 import { useScooterData, type ScooterDataQuery } from '@/lib/useScooterData';
 import { askFirstScooters, startQuery } from '@/lib/useFirstScooters';
@@ -696,6 +696,11 @@ export default function Home() {
     vehicles,
     viewportBounds,
   ]);
+  // With nothing in view the catalogs say why, the season or the towns nearby: they then don't wait for the streets.
+  const nothingInView = lastUpdated !== null && viewportBounds !== null && viewportData.presentProviders.size === 0;
+  useEffect(() => {
+    if (nothingInView) void loadCatalogCoverage();
+  }, [nothingInView]);
 
   // Where scooters still being collected again were last seen, filtered as those above but counted nowhere.
   // Per provider before the provider filter, as the chips count the others: whose they are, in the dock.

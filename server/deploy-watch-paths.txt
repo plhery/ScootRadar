@@ -55,6 +55,7 @@ tsconfig.json
 !src/lib/serviceWorkerUpdates.ts
 !src/lib/shortcuts.ts
 !src/lib/site.ts
+!src/lib/streetsFirst.ts
 !src/lib/uiText.ts
 !src/lib/walking.ts
 !src/lib/zoneShapes.ts

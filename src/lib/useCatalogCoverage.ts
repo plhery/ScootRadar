@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { NotYetBrand } from '@/generated/scooterApi';
 import type { ActiveSeasonalPause } from '@/lib/seasonalPauses';
+import { afterStreets } from '@/lib/streetsFirst';
 import type { MapBounds } from '@/lib/types';
 import type { VehicleKind } from '@/lib/vehicleKinds';
 
@@ -10,8 +11,8 @@ import type { VehicleKind } from '@/lib/vehicleKinds';
 // (catalogCoverage.ts, seasonalPauses.ts): 535 KB of the map page's code, 115 KB compressed. The first scooters
 // need none of it: the start city and the closest cities come from the list of cities the catalogs' generator
 // writes (coveredCities.ts), and each answer names the apps that run in its view (meta.availableProviders). So the
-// page loads them once the map is up and its first answer is in, after what the first scooters need rather than
-// beside it. Until then the filter and the dock go by the answer's apps, and by those it names as no longer shown
+// page loads them once the map is up, its first answer is in and its first streets are drawn (streetsFirst.ts), after
+// what these need rather than beside it; at once where the answer has nothing in view, as they then say why. Until then the filter and the dock go by the answer's apps, and by those it names as no longer shown
 // (meta.unsupported) or not shown yet (meta.notYet), no season notice is given, and a remembered place has no "No data" tag. They are loaded once, and asked for again at the next answer if they failed.
 
 export interface CatalogCoverage {
@@ -70,10 +71,10 @@ export function resetCatalogCoverage(): void {
   loading = null;
 }
 
-/** The catalogs' coverage, once `answer` is set (any value but null) and they have loaded; null until then. */
+/** The catalogs' coverage, once `answer` is set (any value but null), the streets are drawn and they have loaded; null until then. */
 export function useCatalogCoverage(answer: unknown): CatalogCoverage | null {
   useEffect(() => {
-    if (answer !== null) void loadCatalogCoverage();
+    if (answer !== null) return afterStreets(() => void loadCatalogCoverage());
   }, [answer]);
   return useSyncExternalStore(subscribe, get, getServer);
 }

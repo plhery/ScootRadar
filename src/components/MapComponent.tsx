@@ -57,6 +57,7 @@ import { createRouteLayer, type Frame, type RouteLayer } from '@/lib/walkRouteLa
 import type { WalkView } from '@/lib/walkState';
 import type { RuleZoneShape } from '@/lib/ruleZones';
 import type { MapZone } from '@/lib/zones';
+import { streetsComing, streetsHere } from '@/lib/streetsFirst';
 import { AREA_KINDS_BELOW_FIRST, mergeZones, type AreaKind } from '@/lib/zoneShapes';
 import { ZONE_EDGE_CLEARANCE, ZONE_STYLES } from './ZoneLegend';
 import './map.css';
@@ -809,6 +810,7 @@ export default function MapComponent({
     map.on('moveend', updateViewport);
     map.on('rotateend', updateViewport);
     updateZoom();
+    streetsComing();
     map.whenReady(updateViewport);
     setReadyMap(map);
 
@@ -1128,10 +1130,12 @@ export default function MapComponent({
           // The language of the page, for the names on the canvas.
           lang: document.documentElement.lang || 'en',
         });
+        layer.once('load', streetsHere);
         layer.addTo(map);
         groundLayerRef.current = layer;
       }).catch(() => {
         if (stopped) return;
+        streetsHere();
         timer = window.setTimeout(start, GROUND_RETRY_MS[Math.min(attempt, GROUND_RETRY_MS.length - 1)]);
         attempt += 1;
       });
@@ -1140,6 +1144,7 @@ export default function MapComponent({
 
     return () => {
       stopped = true;
+      streetsHere();
       window.clearTimeout(timer);
       layer?.remove();
       if (groundLayerRef.current === layer) groundLayerRef.current = null;

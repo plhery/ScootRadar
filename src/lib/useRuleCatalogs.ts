@@ -4,11 +4,12 @@ import { useEffect, useSyncExternalStore } from 'react';
 import type { ZoneCity } from '@/lib/cityZones';
 import type { RentalCurfew } from '@/lib/rentalCurfews';
 import type { RuleZone } from '@/lib/ruleZones';
+import { afterStreets } from '@/lib/streetsFirst';
 
 // The cities' rules the map reads: their night bans on renting, the streets and areas they set rules for, and
 // the index of the cities whose zones it draws (ruleCatalogs.ts), 467 KB of the map page's code together. The
-// first paint needs none of them, so the page loads them once the map is up and has reported its view, beside
-// the scooters, and until then the dock and the cards say what they would with no rule known: no curfew
+// first paint needs none of them, so the page loads them once the map is up, has reported its view and has drawn
+// its first streets (streetsFirst.ts), and until then the dock and the cards say what they would with no rule known: no curfew
 // notice, no rule zone. They are loaded once, and asked for again at the next view if they failed.
 
 export interface RuleCatalogs {
@@ -49,10 +50,10 @@ export function resetRuleCatalogs(): void {
   loading = null;
 }
 
-/** The cities' rules, once the map has a view (any value but null) and they have loaded; NO_RULES until then. */
+/** The cities' rules, once the map has a view (any value but null), its streets are drawn and they have loaded; NO_RULES until then. */
 export function useRuleCatalogs(view: unknown): RuleCatalogs {
   useEffect(() => {
-    if (view !== null) void loadRuleCatalogs();
+    if (view !== null) return afterStreets(() => void loadRuleCatalogs());
   }, [view]);
   return useSyncExternalStore(subscribe, get, getServer);
 }
