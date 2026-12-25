@@ -1,4 +1,5 @@
-import polygonClipping, { type Polygon } from 'polygon-clipping';
+import type { Polygon } from 'polygon-clipping';
+import { canUnite, polygonUnion } from './polygonUnion';
 import type { RuleKind, RuleZoneShape } from './ruleZones';
 import type { MapZone } from './zones';
 
@@ -66,9 +67,10 @@ function union(polygons: Piece[]): Piece[] {
       try {
         // The union reads [lat, lng] as [x, y], and gives the points back in that order.
         const [first, ...rest] = cluster as Polygon[];
-        merged = polygonClipping.union(first, ...rest).map(oriented);
+        merged = polygonUnion(first, ...rest).map(oriented);
       } catch {
         merged = cluster.map(oriented);
+        if (!canUnite()) return merged;
       }
     }
     // The most recent last, and the oldest let go.

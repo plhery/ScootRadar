@@ -42,6 +42,7 @@ tsconfig.json
 !src/lib/nothingToShow.ts
 !src/lib/pageRequest.ts
 !src/lib/places.ts
+!src/lib/polygonUnion.ts
 !src/lib/popoverPlacement.ts
 !src/lib/providerColor.ts
 !src/lib/quietGround.ts

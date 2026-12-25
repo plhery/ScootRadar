@@ -1,7 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import type { RuleKind, RuleZoneShape } from './ruleZones';
+import { loadPolygonUnion } from './polygonUnion';
 import { mergeZones } from './zoneShapes';
 import type { MapZone } from './zones';
+
+beforeAll(loadPolygonUnion);
 
 // A square of about 110 m by 110 m in Zürich, [lat, lng], from its south-west corner.
 const square = (south: number, west: number, size = 0.001): [number, number][][] =>

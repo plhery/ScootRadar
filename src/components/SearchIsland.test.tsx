@@ -2,10 +2,11 @@
 
 import { useState } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import SearchIsland from '@/components/SearchIsland';
 import { I18nProvider } from '@/lib/i18n';
 import type { Place } from '@/lib/places';
+import { loadCities } from '@/lib/useCatalogCoverage';
 
 const zurich: Place = { lat: 47.3779, lng: 8.5403, display_name: 'Zürich HB, Train', title: 'Zürich HB', subtitle: 'Train', covered: true };
 const lungern: Place = { lat: 46.7741, lng: 8.1558, display_name: 'Lungern, OW', title: 'Lungern', subtitle: 'OW', covered: false };
@@ -53,6 +54,9 @@ function Harness(overrides: Partial<Props>) {
 
 const bar = () => document.querySelector<HTMLButtonElement>('.bar-button')!;
 const buttonNames = () => screen.getAllByRole('button').map(button => button.getAttribute('aria-label') ?? button.textContent);
+
+// What the open search asks for before the first answer: a script that loads here waits for no timer.
+beforeAll(async () => { await Promise.all([loadCities(), import('@/lib/timeZoneCountry')]); });
 
 beforeEach(() => {
   localStorage.setItem('scooters-locale', 'en');

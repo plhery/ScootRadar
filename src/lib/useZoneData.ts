@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { track } from '@/lib/analytics';
+import { loadPolygonUnion } from '@/lib/polygonUnion';
 import { heldUntil, noteRefusal, noteRequest, REFRESH_PACE } from '@/lib/requestPace';
 import type { MapBounds } from '@/lib/types';
 import { ZONES_MIN_ZOOM, type MapZone, type ZoneResponse } from '@/lib/zones';
@@ -85,10 +86,14 @@ export function useZoneData(query: { bounds: MapBounds; zoom: number } | null, e
           return;
         }
         noteRequest(now);
+        const union = loadPolygonUnion();
         const response = await fetch(`/api/zones?${key}`, { signal: controller.signal, headers: { Accept: 'application/json' } });
         if (response.status === 429) noteRefusal(response, Date.now());
         if (!response.ok) { status = response.status; throw new Error(`HTTP ${response.status}`); }
         const body = await response.json() as ZoneResponse;
+        // What draws overlapping zones as one shape, on its way since the request.
+        if (body.zones?.length) await union;
+        if (controller.signal.aborted) return;
         const pending = Boolean(body.meta?.pending) && retries > 0;
         // An area whose zones are partly unknown says so: it would otherwise read as one with none.
         const unknown = Boolean(body.meta?.unavailable) || Boolean(body.meta?.pending);

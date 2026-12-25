@@ -1,7 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { polygonContainsPoint } from './geo';
+import { loadPolygonUnion } from './polygonUnion';
 import { RULE_ZONES } from './ruleZoneCatalog';
 import { bandPolygons, ruleInForce, ruleZonesInView as rulesIn, type RuleArea, type RuleZone } from './ruleZones';
+
+beforeAll(loadPolygonUnion);
 
 /** The rule zones in view, of the catalog's unless others are given. */
 const ruleZonesInView = (view: Parameters<typeof rulesIn>[0], now: number, zones: RuleZone[] = RULE_ZONES) => rulesIn(view, now, zones);

@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 import type { ZoneCity } from '@/lib/cityZones';
+import { loadPolygonUnion } from '@/lib/polygonUnion';
 import type { RentalCurfew } from '@/lib/rentalCurfews';
 import type { RuleZone } from '@/lib/ruleZones';
 import { afterStreets } from '@/lib/streetsFirst';
@@ -34,8 +35,8 @@ const getServer = () => NO_RULES;
 /** Loads the rules, once; a load that failed is tried again at the next call. */
 export function loadRuleCatalogs(): Promise<void> {
   if (catalogs !== NO_RULES) return Promise.resolve();
-  loading ??= import('@/lib/ruleCatalogs').then(
-    ({ RENTAL_CURFEWS, RULE_ZONES, ZONE_CITIES }) => {
+  loading ??= Promise.all([import('@/lib/ruleCatalogs'), loadPolygonUnion()]).then(
+    ([{ RENTAL_CURFEWS, RULE_ZONES, ZONE_CITIES }]) => {
       catalogs = { curfews: RENTAL_CURFEWS, ruleZones: RULE_ZONES, zoneCities: ZONE_CITIES };
       for (const listener of listeners) listener();
     },

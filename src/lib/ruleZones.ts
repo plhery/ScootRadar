@@ -1,5 +1,6 @@
-import polygonClipping, { type Polygon } from 'polygon-clipping';
+import type { Polygon } from 'polygon-clipping';
 import { boundsIntersect } from './geo';
+import { canUnite, polygonUnion } from './polygonUnion';
 import { localClock } from './rentalCurfews';
 import type { MapBounds } from './types';
 import { ZONES_MIN_ZOOM, type ZoneKind } from './zones';
@@ -138,7 +139,7 @@ export function bandPolygons(lines: [number, number][][], widthM = BAND_WIDTH_M)
   const [first, ...rest] = pieces;
   if (!first) return [];
   try {
-    return polygonClipping.union(first, ...rest);
+    return polygonUnion(first, ...rest);
   } catch {
     return pieces as [number, number][][][];
   }
@@ -216,7 +217,7 @@ function shapeOf(zone: RuleZone) {
     shape = zone.ring ? [areaPolygon(zone.ring)]
       // A pavement is drawn as its line: a band as wide as a street's would cover the street beside it.
       : zone.rule === 'pavement' ? [] : bandPolygons(zone.lines);
-    shapes.set(zone.id, shape);
+    if (zone.ring || canUnite()) shapes.set(zone.id, shape);
   }
   return shape;
 }
