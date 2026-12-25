@@ -2,8 +2,8 @@ import { mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promise
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ATOM_INTERVAL_MS, ATOM_OPENING_TURNS, ATOM_ROUTINE_EVERY, AtomClient, atomMapCenters, collectAtomRegion, parseAtomVehicles,
-  withAtomAppCollectors } from './atomApp';
+import { ATOM_INTERVAL_MS, ATOM_OPENING_TURNS, ATOM_ROUTINE_EVERY, AtomClient, atomMapCenters, collectAtomRegion, noteAtomWords,
+  parseAtomVehicles, withAtomAppCollectors } from './atomApp';
 import { Pacer, withinCollection } from './sweeps';
 import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
 import { REGIONAL_SCOOTER_SYSTEMS } from '../src/lib/regionalScooterSystems';
@@ -74,6 +74,23 @@ describe('ATOM map coverage and availability', () => {
 
   it('rounds a fractional charge to a whole percent, which the iPhone app needs to read the answer', () => {
     expect(parseAtomVehicles(map([scooter(1, { battery_level: 57.5 })])).vehicles[0].battery).toBe(58);
+  });
+
+  it('writes the card texts of a region to the log once a day, counted by text and never more than eight', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const noted = new Map<string, number>();
+    const reply = map([scooter(1, { price_info: 'A', battery_info: 'x' }), scooter(2, { price_info: 'A' }), scooter(3),
+      ...Array.from({ length: 12 }, (_, i) => scooter(10 + i, { price_info: `B${i}` }))]);
+    noteAtomWords(map(), region, 0, noted); noteAtomWords(null, region, 0, noted);
+    expect(log).not.toHaveBeenCalled();
+    noteAtomWords(reply, region, 0, noted); noteAtomWords(reply, region, 3_600_000, noted);
+    expect(log).toHaveBeenCalledTimes(1);
+    const line = JSON.parse(log.mock.calls[0][0]);
+    expect(line).toMatchObject({ event: 'atom_words', system: region.id, vehicles: 15, batteries: { '73: x': 1 } });
+    expect(line.prices['SCOOTER: A']).toBe(2); expect(Object.keys(line.prices)).toHaveLength(8);
+    noteAtomWords(reply, region, 21 * 3_600_000, noted);
+    expect(log).toHaveBeenCalledTimes(2);
+    log.mockRestore();
   });
 
   it('rejects errors disguised as success and malformed availability or scooter coordinates', () => {

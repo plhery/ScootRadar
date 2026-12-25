@@ -24,7 +24,22 @@
     "left": {
       "vehicles[].battery_mode": "how the app draws the battery",
       "vehicles[].reservation_minutes": "how long a rider may reserve it",
-      "vehicles[].night_mode.**": "night setting of the vehicle"
+      "vehicles[].night_mode.**": "night setting of the vehicle",
+      "vehicles[].price_info": "a text for the rider, in the log once a day until it is known what it says",
+      "vehicles[].battery_info": "a text for the rider, in the log once a day until it is known what it says",
+      "vehicles[].nr": "number on the vehicle; the app claims no link with it",
+      "vehicles[].model_id": "operator's number of the model",
+      "vehicles[].name": "model name, not shown",
+      "vehicles[].image_url": "picture of the model",
+      "vehicles[].map_icons.**": "the app's own signs on its map",
+      "vehicles[].card_layout": "how the app draws the card",
+      "vehicles[].allow_pause": "whether a ride may be paused, not shown",
+      "hidden_vehicles[].coordinates.**": "a hidden vehicle is never shown",
+      "hidden_vehicles[].type": "a hidden vehicle is never shown",
+      "available_damage_report_vehicle_types[]": "the app's damage form",
+      "vehicle_models_with_subscriptions[]": "models the operator's passes are for",
+      "selected_payment_method.**": "the account's own setting",
+      "zone_update_timestamp": "when the app should ask for the zones again"
     }
   },
   "beam/vehicles": {
@@ -85,7 +100,7 @@
       "data.vehicle[].remaining_range"
     ],
     "left": {
-      "now_time": "time of the answer; ours is the same",
+      "now_time.**": "time of the answer; ours is the same",
       "data.reserve_cnt": "count of reservations",
       "data.vehicle[].reward_type": "reward for the operator's own programme",
       "data.vehicle[].region": "region name; the place says it",
@@ -94,8 +109,8 @@
       "data.vehicle[].parking_img": "parking photo, never published",
       "data.vehicle[].mod_val": "model number",
       "data.vehicle[].start_val": "operator's own value",
-      "data.vehicle[].start_date": "date the vehicle entered service",
-      "data.vehicle[].mod_date": "not the time of the position"
+      "data.vehicle[].start_date.**": "date the vehicle entered service",
+      "data.vehicle[].mod_date.**": "not the time of the position"
     }
   },
   "dott/vehicles": {
@@ -383,7 +398,13 @@
       "response.list[].model_info.name": "model name, not shown",
       "response.list[].region_id": "operator's region number",
       "response.list[].region_name": "operator's region name",
-      "response.list[].zone_info.**": "details of discount parking spots, not a vehicle"
+      "response.list[].zone_info.**": "details of discount parking spots, not a vehicle",
+      "response.list[].bicycle_id": "the vehicle's number a second time",
+      "response.list[].parking_image": "parking photo, never published",
+      "response.list[].is_discount_scooter": "cheaper for now, without saying by how much",
+      "response.list[].movable_distance_info.display_value": "the same range in words",
+      "message": "the reply's own status",
+      "responded_at": "time of the answer; ours is the same"
     }
   },
   "jet-rider/parking": {

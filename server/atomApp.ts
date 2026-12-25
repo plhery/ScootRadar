@@ -302,6 +302,31 @@ export function parseAtomVehicles(payload: unknown): AtomView {
   return { vehicles, unavailable: unavailable as number[], closed: data.currently_not_operating };
 }
 
+/** When each region's words were last written to the log. */
+const wordsNoted = new Map<string, number>();
+const WORDS_EVERY_MS = 20 * 3_600_000;
+/**
+ * Once a day for each region, the words ATOM's app shows on a vehicle's card in the log: `price_info` and `battery_info`,
+ * filled on every vehicle of the map, are texts made for the rider, and what they say decides whether a price or a
+ * range can be read from them. Counted by text, at most eight of each, a battery's with the charge beside it.
+ */
+export function noteAtomWords(payload: unknown, system: RegionalScooterSystem, now: number, noted = wordsNoted) {
+  if (now - (noted.get(system.id) ?? -Infinity) < WORDS_EVERY_MS) return;
+  const found = object(payload)?.vehicles;
+  if (!Array.isArray(found) || !found.length) return;
+  noted.set(system.id, now);
+  const prices = new Map<string, number>(), batteries = new Map<string, number>();
+  const count = (texts: Map<string, number>, text: string) => {
+    if (texts.has(text) || texts.size < 8) texts.set(text, (texts.get(text) ?? 0) + 1);
+  };
+  for (const vehicle of found.map(object)) {
+    if (typeof vehicle?.price_info === 'string') count(prices, `${vehicle.type}: ${vehicle.price_info}`.slice(0, 200));
+    if (typeof vehicle?.battery_info === 'string') count(batteries, `${vehicle.battery_level}: ${vehicle.battery_info}`.slice(0, 200));
+  }
+  console.log(JSON.stringify({ event: 'atom_words', system: system.id, vehicles: found.length,
+    prices: Object.fromEntries(prices), batteries: Object.fromEntries(batteries) }));
+}
+
 const client = new AtomClient({ startHoldMs: ATOM_START_HOLD_MS });
 export async function collectAtomRegion(system: RegionalScooterSystem, api: Pick<AtomClient, 'vehicles'> = client): Promise<SourceVehicles> {
   if (!system.atomAppAccount) throw new Error('Not an ATOM app map region');
@@ -322,7 +347,9 @@ export async function collectAtomRegion(system: RegionalScooterSystem, api: Pick
   }));
   const progress = new SweepProgress(published);
   for (const { center, cell } of views) {
-    const view = parseAtomVehicles(await api.vehicles(system.atomAppAccount, center));
+    const payload = await api.vehicles(system.atomAppAccount, center);
+    noteAtomWords(payload, system, Date.now());
+    const view = parseAtomVehicles(payload);
     closed &&= view.closed;
     for (const id of view.unavailable) unavailable.add(id);
     if (!view.closed) for (const vehicle of view.vehicles) vehicles.set(vehicle.id, vehicle);

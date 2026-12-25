@@ -158,6 +158,10 @@ hidden lists share, and a bike that fails the checks is left out, where a
 scooter's fails the view. Charge is preserved; range and price remain unknown. Qick's
 app link is its publisher-claimed universal link.
 
+Every vehicle of the map also has two texts made for the rider's card, `price_info`
+and `battery_info`, found on 25 December 2026 by the cache's list of unread fields.
+What they say goes to the cache's log once a day for each region (`atom_words`).
+
 A failed or malformed view rejects the complete collection, leaving the
 existing snapshot to expire normally rather than publishing an incomplete
 count. Observation time is the start of the sweep, so later views cannot
