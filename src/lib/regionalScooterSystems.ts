@@ -6,6 +6,7 @@ import { searchText, searchWords } from '@/lib/searchText';
 import type { SeasonalPause } from '@/lib/seasonalPauses';
 import type { MapBounds } from '@/lib/types';
 import swissAreas from '../../data/swiss-scooter-areas.json';
+import townCentres from '../../data/town-centres.json';
 
 // The countries, their catalogs and their sources come from data/countries.json:
 // scripts/generate-provider-catalog.mjs writes src/generated/countries.ts.
@@ -350,9 +351,11 @@ export type RegionalScooterCity = Omit<ScooterServiceArea, 'seasonal' | 'timeZon
 /**
  * One entry per city, its bounds enclosing every operator's envelope, so overview health
  * includes every operator. Its name is the one riders see, "Portland, OR" where the country's
- * names say the region; the town's own name is then one of its aliases.
+ * names say the region; the town's own name is then one of its aliases. Its centre, where the map
+ * opens it, is its first area's, or that of data/town-centres.json where the area's is not the town's.
  */
-export function mergeCities(systems: readonly RegionalScooterSystem[], regions: typeof COUNTRY_REGIONS = COUNTRY_REGIONS) {
+export function mergeCities(systems: readonly RegionalScooterSystem[], regions: typeof COUNTRY_REGIONS = COUNTRY_REGIONS,
+  centres: Record<string, number[]> = townCentres.centres) {
   // Each city's object is made once, at the end, and not at each of the 17,000 areas, most of them views of a Lime
   // market: the website's Worker does this at each of its starts, and the map page on the reader's phone.
   const cities = new Map<string, { area: ScooterServiceArea; country: ScooterCountry; name: string; region?: string;
@@ -391,7 +394,7 @@ export function mergeCities(systems: readonly RegionalScooterSystem[], regions: 
     delete place.seasonal;
     delete place.timeZone;
     return { ...place, id, city: name, country, ...(region ? { region } : {}), ...(pauses ? { pauses } : {}),
-      center, aliases: [...aliases], bounds };
+      center: (centres[id] as [number, number] | undefined) ?? center, aliases: [...aliases], bounds };
   });
 }
 // Switzerland's towns are its areas, SWISS_SCOOTER_AREAS in feedCoverage.ts, and not the catalog's.

@@ -539,6 +539,22 @@ read for the Swiss platform's feeds, which keep their prices and rental links. T
 with the map. See [the requests, the session, the completeness checks and the
 markets left out](docs/bolt-app-map.md).
 
+## Town centres
+
+A town opens on the map where its first feed's area has its centre, which many
+catalogs give as the middle of the operator's area or as the point of one zone.
+On 25 December 2026 the 1,778 towns found by name in GeoNames were compared with
+it: 558 lay over 1 km off, a phone's width at street level. Each of those was
+asked once of OpenStreetMap's Nominatim, and the vehicles standing in a phone's
+view of each point were counted. `data/town-centres.json` moves the 154 where
+both gazetteers agree on another place and no fewer vehicles stand there: Wien
+from Erdberg to Stephansplatz, Duisburg by 3 km, Joinville by 4 km from a place with
+none in view. A few are set by hand: Tokyo opens at Shinjuku station, Santiago in Providencia
+beside the centre, which has no scooters. The others stay: where few or none
+stand in the centre (Seoul, Perth, Mersin), where the centre is another town's
+box, and where the two differ. The points are OpenStreetMap's (ODbL), or
+GeoNames' (CC BY 4.0) in the countries that credit it.
+
 ## Address data
 
 Supported city names and aliases are found in the local, reviewed

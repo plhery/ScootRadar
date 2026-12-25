@@ -93,6 +93,7 @@ export function timeZoneTable(source) {
   const aliases = new Map([...source.matchAll(/^ {2}'([^']+)': '([^']+)',$/gm)].map(([, alias, zone]) => [alias, zone]));
   return { zones, aliases };
 }
+const TOWN_CENTRES = JSON.parse(readFileSync(new URL('../data/town-centres.json', import.meta.url), 'utf8')).centres;
 const TIME_ZONES = timeZoneTable(readFileSync(new URL('../src/generated/timeZones.ts', import.meta.url), 'utf8'));
 
 /**
@@ -202,7 +203,8 @@ export function scooterCities(swissAreas, systems, countries) {
         ...(pauses ? { pauses } : {}),
         feeds,
         country: system.country,
-        center: previous?.center ?? area.center,
+        // As mergeCities: the town's own where its first area's is another place.
+        center: TOWN_CENTRES[id] ?? previous?.center ?? area.center,
         bounds: previous ? {
           south: Math.min(previous.bounds.south, area.bounds.south),
           west: Math.min(previous.bounds.west, area.bounds.west),
@@ -608,7 +610,7 @@ export function bikesOnlyProblem(systems, cities) {
       const town = towns.get(id);
       if (!town) {
         const previous = bikeTowns.get(id);
-        bikeTowns.set(id, { id, country: system.country, center: previous?.center ?? area.center, bounds: previous ? {
+        bikeTowns.set(id, { id, country: system.country, center: TOWN_CENTRES[id] ?? previous?.center ?? area.center, bounds: previous ? {
           south: Math.min(previous.bounds.south, area.bounds.south), west: Math.min(previous.bounds.west, area.bounds.west),
           north: Math.max(previous.bounds.north, area.bounds.north), east: Math.max(previous.bounds.east, area.bounds.east),
         } : area.bounds });

@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { SWISS_PROVIDER_KEYS } from '@/generated/providers';
 import { SWISS_SCOOTER_AREAS } from '@/lib/feedCoverage';
+import { boundsContainPoint } from '@/lib/geo';
 import { SWISS_WITHOUT_BIKES, SYSTEMS_WITHOUT_BIKES } from '@/generated/appBikes';
 import { REGIONAL_SCOOTER_SYSTEMS } from '@/lib/regionalScooterSystems';
+import townCentres from '../../data/town-centres.json';
 import { ALL_VEHICLE_KINDS, type VehicleKind } from '@/lib/vehicleKinds';
 import { appRentsBikes, BIKE_CATALOG_CITIES, CATALOG_CITIES, feedRentsBikes, isPointCovered, providersForViewport, swissProvidersForViewport, townAt } from './catalogCoverage';
 
@@ -11,6 +13,17 @@ describe('the towns of the catalog', () => {
     // Sandwell's was 86 m outside.
     const outside = [...CATALOG_CITIES, ...BIKE_CATALOG_CITIES].filter(({ center: [lat, lng] }) => !isPointCovered(lat, lng, ALL_VEHICLE_KINDS));
     expect(outside.map(({ id }) => id)).toEqual([]);
+  });
+
+  it('open where data/town-centres.json says, in their own box, where their first feed gives the middle of its area', () => {
+    const towns = new Map([...CATALOG_CITIES, ...BIKE_CATALOG_CITIES].map(town => [town.id, town]));
+    for (const [id, centre] of Object.entries(townCentres.centres)) {
+      const town = towns.get(id);
+      expect(town?.center, id).toEqual(centre);
+      expect(boundsContainPoint(town!.bounds, centre[0], centre[1]), id).toBe(true);
+    }
+    // Bochum opened in an industrial area 2 km south-west of its town hall, Joinville 4 km from its centre with no scooter in view.
+    expect(towns.get('de:Bochum')!.center).toEqual([51.48181, 7.21966]);
   });
 });
 
