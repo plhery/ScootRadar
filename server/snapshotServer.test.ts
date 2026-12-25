@@ -781,11 +781,28 @@ describe('collection on demand', () => {
     expect(Date.now() - started).toBeLessThan(1_000);
     expect(body.vehicles.map(item => item.vehicle_id)).toEqual(['france:dott_fr_lyon-new']);
     expect(body.lastSeen?.vehicles.map(item => item.vehicle_id)).toEqual([`${id}-old`]);
-    expect(body.meta).toMatchObject({ refreshing: true, refreshAfterSeconds: 3, followUpMs: 3_000, failedSources: [] });
+    // Its sweep has just begun: its first scooters are asked for a second later.
+    expect(body.meta).toMatchObject({ refreshing: true, refreshAfterSeconds: 3, followUpMs: 1_000, failedSources: [] });
     // Alone, it is not waited for at all.
     const alone = Date.now();
     await (await fetch(lyonUrl(port), { headers })).json();
     expect(Date.now() - alone).toBeLessThan(200);
+  });
+
+  it('has the first scooters of a Lime sweep asked for every second for its first three seconds alone', async () => {
+    const lime = REGIONAL_SCOOTER_SYSTEMS.find(system => system.limeAppMap)!;
+    const id = `${regionalSource(lime)}:${lime.id}`, now = Date.now();
+    const followUp = async (provider: 'lime' | 'luup', begun: number | undefined) => {
+      const old = feed(id, lyon, now - minutes(40), { provider, collectionMs: 20_000 });
+      const { port } = await start({ version: 1, updatedAt: now, feeds: [old], overview: buildCityOverview([old], now) }, {
+        refresher: { demand: ids => ids, refreshing: () => true, collectingSince: () => begun, wait: async () => true } });
+      return (await (await fetch(lyonUrl(port), { headers })).json() as ScooterResponse).meta.followUpMs;
+    };
+    expect(await followUp('lime', now)).toBe(1_000);
+    expect(await followUp('lime', now - 4_000)).toBe(3_000);
+    // One that waits for its turn, and another app's, whose sweeps find their first later.
+    expect(await followUp('lime', undefined)).toBe(3_000);
+    expect(await followUp('luup', now)).toBe(3_000);
   });
 
   it('answers with the first quick feed in, and holds the follow-up it asks for until the next', async () => {

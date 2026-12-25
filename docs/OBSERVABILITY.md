@@ -553,7 +553,10 @@ When a collection it started is still under way, the answer carries
 `meta.refreshing: true` with `refreshAfterSeconds: 3`, is not cached, and says when
 to ask again in `meta.followUpMs`: 0 while a quick feed is still on its way, whose
 next request the cache holds until the next such feed is in, so each operator's
-scooters show as soon as it answers; 3000 while only slow feeds are. The web app
+scooters show as soon as it answers; 3000 while only slow feeds are, but 1000 for the
+first 3 seconds of a Lime group's sweep, until it has published some
+(`FIRST_POSITIONS_WITHIN_MS`): it starts where the map looks, and its first scooters are
+in within a second of the request four times in five. The web app
 asks again then, as often as it is told, at least 200 ms apart; the iOS app from
 the build after 26 October 2026. Older apps ask once more 3 seconds later, or every 3
 seconds while scooters stand faded, and otherwise after their usual 10 seconds.

@@ -32,6 +32,13 @@ const OVERVIEW_MAX_AGE_MS = 3 * OVERVIEW_REFRESH_MS;
 export const OVERVIEW_RECOVERY_MS = 5 * 60_000;
 /** The delay a response suggests while the feeds it asked for are being collected again. */
 export const REFRESHING_RETRY_SECONDS = 3;
+/**
+ * The delay it suggests while a sweep that began for the view has published nothing yet (firstComing). A Lime group's
+ * sweep starts where the map looks and publishes each part as it is read: in the week to 25 December 2026 the first
+ * scooters of 10,168 groups too old to show were on the server within a second of the request for 82% and within two for
+ * 93%, while the map, told to ask again after 3 seconds, left them faded until then.
+ */
+export const FIRST_POSITIONS_RETRY_MS = 1_000;
 
 export interface FeedSnapshot {
   parking?: ParkingSnapshot;
@@ -958,6 +965,11 @@ export interface SnapshotQueryOptions {
    * asks to be polled again at once (followUpMs 0), and the next request waits for them.
    */
   comingSoon?: ReadonlySet<string>;
+  /**
+   * Of the feeds refreshing, those slow to collect whose sweep has just begun and publishes its first scooters within a
+   * second or two: until it has, the response asks to be polled again after FIRST_POSITIONS_RETRY_MS.
+   */
+  firstComing?: ReadonlySet<string>;
   /** How old a slow feed's last positions may be to stand faded: LAST_SEEN_MAX_AGE_MS when not given. */
   lastSeenMaxAgeMs?: (feedId: string) => number | undefined;
 }
@@ -1019,6 +1031,9 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
   const coming = relevant.filter(feed => !feed.skipped && options.refreshing?.has(feed.id) && !quiet(feed) &&
     !(collectsSlowly(feed) && showsPositions(feed, now) && !options.awaitingView?.has(feed.id) && !lacking(feed)));
   const refreshing = coming.length > 0;
+  const followUpMs = coming.some(feed => options.comingSoon?.has(feed.id)) ? 0
+    : coming.some(feed => options.firstComing?.has(feed.id) && !showsPositions(feed, now) && !shownSweep(feed, now)) ? FIRST_POSITIONS_RETRY_MS
+      : REFRESHING_RETRY_SECONDS * 1000;
   // A city whose every feed is in its seasonal pause has nothing to show, which is no failure.
   const asked = counted.filter(feed => !feed.skipped && !quiet(feed));
   // Nothing to show is unavailable only while the cache is behind or starting. When an operator's
@@ -1229,8 +1244,7 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     generatedAt: new Date(observedAt).toISOString(),
     expiresAt: new Date(observedAt + VEHICLE_MAX_AGE_MS).toISOString(),
     refreshAfterSeconds: refreshing ? REFRESHING_RETRY_SECONDS : 60,
-    ...(refreshing ? { refreshing: true, followUpMs: coming.some(feed => options.comingSoon?.has(feed.id))
-      ? 0 : REFRESHING_RETRY_SECONDS * 1000 } : {}),
+    ...(refreshing ? { refreshing: true, followUpMs } : {}),
     ...(lastSeenTimes.length ? { lastSeenAt: new Date(Math.min(...lastSeenTimes)).toISOString() } : {}),
     availableProviders: providersForViewport(query.bounds, query.vehicleKinds),
     ...seasonOverIn(snapshot, query.bounds, now),

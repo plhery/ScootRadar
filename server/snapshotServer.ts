@@ -41,6 +41,8 @@ export interface FeedRefresher {
   refreshing(id: string): boolean;
   /** Of those queued, one that waits for its client's requests, for minutes maybe, not for a slot (FeedScheduler.held). */
   held?(id: string): boolean;
+  /** When the feed's collection under way began; none while it waits for its turn (FeedScheduler.collectingSince). */
+  collectingSince?(id: string): number | undefined;
   /**
    * Resolves with true once the feeds' collections have finished, or the first of them with `first`,
    * or with false after timeoutMs.
@@ -60,6 +62,12 @@ export const KEEP_ALIVE_MS = 100_000;
  * each coming in on a request of its own.
  */
 export const JOIN_WAIT_MS = 300;
+/**
+ * How long after a Lime group's sweep began the map asks again every second for its first scooters
+ * (FIRST_POSITIONS_RETRY_MS), rather than every 3: of the sweeps of the week to 25 December 2026, 96% had published some
+ * by then. The other apps' sweeps publish their first later, LUUP's 22 seconds after the request and GCOO's 33, half of them.
+ */
+export const FIRST_POSITIONS_WITHIN_MS = 3_000;
 
 interface ServerOptions {
   rydeBridge?: RydeBroker;
@@ -323,6 +331,7 @@ export function createSnapshotServer(options: ServerOptions) {
     let refreshing: Set<string> | undefined;
     let idleInView: Set<string> | undefined;
     let comingSoon: Set<string> | undefined;
+    let firstComing: Set<string> | undefined;
     const refresher = options.refresher;
     const records = snapshot.feeds;
     const inView = feedsForQuery(snapshot, parsed.query, zoom)
@@ -381,6 +390,9 @@ export function createSnapshotServer(options: ServerOptions) {
       for (const feed of watched) if (standing.has(feed.id) && !showsPositions(feed, now)) idleInView.add(feed.id);
       refreshing = new Set(watched.filter(feed => refresher.refreshing(feed.id) && !standing.has(feed.id)).map(feed => feed.id));
       comingSoon = new Set(quick.filter(id => refreshing!.has(id)));
+      const begunAfter = Date.now() - FIRST_POSITIONS_WITHIN_MS;
+      firstComing = new Set(watched.filter(feed => feed.provider === 'lime' && refreshing!.has(feed.id) &&
+        (refresher.collectingSince?.(feed.id) ?? -Infinity) > begunAfter).map(feed => feed.id));
     }
     const rydeViews = options.rydeViews?.read(inView, parsed.query.bounds, watches, Date.now(), viewer);
     if (rydeViews) {
@@ -389,7 +401,7 @@ export function createSnapshotServer(options: ServerOptions) {
     }
     const read = performance.now();
     const answeredAt = Date.now();
-    const answer = querySnapshot(snapshot, parsed.query, zoom, answeredAt, { refreshing, idleInView, comingSoon,
+    const answer = querySnapshot(snapshot, parsed.query, zoom, answeredAt, { refreshing, idleInView, comingSoon, firstComing,
       observations: rydeViews?.observations, listedAreas: rydeViews?.listed, awaitingView: rydeViews?.awaitingView,
       lastSeenMaxAgeMs: options.lastSeenMaxAgeMs });
     const body = options.vehicleIds?.publish(answer, answeredAt) ?? answer;

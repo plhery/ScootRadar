@@ -329,11 +329,13 @@ it('collects a watched feed at once when its data is over a minute old, then eve
     expect(times('lyon')).toEqual([0, 5]);
     expect(calls.at(-1)?.reason).toBe('wake');
     expect(scheduler.refreshing('lyon')).toBe(true);
+    expect(scheduler.collectingSince('lyon')).toBe(T0 + 5 * MINUTE);
     // Under way already: another request sets off nothing more.
     expect(scheduler.demand(['lyon'])).toEqual([]);
     expect(scheduler.fastSince('lyon')).toBe(T0 + 5 * MINUTE);
     await vi.advanceTimersByTimeAsync(0);
     expect(scheduler.refreshing('lyon')).toBe(false);
+    expect(scheduler.collectingSince('lyon')).toBeUndefined();
     // Watched for ten minutes, then idle again at its phase.
     await vi.advanceTimersByTimeAsync(30 * MINUTE);
     expect(times('lyon')).toEqual([0, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20]);

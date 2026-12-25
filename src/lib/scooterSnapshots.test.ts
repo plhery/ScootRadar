@@ -534,6 +534,20 @@ describe('feeds collected on demand', () => {
       expect(querySnapshot(snapshot([old, voi]), query, 16, now).meta.followUpMs).toBeUndefined();
     });
 
+    it('asks to be polled again a second later for the first scooters of a sweep that has just begun, and every three once it has some', () => {
+      const old = lime(), began = { ...refreshing(old), firstComing: new Set([old.id]) };
+      const first = querySnapshot(snapshot([old, voi]), query, 16, now, began);
+      expect(first.meta).toMatchObject({ refreshing: true, refreshAfterSeconds: 3, followUpMs: 1_000 });
+      expect(first.lastSeen?.vehicles).toHaveLength(2);
+      const sweeping = { ...old, sweep: { startedAt: now - 500, vehicles: [scooter('new', 45.74)], swept: [{ south: 45.70, west: 4.7, north: 45.8, east: 5.0 }] } };
+      expect(querySnapshot(snapshot([sweeping, voi]), query, 16, now, began).meta).toMatchObject({ refreshing: true, followUpMs: 3_000 });
+      // A quick feed on its way is still asked for at once, and one whose positions show is not on its way at all.
+      const cold = feed({ observedAt: now - minutes(40) });
+      expect(querySnapshot(snapshot([old, cold]), query, 16, now, { refreshing: new Set([old.id, cold.id]),
+        firstComing: new Set([old.id]), comingSoon: new Set([cold.id]) }).meta.followUpMs).toBe(0);
+      expect(querySnapshot(snapshot([lime({ observedAt: now - minutes(2) }), voi]), query, 16, now, began).meta.followUpMs).toBeUndefined();
+    });
+
     it('is not said to be on its way while its positions still show, as its sweep shows nothing until it ends', () => {
       // Watched, it is collected again every minute: a map left open would otherwise ask every 3 seconds.
       const shown = lime({ observedAt: now - minutes(2) });

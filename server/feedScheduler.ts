@@ -358,6 +358,9 @@ export class FeedScheduler<T extends ScheduledFeed> {
   /** A collection a request asked for is queued or under way. */
   refreshing(id: string): boolean { return this.woken.has(id); }
 
+  /** When the feed's collection under way began; none while it waits for its turn, nor between two. */
+  collectingSince(id: string): number | undefined { return this.running.has(id) ? this.startedAt.get(id) : undefined; }
+
   /**
    * Of those queued, one that waits for its client's requests (ScheduledFeed.startsAt), for minutes maybe, not for a
    * slot: the map shows what it has of the feed meanwhile, rather than that more is coming.
