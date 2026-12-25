@@ -722,8 +722,19 @@ class ScooterMapController(
     /** Scooters are asked for, and walks measured, from here until the phone's location is known. */
     private val startCenter: GeoPoint = start.center
     private var distanceOrigin: GeoPoint = start.center
-    internal var vehiclesByID: Map<String, Scooter> = emptyMap()
-        private set
+
+    /** The [vehicles] by id, the latest of two with one id, made when first asked for: no card or walk open, no answer needs it. */
+    internal val vehiclesByID: Map<String, Scooter>
+        get() {
+            val listed = vehicles.value
+            if (listed !== indexedVehicles) {
+                vehicleIndex = listed.associateBy { it.id }
+                indexedVehicles = listed
+            }
+            return vehicleIndex
+        }
+    private var indexedVehicles: List<Scooter>? = null
+    private var vehicleIndex: Map<String, Scooter> = emptyMap()
 
     /** The scooters of its app seen beside the scooter the card or the walk follows, while it follows it. */
     internal val neighbours = ScooterNeighbours()
@@ -1022,7 +1033,6 @@ class ScooterMapController(
 
     private fun setVehicles(value: List<Scooter>) {
         _vehicles.value = value
-        rebuildVehicleIndex()
         rebuildMapScooters()
         rebuildVisibleCounts()
     }
@@ -2019,11 +2029,6 @@ class ScooterMapController(
         _mapLastSeenRevision.value += 1
     }
 
-    private fun rebuildVehicleIndex() {
-        // The latest of two scooters with one id wins.
-        vehiclesByID = vehicles.value.associateBy { it.id }
-    }
-
     /**
      * What the map holds in view: of the vehicles and groups shown, how many pass the filters; and of each provider,
      * how many pass the range filter, whether or not it is shown, and of those its bikes (Desk [552]). A group's
@@ -2210,15 +2215,16 @@ class ScooterMapController(
                 queryZoom = zoom
                 queryMinimumRange = requestMinimumRange
                 queryKinds = requestKinds
-                rebuildVehicleIndex()
                 followWalkTarget(response.meta, loadedFor = bounds, previousIDs = previousIDs, kinds = requestKinds)
                 if (cardScooter != null) followCardScooter(cardScooter, previousIDs = previousIDs)
                 // Only from an answer that lists the card's scooter under its own id, live or faded, is every other id
                 // near it another scooter: one that doesn't (groups, cut short, or faded under the id of a read the walk
                 // missed) may list it under a new id, which would stand as a neighbour on its own spot and keep the walk
                 // from ever following it there (the iPhone's a0848d8e).
-                val listed = response.vehicles + response.lastSeenVehicles
-                selectedScooter?.takeIf { card -> listed.any { it.id == card.id } }?.let { neighbours.note(it, seen = listed) }
+                selectedScooter?.let { card ->
+                    val listed = response.vehicles + response.lastSeenVehicles
+                    if (listed.any { it.id == card.id }) neighbours.note(card, seen = listed)
+                }
                 rebuildMapScooters()
                 rebuildMapClusters()
                 rebuildMapLastSeen()

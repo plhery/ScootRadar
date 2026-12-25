@@ -56,8 +56,12 @@ data class Scooter(
             else -> localized(if (isCargo) "Cargo bike" else "Bike")
         }
 
-    val id: String
-        get() = if (vehicleID != null) "$provider:$vehicleID" else "$provider:${latitude.swiftDescription}:${longitude.swiftDescription}"
+    /**
+     * Written once, as the answer is read off the main thread: the map asks for each of a town's 9,000 ids several times
+     * an answer, and a string made at each was most of the memory the main thread took for one.
+     */
+    val id: String =
+        if (vehicleID != null) "$provider:$vehicleID" else "$provider:${latitude.swiftDescription}:${longitude.swiftDescription}"
 
     val coordinate: GeoPoint get() = GeoPoint(latitude, longitude)
 

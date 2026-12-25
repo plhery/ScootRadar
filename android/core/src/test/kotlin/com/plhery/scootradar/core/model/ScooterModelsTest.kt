@@ -29,6 +29,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -630,6 +631,16 @@ class ScooterModelsTest {
     fun coordinateIdentityIsUsedWhenVehicleIDIsMissing() {
         val scooter = makeScooter(provider = "bird", latitude = 47.1, longitude = 8.2, vehicleID = null)
         assertEquals("bird:47.1:8.2", scooter.id)
+    }
+
+    /** The map asks for thousands of ids at every answer: each is written once, not at every asking. */
+    @Test
+    fun aScootersIDIsWrittenOnce() {
+        val named = makeScooter(provider = "lime", latitude = 47.1, longitude = 8.2, vehicleID = "a")
+        assertSame(named.id, named.id)
+        val unnamed = makeScooter(provider = "bird", latitude = 47.1, longitude = 8.2, vehicleID = null)
+        assertSame(unnamed.id, unnamed.id)
+        assertEquals("a copy has its own", "bird:47.2:8.2", unnamed.copy(latitude = 47.2).id)
     }
 
     @Test
