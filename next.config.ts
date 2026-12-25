@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
   // The page for an address that leads nowhere, src/app/global-not-found.tsx: with a root layout for the map
   // and another for the site, there is none for it to stand in.
   experimental: { globalNotFound: true },
+  // Two packages the tile library imports and this map never uses, 16 KB on the line before the first scooters.
+  turbopack: {
+    resolveAlias: {
+      '@protomaps/basemaps': './src/lib/unusedTileParts.ts',
+      pmtiles: './src/lib/unusedTileParts.ts',
+    },
+  },
   // The deployment's settings, from the vars of wrangler.jsonc, which the Worker is given too: written into
   // the pages and their scripts where src/lib/site.ts reads them (README.md, "Run your own").
   env: siteSettings(wranglerVars()),

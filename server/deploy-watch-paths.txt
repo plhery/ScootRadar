@@ -57,5 +57,6 @@ tsconfig.json
 !src/lib/site.ts
 !src/lib/streetsFirst.ts
 !src/lib/uiText.ts
+!src/lib/unusedTileParts.ts
 !src/lib/walking.ts
 !src/lib/zoneShapes.ts
