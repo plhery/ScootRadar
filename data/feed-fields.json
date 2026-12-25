@@ -38,6 +38,11 @@
       "available_damage_report_vehicle_types[]": "the app's damage form",
       "vehicle_models_with_subscriptions[]": "models the operator's passes are for",
       "selected_payment_method.**": "the account's own setting",
+      "vehicles[].pause_info": "text on pausing a ride, which the map shows for no operator",
+      "vehicles[].show_ring_action": "the app's button that rings the vehicle",
+      "vehicles[].ring_action_enabled": "the app's button that rings the vehicle",
+      "vehicle_models_with_pricing_packages[]": "models the operator's packages are for",
+      "show_add_balance_bar": "the app's own bar about the account",
       "zone_update_timestamp": "when the app should ask for the zones again"
     }
   },
@@ -404,6 +409,7 @@
       "response.list[].bicycle_id": "the vehicle's number a second time",
       "response.list[].parking_image": "parking photo, never published",
       "response.list[].is_discount_scooter": "cheaper for now, without saying by how much",
+      "response.list[].is_helmet_attached": "whether a helmet is on it, which the map shows for no operator",
       "response.list[].movable_distance_info.display_value": "the same range in words",
       "message": "the reply's own status",
       "responded_at": "time of the answer; ours is the same"
