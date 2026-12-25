@@ -30,6 +30,7 @@ tsconfig.json
 !src/lib/errorScrub.ts
 !src/lib/feedback.ts
 !src/lib/firstPaintTheme.ts
+!src/lib/firstScootersScript.ts
 !src/lib/frenchScooterSystems.ts
 !src/lib/legacyHost.ts
 !src/lib/loadFailure.ts

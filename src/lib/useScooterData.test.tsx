@@ -104,7 +104,8 @@ describe('the first scooters, asked for as the page hydrates', () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(fetcher.mock.calls[0][0]).toBe('/api/scooters?south=47.36000&west=8.52000&north=47.39000&east=8.57000&zoom=16');
     const { result, rerender } = mount(ZURICH);
-    await advance(180);
+    // At once: the wait that gathers the moves of a gesture is for the requests still to be sent.
+    await advance(0);
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(result.current).toMatchObject({ loading: null, hasData: true, failure: null });
     expect(result.current.vehicles.map(vehicle => vehicle.vehicle_id)).toEqual(['asked-at-hydration']);

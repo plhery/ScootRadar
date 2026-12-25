@@ -9,7 +9,11 @@ import type { VehicleMode } from '@/lib/vehicleMode';
 // on its way meanwhile. The page knows where the map opens (a link's place, or the time zone's city) and how big
 // it is, so the box is the one the map asks for (startViewBounds); useScooterData takes this request for its
 // first load when the keys are the same, and cancels it otherwise, so a box that came out different costs one
-// request and never shows the scooters of another view.
+// request and never shows the scooters of another view. A map opened at a link's place has mostly asked before that, by
+// the page's own script (firstScootersScript.ts): that request is then this one.
+
+/** Where a shared link's place opens: street level, where a flight to it from further out lands (MapComponent). */
+export const LINK_ZOOM = 16;
 
 // Leaflet's EPSG:3857, as L.CRS.EPSG3857 projects and unprojects: its sphere, the latitude it stops at, and the
 // transformation onto the 256-pixel tile of zoom 0.
@@ -69,16 +73,31 @@ interface FirstScooters {
   answeredAt: number | null;
 }
 
+declare global {
+  interface Window {
+    /** The request the page's script sent (firstScootersScript.ts), until the app has started. */
+    scooterFirst?: FirstScooters;
+  }
+}
+
 let first: FirstScooters | null = null;
 
 /**
- * Sends the first request for the query, once a page; the later calls are ignored. It is counted with the map's
- * requests as it is sent, and not sent while they are held (requestPace.ts), as on a reload within the minute a 429
- * asked for: the map's first load waits for that and asks then. One sent anyway was refused, and the load that took
- * its refusal at the end of the wait waited as long again.
+ * Sends the first request for the query, once a page; the later calls are ignored. One the page's script sent for it
+ * is taken up, and one it sent for another box cancelled. It is counted with the map's requests as it is sent, and not
+ * sent while they are held (requestPace.ts), as on a reload within the minute a 429 asked for: the map's first load
+ * waits for that and asks then. One sent anyway was refused, and the load that took its refusal at the end of the wait
+ * waited as long again.
  */
 export function askFirstScooters(query: ScooterDataQuery): void {
   if (first || typeof fetch !== 'function') return;
+  const early = window.scooterFirst;
+  delete window.scooterFirst;
+  if (early?.key === scooterQueryKey(query)) {
+    first = early;
+    return;
+  }
+  early?.controller.abort();
   const now = Date.now();
   if (heldUntil(VIEW_PACE, now) > now) return;
   noteRequest(now);
@@ -97,6 +116,9 @@ export function askFirstScooters(query: ScooterDataQuery): void {
   sent.response.catch(() => {});
   first = sent;
 }
+
+/** Whether the first request was sent for this key, and is still to be taken. */
+export const firstScootersSent = (key: string): boolean => first?.key === key;
 
 /**
  * The first request, for the first load: when it was sent for this key; otherwise it is cancelled, so that it

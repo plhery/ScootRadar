@@ -7,7 +7,7 @@ import { clockOffset } from '@/lib/dataExpiry';
 import { classifyLoadFailure, retryAfterMs, type LoadFailure, type MapMaintenance } from '@/lib/loadFailure';
 import { MAP_PASS_HEADER } from '@/lib/mapPass';
 import { askForMapPass, mapPassFailure, mapPassHeaders, mapPassNow, mapPassWaitMs, noteMapPassCounted, noteMapPassUnheld } from '@/lib/mapPassClient';
-import { takeFirstScooters } from '@/lib/useFirstScooters';
+import { firstScootersSent, takeFirstScooters } from '@/lib/useFirstScooters';
 import { requestDeadline } from '@/lib/requestDeadline';
 import { REFRESH_PACE, VIEW_PACE, heldUntil, noteRefusal, noteRequest } from '@/lib/requestPace';
 import {
@@ -348,6 +348,11 @@ function createScooterDataController() {
       if (key === wantedKey) return;
       wantedKey = key;
       debounceTimer = clearTimer(debounceTimer);
+      // Already asked for: nothing to wait for but its answer, which is often here.
+      if (firstScootersSent(key)) {
+        void load();
+        return;
+      }
       const now = Date.now();
       const loadView = () => {
         const now = Date.now();

@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 import { RELEASE_META } from "@/lib/errorReportsConfig";
 import { FIRST_PAINT_THEME_SCRIPT } from "@/lib/firstPaintTheme";
+import { FIRST_SCOOTERS_SCRIPT } from "@/lib/firstScootersScript";
 import { formatLocale } from "@/lib/formatLocale";
 import { I18nProvider } from "@/lib/i18n";
 import { MAP_CODE_SCRIPT } from "@/components/mapCode";
@@ -83,6 +84,8 @@ export default async function RootLayout({
             chosen Light or Dark. The same text in every response, so the service
             worker sees the same page; the Worker adds the nonce of the response. */}
         <script dangerouslySetInnerHTML={{ __html: FIRST_PAINT_THEME_SCRIPT }} />
+        {/* And the scooters around a link's place, asked for while the app's code is on its way. */}
+        <script dangerouslySetInnerHTML={{ __html: FIRST_SCOOTERS_SCRIPT }} />
         <ServiceWorkerRegistration />
         <Analytics />
       </body>

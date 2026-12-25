@@ -1218,7 +1218,8 @@ view that moved, or the first a page asks for, once they are 45. Zones wait once
 are 30, for a view that moved too (`src/lib/useZoneData.ts`). After a 429 it asks
 nothing by itself until the `Retry-After` has passed (60 seconds from when the 429
 came), neither a refresh, a moved view nor the request for the first scooters a page
-sends as it hydrates (`src/lib/useFirstScooters.ts`, counted when sent); "Try again" still asks at once. The
+sends as it hydrates (`src/lib/useFirstScooters.ts`), or before that where a link names the
+place (`src/lib/firstScootersScript.ts`), counted when sent; "Try again" still asks at once. The
 refusal's end is a time of the device's clock: since 24 November 2026 a clock set back
 after a 429 holds the map 5 minutes at most, the longest refusal, where it held it for as
 long as the clock went back. Before, each load counted from
