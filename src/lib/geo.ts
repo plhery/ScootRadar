@@ -211,11 +211,25 @@ export function boundsContainBounds(container: MapBounds, contained: MapBounds):
   return lngRanges(container).some(([west, east]) => contained.west >= west && contained.east <= east);
 }
 
-export function boundsIntersect(a: MapBounds, b: MapBounds): boolean {
-  if (a.south > b.north || a.north < b.south) return false;
+/**
+ * boundsIntersect by the boxes' edges. It makes no list of its own: the cache asks it of every feed for each answer
+ * (boxIndex.ts).
+ */
+export function edgesIntersect(aSouth: number, aWest: number, aNorth: number, aEast: number,
+  bSouth: number, bWest: number, bNorth: number, bEast: number): boolean {
+  if (aSouth > bNorth || aNorth < bSouth) return false;
+  const aCrosses = aWest > aEast, bCrosses = bWest > bEast;
+  if (!aCrosses && !bCrosses) return aWest <= bEast && aEast >= bWest;
   // Both cross the line, so both hold it.
-  if (crossesDateLine(a) && crossesDateLine(b)) return true;
-  return lngRanges(a).some(([aWest, aEast]) => lngRanges(b).some(([bWest, bEast]) => aWest <= bEast && aEast >= bWest));
+  if (aCrosses && bCrosses) return true;
+  // One crosses it: it runs from its west to 180° and on from -180° to its east.
+  return aCrosses
+    ? (aWest <= bEast && bWest <= 180) || (bEast >= -180 && aEast >= bWest)
+    : (aWest <= 180 && aEast >= bWest) || (aWest <= bEast && aEast >= -180);
+}
+
+export function boundsIntersect(a: MapBounds, b: MapBounds): boolean {
+  return edgesIntersect(a.south, a.west, a.north, a.east, b.south, b.west, b.north, b.east);
 }
 
 /**

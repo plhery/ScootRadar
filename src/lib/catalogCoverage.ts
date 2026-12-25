@@ -1,3 +1,4 @@
+import { boxIndex, listsMeeting, type BoxIndex } from '@/lib/boxIndex';
 import { SWISS_WITHOUT_BIKES, SYSTEMS_WITHOUT_BIKES } from '@/generated/appBikes';
 import { PROVIDER_KEYS, SWISS_PROVIDER_KEYS } from '@/generated/providers';
 import type { CoveredCity } from '@/lib/coveredCities';
@@ -85,7 +86,15 @@ export const feedRentsBikes = (feed: { id: string }) => {
   const id = feed.id.slice(feed.id.indexOf(':') + 1);
   return !WITHOUT_BIKES.has(isLimeGroupFeed(feed) ? id.replace(/_\d+$/, '') : id);
 };
-const SCOOTER_SYSTEMS_WITH_BIKES = REGIONAL_SCOOTER_SYSTEMS.filter(appRentsBikes);
+
+/** The systems with a service area meeting the box, of a list that never changes, whose boxes are read once. */
+function systemsMeeting(systems: readonly RegionalScooterSystem[]): (bounds: MapBounds) => RegionalScooterSystem[] {
+  let index: BoxIndex | undefined;
+  return bounds => listsMeeting(index ??= boxIndex(systems.map(system => serviceAreas(system).map(area => area.bounds))), bounds)
+    .map(system => systems[system]);
+}
+const scooterSystemsMeeting = systemsMeeting(REGIONAL_SCOOTER_SYSTEMS);
+const bikeSystemsMeeting = systemsMeeting(REGIONAL_BIKE_SYSTEMS);
 
 // Independent of counts and saved filters: empty batteries or a temporary
 // outage must not make a provider switch disappear. With bikes asked for (`kinds`), the providers of the
@@ -94,18 +103,15 @@ const SCOOTER_SYSTEMS_WITH_BIKES = REGIONAL_SCOOTER_SYSTEMS.filter(appRentsBikes
 // Bolt and Ryde with none each (Desk [796]).
 export function providersForViewport(bounds: MapBounds, kinds?: ReadonlySet<VehicleKind>): string[] {
   const providers = new Set<string>(swissProvidersForViewport(bounds, kinds));
-  const scooterSystems = bikesAlone(kinds) ? SCOOTER_SYSTEMS_WITH_BIKES : REGIONAL_SCOOTER_SYSTEMS;
-  for (const system of wantsBikes(kinds) ? [...scooterSystems, ...REGIONAL_BIKE_SYSTEMS] : scooterSystems) {
-    if (serviceAreas(system).some(area => boundsIntersect(area.bounds, bounds))) providers.add(system.provider);
-  }
+  const alone = bikesAlone(kinds);
+  for (const system of scooterSystemsMeeting(bounds)) if (!alone || appRentsBikes(system)) providers.add(system.provider);
+  if (wantsBikes(kinds)) for (const system of bikeSystemsMeeting(bounds)) providers.add(system.provider);
   return PROVIDER_KEYS.filter(key => providers.has(key));
 }
 
 /** The providers of the feeds of bikes alone (bikesOnly, towns of bikes alone) in the view: the Filters sheet's Bikes group lists them with Both chosen. */
 export function bikeOnlyProvidersForViewport(bounds: MapBounds): string[] {
-  const providers = new Set(REGIONAL_BIKE_SYSTEMS
-    .filter(system => serviceAreas(system).some(area => boundsIntersect(area.bounds, bounds)))
-    .map(system => system.provider));
+  const providers = new Set(bikeSystemsMeeting(bounds).map(system => system.provider));
   return PROVIDER_KEYS.filter(key => providers.has(key));
 }
 

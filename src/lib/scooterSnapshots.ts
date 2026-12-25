@@ -1,4 +1,5 @@
 import { SWISS_SCOOTER_AREAS, coverageIntersects } from '@/lib/feedCoverage';
+import { feedLookup, feedsMeeting } from '@/lib/feedLookup';
 import {
   REGIONAL_BIKE_CITIES, REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_CITIES, REGIONAL_SCOOTER_SYSTEMS, COUNTRY_SOURCES, SCOOTER_TOWN_BIKE_BOUNDS, collectsParking, isAppMapFeed, isBikesOnlyFeed,
   isLimeGroupFeed, isRydeGroupFeed, isRegionalSource, regionalCityId, serviceAreas,
@@ -354,8 +355,8 @@ const withoutBikes = (feed: FeedSnapshot, kinds: ReadonlySet<VehicleKind> | unde
  * pause until spring, an end the apps published before 22 December 2026 can't read.
  */
 function seasonOverIn(snapshot: MobilitySnapshot, bounds: MapBounds, now: number): Pick<ScooterResponseMeta, 'seasonOver'> {
-  const seasonOver = snapshot.feeds.filter(feed => (feed.seasonOver || (!feed.vehicles.length && springPaused(feed.id, now)))
-    && coverageIntersects(feed.coverage, bounds))
+  const seasonOver = feedsMeeting(snapshot.feeds, bounds)
+    .filter(feed => feed.seasonOver || (!feed.vehicles.length && springPaused(feed.id, now)))
     .map(feed => feed.id).sort();
   return seasonOver.length ? { seasonOver } : {};
 }
@@ -718,7 +719,7 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
   const sum = (bins: number[], from: number, to: number) => bins.slice(from, to).reduce((a, b) => a + b, 0);
   // The bikes of an app whose file stands still (standsStill) stand faded in the town, counted apart: they are in no
   // total before its file moves again, whenever the totals were built. Such an app has that one feed alone.
-  const standing = new Set(bikes ? snapshot.feeds.filter(feed => feed.standsStill && !showsPositions(feed, now)).map(feed => feed.provider) : []);
+  const standing = new Set(bikes ? feedLookup(snapshot.feeds).standsStill.filter(feed => !showsPositions(feed, now)).map(feed => feed.provider) : []);
   for (const city of snapshot.overview.cities) {
     if (!boundsContainPoint(query.bounds, city.lat, city.lng)) continue;
     // Totals saved before the reaches were counted are built again within seconds: a range
@@ -771,12 +772,12 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
   meta.stale = Object.values(meta.sources).some(source => source === 'stale') || now - snapshot.overview.generatedAt > OVERVIEW_REFRESH_MS + 120_000;
   const attempted = Object.values(meta.sources).filter(source => source !== 'skipped');
   // As at street zoom: an operator whose feed fails is named, so the map says it is not sharing data.
-  const failing = new Set(snapshot.feeds.filter(failedAtOperator).map(feed => feed.id));
+  const failing = new Set(feedLookup(snapshot.feeds).failed.filter(failedAtOperator).map(feed => feed.id));
   // Every feed in view not yet collected when the totals were built, as when the cache starts without saved
   // feeds: unavailable, as before cityOverviewSteps took them as on their way, rather than an empty map.
   const waiting = new Set(snapshot.overview.waitingFeedIds);
-  const inView = waiting.size ? snapshot.feeds.filter(feed => !feed.skipped && (bikes || !isBikesOnlyFeed(feed)) &&
-    coverageIntersects(feed.coverage, query.bounds)) : [];
+  const inView = waiting.size ? feedsMeeting(snapshot.feeds, query.bounds)
+    .filter(feed => !feed.skipped && (bikes || !isBikesOnlyFeed(feed))) : [];
   if (inView.length > 0 && inView.every(feed => waiting.has(feed.id) && !failing.has(feed.id))) {
     throw new ScooterFeedsUnavailableError(inView.map(feed => feed.id));
   }
@@ -784,7 +785,7 @@ function overviewResponse(snapshot: MobilitySnapshot, query: FeedQuery, zoom: nu
     throw new ScooterFeedsUnavailableError(meta.failedSources);
   }
   if (bikes && !scooters && meta.failedSources.length) {
-    const silent = new Set(snapshot.feeds.filter(feed => failing.has(feed.id) &&
+    const silent = new Set(feedLookup(snapshot.feeds).failed.filter(feed => failing.has(feed.id) &&
       (scootersAlone(feed, query.vehicleKinds) || withoutBikes(feed, query.vehicleKinds))).map(feed => feed.id));
     meta.failedSources = meta.failedSources.filter(id => !silent.has(id));
     meta.partial = meta.failedSources.length > 0;
@@ -809,10 +810,8 @@ export function feedsForQuery(snapshot: MobilitySnapshot, query: FeedQuery, zoom
   if (query.outsideCoverage || (zoom !== null && zoom <= CITY_OVERVIEW_MAX_ZOOM)) return [];
   // A feed of bikes alone answers only a request for bikes: it is neither collected for nor named down to the others.
   const bikes = wantsBikes(query.vehicleKinds);
-  return snapshot.feeds.filter(feed => (
-    (!query.providers || query.providers.has(feed.provider)) && coverageIntersects(feed.coverage, query.bounds) &&
-    (bikes || !isBikesOnlyFeed(feed))
-  ));
+  return feedsMeeting(snapshot.feeds, query.bounds).filter(feed =>
+    (!query.providers || query.providers.has(feed.provider)) && (bikes || !isBikesOnlyFeed(feed)));
 }
 
 /**
@@ -947,7 +946,7 @@ export function onBreakIn(snapshot: MobilitySnapshot, bounds: MapBounds, kinds: 
   if (!(kinds ?? SCOOTERS_ONLY).has('scooter') || !running.length) return [];
   const town = townAround(boundsCenter(bounds));
   if (!town) return [];
-  const closed = new Map(snapshot.feeds.filter(feed => feed.seasonOver).map(feed => [feed.id, feed.seasonOverSince ?? null]));
+  const closed = new Map(feedLookup(snapshot.feeds).seasonOver.map(feed => [feed.id, feed.seasonOverSince ?? null]));
   return providersOnBreak(town, now, closed)
     .filter(entry => running.includes(entry.provider))
     .sort((a, b) => running.indexOf(a.provider) - running.indexOf(b.provider));
