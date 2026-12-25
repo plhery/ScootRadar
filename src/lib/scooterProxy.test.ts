@@ -509,6 +509,29 @@ describe('the server down', () => {
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
 
+  it('reads the announcement while it asks the server, and waits for it only if the last one read turns requests away', async () => {
+    const now = vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-11-18T22:01:00Z'));
+    const { store, settled } = memory();
+    const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => answer({ stale: false, truncated: false }));
+    // The namespace takes its time: the map's answer does not wait for it.
+    let read: (value: unknown) => void = () => {};
+    const slow = { ...env, MAINTENANCE: { get: vi.fn(() => new Promise<unknown>(resolve => { read = resolve; })) } };
+    expect((await proxyScooterSnapshot(request(), slow, { ...store, waitUntil: () => {} })).status).toBe(200);
+    read(null);
+    // Nor does a server that takes its time hold back a reading that says it is away.
+    forgetAnnouncement();
+    fetcher.mockImplementation(() => new Promise<Response>(() => {}));
+    const hard = announced({ all: { since: '2026-11-18T22:00:00Z', backAround: '2026-11-18T22:20:00Z', mode: 'hard' } });
+    expect((await proxyScooterSnapshot(request(), hard, store)).headers.get('X-Scooter-Back-Around')).toBe('2026-11-18T22:20:00.000Z');
+    await settled();
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    // From then on the server is left alone, also when the announcement is to be read again.
+    now.mockReturnValue(Date.parse('2026-11-18T22:02:00Z'));
+    expect((await proxyScooterSnapshot(request(), hard, store)).headers.get('X-Scooter-Origin')).toBe('down');
+    expect(hard.MAINTENANCE.get).toHaveBeenCalledTimes(4);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
   describe("a neighbour's view", () => {
     // A desktop's view of Zürich at zoom 15, and a phone's inside it.
     const wide = 'south=47.36&west=8.51&north=47.39&east=8.57&zoom=15';

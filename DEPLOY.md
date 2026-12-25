@@ -683,7 +683,10 @@ server from `since` on, giving what it keeps instead; `{"on":false}` ends it,
 and one left on ends three hours after `backAround` (or at `ends`); one with
 neither stays on until switched off. Each
 isolate reads the namespace at most every 30 seconds, and only when the server
-is down or to check for `hard`. `GET /maintenance.json` answers
+is down or to check for `hard`. It asks the server while it reads, so that no map waits
+for the namespace: of a `hard` maintenance it had not read of before, an isolate learns
+with one request, which may reach the server, and leaves it alone from then on.
+`GET /maintenance.json` answers
 `{"planned", "mode", "since", "backAround"}` from the Worker alone (no-store,
 any origin). Without the binding, nothing is announced and the rest works.
 

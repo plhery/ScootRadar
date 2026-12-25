@@ -55,6 +55,15 @@ export function forgetAnnouncement() {
   announcement = { values: [], readAt: -Infinity };
 }
 
+/**
+ * Whether a request waits for the announcement before it asks the server: when the isolate still holds the one it read
+ * (ANNOUNCEMENT_TTL_MS), which takes no time, or when the last it read turns requests away now, so that the server stays
+ * left alone. Otherwise the namespace is read while the server is asked (proxyScooterSnapshot).
+ */
+export function awaitsAnnouncement(now = Date.now()): boolean {
+  return now - announcement.readAt < ANNOUNCEMENT_TTL_MS || pickAnnouncement(announcement.values, now)?.mode === 'hard';
+}
+
 /** The announcement in force, or null. Never throws: a KV failure means nothing is announced. */
 export async function readAnnouncement(env: MaintenanceEnvironment, now = Date.now()): Promise<Announcement | null> {
   if (!env.MAINTENANCE) return null;

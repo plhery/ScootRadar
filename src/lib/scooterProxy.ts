@@ -12,7 +12,7 @@ import { scooterView } from '@/lib/scooterView';
 import { API_CONTENT_SECURITY_POLICY } from '@/lib/contentSecurityPolicy';
 import { VEHICLE_MAX_AGE_MS } from '@/lib/dataFreshness';
 import { skippedSources } from '@/lib/scooterSources';
-import { maintenanceStatus, readAnnouncement, type Announcement, type MaintenanceEnvironment } from '@/lib/maintenance';
+import { awaitsAnnouncement, maintenanceStatus, readAnnouncement, type Announcement, type MaintenanceEnvironment } from '@/lib/maintenance';
 import { parseScooterQuery, scooterAnswerZoom } from '@/lib/scooterQuery';
 import { serverTiming } from '@/lib/scooterResponse';
 import type { MapBounds, ScooterResponse } from '@/lib/types';
@@ -363,8 +363,13 @@ export async function proxyScooterSnapshot(request: Request, env: SnapshotProxyE
     kept = { key: `${url.origin}${url.pathname}?${search}`, seconds: LAST_GOOD_SECONDS[zones ? 'zones' : 'scooters'],
       zones, area: zones ? null : areaQuery(url), bounds: parsed.query.bounds };
     if (!env.SCOOTER_SNAPSHOT_API_TOKEN) throw new Error('Missing origin credential');
-    // Maintenance announced `hard`: the server is left alone from its start, and the readers given what is kept.
-    if ((await readAnnouncement(env))?.mode === 'hard') return await unavailable(null, true);
+    // Maintenance announced `hard`: the server is left alone from its start, and the readers given what is kept. An
+    // isolate that holds no announcement reads it while it asks the server, not before: with a request every 20
+    // seconds over all of Cloudflare's places, nearly every map waited for that reading first, 50 ms in Frankfurt
+    // on 25 December 2026, where the server then took about 30. An answer that is in before it is given.
+    const waits = awaitsAnnouncement(), announced = readAnnouncement(env).then(found => found?.mode === 'hard');
+    if (waits && await announced) return await unavailable(null, true);
+    lastGood?.waitUntil(announced);
     const upstream = new URL(zones ? '/api/zones' : '/api/scooters', env.SCOOTER_SNAPSHOT_API_URL);
     upstream.search = url.search;
     // A browser without a pass where Turnstile can give it one: past a few answers of the day, the cache asks for the
@@ -372,21 +377,23 @@ export async function proxyScooterSnapshot(request: Request, env: SnapshotProxyE
     const agent = scooterAgent(userAgent);
     const passCheck = !zones && !pass && agent === 'browser' && !!env.MAP_PASS_SECRET && !!env.TURNSTILE_SECRET_KEY
       && url.origin === SITE_URL;
-    let response: Response;
+    let response: Response | null;
     const asked = performance.now();
     try {
-      response = await fetch(upstream, { headers: { Accept: 'application/json', Authorization: `Bearer ${env.SCOOTER_SNAPSHOT_API_TOKEN}`,
+      const answered = fetch(upstream, { headers: { Accept: 'application/json', Authorization: `Bearer ${env.SCOOTER_SNAPSHOT_API_TOKEN}`,
         ...(view && !zones ? { 'X-Scooter-View': `${view.id}.${view.sequence}` } : {}),
         'X-Scooter-Client-IP': client, [SCOOTER_CLIENT_HEADER]: asker, [SCOOTER_AGENT_HEADER]: agent,
         ...(passCheck ? { [SCOOTER_PASS_CHECK_HEADER]: 'turnstile' } : {}),
         ...(ours ? { [SCOOTER_OURS_HEADER]: 'audit' } : {}),
         // The kind of referrer only, never the page it names.
         [SCOOTER_REFERRER_HEADER]: scooterReferrer(request.headers.get('Referer')) }, redirect: 'manual', signal: AbortSignal.timeout(5000) });
+      response = await Promise.race([answered, announced.then(hard => hard ? null : answered)]);
     } catch (error) {
       // Unreached, or no answer in time: the server is down, as while Netcup reboots.
       // The name only: a message may hold the request URL and its coordinates.
       return await unavailable({ error: error instanceof Error ? error.name : 'UnknownError' }, true);
     }
+    if (!response) return await unavailable(null, true);
     // Workers support manual redirects; never forward the service credential to a redirect target.
     if ((response.status >= 300 && response.status < 400) || response.status >= 500 || response.status === 401 || response.status === 403) {
       return await unavailable({ status: response.status }, await serverDown(response));
