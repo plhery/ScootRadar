@@ -5,7 +5,7 @@ import rydeAreas from '../data/ryde-bridge-areas.json';
 import knownFeedFields from '../data/feed-fields.json';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { discoverCollectableFeeds, independentCollectableFeeds, listedNationalFeeds, planRefreshCounts,
+import { discoverCollectableFeeds, independentCollectableFeeds, leftOut, listedNationalFeeds, planRefreshCounts,
   type CollectableScooterFeed } from '../src/lib/scooterFeeds';
 import { bikesRunInPause, buildCityOverview, cityOverviewSteps, joinCityOverviews, LAST_SEEN_MAX_AGE_MS, overviewDue, refreshedOverview, showsPositions, VEHICLE_MAX_AGE_MS, type FeedSnapshot,
   type MobilitySnapshot } from '../src/lib/scooterSnapshots';
@@ -62,6 +62,9 @@ import { skyssMapRequests, withSkyssAppCollectors } from './skyssApp';
 import { ridemoviMapRequests, ridemoviRules, ridemoviUnknownTypes, withRidemoviAppCollectors } from './ridemoviApp';
 import { readsSwissAppMap, standingDown, withLimeStandby, withSwissAppMaps } from './swissAppMaps';
 import { nrwVoiFallback, withNrwVoiFallback } from './nrwVoiFallback';
+import { noteLeftOut } from './valueCounts';
+
+leftOut.note = noteLeftOut;
 
 // Ryde blocked the bridge's account and address on 14 December 2026 (docs/ryde-bridge.md): its towns are no longer
 // read, and the map lists Ryde there as not supported (data/unsupported-providers.json). The bridge is not started,

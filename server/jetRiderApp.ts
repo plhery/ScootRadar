@@ -9,7 +9,7 @@ import type { MapBounds, RidePricing, Vehicle } from '../src/lib/types';
 import type { BikeType } from '../src/lib/vehicleKinds';
 import { APP_MAP_WIDE_INTERVAL_MS } from './appMapCadence';
 import { Pacer } from './sweeps';
-import { ValueCounts } from './valueCounts';
+import { noteLeftOut, ValueCounts } from './valueCounts';
 
 const ORIGIN = 'https://service.jetscooters.fun/gatewayclient';
 const MAX_RADIUS_M = 5000;
@@ -380,6 +380,10 @@ function transports(items: unknown[], parkingId?: string, unhireable?: Set<strin
     const parking = parkingId ?? transport.parkingId;
     if (!HIREABLE_STATES.has(transport.state) || kind !== 'scooter' && parking != null) {
       if (transportId(transport.identifier)) unhireable?.add(`jet-rider:${transport.identifier}`);
+      if (HIREABLE_STATES.has(transport.state)) {
+        const at = position(transport.location);
+        noteLeftOut(`jet-rider parked ${kind}`, transport.identifier, at?.lat, at?.lng);
+      }
       continue;
     }
     const point = position(transport.location), charge = object(transport.charge);

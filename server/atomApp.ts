@@ -8,6 +8,7 @@ import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterF
 import type { MapBounds, RidePricing, Vehicle } from '../src/lib/types';
 import type { BikeType } from '../src/lib/vehicleKinds';
 import { Pacer, SweepProgress, nearestFirst } from './sweeps';
+import { noteLeftOut } from './valueCounts';
 
 const ORIGIN = 'https://app.rideatom.com/api/v1/';
 const RETRY_MS = 60_000;
@@ -318,8 +319,11 @@ export function parseAtomVehicles(payload: unknown, country: string): AtomView {
   for (const entry of data.vehicles) {
     const vehicle = object(entry);
     const kind = vehicle && atomKind(vehicle);
-    if (!vehicle || !kind) continue;
-    const location = object(vehicle.coordinates);
+    const location = object(vehicle?.coordinates);
+    if (!vehicle || !kind) {
+      noteLeftOut(`atom ${vehicle?.type} ${vehicle?.fuel_type}`, vehicle?.id, location?.latitude, location?.longitude);
+      continue;
+    }
     if (!Number.isSafeInteger(vehicle.id) || (vehicle.id as number) <= 0 ||
       typeof location?.latitude !== 'number' || typeof location.longitude !== 'number' ||
       !Number.isFinite(location.latitude) || !Number.isFinite(location.longitude) ||

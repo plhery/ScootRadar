@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { MovesByValue, ValueCounts } from './valueCounts';
+import { leftOutVehicles, MovesByValue, noteLeftOut, ValueCounts } from './valueCounts';
 
 it('gathers a field\'s values for an hour and says them once a day, the most frequent first', () => {
   const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
@@ -44,4 +44,14 @@ it('says once an hour how many vehicles of each value moved since they were firs
     moves.note('7', 'c', 42, 29);
     expect(log).toHaveBeenCalledTimes(2);
   } finally { log.mockRestore(); }
+});
+
+it('counts a vehicle the map leaves out by its reader and type, and nothing of a record without a place', () => {
+  const note = vi.spyOn(leftOutVehicles, 'note').mockImplementation(() => undefined);
+  try {
+    noteLeftOut('voi cargo_bike', 'a', 59.9, 10.7);
+    noteLeftOut('voi cargo_bike', undefined, 59.9, 10.7);
+    noteLeftOut('voi cargo_bike', 'b', undefined, 10.7);
+    expect(note.mock.calls).toEqual([['voi cargo_bike', 'voi cargo_bike a', 59.9, 10.7]]);
+  } finally { note.mockRestore(); }
 });

@@ -62,3 +62,14 @@ export class MovesByValue {
     console.log(JSON.stringify({ event: this.event, hours: Math.round((now - this.startedAt) / 3600_000), values }));
   }
 }
+
+/**
+ * The vehicles that replies we read name and the map leaves out by their type or their place, as Voi's cargo bikes, bikes
+ * parked at JET's stations and seated mopeds, by reader and type: for the coverage question of 27 December 2026.
+ */
+export const leftOutVehicles = new MovesByValue('left_out_vehicles');
+
+/** Notes one, from a record whose fields nobody checked. */
+export function noteLeftOut(value: string, id: unknown, lat: unknown, lng: unknown) {
+  if ((typeof id === 'string' || typeof id === 'number') && typeof lat === 'number' && typeof lng === 'number') leftOutVehicles.note(value, `${value} ${id}`, lat, lng);
+}

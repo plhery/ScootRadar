@@ -6,6 +6,7 @@ import { systemServesPoint } from '../src/lib/townOutlines';
 import type { MapBounds, Vehicle } from '../src/lib/types';
 import type { BikeType } from '../src/lib/vehicleKinds';
 import { Pacer } from './sweeps';
+import { noteLeftOut } from './valueCounts';
 
 const ORIGIN = 'https://api.kickgoing.io/v4/kickscooters';
 const APP_VERSION = '2.11.23';
@@ -73,7 +74,10 @@ export function parseKickgoingScooters(payload: unknown): KickgoingScooter[] {
       !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 ||
       typeof vehicle.mobility_type !== 'string' || typeof vehicle.provider !== 'string') throw new Error('Invalid Kickgoing vehicle');
     if ((vehicle.mobility_type !== 'kickboard' && vehicle.mobility_type !== 'bike') ||
-      (vehicle.provider !== 'kickgoing' && vehicle.provider !== 'xingxing')) continue;
+      (vehicle.provider !== 'kickgoing' && vehicle.provider !== 'xingxing')) {
+      noteLeftOut(`kickgoing ${vehicle.provider} ${vehicle.mobility_type}`, id, lat, lng);
+      continue;
+    }
     const battery = typeof vehicle.battery_rate === 'number' && Number.isInteger(vehicle.battery_rate) &&
       vehicle.battery_rate >= 0 && vehicle.battery_rate <= 100 ? vehicle.battery_rate : null;
     // One list of the operator's vehicles, one id space: a bike's id is never a kickboard's.

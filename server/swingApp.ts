@@ -7,6 +7,7 @@ import { systemServesPoint } from '../src/lib/townOutlines';
 import type { MapBounds, Vehicle } from '../src/lib/types';
 import type { BikeType } from '../src/lib/vehicleKinds';
 import { Pacer } from './sweeps';
+import { noteLeftOut } from './valueCounts';
 
 const ORIGIN = 'https://sfr.swingmobility.dev/map/marker/vehicles';
 const APP_VERSION = '4.8.1';
@@ -98,7 +99,10 @@ export function parseSwingScooters(payload: unknown, key: Buffer): { scooters: S
       typeof lat !== 'number' || typeof lng !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lng) ||
       Math.abs(lat) > 90 || Math.abs(lng) > 180 || typeof vehicle.type !== 'string') throw new Error('Invalid Swing vehicle');
     const bike = Object.hasOwn(BIKE_TYPES, vehicle.type) ? BIKE_TYPES[vehicle.type] : undefined;
-    if (vehicle.type !== 'SCOOTER' && !bike) continue;
+    if (vehicle.type !== 'SCOOTER' && !bike) {
+      noteLeftOut(`swing ${vehicle.type}`, vehicle.imei, lat, lng);
+      continue;
+    }
     // One IMEI per device, whatever its type: a bike's id is never a scooter's.
     scooters.push({ id: createHmac('sha256', key).update(vehicle.imei).digest('base64url').slice(0, 16),
       vendor: typeof vehicle.vendor === 'string' ? vehicle.vendor : null, lat, lng, ...bike && { vehicle_type: bike } });

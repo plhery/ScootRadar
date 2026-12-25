@@ -398,6 +398,9 @@
       "response.list[].region_id": "operator's region number",
       "response.list[].region_name": "operator's region name",
       "response.list[].zone_info.**": "details of discount parking spots, not a vehicle",
+      "response.list[].discount_spot_id": "number of a discount parking spot",
+      "response.list[].title": "name of a discount parking spot",
+      "response.list[].description": "text on a discount parking spot",
       "response.list[].bicycle_id": "the vehicle's number a second time",
       "response.list[].parking_image": "parking photo, never published",
       "response.list[].is_discount_scooter": "cheaper for now, without saying by how much",
@@ -603,6 +606,7 @@
       "kickscooters[].battery_available_minutes": "minutes left; the card shows kilometres",
       "kickscooters[].alliance": "which app shares the vehicle; provider says whose",
       "kickscooters[].manufacture_by": "maker, not shown",
+      "kickscooters[].img_url": "picture of the pin in the operator's app",
       "service_area_centers[].**": "centres of the operator's areas",
       "nodes[].**": "parking spots of the operator's map"
     }

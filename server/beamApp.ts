@@ -8,6 +8,7 @@ import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { MapBounds, Vehicle } from '../src/lib/types';
 import { Pacer } from './sweeps';
+import { noteLeftOut } from './valueCounts';
 
 const ORIGIN = 'https://gateway.ridebeam.com/query';
 const RETRY_MS = 60_000;
@@ -242,7 +243,10 @@ export function parseBeamVehicles(payload: unknown, system: RegionalScooterSyste
   for (const entry of payload) {
     const v = object(entry);
     if (!v || !['ESCOOTER', 'EBIKE', 'EMOPED', 'ESCOOTER_SEATED', ''].includes(String(v.formFactor))) throw new Error('Invalid Beam vehicle type');
-    if (v.formFactor !== 'ESCOOTER' && v.formFactor !== 'EBIKE') continue;
+    if (v.formFactor !== 'ESCOOTER' && v.formFactor !== 'EBIKE') {
+      noteLeftOut(`beam ${v.formFactor}`, v.id, v.latitude, v.longitude);
+      continue;
+    }
     const bike = v.formFactor === 'EBIKE';
     if (!Number.isSafeInteger(v.id) || (v.id as number) <= 0 || !Number.isSafeInteger(v.cityId) ||
       typeof v.latitude !== 'number' || typeof v.longitude !== 'number' || !Number.isFinite(v.latitude) ||

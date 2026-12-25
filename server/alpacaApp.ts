@@ -5,6 +5,7 @@ import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterF
 import { systemServesPoint } from '../src/lib/townOutlines';
 import type { MapBounds, Vehicle } from '../src/lib/types';
 import { Pacer, SweepProgress, nearestFirst } from './sweeps';
+import { noteLeftOut } from './valueCounts';
 
 const ORIGIN = 'https://alpaca.maasasia.com/graphql';
 // The app's map queries, signed out, with each vehicle's type rather than the app's own table of models.
@@ -99,7 +100,10 @@ export function parseAlpacaScooters(payload: unknown, lat: number, lng: number):
       throw new Error('Invalid Alpaca vehicle');
     }
     if (Math.hypot(position.lat - lat, position.lng - lng) > REACH + REACH_TOLERANCE) throw new Error('Alpaca map read beyond its known reach');
-    if (type !== 'KICKBOARD' && type !== 'E_BIKE') continue;
+    if (type !== 'KICKBOARD' && type !== 'E_BIKE') {
+      noteLeftOut(`alpaca ${type}`, vehicle.id, position.lat, position.lng);
+      continue;
+    }
     const level = status!.batteryPercentage;
     const battery = typeof level === 'number' && Number.isInteger(level) && level >= 0 && level <= 100 ? level : null;
     // One list of ridable vehicles, one id space: an e-bike's id is never a kickboard's.

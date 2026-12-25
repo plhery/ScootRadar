@@ -643,6 +643,9 @@ function toVehicle(
   };
 }
 
+/** Where the cache counts the vehicles of a public feed that the map leaves out by their type (server/valueCounts.ts). */
+export const leftOut: { note?: (value: string, id: unknown, lat: unknown, lng: unknown) => void } = {};
+
 function filterVehicles(
   systemId: string,
   vehicles: RawVehicle[],
@@ -662,7 +665,11 @@ function filterVehicles(
     if (isSet(raw.is_disabled) || isSet(raw.is_reserved)) continue;
     // Scooters, and the bikes beside them (docs/bikes-beta.md), which the answers give only to a request asking for them.
     const kind = raw.vehicle_type_id ? gbfsVehicleKind(types.get(raw.vehicle_type_id), provider) : null;
-    if (!kind) continue;
+    if (!kind) {
+      const type = types.get(raw.vehicle_type_id ?? '');
+      leftOut.note?.(`${provider} ${type?.form_factor ?? 'untyped'} ${type?.propulsion_type ?? ''}`.trim(), raw.bike_id ?? raw.vehicle_id, raw.lat, raw.lon ?? raw.lng);
+      continue;
+    }
     // A bike docked at a station its feed's stations draw is counted on its sign (bikeStations), unless the station is
     // closed: its bikes are not to be taken. Elsewhere, as at Voi's few virtual stations in Paris, it is shown as a free one.
     const station = kind !== 'scooter' && raw.station_id ? stations?.get(raw.station_id) : undefined;
