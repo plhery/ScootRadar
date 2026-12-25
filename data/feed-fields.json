@@ -458,6 +458,7 @@
       "rate.entries[].activationCost.value": "the same amount, written otherwise",
       "rate.entries[].activationCost.valueFormatted": "the same amount, written otherwise",
       "rate.entries[].activationCost.valueFormattedWithoutZero": "the same amount, written otherwise",
+      "nullableCoordinates": "a switch of the app about places without coordinates, nothing of the price",
       "rate.entries[].displayName": "name of the tariff",
       "rate.entries[].id": "number of the tariff",
       "rate.entries[].rateType": "kind of tariff; the minutes say it",
@@ -613,6 +614,7 @@
       "kickscooters[].alliance": "which app shares the vehicle; provider says whose",
       "kickscooters[].manufacture_by": "maker, not shown",
       "kickscooters[].img_url": "picture of the pin in the operator's app",
+      "kickscooters[].badges": "labels the operator's app puts on a few vehicles; their words are not known, and the map shows none",
       "service_area_centers[].**": "centres of the operator's areas",
       "nodes[].**": "parking spots of the operator's map"
     }

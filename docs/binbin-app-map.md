@@ -33,6 +33,13 @@ scooter's `vehicleId`, coordinates and `battery`. The app draws every vehicle
 of the list whatever its `status`, so the cache does the same. The list has no
 range, price or rental link, and `statusTs` is not the time of the position.
 
+`status` and `statusReason` come in twelve pairs, `7` and `2` on over half of the
+scooters. None of the frequent ones marks a scooter nobody can rent: on 25 December
+2026, between two reads two hours apart in Istanbul and İzmir, 9% of the scooters with
+`7` and `2` had moved by more than 100 m, and 4 to 7% of those with each of the six
+other frequent pairs. The five rare pairs, on about 70 scooters of 12,373, were too few
+to tell.
+
 **Bikes.** For the [bikes beta](bikes-beta.md), on 30 November 2026 at 01:10
 CET, the map was asked once, from the Mac, for types `2,3` alone, without
 scooters, within 15 km of Beşiktaş: HTTP 200, `SUCCESS`, and no vehicle. BinBin's
