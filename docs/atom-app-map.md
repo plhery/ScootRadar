@@ -173,6 +173,13 @@ The map shows both. A price needs both parts and the sign of the country's own m
 (`atomPrice`); any other text gives none, and goes to the log once a day as
 `atom_prices_unread`. The texts don't say whether New Brunswick's tax is in the price.
 
+New Brunswick's lower price is an offer: 10 % off both parts of the higher one, to the cent,
+on some of the scooters of each town and not on others at the same corner (117 of 209 on
+25 December 2026). Such a card also fills `old_price`, `special_price`, `ride_info` and
+`old_pause_info`. The map shows `price_info`, which by those amounts is the price with the
+offer, and doesn't name the offer. The next sweep there logs one such card (`atom_offer`),
+to see it in the operator's own words.
+
 A failed or malformed view rejects the complete collection, leaving the
 existing snapshot to expire normally rather than publishing an incomplete
 count. Observation time is the start of the sweep, so later views cannot

@@ -304,6 +304,10 @@ function atomKind(vehicle: Record<string, unknown>): 'scooter' | BikeType | unde
   return typeof vehicle.battery_level === 'number' && Number.isFinite(vehicle.battery_level) ? 'ebike' : 'bike';
 }
 
+/** Until 27 December 2026: the card of one vehicle with an offer, said once, to see that `price_info` is the lower of its prices. */
+let offerNoted = false;
+const OFFER_FIELDS = ['price_info', 'old_price', 'special_price', 'ride_info', 'pause_info', 'old_pause_info'] as const;
+
 /**
  * The standing vehicles of a view, and the ids of those that are not, ridden, active or hidden, which every type
  * shares: one id space. A scooter that fails the checks fails the view; such a bike is left out.
@@ -337,6 +341,10 @@ export function parseAtomVehicles(payload: unknown, country: string): AtomView {
       vehicle.battery_level >= 0 && vehicle.battery_level <= 100 ? Math.round(vehicle.battery_level) : null;
     const pricing = atomPrice(vehicle.price_info, country);
     if (!pricing && plainText(vehicle.price_info)) unreadPrices.add(plainText(vehicle.price_info));
+    if (!offerNoted && vehicle.old_price) {
+      offerNoted = true;
+      console.log(JSON.stringify({ event: 'atom_offer', country, ...Object.fromEntries(OFFER_FIELDS.map(field => [field, vehicle[field]])) }).slice(0, 1_000));
+    }
     vehicles.push({ id: vehicle.id as number, lat: location.latitude, lng: location.longitude, battery,
       range_m: kind === 'bike' ? null : atomRange(vehicle.battery_info), ...pricing && { pricing },
       ...kind !== 'scooter' && { vehicle_type: kind } });
