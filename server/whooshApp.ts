@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { feedFields } from '../src/lib/feedFields';
-import { boundsContainPoint } from '../src/lib/geo';
+import { boundsContainPoint, polygonContainsPoint } from '../src/lib/geo';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
 import type { MapBounds, Vehicle } from '../src/lib/types';
@@ -32,7 +32,7 @@ const regionId = (value: string) => /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12
 interface Credentials { version: 1; clientId: string; apiKey: string; refreshToken: string; deviceId: string }
 interface Lease { idToken: string; accessToken: string; expiresAt: number; credentials: Credentials }
 interface Options { sessionPath?: string; fetch?: typeof fetch; now?: () => number; intervalMs?: number; timeoutMs?: number }
-interface Metadata { closed: boolean; areas: MapBounds[]; expiresAt: number }
+interface Metadata { closed: boolean; areas: MapBounds[]; listed?: unknown; expiresAt: number }
 interface WhooshScooter { id: string; lat: number; lng: number; battery: number | null; range: number | null; vehicle_type?: BikeType }
 /**
  * A sweep's scooters as it finds them, a call for each view it finishes, and how far the region's ride area reaches
@@ -90,6 +90,44 @@ export function parseWhooshRideAreas(payload: unknown): MapBounds[] {
     if (!validBounds(bounds)) throw new Error('Invalid Whoosh ride bounds');
     return [bounds];
   });
+}
+
+/** When each region's areas were last written to the log. */
+const areasNoted = new Map<string, number>();
+/**
+ * A region's areas in the cache's log, once a day: how many of each type are switched on and off and, of the ones that
+ * are not ride polygons, the operator's name, the middle, the size in hectares and how many of the region's scooters
+ * stand inside, to see whether they are the forbidden zones the app draws, where Whoosh says a scooter stops
+ * (docs/whoosh-app-map.md).
+ */
+export function noteWhooshAreas(region: string, payload: unknown, scooters: readonly { lat: number; lng: number }[], now: number, noted = areasNoted) {
+  const areas = object(payload)?.areas;
+  if (!Array.isArray(areas) || now - (noted.get(region) ?? -Infinity) < 20 * 3600_000) return;
+  noted.set(region, now);
+  const types: Record<string, number> = {};
+  const others = areas.map(object).flatMap(area => {
+    if (!area) return [];
+    const type = `${area.type}${area.enabled === true ? '' : ' off'}`;
+    types[type] = (types[type] ?? 0) + 1;
+    const points = object(area.borders)?.coordinates;
+    if (area.type === 'LIMITED' || !Array.isArray(points)) return [];
+    const ring = points.map(point => [Number(object(point)?.lat), Number(object(point)?.lng)] as [number, number]);
+    const lats = ring.map(([lat]) => lat), lngs = ring.map(([, lng]) => lng);
+    const bounds = { south: Math.min(...lats), north: Math.max(...lats), west: Math.min(...lngs), east: Math.max(...lngs) };
+    if (ring.length < 3 || !validBounds(bounds)) return [];
+    const squareDegrees = Math.abs(ring.reduce((sum, [lat, lng], i) => {
+      const [nextLat, nextLng] = ring[(i + 1) % ring.length];
+      return sum + (nextLng - lng) * (nextLat + lat - 2 * bounds.south);
+    }, 0)) / 2;
+    const hectares = squareDegrees * METERS_PER_DEGREE ** 2 * Math.cos(bounds.south * Math.PI / 180) / 10_000;
+    const inside = scooters.filter(({ lat, lng }) => boundsContainPoint(bounds, lat, lng) && polygonContainsPoint(ring, lat, lng)).length;
+    return [[type, String(area.name ?? '').slice(0, 60), +((bounds.south + bounds.north) / 2).toFixed(4),
+      +((bounds.west + bounds.east) / 2).toFixed(4), +hectares.toFixed(1), inside]];
+  });
+  // Docker cuts a log line at 16 KB.
+  for (let i = 0; i === 0 || i < others.length; i += 80) {
+    console.log(JSON.stringify({ event: 'whoosh_areas', region, types, scooters: scooters.length, others: others.slice(i, i + 80) }));
+  }
 }
 
 /** Large, otherwise valid views can return zero; views can also stop at 300 devices. */
@@ -327,8 +365,9 @@ export class WhooshClient {
     const loading = (async () => {
       const info = object(object(await this.api(`/regions/location/${region}/info`, region))?.region);
       if (info?.id !== region || typeof info.seasonIsOver !== 'boolean' || info.status !== 'ACTIVE') throw new Error('Invalid Whoosh region metadata');
-      const areas = info.seasonIsOver ? [] : parseWhooshRideAreas(await this.api(`/regions/location/${region}/areas`, region));
-      const value = { closed: info.seasonIsOver, areas, expiresAt: this.now() + METADATA_MS };
+      const listed = info.seasonIsOver ? undefined : await this.api(`/regions/location/${region}/areas`, region);
+      const areas = info.seasonIsOver ? [] : parseWhooshRideAreas(listed);
+      const value = { closed: info.seasonIsOver, areas, listed, expiresAt: this.now() + METADATA_MS };
       this.metadata.set(region, value);
       return value;
     })().finally(() => this.loading.delete(region));
@@ -411,6 +450,8 @@ export class WhooshClient {
       sweep?.done(bounds);
     };
     for (const view of targets) await collect(view);
+    noteWhooshAreas(region, metadata.listed, [...vehicles.values()], this.now());
+    metadata.listed = undefined;
     return [...vehicles.values()];
   }
 }

@@ -11,7 +11,7 @@ import { formatUiText } from '../src/lib/uiText';
 import { collectSnapshotFeed } from './collectFeed';
 import { createSnapshotMetrics } from './metrics';
 import {
-  WhooshClient, collectWhooshRegion, parseWhooshRideAreas, parseWhooshVehicles, rideAreaOvershootMeters, whooshMapViews, whooshRideAreaOvershoots,
+  WhooshClient, collectWhooshRegion, noteWhooshAreas, parseWhooshRideAreas, parseWhooshVehicles, rideAreaOvershootMeters, whooshMapViews, whooshRideAreaOvershoots,
 } from './whooshApp';
 import '@/test/languages';
 
@@ -232,6 +232,26 @@ describe('Whoosh map contract', () => {
       ] } }] }; time += 3600_001;
       await expect(client.vehicles(REGION, coverage)).rejects.toThrow('no ride area in its reviewed coverage');
     } finally { warn.mockRestore(); }
+  });
+
+  it('writes a region\'s areas to the log once a day, with the scooters inside the ones that are not ride polygons', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    try {
+      const square = (south: number, west: number) => ({ coordinates: [{ lat: south, lng: west }, { lat: south + 0.01, lng: west },
+        { lat: south + 0.01, lng: west + 0.01 }, { lat: south, lng: west + 0.01 }] });
+      const payload = { areas: [{ type: 'LIMITED', enabled: true, name: 'ride', borders: square(1, 2) },
+        { type: 'FORBIDDEN', enabled: true, name: 'Parque', borders: square(1, 2) },
+        { type: 'FORBIDDEN', enabled: false, borders: square(3, 2) }, { type: 'FORBIDDEN', enabled: true, borders: null }, null] };
+      const scooters = [{ lat: 1.005, lng: 2.005 }, { lat: 1.02, lng: 2.005 }], noted = new Map<string, number>();
+      noteWhooshAreas(REGION, payload, scooters, 0, noted);
+      noteWhooshAreas(REGION, payload, scooters, 19 * 3600_000, noted);
+      noteWhooshAreas('other', undefined, scooters, 0, noted);
+      expect(log.mock.calls.map(([line]) => JSON.parse(String(line)))).toEqual([{ event: 'whoosh_areas', region: REGION,
+        types: { LIMITED: 1, FORBIDDEN: 2, 'FORBIDDEN off': 1 }, scooters: 2,
+        others: [['FORBIDDEN', 'Parque', 1.005, 2.005, 123.9, 1], ['FORBIDDEN off', '', 3.005, 2.005, 123.8, 0]] }]);
+      noteWhooshAreas(REGION, payload, scooters, 21 * 3600_000, noted);
+      expect(log).toHaveBeenCalledTimes(2);
+    } finally { log.mockRestore(); }
   });
 
   it('renews one session for concurrent collections and binds requests to the reviewed region', async () => {
