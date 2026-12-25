@@ -10,9 +10,8 @@ struct ScootRadarApp: App {
             // Earlier versions asked for scooters through the shared session, whose
             // cache kept the map bounds of each request on disk. Nothing uses it now.
             URLCache.shared.removeAllCachedResponses()
-            // The cities' zones built in are read from a file in the app when first drawn: read them now,
-            // so that zooming in soon after launch doesn't wait on them.
-            _ = CityRuleZone.onMap
+            // The streets with a rule get their bands when first drawn: now, so that the map doesn't wait on them.
+            _ = CityRuleZone.all
         }
     }
 

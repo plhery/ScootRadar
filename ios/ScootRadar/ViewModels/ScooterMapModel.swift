@@ -652,9 +652,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
     @ObservationIgnored private let api: any ScooterAPIClient
     @ObservationIgnored private let cityZoneDownloads: CityZoneDownloads
-    /// The streets and the cities' zones built in (CityRuleZone.onMap), first read when drawn, from zoom
-    /// 14: the cities' come from a file in the app (CityZoneFile.builtIn), which a launch needn't wait on.
-    @ObservationIgnored private let builtInZones: () -> [CityRuleZone]
+    /// A test's zones instead of those the app is built with: the streets (CityRuleZone.all) and builtInCityZones.
+    @ObservationIgnored private let builtInZones: [CityRuleZone]?
+    @ObservationIgnored private let builtInCityZones: BuiltInCityZones
     @ObservationIgnored private let locationManager: CLLocationManager
     @ObservationIgnored private var isTrackingHeading = false
     @ObservationIgnored private var isSceneActive = true
@@ -882,7 +882,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         cityZoneCache: CityZoneCache? = nil,
         recentPlaceStore: RecentPlaceStore? = nil,
         brandCatalog: @escaping @MainActor (Set<String>) async -> ScooterCatalogSnapshot? = ScooterLiveCatalogUpdater.catalog(naming:),
-        builtInZones: @autoclosure @escaping () -> [CityRuleZone] = CityRuleZone.onMap
+        builtInZones: [CityRuleZone]? = nil
     ) {
         startCenter = start.center
         distanceOrigin = start.center
@@ -892,6 +892,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         self.api = api
         cityZoneDownloads = CityZoneDownloads(api: api, cache: cityZoneCache, now: now)
         self.builtInZones = builtInZones
+        builtInCityZones = BuiltInCityZones(cities: builtInZones == nil ? BuiltInCityZones.inApp : [])
         self.brandCatalog = brandCatalog
         self.directions = directions
         self.openInMaps = openInMaps
@@ -991,6 +992,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         defaults.set(true, forKey: Self.disabledProvidersCheckedKey)
 
         cityZoneDownloads.onChange = { [weak self] in self?.rebuildMapZones() }
+        builtInCityZones.onChange = { [weak self] in self?.rebuildMapZones() }
         locationManager.delegate = self
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
         locationManager.distanceFilter = Self.distanceFilter
@@ -3883,8 +3885,9 @@ extension ScooterMapModel {
             if !isPausedForIdle { cityZoneDownloads.request(over: ruleZoneArea) }
             let downloaded = cityZoneDownloads.shown(over: ruleZoneArea)
             let now = clock()
-            rules = CityRuleZone.shown(over: ruleZoneArea, zoom: viewportZoom, at: now, among: builtInZones()) +
-                CityRuleZone.shown(over: ruleZoneArea, zoom: viewportZoom, at: now, among: downloaded.zones)
+            rules = [builtInZones ?? CityRuleZone.all, builtInCityZones.shown(over: ruleZoneArea), downloaded.zones].flatMap {
+                CityRuleZone.shown(over: ruleZoneArea, zoom: viewportZoom, at: now, among: $0)
+            }
             notices = downloaded.notices.filter { $0.city.bounds.intersects(viewport) }
         }
         let rulesInView = rules.filter { $0.rule.reaches(viewport) }

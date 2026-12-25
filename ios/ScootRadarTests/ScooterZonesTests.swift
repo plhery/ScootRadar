@@ -1,5 +1,6 @@
 import CoreLocation
 import MapKit
+import Synchronization
 import XCTest
 @testable import ScootRadar
 
@@ -639,7 +640,7 @@ final class ScooterZonesModelTests: XCTestCase {
         return (model, api, clock)
     }
 
-    func testACitysZonesAreDrawnFromZoom14WithTheZonesOffAndTheSameOnesOverAShortPan() {
+    func testACitysZonesAreDrawnFromZoom14WithTheZonesOffAndTheSameOnesOverAShortPan() async {
         let porto = MKCoordinateRegion(
             center: CLLocationCoordinate2D(latitude: 41.147, longitude: -8.611),
             span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
@@ -649,7 +650,8 @@ final class ScooterZonesModelTests: XCTestCase {
         model.updateViewport(porto, zoom: 16)
 
         XCTAssertEqual(model.zoneState, .off)
-        XCTAssertFalse(model.mapRuleZones.isEmpty)
+        let read = await waitUntil { !model.mapRuleZones.isEmpty }
+        XCTAssertTrue(read)
         XCTAssertTrue(model.mapRuleZones.allSatisfy { $0.rule.kind == .parking && $0.rule.authority == "Porto" && $0.inForce })
         XCTAssertTrue(model.mapZones.allSatisfy { $0.provider == "city" && $0.kind == .parking && $0.strength == 1 })
         XCTAssertTrue(Set(model.mapRuleZones.map { "rule:\($0.rule.id)" }).isSubset(of: model.mapZones.map(\.id)))
@@ -1348,8 +1350,8 @@ final class CityRuleZoneTests: XCTestCase {
         XCTAssertTrue(CityRuleZone.all.allSatisfy { $0.kind == .noRide || $0.kind == .slow })
         XCTAssertTrue(CityRuleZone.all.allSatisfy { !$0.lines.isEmpty || ($0.polygons.count == 1 && $0.polygons[0].count == 1 && $0.polygons[0][0].count >= 3) })
         XCTAssertTrue(CityRuleZone.cityZones.allSatisfy { $0.lines.isEmpty })
-        XCTAssertEqual(CityRuleZone.onMap.map(\.id), (CityRuleZone.all + CityRuleZone.cityZones).map(\.id))
-        XCTAssertEqual(Set(CityRuleZone.onMap.map(\.id)).count, CityRuleZone.onMap.count)
+        let ids = (CityRuleZone.all + CityRuleZone.cityZones).map(\.id)
+        XCTAssertEqual(Set(ids).count, ids.count)
     }
 
     func testTheCatalogCarriesTheSpeedEachCitySetsToTheMapsZones() throws {
@@ -1378,13 +1380,15 @@ final class CityRuleZoneTests: XCTestCase {
     }
 
     func testTheCitiesZonesAreReadWholeFromTheFileInTheApp() throws {
-        // They come from CityZones.generated.json in the app, not Swift literals: every zone in it, in its order, with
-        // its ring point for point, and a city's names once, as in a downloaded file.
+        // They come from CityZones.generated.json in the app, not Swift literals, each city from its own part of the
+        // file: every zone in it, in its order, with its ring point for point, and a city's names once, as in a
+        // downloaded file.
         let url = try XCTUnwrap(Bundle.main.url(forResource: "CityZones.generated", withExtension: "json"))
         let file = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         let cities = try XCTUnwrap(file["cities"] as? [[String: Any]])
         let zones = cities.flatMap { ($0["zones"] as? [[String: Any]]) ?? [] }
         XCTAssertGreaterThan(cities.count, 10)
+        XCTAssertEqual(BuiltInCityZones.inApp.map(\.id), cities.compactMap { $0["id"] as? String })
         XCTAssertEqual(CityRuleZone.cityZones.map(\.id), zones.compactMap { $0["id"] as? String })
         XCTAssertEqual(
             CityRuleZone.cityZones.map { $0.polygons.first?.first?.flatMap { [$0.latitude, $0.longitude] } ?? [] },
@@ -1392,17 +1396,51 @@ final class CityRuleZoneTests: XCTestCase {
         )
 
         let data = Data("""
-        {"cities": [{"id": "porto", "authority": "Porto", "timeZone": "Europe/Lisbon", "source": "https://example.com/porto", \
+        {"id": "porto", "authority": "Porto", "timeZone": "Europe/Lisbon", "source": "https://example.com/porto", \
         "zones": [{"id": "porto-parking-1", "kind": "parking", "ring": [41.15, -8.61, 41.1501, -8.6098, 41.1502, -8.61]}, \
         {"id": "porto-later-2", "kind": "later", "ring": [41.15, -8.61, 41.1501, -8.6098, 41.1502, -8.61]}, \
-        {"id": "porto-parking-3", "kind": "parking", "ring": [41.15, -8.61, 41.1501, -8.6098]}]}]}
+        {"id": "porto-parking-3", "kind": "parking", "ring": [41.15, -8.61, 41.1501, -8.6098]}]}
         """.utf8)
-        let porto = try CityZoneFile.builtIn(from: data)
+        XCTAssertThrowsError(try CityZoneFile.builtIn("lisboa", from: data))
+        let porto = try CityZoneFile.builtIn("porto", from: data)
         XCTAssertEqual(porto.map(\.id), ["porto-parking-1"])
         XCTAssertEqual(porto.first?.authority, "Porto")
         XCTAssertEqual(porto.first?.timeZone, "Europe/Lisbon")
         XCTAssertEqual(porto.first?.source.absoluteString, "https://example.com/porto")
         XCTAssertEqual(porto.first?.polygons.first?.first?.count, 3)
+    }
+
+    /// A city's zones are read when a view first comes near it, aside, and drawn once they are there: not all 78
+    /// cities' at each start.
+    @MainActor
+    func testACitysZonesAreReadOnceWhenAViewComesNearIt() async throws {
+        final class Reads: Sendable {
+            let asked = Mutex<[[String]]>([])
+        }
+        let reads = Reads()
+        let zones = BuiltInCityZones { cities in
+            reads.asked.withLock { $0.append(cities.map(\.id)) }
+            return CityZoneFile.builtIn(cities)
+        }
+        let come = expectation(description: "Porto's zones are read")
+        zones.onChange = { come.fulfill() }
+        let porto = GeoBounds(south: 41.14, west: -8.63, north: 41.16, east: -8.6)
+
+        XCTAssertTrue(zones.shown(over: porto).isEmpty)
+        XCTAssertTrue(zones.shown(over: porto).isEmpty)
+        // In the middle of the ocean, nothing.
+        XCTAssertTrue(zones.shown(over: GeoBounds(south: 40, west: -40, north: 40.01, east: -39.99)).isEmpty)
+        await fulfillment(of: [come], timeout: 20)
+        XCTAssertEqual(zones.shown(over: porto), CityRuleZone.cityZones.filter { $0.id.hasPrefix("porto-") })
+        XCTAssertEqual(reads.asked.withLock { $0 }, [["porto"]])
+        XCTAssertTrue(zones.shown(over: GeoBounds(south: 40, west: -40, north: 40.01, east: -39.99)).isEmpty)
+
+        // Every zone is within its city's bounds, which say when it is read.
+        for city in BuiltInCityZones.inApp {
+            let own = CityRuleZone.cityZones.filter { $0.id.hasPrefix("\(city.id)-") }
+            XCTAssertFalse(own.isEmpty, city.id)
+            XCTAssertTrue(own.allSatisfy { city.bounds.contains($0.bounds) }, city.id)
+        }
     }
 
     func testACitysZoneIsOneRingWithinItsBoundsThatAlwaysHolds() throws {
@@ -1481,7 +1519,7 @@ final class CityRuleZoneTests: XCTestCase {
         )
         // The catalog's own, as the app reads them: each over its own place, among its city's. Among all of them, as
         // shown(over:) reads each, the time grew with the square of their number: 106 s on CI for 19,268 (1 Nov 2026).
-        let cities = Dictionary(grouping: CityRuleZone.onMap, by: \.authority)
+        let cities = Dictionary(grouping: CityRuleZone.cityZones, by: \.authority)
         for zone in CityRuleZone.cityZones {
             let city = cities[zone.authority] ?? []
             XCTAssertTrue(CityRuleZone.shown(over: zone.bounds, zoom: 14, at: seoulNoon, among: city).contains { $0.rule == zone }, zone.id)
@@ -1722,4 +1760,12 @@ final class CityRuleZoneTests: XCTestCase {
         }
         return inside
     }
+}
+
+private extension CityRuleZone {
+    /// Every city's zones built into the app, in the file's order.
+    static let cityZones: [CityRuleZone] = {
+        let zones = CityZoneFile.builtIn(BuiltInCityZones.inApp)
+        return BuiltInCityZones.inApp.flatMap { zones[$0.id] ?? [] }
+    }()
 }

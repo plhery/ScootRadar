@@ -221,7 +221,6 @@ class CatalogParityTest {
         assertEquals(android.size, iPhone.size)
         android.zip(iPhone).forEach { (ours, theirs) -> assertEquals(ours[0].toString(), ours, theirs) }
         assertTrue("The Swift catalog still holds zone rings", swift.none { it.contains("ZoneRings: [[Double]]") })
-        assertTrue("The iPhone reads its zones from elsewhere", "    static let cityZones: [CityRuleZone] = CityZoneFile.builtIn()" in swift)
     }
 
     /**
@@ -261,8 +260,8 @@ class CatalogParityTest {
         assertTrue(data.zoneDownloads.all { it.sha256 == null })
         // And the cities whose zones are built in, those of the catalog's city zones.
         assertEquals(
-            swift.single { it.startsWith("    static let builtInCities: Set<String> = ") },
-            "    static let builtInCities: Set<String> = [${data.zoneCities.joinToString(", ") { string(it) }}]",
+            section("    nonisolated static let inApp: [City] = [").map { it.substringBefore(", bounds: ") },
+            data.zoneCities.map { "        City(id: ${string(it)}" },
         )
         assertEquals(CityZoneData.value.cityZones.map { it.id.substringBefore('-') }.toSet(), data.zoneCities)
         assertTrue(data.zoneDownloads.none { it.id in data.zoneCities })

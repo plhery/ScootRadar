@@ -101,35 +101,38 @@ enum CityZoneFile {
         return ruleZones(payload.zones, authority: city.authority, timeZone: city.timeZone, source: city.source)
     }
 
-    /// The cities' zones the app is built with (CityRuleZone.cityZones), from CityZones.generated.json in its
-    /// bundle, which scripts/generate-provider-catalog.mjs writes from data/city-zones/: each city as its
-    /// downloaded file is, with who sets its zones, its time zone and its source. As Swift number literals,
-    /// their rings took the compiler minutes and the launch the time to build them. None if the file is
-    /// missing or unreadable, which the tests rule out.
-    static func builtIn(bundle: Bundle = .main) -> [CityRuleZone] {
+    /// The zones of cities the app is built with, from CityZones.generated.json in its bundle, which
+    /// scripts/generate-provider-catalog.mjs writes from data/city-zones/: each city as its downloaded file
+    /// is, with who sets its zones, its time zone and its source. As Swift number literals, their rings took
+    /// the compiler minutes and the launch the time to build them. None if the file is missing or unreadable,
+    /// which the tests rule out.
+    static func builtIn(_ cities: [BuiltInCityZones.City], bundle: Bundle = .main) -> [String: [CityRuleZone]] {
+        // Mapped, so that only these cities' parts of its 8 MB are read.
         guard let url = bundle.url(forResource: "CityZones.generated", withExtension: "json"),
-              let data = try? Data(contentsOf: url, options: .mappedIfSafe),
-              let zones = try? builtIn(from: data) else {
+              let data = try? Data(contentsOf: url, options: .mappedIfSafe) else {
             assertionFailure("CityZones.generated.json is missing from the app or unreadable")
-            return []
+            return [:]
         }
-        return zones
+        return Dictionary(uniqueKeysWithValues: cities.map { city in
+            guard city.bytes.upperBound <= data.count, let zones = try? builtIn(city.id, from: data[city.bytes]) else {
+                assertionFailure("\(city.id) is not where CityZones.generated.json should have it")
+                return (city.id, [])
+            }
+            return (city.id, zones)
+        })
     }
 
-    static func builtIn(from data: Data) throws -> [CityRuleZone] {
-        struct Payload: Decodable {
-            struct City: Decodable {
-                let authority: String
-                let timeZone: String
-                let source: URL
-                let zones: [Zone]
-            }
-
-            let cities: [City]
+    static func builtIn(_ id: String, from data: Data) throws -> [CityRuleZone] {
+        struct City: Decodable {
+            let id: String
+            let authority: String
+            let timeZone: String
+            let source: URL
+            let zones: [Zone]
         }
-        return try JSONDecoder().decode(Payload.self, from: data).cities.flatMap { city in
-            ruleZones(city.zones, authority: city.authority, timeZone: city.timeZone, source: city.source)
-        }
+        let city = try JSONDecoder().decode(City.self, from: data)
+        guard city.id == id else { throw CityZoneDownloadError.mismatch }
+        return ruleZones(city.zones, authority: city.authority, timeZone: city.timeZone, source: city.source)
     }
 
     private static func ruleZones(_ zones: [Zone], authority: String, timeZone: String, source: URL) -> [CityRuleZone] {
@@ -147,6 +150,58 @@ enum CityZoneFile {
     /// The SHA-256 of the data, in hex, as the index gives it.
     static func digest(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+}
+
+/// The zones of the cities built into the app, each city's read when a view first comes near it. All of them were
+/// read at every start until 25 December 2026, 26,000 zones of 78 cities for the one the rider is in, and the map
+/// waited for the last where it was drawn sooner.
+@MainActor
+final class BuiltInCityZones {
+    struct City: Equatable, Sendable {
+        let id: String
+        /// Around all its zones.
+        let bounds: GeoBounds
+        /// Where it is in CityZones.generated.json.
+        let bytes: Range<Int>
+    }
+
+    /// Told when a city's zones have been read, for the map to draw them.
+    var onChange: (() -> Void)?
+
+    private let cities: [City]
+    private let read: @Sendable ([City]) -> [String: [CityRuleZone]]
+    private var loaded: [String: [CityRuleZone]] = [:]
+    private var reading: Set<String> = []
+
+    init(
+        cities: [City] = BuiltInCityZones.inApp,
+        read: @escaping @Sendable ([City]) -> [String: [CityRuleZone]] = { CityZoneFile.builtIn($0) }
+    ) {
+        self.cities = cities
+        self.read = read
+    }
+
+    /// The zones of the cities the area reaches, as far as they have been read: the others are read now, aside.
+    func shown(over area: GeoBounds) -> [CityRuleZone] {
+        let near = cities.filter { $0.bounds.intersects(area) }
+        let missing = near.filter { loaded[$0.id] == nil && !reading.contains($0.id) }
+        if !missing.isEmpty {
+            reading.formUnion(missing.map(\.id))
+            Task { [weak self, read] in
+                let zones = await Task.detached(priority: .userInitiated) { read(missing) }.value
+                self?.arrived(zones, of: missing)
+            }
+        }
+        return near.flatMap { loaded[$0.id] ?? [] }
+    }
+
+    private func arrived(_ zones: [String: [CityRuleZone]], of cities: [City]) {
+        for city in cities {
+            reading.remove(city.id)
+            loaded[city.id] = zones[city.id] ?? []
+        }
+        onChange?()
     }
 }
 
@@ -241,7 +296,8 @@ final class CityZoneDownloads {
 
     init(
         api: any ScooterAPIClient, cache: CityZoneCache?, now: @escaping () -> Date = Date.init,
-        builtIn: [CityZoneDownload] = CityZoneDownloads.builtIn, builtInCities: Set<String> = CityZoneDownloads.builtInCities
+        builtIn: [CityZoneDownload] = CityZoneDownloads.builtIn,
+        builtInCities: Set<String> = Set(BuiltInCityZones.inApp.map(\.id))
     ) {
         self.api = api
         self.cache = cache

@@ -387,7 +387,7 @@ update it.
   the catalog in use; `ScooterLiveCatalog.swift` reads, checks and merges the live
   catalog. `ProviderCatalog.generated.swift` (the build's providers as data,
   service areas, covered cities), `CityZones.generated.json` (the cities' zones built in, read by
-  `CityZoneFile.builtIn`) and `ScooterAPIContract.generated.swift` (the API's shape) are written
+  `BuiltInCityZones`, a city at a time) and `ScooterAPIContract.generated.swift` (the API's shape) are written
   by `npm run generate:providers` and `npm run generate:api-contract` from the
   repository's shared data; do not edit them by hand.
 - `Services/` — the scooter API and its pass, the live catalog's fetch, the address

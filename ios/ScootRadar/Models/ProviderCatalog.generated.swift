@@ -8554,15 +8554,94 @@ extension CityRuleZone {
     private static let gavleCentralplanLines: [[Double]] = [[60.6761007, 17.1499192, 60.6760268, 17.1498908, 60.6756697, 17.1502743, 60.6756076, 17.1504356, 60.6756997, 17.1504223, 60.6760552, 17.1500226, 60.6761007, 17.1499192], [60.6754642, 17.1504488, 60.6756076, 17.1504356, 60.6756657, 17.1506694, 60.6761321, 17.1501674, 60.6761007, 17.1499192, 60.6761573, 17.1499313, 60.6762853, 17.1500062, 60.6763948, 17.1500703, 60.6765101, 17.1499979]]
 }
 
-/// The zones cities set for shared scooters, as src/lib/ruleZones.ts reads data/city-zones.json: where to
-/// park, where not to, where to ride slowly and where not to ride, each one ring. They are read once, from
+/// The cities whose zones for shared scooters are built in, as src/lib/ruleZones.ts reads data/city-zones.json: where
+/// to park, where not to, where to ride slowly and where not to ride, each one ring. A city's are read from
 /// CityZones.generated.json in the app's bundle, which this generator writes beside this file.
-extension CityRuleZone {
-    static let cityZones: [CityRuleZone] = CityZoneFile.builtIn()
+extension BuiltInCityZones {
+    nonisolated static let inApp: [City] = [
+        City(id: "aachen", bounds: GeoBounds(south: 50.740431, west: 6.048714, north: 50.812054, east: 6.175618), bytes: 13..<88347),
+        City(id: "alexandria", bounds: GeoBounds(south: 38.795775, west: -77.137789, north: 38.843875, east: -77.037555), bytes: 88349..<103547),
+        City(id: "antwerpen", bounds: GeoBounds(south: 51.143173, west: 4.2232, north: 51.374883, east: 4.512224), bytes: 103549..<329349),
+        City(id: "arlington", bounds: GeoBounds(south: 38.83782, west: -77.139658, north: 38.904307, east: -77.049396), bytes: 329351..<358123),
+        City(id: "arlingtoncemetery", bounds: GeoBounds(south: 38.869179, west: -77.079094, north: 38.887917, east: -77.05812), bytes: 358125..<361845),
+        City(id: "atlanta", bounds: GeoBounds(south: 33.722177, west: -84.46428, north: 33.789077, east: -84.321804), bytes: 361847..<369094),
+        City(id: "augsburg", bounds: GeoBounds(south: 48.355621, west: 10.874077, north: 48.381278, east: 10.903581), bytes: 369096..<377286),
+        City(id: "austin", bounds: GeoBounds(south: 30.224936, west: -97.761238, north: 30.407547, east: -97.679034), bytes: 377288..<387414),
+        City(id: "baltimore", bounds: GeoBounds(south: 39.255933, west: -76.704188, north: 39.353615, east: -76.561074), bytes: 387416..<440192),
+        City(id: "basel", bounds: GeoBounds(south: 47.52783, west: 7.54936, north: 47.58306, east: 7.62936), bytes: 440194..<454635),
+        City(id: "bergen", bounds: GeoBounds(south: 60.231518, west: 5.185657, north: 60.520589, east: 5.479433), bytes: 454637..<631467),
+        City(id: "boise", bounds: GeoBounds(south: 43.56534, west: -116.35566, north: 43.662044, east: -116.13164), bytes: 631469..<679666),
+        City(id: "bordeaux", bounds: GeoBounds(south: 44.755953, west: -0.773062, north: 44.961404, east: -0.474265), bytes: 679668..<757461),
+        City(id: "boulder", bounds: GeoBounds(south: 39.97052, west: -105.29605, north: 40.07218, east: -105.19852), bytes: 757463..<791208),
+        City(id: "braunschweig", bounds: GeoBounds(south: 52.237641, west: 10.450632, north: 52.294959, east: 10.574873), bytes: 791210..<858681),
+        City(id: "budapest", bounds: GeoBounds(south: 47.435776, west: 18.993133, north: 47.548459, east: 19.258643), bytes: 858683..<1112252),
+        City(id: "cityoflondon", bounds: GeoBounds(south: 51.509881, west: -0.112704, north: 51.52233, east: -0.073892), bytes: 1112254..<1118818),
+        City(id: "cleveland", bounds: GeoBounds(south: 41.433686, west: -81.816319, north: 41.538654, east: -81.51845), bytes: 1118820..<1140138),
+        City(id: "columbus", bounds: GeoBounds(south: 39.946611, west: -83.016933, north: 39.994382, east: -82.969069), bytes: 1140140..<1151845),
+        City(id: "denver", bounds: GeoBounds(south: 39.625294, west: -105.044046, north: 39.793508, east: -104.741981), bytes: 1151847..<1176325),
+        City(id: "dusseldorf", bounds: GeoBounds(south: 51.132687, west: 6.723382, north: 51.313107, east: 6.907954), bytes: 1176327..<1241968),
+        City(id: "halmstad", bounds: GeoBounds(south: 56.657391, west: 12.812084, north: 56.68236, east: 12.899298), bytes: 1241970..<1248414),
+        City(id: "helsinki", bounds: GeoBounds(south: 60.149333, west: 24.879908, north: 60.201793, east: 24.979288), bytes: 1248416..<1292048),
+        City(id: "jarvenpaa", bounds: GeoBounds(south: 60.446458, west: 25.050057, north: 60.506739, east: 25.157566), bytes: 1292050..<1322959),
+        City(id: "kassel", bounds: GeoBounds(south: 51.267906, west: 9.389713, north: 51.350296, east: 9.560718), bytes: 1322961..<1727813),
+        City(id: "krakow", bounds: GeoBounds(south: 50.036543, west: 19.913033, north: 50.081727, east: 19.972752), bytes: 1727815..<1800778),
+        City(id: "lambeth", bounds: GeoBounds(south: 51.412378, west: -0.14734, north: 51.5071, east: -0.078406), bytes: 1800780..<1876768),
+        City(id: "lechesnayrocquencourt", bounds: GeoBounds(south: 48.814656, west: 2.107657, north: 48.837943, east: 2.139853), bytes: 1876770..<1886000),
+        City(id: "leeds", bounds: GeoBounds(south: 53.779141, west: -1.601867, north: 53.843732, east: -1.485995), bytes: 1886002..<1903527),
+        City(id: "lisboa", bounds: GeoBounds(south: 38.691399, west: -9.22695, north: 38.795809, east: -9.089531), bytes: 1903529..<2564086),
+        City(id: "longbeach", bounds: GeoBounds(south: 33.71535, west: -118.275103, north: 33.83605, east: -118.091622), bytes: 2564088..<2587511),
+        City(id: "milwaukee", bounds: GeoBounds(south: 42.986246, west: -88.064088, north: 43.163192, east: -87.866955), bytes: 2587513..<2666025),
+        City(id: "minneapolis", bounds: GeoBounds(south: 44.883867, west: -93.331808, north: 45.051219, east: -93.180673), bytes: 2666027..<2726009),
+        City(id: "mulheim", bounds: GeoBounds(south: 51.403578, west: 6.839899, north: 51.452321, east: 6.925058), bytes: 2726011..<2742167),
+        City(id: "munchen", bounds: GeoBounds(south: 48.043252, west: 11.382711, north: 48.246082, east: 11.722915), bytes: 2742169..<3258848),
+        City(id: "munster", bounds: GeoBounds(south: 51.866857, west: 7.519659, north: 52.047046, east: 7.729296), bytes: 3258850..<3676715),
+        City(id: "namur", bounds: GeoBounds(south: 50.42913, west: 4.8101, north: 50.50335, east: 4.9041), bytes: 3676717..<3713871),
+        City(id: "nashville", bounds: GeoBounds(south: 35.98569, west: -86.965113, north: 36.350639, east: -86.609599), bytes: 3713873..<4032173),
+        City(id: "newyork", bounds: GeoBounds(south: 40.667285, west: -73.882207, north: 40.906511, east: -73.763814), bytes: 4032175..<4114931),
+        City(id: "norfolk", bounds: GeoBounds(south: 36.84483, west: -76.294249, north: 36.856273, east: -76.288444), bytes: 4114933..<4118268),
+        City(id: "norrkoping", bounds: GeoBounds(south: 58.575741, west: 16.144662, north: 58.597296, east: 16.20556), bytes: 4118270..<4142239),
+        City(id: "omaha", bounds: GeoBounds(south: 41.238048, west: -96.020946, north: 41.271195, east: -95.924356), bytes: 4142241..<4153011),
+        City(id: "orlando", bounds: GeoBounds(south: 28.374742, west: -81.485615, north: 28.589351, east: -81.258068), bytes: 4153013..<4184329),
+        City(id: "oslo", bounds: GeoBounds(south: 59.81765, west: 10.489162, north: 60.135185, east: 10.942238), bytes: 4184331..<4480041),
+        City(id: "ottawa", bounds: GeoBounds(south: 45.378424, west: -75.76472, north: 45.443623, east: -75.663754), bytes: 4480043..<4502924),
+        City(id: "oygarden", bounds: GeoBounds(south: 60.342138, west: 5.09638, north: 60.376544, east: 5.165057), bytes: 4502926..<4510418),
+        City(id: "phoenix", bounds: GeoBounds(south: 33.368788, west: -112.112757, north: 33.508872, east: -111.981343), bytes: 4510420..<4628990),
+        City(id: "plymouth", bounds: GeoBounds(south: 50.363463, west: -4.185665, north: 50.42748, east: -4.112126), bytes: 4628992..<4643861),
+        City(id: "porto", bounds: GeoBounds(south: 41.140853, west: -8.688445, north: 41.181287, east: -8.574143), bytes: 4643863..<4693995),
+        City(id: "poznan", bounds: GeoBounds(south: 52.360441, west: 16.833723, north: 52.4638, east: 16.99301), bytes: 4693997..<4753083),
+        City(id: "raleigh", bounds: GeoBounds(south: 35.778662, west: -78.667133, north: 35.788332, east: -78.645609), bytes: 4753085..<4760431),
+        City(id: "reykjavik", bounds: GeoBounds(south: 64.040259, west: -21.977227, north: 64.266333, east: -21.449068), bytes: 4760433..<4827626),
+        City(id: "riga", bounds: GeoBounds(south: 56.899754, west: 23.984285, north: 57.04858, east: 24.253964), bytes: 4827628..<4969219),
+        City(id: "roma", bounds: GeoBounds(south: 41.886406, west: 12.44617, north: 41.919166, east: 12.51448), bytes: 4969221..<4972126),
+        City(id: "rostock", bounds: GeoBounds(south: 54.07707, west: 12.054283, north: 54.151753, east: 12.169688), bytes: 4972128..<4975557),
+        City(id: "sacramento", bounds: GeoBounds(south: 38.560006, west: -121.510273, north: 38.585275, east: -121.469909), bytes: 4975559..<4986390),
+        City(id: "saltlakecity", bounds: GeoBounds(south: 40.719011, west: -111.941511, north: 40.788021, east: -111.706328), bytes: 4986392..<5118356),
+        City(id: "sanantonio", bounds: GeoBounds(south: 29.410394, west: -98.500956, north: 29.433456, east: -98.482678), bytes: 5118358..<5135954),
+        City(id: "sanfrancisco", bounds: GeoBounds(south: 37.766706, west: -122.422886, north: 37.812182, east: -122.384872), bytes: 5135956..<5140775),
+        City(id: "santamonica", bounds: GeoBounds(south: 33.995152, west: -118.517664, north: 34.048235, east: -118.444099), bytes: 5140777..<5191540),
+        City(id: "seattle", bounds: GeoBounds(south: 47.57801, west: -122.414634, north: 47.701578, east: -122.314269), bytes: 5191542..<5223216),
+        City(id: "stalbert", bounds: GeoBounds(south: 53.616959, west: -113.668661, north: 53.668718, east: -113.597709), bytes: 5223218..<5239889),
+        City(id: "stavanger", bounds: GeoBounds(south: 58.89064, west: 5.602845, north: 58.997372, east: 5.762586), bytes: 5239891..<5284782),
+        City(id: "stockholm", bounds: GeoBounds(south: 59.262538, west: 17.883359, north: 59.365777, east: 18.132306), bytes: 5284784..<5403238),
+        City(id: "stuttgart", bounds: GeoBounds(south: 48.712124, west: 9.086394, north: 48.849516, east: 9.255014), bytes: 5403240..<5580073),
+        City(id: "tampa", bounds: GeoBounds(south: 27.93508, west: -82.485054, north: 27.962712, east: -82.437978), bytes: 5580075..<5616119),
+        City(id: "taupo", bounds: GeoBounds(south: -38.692201, west: 176.067859, north: -38.683409, east: 176.073902), bytes: 5616121..<5617870),
+        City(id: "trondheim", bounds: GeoBounds(south: 63.304655, west: 10.142789, north: 63.44748, east: 10.544545), bytes: 5617872..<5677022),
+        City(id: "turku", bounds: GeoBounds(south: 60.391458, west: 22.156426, north: 60.498922, east: 22.416315), bytes: 5677024..<5790372),
+        City(id: "universityofflorida", bounds: GeoBounds(south: 29.633524, west: -82.37651, north: 29.651872, east: -82.339447), bytes: 5790374..<5806597),
+        City(id: "vaasa", bounds: GeoBounds(south: 63.070449, west: 21.553919, north: 63.137078, east: 21.739751), bytes: 5806599..<5851643),
+        City(id: "vancouver", bounds: GeoBounds(south: 49.227185, west: -123.164988, north: 49.293361, east: -123.023881), bytes: 5851645..<5888067),
+        City(id: "vantaa", bounds: GeoBounds(south: 60.254579, west: 24.82271, north: 60.332956, east: 25.075027), bytes: 5888069..<5905954),
+        City(id: "vasteras", bounds: GeoBounds(south: 59.561627, west: 16.438849, north: 59.657023, east: 16.645035), bytes: 5905956..<6583762),
+        City(id: "vilnius", bounds: GeoBounds(south: 54.630873, west: 25.174719, north: 54.783395, east: 25.429185), bytes: 6583764..<6810785),
+        City(id: "washington", bounds: GeoBounds(south: 38.814628, west: -77.11932, north: 38.995554, east: -76.926203), bytes: 6810787..<7177419),
+        City(id: "wien", bounds: GeoBounds(south: 48.125701, west: 16.210642, north: 48.302876, east: 16.535498), bytes: 7177421..<7734750),
+        City(id: "zurich", bounds: GeoBounds(south: 47.326413, west: 8.467851, north: 47.428033, east: 8.621594), bytes: 7734752..<7831786),
+    ]
 }
 
 /// The cities whose zones the app downloads (docs/city-zone-downloads.md), as data/city-zones.json had them when
-/// the app was built, and the cities whose zones are built in.
+/// the app was built.
 extension CityZoneDownloads {
     static let builtIn: [CityZoneDownload] = [
         CityZoneDownload(
@@ -8581,8 +8660,6 @@ extension CityZoneDownloads {
             bounds: GeoBounds(south: 53.395086, west: 9.730131, north: 53.739437, east: 10.325137)
         ),
     ]
-
-    static let builtInCities: Set<String> = ["aachen", "alexandria", "antwerpen", "arlington", "arlingtoncemetery", "atlanta", "augsburg", "austin", "baltimore", "basel", "bergen", "boise", "bordeaux", "boulder", "braunschweig", "budapest", "cityoflondon", "cleveland", "columbus", "denver", "dusseldorf", "halmstad", "helsinki", "jarvenpaa", "kassel", "krakow", "lambeth", "lechesnayrocquencourt", "leeds", "lisboa", "longbeach", "milwaukee", "minneapolis", "mulheim", "munchen", "munster", "namur", "nashville", "newyork", "norfolk", "norrkoping", "omaha", "orlando", "oslo", "ottawa", "oygarden", "phoenix", "plymouth", "porto", "poznan", "raleigh", "reykjavik", "riga", "roma", "rostock", "sacramento", "saltlakecity", "sanantonio", "sanfrancisco", "santamonica", "seattle", "stalbert", "stavanger", "stockholm", "stuttgart", "tampa", "taupo", "trondheim", "turku", "universityofflorida", "vaasa", "vancouver", "vantaa", "vasteras", "vilnius", "washington", "wien", "zurich"]
 }
 
 /// The countries of data/countries.json, as src/generated/countries.ts has them on the web: the app's build's

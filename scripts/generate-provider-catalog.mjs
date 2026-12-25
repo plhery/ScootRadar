@@ -866,13 +866,23 @@ function validateCityZones() {
   }
 }
 
-function swiftCityZones() {
+function swiftCityZones({ data, places }) {
+  const cities = places.map(({ city, start, end }) => {
+    const points = city.zones.flatMap(zone => zone.ring);
+    const edge = (pick, axis) => points.reduce((found, point) => pick(found, point[axis]), points[0][axis]);
+    const bounds = { south: edge(Math.min, 0), west: edge(Math.min, 1), north: edge(Math.max, 0), east: edge(Math.max, 1) };
+    const own = JSON.parse(data.subarray(start, end));
+    if (own.id !== city.id || own.zones.length !== city.zones.length) throw new Error(`City zones not where the iPhone app reads them: ${city.id}`);
+    return `        City(id: ${JSON.stringify(city.id)}, bounds: ${swiftBounds(bounds)}, bytes: ${start}..<${end}),`;
+  });
   return `
-/// The zones cities set for shared scooters, as src/lib/ruleZones.ts reads data/city-zones.json: where to
-/// park, where not to, where to ride slowly and where not to ride, each one ring. They are read once, from
+/// The cities whose zones for shared scooters are built in, as src/lib/ruleZones.ts reads data/city-zones.json: where
+/// to park, where not to, where to ride slowly and where not to ride, each one ring. A city's are read from
 /// CityZones.generated.json in the app's bundle, which this generator writes beside this file.
-extension CityRuleZone {
-    static let cityZones: [CityRuleZone] = CityZoneFile.builtIn()
+extension BuiltInCityZones {
+    nonisolated static let inApp: [City] = [
+${cities.join('\n')}
+    ]
 }
 `;
 }
@@ -880,7 +890,8 @@ extension CityRuleZone {
 /**
  * The cities' zones the iPhone app has as built: each city as a downloaded city's file is
  * (docs/city-zone-downloads.md), its id and zones, each zone's ring as latitude, longitude, latitude,
- * longitude…, with who sets them, the time zone and the source. One zone a line, to read a diff.
+ * longitude…, with who sets them, the time zone and the source. One zone a line, to read a diff. With it, the
+ * bytes each city is at, as the app reads only those near the map.
  */
 function swiftCityZonesData() {
   const cities = cityZones.map(city => {
@@ -888,9 +899,17 @@ function swiftCityZonesData() {
     const zones = city.zones.map(zone => JSON.stringify({ id: zone.id, kind: zone.kind, maxSpeedKph: zone.maxSpeedKph, ring: zone.ring.flat() }));
     return `${head.slice(0, -1)}, "zones": [\n${zones.join(',\n')}\n]}`;
   });
-  const data = `{"cities": [\n${cities.join(',\n')}\n]}\n`;
-  JSON.parse(data);
-  return data;
+  const head = '{"cities": [\n';
+  const text = `${head}${cities.join(',\n')}\n]}\n`;
+  JSON.parse(text);
+  let start = Buffer.byteLength(head);
+  const places = cityZones.map((city, index) => {
+    const end = start + Buffer.byteLength(cities[index]);
+    const place = { city, start, end };
+    start = end + Buffer.byteLength(',\n');
+    return place;
+  });
+  return { data: Buffer.from(text), places };
 }
 
 // The Android app names the providers as the iPhone app does, in Kotlin's casing (BoltHopp), and reads
@@ -1234,9 +1253,10 @@ if (appBikesFault) throw new Error(appBikesFault);
 const bikesProblem = bikesOnlyProblem(catalogEntries, scooterCities(swissAreas, regionalSystems, countries));
 if (bikesProblem) throw new Error(bikesProblem);
 validateCityZones();
+const cityZonesData = swiftCityZonesData();
 // Written in every case: writing it checks the curfews and rule zones.
 const swift = swiftCatalog() + swiftRentalLinks() + swiftCoverage() + swiftCities() + swiftCurfews() + swiftRuleZones() +
-  swiftCityZones() + swiftZoneDownloads(downloadCityZones, cityZones) + swiftCountries(countries);
+  swiftCityZones(cityZonesData) + swiftZoneDownloads(downloadCityZones) + swiftCountries(countries);
 if (androidDirectory) {
   // The Android app's build never writes the website's files, but tells when the JavaScript kept for
   // a run without esbuild is out of date, as --check does.
@@ -1267,7 +1287,7 @@ if (androidDirectory) {
   writeOrCheck(startCitiesPath, typescriptStartCities(scooterCities(swissAreas, regionalSystems, countries)));
   writeOrCheck(appBikesPath, typescriptAppBikes());
   writeOrCheck(swiftPath, swift);
-  writeOrCheck(swiftCityZonesPath, swiftCityZonesData());
+  writeOrCheck(swiftCityZonesPath, cityZonesData.data.toString());
   writeOrCheck(limeGridPath, limeGrid);
   writeOrCheck(liveCatalogPath, liveCatalog());
   writeZoneDownloads();

@@ -40,13 +40,12 @@ describe('the zones the apps download', () => {
     expect(zoneDownloadFiles([])).toEqual({ 'index.json': '{"format":1,"cities":[]}\n' });
   });
 
-  it('builds the download cities into the iPhone app, and names the cities built in', () => {
-    const swift = swiftZoneDownloads([berlin], [{ id: 'bergen' }, { id: 'porto' }]);
+  it('builds the download cities into the iPhone app', () => {
+    const swift = swiftZoneDownloads([berlin]);
     expect(swift).toContain('            id: "berlin", place: "Berlin", authority: "Land Berlin, DL-DE Zero",\n');
     expect(swift).toContain(`source: URL(string: "${source.url}")!,\n`);
     expect(swift).toContain('bounds: GeoBounds(south: 52.5, west: 13.3, north: 52.6, east: 13.5)\n');
-    expect(swift).toContain('static let builtInCities: Set<String> = ["bergen", "porto"]');
-    expect(swiftZoneDownloads([], [])).toContain('static let builtIn: [CityZoneDownload] = []\n');
+    expect(swiftZoneDownloads([])).toContain('static let builtIn: [CityZoneDownload] = []\n');
   });
 
   it('publishes the cities data/city-zones.json marks download, and no other file', () => {

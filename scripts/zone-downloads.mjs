@@ -38,9 +38,9 @@ const swiftBounds = b => `GeoBounds(south: ${b.south}, west: ${b.west}, north: $
 
 /**
  * The download cities as the iPhone app is built, so that a view over one says its zones are loading or
- * unavailable before the first index arrives, and the cities built in, whose entries in an index it leaves aside.
+ * unavailable before the first index arrives.
  */
-export function swiftZoneDownloads(downloads, builtIn) {
+export function swiftZoneDownloads(downloads) {
   const cities = downloads.map(city => (
     `        CityZoneDownload(\n            id: ${JSON.stringify(city.id)}, place: ${JSON.stringify(city.place)}, authority: ${JSON.stringify(city.authority)},\n` +
     `            timeZone: ${JSON.stringify(city.timeZone)}, source: URL(string: ${JSON.stringify(city.source.url)})!,\n` +
@@ -48,11 +48,9 @@ export function swiftZoneDownloads(downloads, builtIn) {
   ));
   return `
 /// The cities whose zones the app downloads (docs/city-zone-downloads.md), as data/city-zones.json had them when
-/// the app was built, and the cities whose zones are built in.
+/// the app was built.
 extension CityZoneDownloads {
     static let builtIn: [CityZoneDownload] = [${cities.length ? `\n${cities.join('\n')}\n    ` : ''}]
-
-    static let builtInCities: Set<String> = [${builtIn.map(city => JSON.stringify(city.id)).join(', ')}]
 }
 `;
 }

@@ -302,8 +302,7 @@ enum ScooterZoneLook {
 /// the operators' zones they are the law, so the map draws them from zoom 14 whether or not the
 /// zones are on, each as its kind's zones are and dimmer outside its hours, and the legend gives
 /// their kind, a slow one's speed, their hours and who sets them, linked to where they say so. CityRuleZone.all,
-/// the streets, and CityRuleZone.cityZones are generated, the cities' zones as a JSON file in
-/// the app (CityZoneFile.builtIn).
+/// the streets, is generated, as are the cities' zones, a JSON file in the app (BuiltInCityZones).
 struct CityRuleZone: Equatable, Sendable, Identifiable {
     struct Hours: Equatable, Sendable {
         /// Local minutes since midnight; hours past midnight start after they end.
@@ -331,9 +330,6 @@ struct CityRuleZone: Equatable, Sendable, Identifiable {
         }
     }
 
-    /// The streets and the cities' zones, put together once, as the map shows them: first when the app
-    /// starts, aside (ScootRadarApp).
-    static let onMap: [CityRuleZone] = all + cityZones
     /// How wide a street's band is drawn: the street and its pavements, so that it shows from zoom 14.
     static let bandWidthMeters = 14.0
     /// How strongly a rule is drawn outside its hours, of how strongly within them.
@@ -443,7 +439,7 @@ struct CityRuleZone: Equatable, Sendable, Identifiable {
     }
 
     /// The rules over the view, from zoom 14 in, each with whether it holds at that instant.
-    static func shown(over view: GeoBounds, zoom: Int, at date: Date, among rules: [CityRuleZone] = onMap) -> [Shown] {
+    static func shown(over view: GeoBounds, zoom: Int, at date: Date, among rules: [CityRuleZone] = all) -> [Shown] {
         guard zoom >= ScooterZoneArea.minimumZoom else { return [] }
         return rules.compactMap { $0.reaches(view) ? Shown(rule: $0, inForce: $0.inForce(at: date)) : nil }
     }
