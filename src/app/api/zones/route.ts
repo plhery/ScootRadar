@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 import { feedLeft } from '@/lib/departedProviders';
 import { coverageIntersects } from '@/lib/feedCoverage';
 import { rateLimitAllows } from '@/lib/rateLimit';
+import { isBikesOnlyFeed } from '@/lib/regionalScooterSystems';
 import { discoverCollectableFeeds } from '@/lib/scooterFeeds';
 import { parseScooterQuery } from '@/lib/scooterQuery';
+import { feedPaused } from '@/lib/seasonalPauses';
 import { fetchFeedZones } from '@/lib/zoneFeeds';
-import { zoneQueryError, zoneResponse } from '@/lib/zones';
+import { zoneQueryError, zoneResponse, zonesForAll } from '@/lib/zones';
 
 // Where the cache serves the map (worker.ts), it answers this too; here the feeds are read
 // directly, as /api/scooters does without it, for development.
@@ -21,11 +23,13 @@ export async function GET(request: NextRequest) {
   const { query } = parsed;
   if (query.outsideCoverage) return NextResponse.json(zoneResponse([], query.bounds, { pending: false }), { headers });
   try {
-    const feeds = (await discoverCollectableFeeds()).filter(feed => feed.zoneSource && !feedLeft(feed.id, Date.now()) &&
+    const inView = (await discoverCollectableFeeds()).filter(feed => !feedLeft(feed.id, Date.now()) &&
       (!query.providers || query.providers.has(feed.provider)) && coverageIntersects(feed.coverage, query.bounds));
-    const zones = await Promise.allSettled(feeds.map(feed => fetchFeedZones(feed.id, feed.provider, feed.zoneSource!)));
-    return NextResponse.json(zoneResponse(zones.flatMap(result => result.status === 'fulfilled' ? result.value : []),
-      query.bounds, { pending: false, unavailable: zones.some(result => result.status === 'rejected') }), { headers });
+    const alone = inView.filter(feed => !isBikesOnlyFeed(feed) && !feedPaused(feed.id, Date.now())).length <= 1;
+    const zones = await Promise.allSettled(inView.filter(feed => feed.zoneSource)
+      .map(feed => fetchFeedZones(feed.id, feed.provider, feed.zoneSource!)));
+    return NextResponse.json(zoneResponse(
+      zonesForAll(zones.flatMap(result => result.status === 'fulfilled' ? result.value : []), alone), query.bounds, { pending: false, unavailable: zones.some(result => result.status === 'rejected') }), { headers });
   } catch (failure) {
     console.error(JSON.stringify({ event: 'zones_api_failure', message: failure instanceof Error ? failure.message : String(failure) }));
     return NextResponse.json({ error: 'Zones are temporarily unavailable.' }, { status: 503, headers: { ...headers, 'Retry-After': '30' } });

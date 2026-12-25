@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeZones, nextZoneChange, simplifyRing, zoneQueryError, zonesInBounds, ZONES_MAX_POINTS, type ZonesFeed } from './zones';
+import {
+  normalizeZones, nextZoneChange, simplifyRing, zoneQueryError, zonesForAll, zonesInBounds, ZONES_MAX_POINTS, type ZonesFeed,
+} from './zones';
 
 const types = { data: { vehicle_types: [
   { vehicle_type_id: 'scooter', form_factor: 'scooter_standing', propulsion_type: 'electric' },
@@ -90,6 +92,25 @@ describe('operator zones', () => {
     ] } } });
     expect(zones.map(zone => [zone.id, zone.polygons.length])).toEqual([['f:1', 1]]);
     expect(zones[0].bounds).toEqual({ south: 47.37, west: 8.54, north: 47.371, east: 8.5415 });
+  });
+
+  it('tells what lies beyond an operator\'s service area from the places kept clear of scooters', () => {
+    const box = (km: number) => {
+      const [lat, lng] = [km / 110.54, km / (111.32 * Math.cos(47 * Math.PI / 180))];
+      return [[8, 47], [8 + lng, 47], [8 + lng, 47 + lat], [8, 47 + lat], [8, 47]];
+    };
+    const [town, forest, region] = [box(1), box(6), box(7)];
+    const zones = normalizeZones('f', 'voi', types, { data: { geofencing_zones: { features: [
+      { geometry: { type: 'Polygon', coordinates: [region, town] }, properties: { rules: [{ ride_through_allowed: false }] } },
+      { geometry: { type: 'MultiPolygon', coordinates: [[region, town], [square]] }, properties: { rules: [{ ride_through_allowed: false }] } },
+      { geometry: { type: 'Polygon', coordinates: [forest] }, properties: { rules: [{ ride_through_allowed: false }] } },
+      // A town may let scooters end a ride in marked places alone: that holds over all of it.
+      { geometry: { type: 'Polygon', coordinates: [region] }, properties: { rules: [{ ride_allowed: false, ride_through_allowed: true }] } },
+    ] } } });
+    const drawn = (alone: boolean) => zonesForAll(zones, alone).map(zone => [zone.id, zone.kind, zone.polygons.length]);
+    expect(drawn(true)).toEqual([['f:0', 'noRide', 1], ['f:1', 'noRide', 2], ['f:2', 'noRide', 1], ['f:3', 'noParking', 1]]);
+    expect(drawn(false)).toEqual([['f:1', 'noRide', 1], ['f:2', 'noRide', 1], ['f:3', 'noParking', 1]]);
+    expect(zonesForAll(zones, false)[0]).toMatchObject({ points: 5, bounds: { south: 47.37, west: 8.54, north: 47.371, east: 8.5415 } });
   });
 
   it('answers for an area with the zones that forbid most, within its size', () => {

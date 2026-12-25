@@ -1,9 +1,10 @@
 import { feedLeft } from '../src/lib/departedProviders';
 import { coverageIntersects } from '../src/lib/feedCoverage';
 import type { CollectableScooterFeed, FeedQuery } from '../src/lib/scooterFeeds';
+import { isBikesOnlyFeed } from '../src/lib/regionalScooterSystems';
 import { feedPaused } from '../src/lib/seasonalPauses';
 import { fetchFeedZones } from '../src/lib/zoneFeeds';
-import { zoneResponse, type StoredZone, type ZoneResponse } from '../src/lib/zones';
+import { zoneResponse, zonesForAll, type StoredZone, type ZoneResponse } from '../src/lib/zones';
 
 export interface ZoneFeed {
   id: string;
@@ -102,18 +103,22 @@ export type ZoneStore = ReturnType<typeof createZoneStore>;
  * zones were unavailable all winter beside the city's own. The zones of a feed
  * whose operator has left the town (`left`) are not read: Spin's no-parking
  * areas lay over San Francisco three weeks after its last scooter, and Bird's
- * over Rome, for riders of other operators to keep to.
+ * over Rome, for riders of other operators to keep to. What lies beyond an
+ * operator's service area is left out where another feed's scooters are asked
+ * for too (zonesForAll).
  */
 export async function answerZones(store: ZoneStore, definitions: readonly CollectableScooterFeed[], query: FeedQuery,
   waitMs: number, load = fetchFeedZones,
   paused: (feedId: string) => boolean = id => feedPaused(id, Date.now()),
   left: (feedId: string) => boolean = id => feedLeft(id, Date.now())): Promise<ZoneResponse> {
-  const feeds = definitions.filter(feed => feed.zoneSource && !left(feed.id) && (!query.providers || query.providers.has(feed.provider)) &&
-    coverageIntersects(feed.coverage, query.bounds))
+  const inView = definitions.filter(feed => !left(feed.id) && (!query.providers || query.providers.has(feed.provider)) &&
+    coverageIntersects(feed.coverage, query.bounds));
+  const alone = inView.filter(feed => !isBikesOnlyFeed(feed) && !paused(feed.id)).length <= 1;
+  const feeds = inView.filter(feed => feed.zoneSource)
     .map(feed => ({ id: feed.id, load: () => load(feed.id, feed.provider, feed.zoneSource!) }));
   const ids = feeds.map(feed => feed.id);
   store.demand(feeds);
   await store.wait(ids, waitMs);
-  return zoneResponse(store.zones(ids), query.bounds,
+  return zoneResponse(zonesForAll(store.zones(ids), alone), query.bounds,
     { pending: store.pending(ids), unavailable: store.unavailable(ids.filter(id => !paused(id))) });
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { answerZones, createZoneStore } from './zoneStore';
+import { REGIONAL_BIKE_SYSTEMS, regionalSource } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed } from '../src/lib/scooterFeeds';
 import type { StoredZone } from '../src/lib/zones';
 
@@ -141,6 +142,20 @@ describe('zones answer', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('leaves out what lies beyond an operator\'s service area where other scooters are, and keeps it where none are', async () => {
+    const load = vi.fn(async (id: string, provider: string) => [{ ...zone(`${id}:0`, provider), within: null }, zone(`${id}:1`, provider)]);
+    const drawn = async (feeds: CollectableScooterFeed[], providers?: Set<string>, paused: (id: string) => boolean = () => false) =>
+      (await answerZones(createZoneStore(), feeds, { ...query, providers }, 1000, load, paused)).zones.map(item => item.id);
+    const [voi, lime, [bikes]] = [feed('voi', 'voi'), feed('lime', 'lime', null), REGIONAL_BIKE_SYSTEMS];
+    expect(await drawn([voi, lime])).toEqual(['voi:1']);
+    expect(await drawn([voi])).toEqual(['voi:0', 'voi:1']);
+    // Nobody rides the other's: not shown, in its winter break, somewhere else, or with bikes alone.
+    expect(await drawn([voi, lime], new Set(['voi']))).toEqual(['voi:0', 'voi:1']);
+    expect(await drawn([voi, lime], undefined, id => id === 'lime')).toEqual(['voi:0', 'voi:1']);
+    expect(await drawn([voi, { ...lime, coverage: [{ south: 46, west: 7, north: 46.1, east: 7.1 }] }])).toEqual(['voi:0', 'voi:1']);
+    expect(await drawn([voi, feed(`${regionalSource(bikes)}:${bikes.id}`, bikes.provider, null)])).toEqual(['voi:0', 'voi:1']);
   });
 
   it('reads no zones of an operator that has left the town', async () => {

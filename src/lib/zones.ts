@@ -25,6 +25,14 @@ const SLOW_ZONE_MAX_KPH = 18;
  * outside the town so, which would be drawn over every view of it. Not drawn.
  */
 const WORLD_RING_DEGREES = 180;
+/**
+ * A no-riding area larger than this is what lies beyond its operator's own service area, not a place scooters are kept
+ * out of. Voi draws it in Germany and Norway as a rectangle with its towns cut out, Lime around Zürich, Seattle and Tel
+ * Aviv, and Zeus around Freiburg: on 25 December 2026 it lay over a tenth or more of the view in 23 of the 100 towns
+ * drawn from a week's requests, and over all of Hilden, where Lime's and Bolt's scooters stood in it. The smallest there
+ * was 50 km²; the largest place scooters are kept out of, Trondheim's Bymarka, 32.
+ */
+const BEYOND_SERVICE_KM2 = 45;
 
 /** What a zone forbids a scooter: riding in it at all, ending a ride in it, or going fast. */
 export type ZoneKind = 'noRide' | 'noParking' | 'slow';
@@ -44,6 +52,8 @@ export interface MapZone {
 export interface StoredZone extends MapZone {
   bounds: MapBounds;
   points: number;
+  /** The zone without what lies beyond its operator's service area (BEYOND_SERVICE_KM2), null where that is all of it; absent where none of it is. */
+  within?: StoredZone | null;
 }
 
 export interface ZoneResponse {
@@ -184,6 +194,17 @@ export function normalizeZones(feedId: string, provider: string, types: ZoneType
   });
 }
 
+/** The area a ring holds, near enough for a town's size. */
+function ringKm2(ring: readonly [number, number][]): number {
+  const kmPerLng = 111.32 * Math.cos(ring[0][0] * Math.PI / 180);
+  let doubled = 0;
+  for (const [index, [lat, lng]] of ring.entries()) {
+    const [nextLat, nextLng] = ring[(index + 1) % ring.length];
+    doubled += lng * nextLat - nextLng * lat;
+  }
+  return Math.abs(doubled) / 2 * 110.54 * kmPerLng;
+}
+
 /** A zone as the cache keeps it: with the bounds of its outer rings, and its points. */
 export function storedZone(zone: MapZone): StoredZone {
   const bounds = { south: Infinity, west: Infinity, north: -Infinity, east: -Infinity };
@@ -193,7 +214,17 @@ export function storedZone(zone: MapZone): StoredZone {
     bounds.west = Math.min(bounds.west, lng); bounds.east = Math.max(bounds.east, lng);
   }
   for (const ring of zone.polygons.flat()) points += ring.length;
-  return { ...zone, bounds, points };
+  const polygons = zone.kind === 'noRide' ? zone.polygons.filter(([outer]) => ringKm2(outer) <= BEYOND_SERVICE_KM2) : zone.polygons;
+  return { ...zone, bounds, points,
+    ...(polygons.length < zone.polygons.length ? { within: polygons.length ? storedZone({ ...zone, polygons }) : null } : {}) };
+}
+
+/**
+ * The zones a view shows riders of every operator in it. What lies beyond one operator's service area forbids its own
+ * scooters alone, so it is drawn only where no other feed's scooters could stand in it (`alone`).
+ */
+export function zonesForAll(zones: readonly StoredZone[], alone: boolean): StoredZone[] {
+  return alone ? [...zones] : zones.flatMap(zone => zone.within === undefined ? zone : zone.within ?? []);
 }
 
 /** The next time a zone starts or ends, which changes what normalizeZones returns. */

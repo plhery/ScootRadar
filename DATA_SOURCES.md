@@ -727,6 +727,14 @@ Hopp's towns and the regional GBFS systems publish in `geofencing_zones`:
   whole city and zones that ask for parking at a station, are not drawn.
 - A zone is read by its first rule for a scooter type, or for every type; zones
   for bikes only, and zones outside their `start` and `end`, are left out.
+- A no-riding area of more than 45 km² is what lies beyond its operator's own
+  service area (Voi's in Germany and Norway, Lime's around Zürich, Seattle and
+  Tel Aviv, Bolt's around Oslo, Zeus's around Freiburg), and forbids that
+  operator's scooters alone. Since 25 December 2026 it is left out where another
+  feed's scooters are asked for too: until then it lay over a tenth or more of
+  the view in 23 of 100 towns drawn from a week's requests, over all of Hilden,
+  as if nobody might ride there. Where one feed has all the scooters its edge
+  stays. The apps get it so as well, as the server leaves it out.
 - Each zone is drawn whole: a parking spot a feed lists before the no-parking
   zone around it is not cut out of that zone, and the operator's app has the
   final word.
