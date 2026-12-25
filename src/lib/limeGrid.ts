@@ -1,3 +1,4 @@
+import { boundsAround } from './geo';
 import type { MapBounds } from './types';
 
 /** How many local views a Lime refresh group holds: a street view wakes the groups near it, not the city. */
@@ -44,14 +45,16 @@ export function limeGridRuns(indexes: readonly number[]): string {
 export function limeGridTiles(grid: LimeMapGrid): MapBounds[] {
   if (!grid.cells) return [];
   const columns = columnsOf(grid);
-  return grid.cells.split(',').flatMap(run => {
+  const tiles: MapBounds[] = [];
+  for (const run of grid.cells.split(',')) {
     const [first, last = first] = run.split('-').map(Number);
     if (!Number.isInteger(first) || !Number.isInteger(last) || last < first) throw new Error(`Invalid Lime grid cells ${run}`);
-    return Array.from({ length: last - first + 1 }, (_, i) => {
-      const cell = limeGridCell(grid, Math.floor((first + i) / columns), (first + i) % columns);
-      return { south: round(cell.south), north: round(cell.north), west: round(cell.west), east: round(cell.east) };
-    });
-  });
+    for (let index = first; index <= last; index++) {
+      const cell = limeGridCell(grid, Math.floor(index / columns), index % columns);
+      tiles.push({ south: round(cell.south), north: round(cell.north), west: round(cell.west), east: round(cell.east) });
+    }
+  }
+  return tiles;
 }
 
 /** A town within a Lime market's service area that counts its scooters on its own, by its outline. */
@@ -91,18 +94,19 @@ export function limeGridGroups<T extends LimeMarketEntry>(system: T): T[] {
   if (!grid) return [system];
   const tiles = limeGridTiles(grid);
   const groups: T[] = [];
+  const place = { city: market.city, center: market.center, ...(market.aliases?.length ? { aliases: market.aliases } : {}) };
   for (let i = 0; i < tiles.length; i += LIME_TILE_GROUP_SIZE) {
     const group = tiles.slice(i, i + LIME_TILE_GROUP_SIZE);
-    groups.push({ ...market, id: `${market.id}_${String(i / LIME_TILE_GROUP_SIZE).padStart(3, '0')}`,
-      bounds: { south: Math.min(...group.map(b => b.south)), north: Math.max(...group.map(b => b.north)),
-        west: Math.min(...group.map(b => b.west)), east: Math.max(...group.map(b => b.east)) },
-      areas: group.flatMap(bounds => [{ city: market.city, center: market.center,
-        ...(market.aliases?.length ? { aliases: market.aliases } : {}), bounds },
-      ...towns.flatMap(town => {
+    const areas: (typeof place & { region?: string; bounds: MapBounds })[] = [];
+    for (const bounds of group) {
+      areas.push({ ...place, bounds });
+      for (const town of towns) {
         const met = overlap(bounds, town.bounds);
-        return met ? [{ city: town.city, ...(town.region ? { region: town.region } : {}), center: town.center, bounds: met }] : [];
-      })]),
-      limeMapTiles: group } as unknown as T);
+        if (met) areas.push({ city: town.city, ...(town.region ? { region: town.region } : {}), center: town.center, bounds: met });
+      }
+    }
+    groups.push({ ...market, id: `${market.id}_${String(i / LIME_TILE_GROUP_SIZE).padStart(3, '0')}`,
+      bounds: boundsAround(group), areas, limeMapTiles: group } as unknown as T);
   }
   return groups;
 }
@@ -115,7 +119,7 @@ export function rydeGridGroups<T extends { id: string; city: string; center: [nu
   for(let i=0;i<tiles.length;i+=2){
     const group=tiles.slice(i,i+2);
     groups.push({...market,id:`${market.id}_${String(i/2).padStart(3,'0')}`,
-      bounds:{south:Math.min(...group.map(b=>b.south)),north:Math.max(...group.map(b=>b.north)),west:Math.min(...group.map(b=>b.west)),east:Math.max(...group.map(b=>b.east))},
+      bounds:boundsAround(group),
       areas:group.map(bounds=>({city:market.city,center:market.center,bounds})),rydeMapTiles:group} as unknown as T);
   }
   return groups;

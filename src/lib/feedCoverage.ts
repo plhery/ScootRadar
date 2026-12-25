@@ -1,4 +1,4 @@
-import { boundsIntersect } from '@/lib/geo';
+import { boundsAround, boundsIntersect } from '@/lib/geo';
 import type { MapBounds } from '@/lib/types';
 import { REGIONAL_BIKE_SYSTEMS, REGIONAL_SCOOTER_SYSTEMS, serviceAreas } from '@/lib/regionalScooterSystems';
 import swissAreas from '../../data/swiss-scooter-areas.json';
@@ -22,12 +22,7 @@ export const MOBILITY_COVERAGE = [
 export const BIKE_COVERAGE = REGIONAL_BIKE_SYSTEMS.flatMap(system => serviceAreas(system).map(area => area.bounds));
 
 // Bound world-level queries while retaining all reviewed countries.
-export const SUPPORTED_MOBILITY_BOUNDS: MapBounds = {
-  south: Math.min(...[...MOBILITY_COVERAGE, ...BIKE_COVERAGE].map(bounds => bounds.south)),
-  west: Math.min(...[...MOBILITY_COVERAGE, ...BIKE_COVERAGE].map(bounds => bounds.west)),
-  north: Math.max(...[...MOBILITY_COVERAGE, ...BIKE_COVERAGE].map(bounds => bounds.north)),
-  east: Math.max(...[...MOBILITY_COVERAGE, ...BIKE_COVERAGE].map(bounds => bounds.east)),
-};
+export const SUPPORTED_MOBILITY_BOUNDS = boundsAround([...MOBILITY_COVERAGE, ...BIKE_COVERAGE]);
 
 /**
  * Conservative operating-area envelopes used before downloading live vehicle

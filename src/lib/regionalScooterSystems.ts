@@ -353,39 +353,52 @@ export type RegionalScooterCity = Omit<ScooterServiceArea, 'seasonal' | 'timeZon
  * names say the region; the town's own name is then one of its aliases.
  */
 export function mergeCities(systems: readonly RegionalScooterSystem[], regions: typeof COUNTRY_REGIONS = COUNTRY_REGIONS) {
-  const cities = new Map<string, RegionalScooterCity>();
+  // Each city's object is made once, at the end, and not at each of the 17,000 areas, most of them views of a Lime
+  // market: the website's Worker does this at each of its starts, and the map page on the reader's phone.
+  const cities = new Map<string, { area: ScooterServiceArea; country: ScooterCountry; name: string; region?: string;
+    pauses?: SeasonalPause[]; center: [number, number]; aliases: Set<string>; bounds: MapBounds }>();
   for (const system of systems) {
     for (const area of serviceAreas(system)) {
       const id = regionalCityId(system, area);
       const region = area.region ?? system.region;
       const name = region && regions[system.country]?.showInCityNames ? `${area.city}, ${region}` : area.city;
-      const previous = cities.get(id);
       const pause = area.seasonal ?? system.seasonal;
-      // One area without a pause has scooters all year, and so has the city.
-      const pauses = pause && (!previous || previous.pauses)
-        ? [...previous?.pauses ?? [], pause].filter((entry, index, all) => all.findIndex(other =>
-          other.from === entry.from && other.until === entry.until && other.timeZone === entry.timeZone) === index)
-        : undefined;
-      const place: ScooterServiceArea = { ...area };
-      delete place.seasonal;
-      delete place.timeZone;
-      cities.set(id, { ...place, id, city: name, country: system.country, ...(region ? { region } : {}),
-        ...(pauses ? { pauses } : {}),
-        center: previous?.center ?? area.center,
-        aliases: [...new Set([...(previous?.aliases ?? []), ...(area.aliases ?? []), ...(name === area.city ? [] : [area.city])])],
-        bounds: previous ? {
-          south: Math.min(previous.bounds.south, area.bounds.south), west: Math.min(previous.bounds.west, area.bounds.west),
-          north: Math.max(previous.bounds.north, area.bounds.north), east: Math.max(previous.bounds.east, area.bounds.east),
-        } : area.bounds,
-      });
+      let city = cities.get(id);
+      if (!city) {
+        city = { area, country: system.country, name, region, pauses: pause && [pause],
+          center: area.center, aliases: new Set(), bounds: area.bounds };
+        cities.set(id, city);
+      } else {
+        // One area without a pause has scooters all year, and so has the city.
+        if (!pause) city.pauses = undefined;
+        else if (city.pauses && !city.pauses.some(other =>
+          other.from === pause.from && other.until === pause.until && other.timeZone === pause.timeZone)) city.pauses.push(pause);
+        const { bounds } = city;
+        if (area.bounds.south < bounds.south || area.bounds.west < bounds.west || area.bounds.north > bounds.north || area.bounds.east > bounds.east) {
+          city.bounds = {
+            south: Math.min(bounds.south, area.bounds.south), west: Math.min(bounds.west, area.bounds.west),
+            north: Math.max(bounds.north, area.bounds.north), east: Math.max(bounds.east, area.bounds.east),
+          };
+        }
+        Object.assign(city, { area, country: system.country, name, region });
+      }
+      for (const alias of area.aliases ?? []) city.aliases.add(alias);
+      if (name !== area.city) city.aliases.add(area.city);
     }
   }
-  return [...cities.values()];
+  return Array.from(cities, ([id, { area, country, name, region, pauses, center, aliases, bounds }]): RegionalScooterCity => {
+    const place: ScooterServiceArea = { ...area };
+    delete place.seasonal;
+    delete place.timeZone;
+    return { ...place, id, city: name, country, ...(region ? { region } : {}), ...(pauses ? { pauses } : {}),
+      center, aliases: [...aliases], bounds };
+  });
 }
 // Switzerland's towns are its areas, SWISS_SCOOTER_AREAS in feedCoverage.ts, and not the catalog's.
 export const REGIONAL_SCOOTER_CITIES = mergeCities(REGIONAL_SCOOTER_SYSTEMS.filter(system => system.country !== 'CH'));
 // The scooter towns, Switzerland's areas among them, which a town of bikes alone is none of.
-const SCOOTER_CITY_IDS = new Set([...swissAreas.map(area => area.id), ...REGIONAL_SCOOTER_CITIES.map(city => city.id)]);
+const SCOOTER_TOWNS: ReadonlyMap<string, { id: string; bounds: MapBounds }> =
+  new Map([...swissAreas, ...REGIONAL_SCOOTER_CITIES].map(town => [town.id, town]));
 /** Every town the areas of the bike systems name, those with scooters too, as Vilnius: its bounds and pauses are its bikes'. */
 export const BIKE_AREA_TOWNS = mergeCities(REGIONAL_BIKE_SYSTEMS);
 /**
@@ -397,7 +410,7 @@ export const BIKE_AREA_TOWNS = mergeCities(REGIONAL_BIKE_SYSTEMS);
  * that gets scooters is theirs. Switzerland's are PubliBike's station bikes' (velospotStations), as Fribourg: those
  * in or beside one of its areas are that area's, by its name.
  */
-export const REGIONAL_BIKE_CITIES: RegionalScooterCity[] = BIKE_AREA_TOWNS.filter(city => !SCOOTER_CITY_IDS.has(city.id));
+export const REGIONAL_BIKE_CITIES: RegionalScooterCity[] = BIKE_AREA_TOWNS.filter(city => !SCOOTER_TOWNS.has(city.id));
 /**
  * The bounds of a scooter town for its bikes, where its bike areas reach past its scooters' bounds, as Lime's e-bike
  * zones around London's scooter zone (bikesOnlyProblem in scripts/country-catalog.mjs): a bike there counts in the town
@@ -407,7 +420,7 @@ export const REGIONAL_BIKE_CITIES: RegionalScooterCity[] = BIKE_AREA_TOWNS.filte
  */
 export const SCOOTER_TOWN_BIKE_BOUNDS: ReadonlyMap<string, MapBounds> = new Map(BIKE_AREA_TOWNS.flatMap(bikes => {
   // A Swiss area's PubliBike stations reach past it too, as Sion's to Ardon and Vétroz.
-  const town = [...swissAreas, ...REGIONAL_SCOOTER_CITIES].find(city => city.id === bikes.id);
+  const town = SCOOTER_TOWNS.get(bikes.id);
   if (!town) return [];
   const bounds = { south: Math.min(town.bounds.south, bikes.bounds.south), west: Math.min(town.bounds.west, bikes.bounds.west),
     north: Math.max(town.bounds.north, bikes.bounds.north), east: Math.max(town.bounds.east, bikes.bounds.east) };
