@@ -742,6 +742,50 @@ final class ScooterFilteringTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(map.asked, scooters.count)
     }
 
+    /// MapKit, the annotation and the coordinator each ask a marker coming onto the map to draw itself: it does once,
+    /// and again for a change or another scooter.
+    @MainActor
+    func testAMarkerDrawsTheSameLookOnce() {
+        let pill = ScooterNamePillView.Content(provider: .voi, name: "Voi", time: "5 min", isFilled: false, isDark: false)
+        func annotation(_ id: String) -> ScooterMapAnnotation {
+            let annotation = ScooterMapAnnotation(scooter: scooter(id: id, provider: "voi", battery: 82))
+            annotation.look = ScooterMapLook.look(metres: 400, state: .head, metresPerPoint: 1.07)
+            annotation.pill = pill
+            annotation.pillOrigin = ScooterMapLook.pillOrigin(.right, width: 80, reach: annotation.look.footprint / 2)
+            return annotation
+        }
+        let first = annotation("first")
+        let view = ScooterAnnotationView(annotation: first, reuseIdentifier: nil)
+        XCTAssertEqual(view.zPriority.rawValue, first.look.zPriority)
+
+        // Moved in depth from outside, to tell whether it draws itself.
+        view.zPriority = .min
+        view.refreshLook(animated: false)
+        XCTAssertEqual(view.zPriority, .min)
+        // A name that isn't shown may stand anywhere.
+        first.pill = nil
+        view.refreshLook(animated: false)
+        XCTAssertNil(view.pillFrame)
+        XCTAssertEqual(view.zPriority.rawValue, first.look.zPriority)
+        view.zPriority = .min
+        first.pillOrigin = .zero
+        view.refreshLook(animated: false)
+        XCTAssertEqual(view.zPriority, .min)
+        first.look.offset = CGPoint(x: 3, y: 0)
+        view.refreshLook(animated: false)
+        XCTAssertEqual(view.dotOffset, CGPoint(x: 3, y: 0))
+
+        // Another scooter that looks the same is drawn, name and all.
+        first.look.offset = .zero
+        first.pill = pill
+        view.refreshLook(animated: false)
+        view.prepareForReuse()
+        XCTAssertNil(view.pillFrame)
+        view.annotation = annotation("second")
+        XCTAssertNotNil(view.art)
+        XCTAssertNotNil(view.pillFrame)
+    }
+
     /// Scooters on one spot are spread inside their markers: MapKit places every marker of the map in depth again at
     /// each change of one's centerOffset, which made each step of a zoom or a turn in Paris cost the square of the
     /// markers (2 December 2026). The dot, its name and its target move; the marker stays on the scooter's place.
@@ -914,6 +958,17 @@ final class ScooterFilteringTests: XCTestCase {
         let range = try XCTUnwrap(scooter.formattedRange)
         XCTAssertTrue(value.contains("\(String(localized: "Estimated range")): \(range)"), value)
         XCTAssertFalse(view.accessibilityTraits.contains(.selected))
+
+        // The distance is the one of the moment it is asked for, not of the marker's last drawing.
+        let metres = 400.0
+        (view.annotation as? ScooterMapAnnotation)?.metres = metres
+        let walk = String(
+            format: String(localized: "≈%1$lld min walk · %2$@"),
+            Int64(ScooterMapLook.walkingMinutes(metres: metres)),
+            Scooter.formattedLength(meters: metres)
+        )
+        XCTAssertEqual(view.accessibilityValue, "\(walk), \(value)")
+        XCTAssertEqual(view.accessibilityHint, scooter.kind.detailsHint)
 
         view.setSelected(true, animated: false)
 

@@ -1621,11 +1621,11 @@ struct ScooterMapView: UIViewRepresentable {
                 }
             }
             if let previous, previous.language != inputs.language || previous.units != inputs.units {
-                // What VoiceOver reads of the map was written when it was drawn.
+                // What VoiceOver reads of the map was written when it was drawn, save for the scooters.
                 for annotation in mapView.annotations {
                     switch mapView.view(for: annotation) {
-                    case let view as ScooterAnnotationView:
-                        view.refreshAppearance()
+                    case is ScooterAnnotationView:
+                        break
                     case let view as ScooterClusterAnnotationView:
                         view.refreshAccessibility()
                     case let view as ScooterLastSeenView:
@@ -2877,6 +2877,16 @@ final class ScooterAnnotationView: MKAnnotationView {
     private var pillView: ScooterNamePillView?
     /// The picture the marker shows: the dot with its ring and its glow.
     private(set) var art: ScooterDotArt.Key?
+    /// All that the marker draws, as it last drew it.
+    private struct Drawing: Equatable {
+        let art: ScooterDotArt.Key
+        let offset: CGPoint
+        let strength: Double
+        let zPriority: Float
+        let pill: ScooterNamePillView.Content?
+        let pillOrigin: CGPoint
+    }
+    private var drawn: Drawing?
     /// How far the dot and its name stand from the scooter's place, where it shares that place with others
     /// (ScooterMapLook.spread). Drawn inside the marker rather than as its centerOffset: MapKit answers each
     /// change of a marker's centerOffset by placing every marker of the map in depth again, which made each
@@ -2885,7 +2895,10 @@ final class ScooterAnnotationView: MKAnnotationView {
     private(set) var dotOffset: CGPoint = .zero
 
     override var annotation: MKAnnotation? {
-        didSet { refreshAppearance() }
+        didSet {
+            // MapKit's own init sets it before configureView gives the marker its size and depth and draws it.
+            if dotLayer.superlayer != nil { refreshAppearance() }
+        }
     }
 
     override init(annotation: MKAnnotation?, reuseIdentifier: String?) {
@@ -2942,6 +2955,7 @@ final class ScooterAnnotationView: MKAnnotationView {
     override func prepareForReuse() {
         super.prepareForReuse()
         art = nil
+        drawn = nil
         dotOffset = .zero
         dotLayer.removeAllAnimations()
         dotLayer.contents = nil
@@ -2949,8 +2963,6 @@ final class ScooterAnnotationView: MKAnnotationView {
         pillView = nil
         centerOffset = .zero
         zPriority = .defaultUnselected
-        accessibilityLabel = nil
-        accessibilityValue = nil
         accessibilityTraits = .button
     }
 
@@ -2966,43 +2978,62 @@ final class ScooterAnnotationView: MKAnnotationView {
     }
 
     func refreshAppearance() {
-        guard let scooterAnnotation = annotation as? ScooterMapAnnotation else { return }
         refreshLook(animated: false)
+    }
 
-        let scooter = scooterAnnotation.scooter
-        let provider = scooter.providerInfo
-        accessibilityLabel = String(
-            format: scooter.named,
-            provider?.name ?? ScooterProvider.name(ofUnknown: scooter.provider)
-        )
-        var accessibilityDetails: [String] = []
-        if let metres = scooterAnnotation.metres, metres.isFinite {
-            accessibilityDetails.append(String(
-                format: String(localized: "≈%1$lld min walk · %2$@"),
-                Int64(ScooterMapLook.walkingMinutes(metres: metres)),
-                Scooter.formattedLength(meters: metres)
-            ))
-        }
-        if let battery = scooter.battery {
-            let batteryValue = String(
-                format: String(localized: "%lld percent"),
-                Int64(battery)
+    // What VoiceOver reads of the scooter is written when it is asked for, in the language and with the distance of
+    // that moment. Written for every marker each time one was drawn, it took most of the time a marker takes to come
+    // onto the map, for riders who never hear it (25 December 2026).
+
+    override var accessibilityLabel: String? {
+        get {
+            guard let scooter = (annotation as? ScooterMapAnnotation)?.scooter else { return super.accessibilityLabel }
+            return String(
+                format: scooter.named,
+                scooter.providerInfo?.name ?? ScooterProvider.name(ofUnknown: scooter.provider)
             )
-            accessibilityDetails.append("\(String(localized: "Battery")): \(batteryValue)")
-        } else if scooter.kind == .bike {
-            accessibilityDetails.append(String(localized: "Pedal bike"))
         }
-        if let range = scooter.formattedRange {
-            accessibilityDetails.append("\(String(localized: "Estimated range")): \(range)")
+        set { super.accessibilityLabel = newValue }
+    }
+
+    override var accessibilityValue: String? {
+        get {
+            guard let scooterAnnotation = annotation as? ScooterMapAnnotation else { return super.accessibilityValue }
+            let scooter = scooterAnnotation.scooter
+            var details: [String] = []
+            if let metres = scooterAnnotation.metres, metres.isFinite {
+                details.append(String(
+                    format: String(localized: "≈%1$lld min walk · %2$@"),
+                    Int64(ScooterMapLook.walkingMinutes(metres: metres)),
+                    Scooter.formattedLength(meters: metres)
+                ))
+            }
+            if let battery = scooter.battery {
+                let batteryValue = String(
+                    format: String(localized: "%lld percent"),
+                    Int64(battery)
+                )
+                details.append("\(String(localized: "Battery")): \(batteryValue)")
+            } else if scooter.kind == .bike {
+                details.append(String(localized: "Pedal bike"))
+            }
+            if let range = scooter.formattedRange {
+                details.append("\(String(localized: "Estimated range")): \(range)")
+            }
+            return details.isEmpty ? nil : details.joined(separator: ", ")
         }
-        accessibilityValue = accessibilityDetails.isEmpty
-            ? nil
-            : accessibilityDetails.joined(separator: ", ")
-        accessibilityHint = scooter.kind.detailsHint
+        set { super.accessibilityValue = newValue }
+    }
+
+    override var accessibilityHint: String? {
+        get { (annotation as? ScooterMapAnnotation)?.scooter.kind.detailsHint ?? super.accessibilityHint }
+        set { super.accessibilityHint = newValue }
     }
 
     /// Draws the dot, its place among the others and its name as the
-    /// annotation has them now.
+    /// annotation has them now, unless it shows them already: a marker
+    /// coming onto the map is asked for them by MapKit, by its annotation and
+    /// by the map's coordinator in turn.
     func refreshLook(animated: Bool) {
         guard let scooterAnnotation = annotation as? ScooterMapAnnotation else { return }
         let look = scooterAnnotation.look
@@ -3014,6 +3045,13 @@ final class ScooterAnnotationView: MKAnnotationView {
             isDark: scooterAnnotation.usesDarkArt,
             isBike: scooterAnnotation.scooter.isBike
         )
+        let pill = scooterAnnotation.pillIsCovered ? nil : scooterAnnotation.pill
+        let drawing = Drawing(
+            art: key, offset: look.offset, strength: look.strength, zPriority: look.zPriority,
+            pill: pill, pillOrigin: pill == nil ? .zero : scooterAnnotation.pillOrigin
+        )
+        guard drawing != drawn else { return }
+        drawn = drawing
 
         CATransaction.begin()
         CATransaction.setDisableActions(!animated)
@@ -3033,11 +3071,7 @@ final class ScooterAnnotationView: MKAnnotationView {
         if zPriority.rawValue != look.zPriority {
             zPriority = MKAnnotationViewZPriority(rawValue: look.zPriority)
         }
-        showPill(
-            scooterAnnotation.pillIsCovered ? nil : scooterAnnotation.pill,
-            at: scooterAnnotation.pillOrigin,
-            animated: animated
-        )
+        showPill(pill, at: scooterAnnotation.pillOrigin, animated: animated)
     }
 
     private func showPill(_ content: ScooterNamePillView.Content?, at origin: CGPoint, animated: Bool) {
