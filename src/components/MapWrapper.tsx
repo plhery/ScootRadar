@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { useEffect, useState, type ComponentType } from 'react';
 import { preload } from 'react-dom';
 import type { MapViewport } from '@/lib/geo';
 import type { BikeStation, ParkingLocation, ScooterCluster, Vehicle } from '@/lib/types';
@@ -15,7 +16,6 @@ import type { LastSeenStatus } from '@/lib/scooterDataState';
 import type { RuleZoneShape } from '@/lib/ruleZones';
 import type { VehicleMode } from '@/lib/vehicleMode';
 
-const MapComponent = dynamic(() => import('./MapComponent'), { ssr: false });
 // The map's code, Leaflet's with it, is asked for as soon as the page's own has run, not once the page has
 // hydrated and first drawn it: on a slow phone that is a few hundred milliseconds sooner to the first scooters.
 if (typeof window !== 'undefined') void import('./MapComponent');
@@ -68,6 +68,20 @@ interface MapWrapperProps {
 }
 
 export default function MapWrapper(props: MapWrapperProps) {
+  // The map itself, never on the server, which Leaflet can't run on. Set as any state once its code is here, not by
+  // next/dynamic: React shows what a Suspense boundary waited for no sooner than 300 ms after the last placeholder it
+  // showed, here nothing at all, and the map was held up by as much on every phone.
+  const [map, setMap] = useState<{ Component: ComponentType<MapWrapperProps> } | { failure: unknown } | null>(null);
+  useEffect(() => {
+    let here = true;
+    import('./MapComponent').then(
+      ({ default: Component }) => { if (here) setMap({ Component }); },
+      (failure: unknown) => { if (here) setMap({ failure }); },
+    );
+    return () => { here = false; };
+  }, []);
+  // A map whose code can't be had fails the page, and its report, as the page's own code would.
+  if (map && 'failure' in map) throw map.failure;
   // The address of the tiles' build (groundTileUrl in quietGround.ts), asked for with the page while the map's
   // code is on its way, not after it: the map then asks for its first tiles at once, on a connection already
   // open. Anonymous, as its fetch asks, or the browser would not hand it over.
@@ -75,7 +89,7 @@ export default function MapWrapper(props: MapWrapperProps) {
   return (
     <>
       <MapCode />
-      <MapComponent {...props} />
+      {map && <map.Component {...props} />}
     </>
   );
 }
