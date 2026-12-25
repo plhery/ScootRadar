@@ -312,6 +312,16 @@ describe('persistent map snapshots', () => {
     expect(response.meta).toMatchObject({ totalVehicles: 0, partial: false });
   });
 
+  it('gives a scooter of two feeds once, as the later feed has it, where the first put it, and tells two apps’ of one id apart', () => {
+    const moved = { ...vehicle('one', 40), lat: 45.76 };
+    const voiOne = { ...vehicle('one', 30), provider: 'voi' };
+    const unnamed = (lat: number, battery: number): Vehicle => ({ ...vehicle('', battery), vehicle_id: null, lat });
+    const answer = querySnapshot(snapshot([feed({ vehicles: [vehicle('one'), vehicle('two'), unnamed(45.77, 10), unnamed(45.78, 11)] }),
+      feed({ id: 'france:voi_lyon', provider: 'voi', vehicles: [voiOne] }),
+      feed({ id: 'france:dott_fr_lyon_002', vehicles: [vehicle('three'), moved, unnamed(45.77, 12)] })]), query, null, now);
+    expect(answer.vehicles).toEqual([moved, vehicle('two'), unnamed(45.77, 12), unnamed(45.78, 11), voiOne, vehicle('three')]);
+  });
+
   it('deduplicates overlapping feeds and returns only vehicles inside the requested map', () => {
     const response = querySnapshot(snapshot([feed(), feed({ id: 'duplicate', vehicles: [vehicle('one'), { ...vehicle('far'), lng: 5.5 }] })]), query, 16, now);
     expect(response.vehicles).toHaveLength(2);

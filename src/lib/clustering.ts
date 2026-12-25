@@ -21,61 +21,74 @@ function clusterCellSize(zoom: number): number {
   return zoom >= 15 ? 56 : zoom >= 13 ? 64 : 80;
 }
 
-function worldPixel(vehicle: { lat: number; lng: number }, zoom: number): [number, number] {
-  const worldSize = TILE_SIZE * 2 ** zoom;
-  const latitude = Math.max(
-    -MAX_MERCATOR_LATITUDE,
-    Math.min(MAX_MERCATOR_LATITUDE, vehicle.lat)
-  );
+const worldX = (lng: number, worldSize: number) => (lng + 180) / 360 * worldSize;
+
+function worldY(lat: number, worldSize: number): number {
+  const latitude = Math.max(-MAX_MERCATOR_LATITUDE, Math.min(MAX_MERCATOR_LATITUDE, lat));
   const sinLatitude = Math.sin(latitude * Math.PI / 180);
-  return [
-    (vehicle.lng + 180) / 360 * worldSize,
-    (0.5 - Math.log((1 + sinLatitude) / (1 - sinLatitude)) / (4 * Math.PI)) * worldSize,
-  ];
+  return (0.5 - Math.log((1 + sinLatitude) / (1 - sinLatitude)) / (4 * Math.PI)) * worldSize;
+}
+
+function worldPixel({ lat, lng }: { lat: number; lng: number }, zoom: number): [number, number] {
+  const worldSize = TILE_SIZE * 2 ** zoom;
+  return [worldX(lng, worldSize), worldY(lat, worldSize)];
+}
+
+/** What a cell of the map holds, added up as its vehicles come. */
+interface Cell {
+  x: number;
+  y: number;
+  /** The one it holds while it holds one. */
+  first: Vehicle;
+  count: number;
+  latitude: number;
+  longitude: number;
+  bikes: number;
+  providers: Record<string, number>;
+  bikeProviders: Record<string, number>;
 }
 
 export function clusterVehicles(vehicles: Vehicle[], zoom: number): ClusteredVehicles {
   if (!shouldClusterAtZoom(zoom)) return { vehicles, clusters: [] };
 
   const cellSize = clusterCellSize(zoom);
-  const cells = new Map<string, Vehicle[]>();
+  const worldSize = TILE_SIZE * 2 ** zoom;
+  // By row, then column: a name made of the two for each of a city's 15,000 scooters was a quarter of its answer.
+  const rows = new Map<number, Map<number, Cell>>();
+  const cells: Cell[] = [];
   for (const vehicle of vehicles) {
-    const [x, y] = worldPixel(vehicle, zoom);
-    const cellX = Math.floor(x / cellSize);
-    const cellY = Math.floor(y / cellSize);
-    const key = `${zoom}:${cellX}:${cellY}`;
-    const cell = cells.get(key);
-    if (cell) cell.push(vehicle);
-    else cells.set(key, [vehicle]);
+    const x = Math.floor(worldX(vehicle.lng, worldSize) / cellSize);
+    const y = Math.floor(worldY(vehicle.lat, worldSize) / cellSize);
+    let row = rows.get(y);
+    if (!row) rows.set(y, row = new Map());
+    let cell = row.get(x);
+    if (!cell) {
+      cell = { x, y, first: vehicle, count: 0, latitude: 0, longitude: 0, bikes: 0, providers: {}, bikeProviders: {} };
+      row.set(x, cell);
+      cells.push(cell);
+    }
+    cell.count++;
+    cell.latitude += vehicle.lat;
+    cell.longitude += vehicle.lng;
+    cell.providers[vehicle.provider] = (cell.providers[vehicle.provider] ?? 0) + 1;
+    if (vehicle.vehicle_type !== undefined) {
+      cell.bikes++;
+      cell.bikeProviders[vehicle.provider] = (cell.bikeProviders[vehicle.provider] ?? 0) + 1;
+    }
   }
 
   const singletons: Vehicle[] = [];
   const clusters: ScooterCluster[] = [];
-  for (const [id, cell] of cells) {
-    if (cell.length === 1) {
-      singletons.push(cell[0]);
+  for (const { x, y, first, count, latitude, longitude, bikes, providers, bikeProviders } of cells) {
+    if (count === 1) {
+      singletons.push(first);
       continue;
     }
-
-    const providers: Record<string, number> = {};
-    const bikeProviders: Record<string, number> = {};
-    let latitude = 0;
-    let longitude = 0;
-    let bikes = 0;
-    for (const vehicle of cell) {
-      latitude += vehicle.lat;
-      longitude += vehicle.lng;
-      providers[vehicle.provider] = (providers[vehicle.provider] ?? 0) + 1;
-      if (vehicle.vehicle_type !== undefined) {
-        bikes++;
-        bikeProviders[vehicle.provider] = (bikeProviders[vehicle.provider] ?? 0) + 1;
-      }
-    }
     clusters.push({
-      id,
-      lat: latitude / cell.length,
-      lng: longitude / cell.length,
-      count: cell.length,
+      id: `${zoom}:${x}:${y}`,
+      lat: latitude / count,
+      lng: longitude / count,
+      count,
       ...(bikes ? { bikes } : {}),
       providers,
       ...(bikes ? { bikeProviders } : {}),

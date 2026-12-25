@@ -172,6 +172,44 @@ function emptyHealth(): ScooterFetchMetadata {
 /** One scooter, whichever feeds list it. */
 const vehicleKey = (vehicle: Vehicle) => `${vehicle.provider}:${vehicle.vehicle_id ?? `${vehicle.lat}:${vehicle.lng}`}`;
 
+/**
+ * The vehicles of an answer, each once by its app and its id, or its place without one (vehicleKey): the last given
+ * stands, where the first did. It looks an id up among its app's as the feed gives it: a name made of the two for each
+ * vehicle, over a city's 15,000, was a third of an answer.
+ */
+class VehiclesOnce {
+  readonly list: Vehicle[] = [];
+  private readonly apps = new Map<string, Map<string, number>>();
+  private app = '';
+  private places = new Map<string, number>();
+
+  private placesOf(vehicle: Vehicle): Map<string, number> {
+    if (vehicle.provider !== this.app) {
+      const places = this.apps.get(vehicle.provider) ?? new Map<string, number>();
+      this.apps.set(vehicle.provider, places);
+      this.app = vehicle.provider;
+      this.places = places;
+    }
+    return this.places;
+  }
+
+  private static idOf(vehicle: Vehicle): string {
+    return vehicle.vehicle_id ?? `${vehicle.lat}:${vehicle.lng}`;
+  }
+
+  has(vehicle: Vehicle): boolean {
+    return this.placesOf(vehicle).has(VehiclesOnce.idOf(vehicle));
+  }
+
+  /** `shown` is the vehicle as the answer gives it, when not as it is. */
+  add(vehicle: Vehicle, shown = vehicle): void {
+    const places = this.placesOf(vehicle), id = VehiclesOnce.idOf(vehicle);
+    const place = places.get(id);
+    if (place === undefined) places.set(id, this.list.push(shown) - 1);
+    else this.list[place] = shown;
+  }
+}
+
 /** When a feed's vehicle was read: its feed's time, or its own part's of a feed read over many minutes. */
 const readAt = (feed: FeedSnapshot, vehicle: Vehicle) =>
   (vehicle.vehicle_id ? feed.reads?.at[vehicle.vehicle_id] : undefined) ?? feed.observedAt;
@@ -991,20 +1029,19 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
   }
   const requested = (vehicle: Vehicle) => (!query.providers || query.providers.has(vehicle.provider)) &&
     wantsKind(query.vehicleKinds, vehicle) && passesMinimums(vehicle, query, batteryFullRange);
-  const pick = (into: Map<string, Vehicle>, vehicles: Vehicle[], skip?: (vehicle: Vehicle, key: string) => boolean) => {
+  const { bounds, origin } = query;
+  const pick = (into: VehiclesOnce, vehicles: Vehicle[], skip?: (vehicle: Vehicle) => boolean) => {
     for (const vehicle of vehicles) {
-      if (!boundsContainPoint(query.bounds, vehicle.lat, vehicle.lng)) continue;
-      const key = vehicleKey(vehicle);
-      if (skip?.(vehicle, key)) continue;
-      into.set(key, query.origin ? { ...vehicle,
-        distance_m: Math.round(haversineM(...query.origin, vehicle.lat, vehicle.lng) * 10) / 10,
+      if (!boundsContainPoint(bounds, vehicle.lat, vehicle.lng) || skip?.(vehicle)) continue;
+      into.add(vehicle, origin ? { ...vehicle,
+        distance_m: Math.round(haversineM(...origin, vehicle.lat, vehicle.lng) * 10) / 10,
       } : vehicle);
     }
   };
   // A position seen before a read that listed its spot without it.
   const gone = (feed: FeedSnapshot, at: number, vehicle: Vehicle) => options.listedAreas?.some(area =>
     area.feeds.has(feed.id) && at < area.at && haversineM(area.lat, area.lng, vehicle.lat, vehicle.lng) <= area.radiusM) === true;
-  const unique = new Map<string, Vehicle>();
+  const unique = new VehiclesOnce();
   // Of each feed read over many minutes whose sweep under way shows beside its last positions, what the sweep has read again.
   const beside = new Map(candidates.flatMap(feed => {
     const sweep = !feed.skipped && showsPositions(feed, now) ? shownSweep(feed, now) : undefined;
@@ -1024,6 +1061,9 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     const key = vehicleKey(vehicle);
     if (newest.has(key)) newest.set(key, Math.max(at, newest.get(key)!));
   };
+  const observed = (vehicle: Vehicle) => newest.size > 0 && newest.has(vehicleKey(vehicle));
+  // Whether the view's own reads saw the vehicle after `at`.
+  const seenSince = (vehicle: Vehicle, at: number) => newest.size > 0 && at < (newest.get(vehicleKey(vehicle)) ?? -Infinity);
   if (newest.size) for (const feed of candidates) {
     if (feed.skipped) continue;
     const sweep = shownSweep(feed, now), again = beside.get(feed);
@@ -1066,21 +1106,23 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
         readThroughByProvider.set(feed.provider, Math.max(readThroughByProvider.get(feed.provider) ?? -Infinity, read));
       }
     }
-    if (last) pick(unique, feed.vehicles, (vehicle, key) => !shows(feed, vehicle, now) || again?.last(vehicle) === true ||
-      readAt(feed, vehicle) < (newest.get(key) ?? -Infinity) || gone(feed, readAt(feed, vehicle), vehicle));
-    if (sweep) pick(unique, sweep.vehicles, (vehicle, key) => again?.sweep(vehicle) === false ||
+    // Read at once, with nothing read since: the feed's vehicles all show.
+    if (last) pick(unique, feed.vehicles, !feed.reads && !newest.size && !options.listedAreas?.length ? undefined
+      : vehicle => !shows(feed, vehicle, now) || again?.last(vehicle) === true ||
+        seenSince(vehicle, readAt(feed, vehicle)) || gone(feed, readAt(feed, vehicle), vehicle));
+    if (sweep) pick(unique, sweep.vehicles, vehicle => again?.sweep(vehicle) === false ||
       now - sweepReadAt(sweep, vehicle) > VEHICLE_MAX_AGE_MS ||
-      sweepReadAt(sweep, vehicle) < (newest.get(key) ?? -Infinity) || gone(feed, sweepReadAt(sweep, vehicle), vehicle));
+      seenSince(vehicle, sweepReadAt(sweep, vehicle)) || gone(feed, sweepReadAt(sweep, vehicle), vehicle));
     // Of a feed whose positions show without a kind asked for, as a Lime group swept for scooters alone asked for
     // bikes, its sweep under way shows what it has found of that kind, as a cold feed's shows all it has found.
     const filling = last && !sweep && feed.sweep && lacking(feed) &&
       now - (feed.sweep.reads?.lastAt ?? feed.sweep.startedAt) <= VEHICLE_MAX_AGE_MS ? feed.sweep : undefined;
-    if (filling) pick(unique, filling.vehicles, (vehicle, key) => feed.kinds!.includes(kindOf(vehicle)) ||
+    if (filling) pick(unique, filling.vehicles, vehicle => feed.kinds!.includes(kindOf(vehicle)) ||
       now - sweepReadAt(filling, vehicle) > VEHICLE_MAX_AGE_MS ||
-      sweepReadAt(filling, vehicle) < (newest.get(key) ?? -Infinity) || gone(feed, sweepReadAt(filling, vehicle), vehicle));
+      seenSince(vehicle, sweepReadAt(filling, vehicle)) || gone(feed, sweepReadAt(filling, vehicle), vehicle));
   }
   // Each scooter last seen where the sweep under way has yet to look, unless it has been seen since.
-  const lastSeen = new Map<string, Vehicle>();
+  const lastSeen = new VehiclesOnce();
   const lastSeenTimes: number[] = [];
   // Per app, when its were seen and whether a collection on its way for this view replaces them: an idle
   // feed's stand as they are until a visit has it collected, which the map says rather than that they are coming.
@@ -1099,9 +1141,9 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     const swept = shownSweep(feed, now)?.swept ?? [], again = beside.get(feed);
     const readAgain = (vehicle: Vehicle) => again ? again.last(vehicle) : swept.some(part => boundsContainPoint(part, vehicle.lat, vehicle.lng));
     let seenAt = Infinity;
-    pick(lastSeen, feed.vehicles, (vehicle, key) => {
+    pick(lastSeen, feed.vehicles, vehicle => {
       const at = readAt(feed, vehicle);
-      if ((bikesAlone && !isBike(vehicle)) || now - at <= VEHICLE_MAX_AGE_MS || now - at > (maxAgeMs ?? LAST_SEEN_MAX_AGE_MS) || unique.has(key) || newest.has(key) ||
+      if ((bikesAlone && !isBike(vehicle)) || now - at <= VEHICLE_MAX_AGE_MS || now - at > (maxAgeMs ?? LAST_SEEN_MAX_AGE_MS) || unique.has(vehicle) || observed(vehicle) ||
         readAgain(vehicle) || gone(feed, at, vehicle)) return true;
       if (requested(vehicle)) seenAt = Math.min(seenAt, at);
       return false;
@@ -1124,8 +1166,8 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     if (!kept || feed.skipped || !lacking(feed) || quiet(feed) ||
       now - kept.observedAt > (options.lastSeenMaxAgeMs?.(feed.id) ?? LAST_SEEN_MAX_AGE_MS)) continue;
     let seen = false;
-    pick(lastSeen, kept.vehicles, (vehicle, key) => {
-      if (unique.has(key) || newest.has(key) || gone(feed, kept.observedAt, vehicle)) return true;
+    pick(lastSeen, kept.vehicles, vehicle => {
+      if (unique.has(vehicle) || observed(vehicle) || gone(feed, kept.observedAt, vehicle)) return true;
       if (requested(vehicle)) seen = true;
       return false;
     });
@@ -1137,9 +1179,9 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
       updating: (known?.updating ?? false) || comingIds.has(feed.id),
     });
   }
-  const batteryRanges = addBatteryRanges(addBatteryRanges({}, unique.values()), lastSeen.values());
-  const vehicles = [...unique.values()].filter(requested);
-  const previous = [...lastSeen.values()].filter(requested);
+  const batteryRanges = addBatteryRanges(addBatteryRanges({}, unique.list), lastSeen.list);
+  const vehicles = unique.list.filter(requested);
+  const previous = lastSeen.list.filter(requested);
   if (query.origin) for (const list of [vehicles, previous]) list.sort((a, b) => (a.distance_m ?? 0) - (b.distance_m ?? 0));
   const observedAt = Math.min(now, ...shownSince);
   const byApp = (times: Map<string, number>, apps?: Set<string>) => Object.fromEntries([...times]

@@ -46,6 +46,29 @@ describe('web clustering', () => {
     expect(result.clusters[0].lng).toBeCloseTo(8.54171);
   });
 
+  it('puts each scooter in the cell its place on the map names, at every zoom, the centre and the counts of each its own', () => {
+    // A town's worth, spread by steps of no even part of a cell, across the 180° line's edge and the equator too.
+    const town = Array.from({ length: 1500 }, (_, i) => vehicle(String(i), i % 3 ? 'lime' : 'voi',
+      [47.3, -0.05, 69.6][i % 3] + (i * 7919 % 1000) / 9973, [8.5, 179.9, -179.99][i % 3] + (i * 104729 % 1000) / 9973 % (180.0001 - Math.abs([8.5, 179.9, -179.99][i % 3]) || 1)));
+    for (const zoom of [11, 13, 15]) {
+      const cell = zoom === 15 ? 56 : zoom === 13 ? 64 : 80, world = 256 * 2 ** zoom;
+      const expected = new Map<string, Vehicle[]>();
+      for (const one of town) {
+        const sin = Math.sin(one.lat * Math.PI / 180);
+        const id = `${zoom}:${Math.floor((one.lng + 180) / 360 * world / cell)}:${Math.floor((0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * world / cell)}`;
+        expected.set(id, [...expected.get(id) ?? [], one]);
+      }
+      const { vehicles, clusters } = clusterVehicles(town, zoom);
+      expect(vehicles).toEqual([...expected.values()].filter(held => held.length === 1).flat());
+      expect(clusters.map(({ id, count, providers }) => [id, count, providers.lime ?? 0])).toEqual([...expected].filter(([, held]) => held.length > 1)
+        .map(([id, held]) => [id, held.length, held.filter(one => one.provider === 'lime').length]).sort((a, b) => String(a[0]).localeCompare(String(b[0]))));
+      for (const { id, lat, lng } of clusters) {
+        const held = expected.get(id)!;
+        expect([lat, lng]).toEqual([held.reduce((sum, one) => sum + one.lat, 0) / held.length, held.reduce((sum, one) => sum + one.lng, 0) / held.length]);
+      }
+    }
+  });
+
   it('counts the bikes of each group apart, and says nothing of them in a group without any', () => {
     const result = clusterVehicles([
       { ...vehicle('lime-bike', 'lime', 47.37690, 8.54170), vehicle_type: 'ebike' },
