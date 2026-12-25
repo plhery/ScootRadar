@@ -18,11 +18,12 @@ import { maintenanceJson } from './src/lib/maintenance';
 import { answerMapPass, answerPassChallenge, MAP_PASS_PATH, PASS_CHALLENGE_PATH } from './src/lib/mapPassEndpoint';
 import { MAP_PATH, movedMapRedirect } from './src/lib/mapAddress';
 import { pageRequest } from './src/lib/pageRequest';
+import { pageStyles } from './src/lib/pageStyles';
 import { proxyScooterSnapshot } from './src/lib/scooterProxy';
 import { bannedAnswer } from './src/lib/scooterBans';
 import { SITE_URL } from './src/lib/site';
 
-function secureDocumentResponse(request: Request, response: Response): Response {
+function secureDocumentResponse(request: Request, response: Response, assets: CloudflareEnv['ASSETS']): Response {
   if (!response.headers.get('Content-Type')?.toLowerCase().startsWith('text/html')) {
     return response;
   }
@@ -69,6 +70,20 @@ function secureDocumentResponse(request: Request, response: Response): Response 
       if (pathname === MAP_PATH) element.setAttribute('rel', LATER);
     },
   };
+  // The map's styles stand in the page, where each file's tag was. The tag stays, so that React, which looks for it
+  // there, doesn't add it again, and is switched off, so that no browser asks for the file: `disabled` for the page
+  // itself, the media for Chrome, whose look ahead for files to ask for doesn't read `disabled`. The precedence tells
+  // React that the style is not one of the page's own.
+  const mapStyles = {
+    async element(element: Element) {
+      const href = pathname === MAP_PATH && element.getAttribute('href');
+      const styles = href && assets && await pageStyles(href, assets);
+      if (!styles) return;
+      element.before(`<style nonce="${nonce}" data-precedence="next">${styles}</style>`, { html: true });
+      element.setAttribute('disabled', '');
+      element.setAttribute('media', 'not all');
+    },
+  };
   return new HTMLRewriter()
     .on('script', nonceHandler)
     .on('style', nonceHandler)
@@ -78,6 +93,7 @@ function secureDocumentResponse(request: Request, response: Response): Response 
     .on('link[rel="modulepreload"]', nonceHandler)
     .on('link[rel="preload"][as="script"]', mapCode)
     .on('link[data-precedence="dynamic"]', mapCode)
+    .on('link[rel="stylesheet"][data-precedence="next"]', mapStyles)
     .on('[data-guess-page]', guessed.languages)
     .on('[data-guess-seat]', guessed.seat)
     .on('html[data-not-found]', lost.page)
@@ -170,7 +186,7 @@ const scootRadarWorker = {
     }
 
     const response = await openNextWorker.fetch(pageRequest(request), env, ctx);
-    return secureDocumentResponse(request, builtPageResponse(request, response));
+    return secureDocumentResponse(request, builtPageResponse(request, response), env.ASSETS);
   },
 };
 
