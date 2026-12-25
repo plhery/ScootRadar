@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { act, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { track } from '@/lib/analytics';
+import { loadPolygonUnion } from '@/lib/polygonUnion';
 import { heldUntil, VIEW_PACE } from '@/lib/requestPace';
 import { proxyScooterSnapshot, type LastGoodStore } from '@/lib/scooterProxy';
 import { useZoneData } from '@/lib/useZoneData';
@@ -14,6 +15,8 @@ const zone: MapZone = { id: 'f:0', provider: 'dott', kind: 'noRide', polygons: [
 const answer = (pending: boolean, meta: { unavailable?: boolean; truncated?: boolean } = {}) =>
   Response.json({ zones: [zone], meta: { generatedAt: '', pending, unavailable: false, truncated: false, ...meta } });
 
+// The library the first zones wait for: read from the disk, which the tests' clock doesn't wait for.
+beforeAll(loadPolygonUnion);
 beforeEach(() => { vi.useFakeTimers(); localStorage.clear(); });
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.mocked(track).mockClear(); });
 
