@@ -186,7 +186,8 @@ export default function SearchIsland({
                   {/* Without a place the bar reads like an empty search field, also once you are
                       located: the dot on the map says where you are. */}
                   <span className="bar-lead bar-lead-search"><Icon name="search" /></span>
-                  <span className="bar-placeholder">{t('bar.empty')}</span>
+                  {/* The page has written it in the visitor's language already (frameWords.ts). */}
+                  <span className="bar-placeholder" suppressHydrationWarning>{t('bar.empty')}</span>
                 </>
               )}
             </button>

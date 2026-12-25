@@ -991,6 +991,27 @@ test('a page asks for its reader\'s language alone, and for the map\'s code befo
   expect(languages).toEqual([expect.stringMatching(/^fr\./)]);
 });
 
+test('the page is in its reader\'s language before any of its code is there, and stays so as the app starts', async ({ page, request }) => {
+  const sentences = ['.bar-placeholder', '.sheet-count', '.zone-legend-note'];
+  const said = () => page.evaluate(places => places.map(place => document.querySelector(place)?.textContent), sentences);
+  const german = ['Stadt oder Adresse suchen', 'Scooter werden gesucht…', 'Vergrössern, um die Zonen zu sehen'];
+  // The page is the same for everyone.
+  expect(await (await request.get('/map')).text()).toContain('>Search city or address<');
+  await page.addInitScript(() => localStorage.setItem('scooters-locale', 'de'));
+  let start!: () => void;
+  const held = new Promise<void>(resolve => { start = resolve; });
+  await page.route('**/_next/static/chunks/*.js', async route => { await held; await route.continue(); });
+  const wrong: string[] = [];
+  page.on('pageerror', error => wrong.push(error.message));
+  await page.goto('/map', { waitUntil: 'commit' });
+  await expect.poll(said).toEqual(german);
+  start();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de-CH');
+  await expect(page.locator('.bar-placeholder')).toHaveText(german[0]);
+  await expect(page.locator('.leaflet-container')).toBeVisible();
+  expect(wrong).toEqual([]);
+});
+
 // Winterthur in this test and in that of the kept map: every page brings the cities it opens on, Zurich among them.
 test('every link gets the same page, without the parameters of the link in it', async ({ request }) => {
   const shell = async (path: string, headers: Record<string, string> = {}) => {

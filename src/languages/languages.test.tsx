@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { LANGUAGE_FILES, firstLanguageScript, type FirstLanguage } from '@/languages/firstLanguage';
+import { FRAME_SENTENCES, FRAME_WORDS_SCRIPT } from '@/languages/frameWords';
+import { formatRegion } from '@/lib/formatLocale';
 import { I18nProvider, SUPPORTED_LOCALES, forgetSentences, translate, translationKeys, useI18n, type LocaleChoice } from '@/lib/i18n';
 import { SITE_NAME } from '@/lib/site';
 import { LANGUAGES, keepEveryLanguage } from '@/test/languages';
@@ -245,5 +249,86 @@ describe('the reader\'s language', () => {
     await settle();
     expect(reload).toHaveBeenCalledOnce();
     expect(localStorage.getItem('scooters-locale')).toBe('fr');
+  });
+});
+
+describe('the sentences of the page\'s frame, before the app starts', () => {
+  const Frame = () => {
+    const { t } = useI18n();
+    return (
+      <>
+        <span className="bar-placeholder" suppressHydrationWarning>{t('bar.empty')}</span>
+        <div className="sheet-count" suppressHydrationWarning><i />{t('dock.finding')}</div>
+        <span className="zone-legend-note" suppressHydrationWarning>{t('zones.zoomIn')}</span>
+      </>
+    );
+  };
+  const app = <I18nProvider><Frame /></I18nProvider>;
+  const frame = () => FRAME_SENTENCES.map(([place]) => document.querySelector(place)!.textContent);
+  /** The page as it was built, up to where its app starts. */
+  const openFrame = (languages: string[], chosen?: string) => {
+    document.body.innerHTML = `<div id="page">${renderToString(app)}</div>`;
+    const { locale = 'en' } = openPage(languages, chosen);
+    new Function(FRAME_WORDS_SCRIPT)();
+    return locale;
+  };
+
+  beforeEach(() => {
+    answers = {};
+    serve();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    localStorage.clear();
+    delete window.scooterLanguage;
+    document.body.innerHTML = '';
+    document.documentElement.lang = '';
+    keepEveryLanguage();
+  });
+
+  it.each<[languages: string[], chosen: string | undefined]>([
+    ...SUPPORTED_LOCALES.map((locale): [string[], undefined] => [[locale], undefined]),
+    [['de-CH', 'en'], undefined],
+    [['nn-NO'], undefined],
+    [['sv', 'fr-CA'], undefined],
+    [['en-US'], 'it'],
+    [['de'], 'en'],
+    [['sv'], undefined],
+    [['es-ES'], undefined],
+    [['es-MX', 'es'], undefined],
+    [['es', 'en-US'], undefined],
+    [['es-419'], undefined],
+    [['en-US', 'es-US'], 'es'],
+    [['ja', 'es-MX'], undefined],
+    [['pt-BR', 'es-ES', 'es-AR'], 'es'],
+    // Quechua: its likely region is Peru.
+    [['qu', 'es-ES'], undefined],
+    [[], undefined],
+  ])('are those the app then writes: a browser in %s, %s chosen', (languages, chosen) => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-CL');
+    const locale = openFrame(languages, chosen);
+    const region = formatRegion(locale, languages.length ? languages : ['es-CL']);
+    expect(frame()).toEqual(FRAME_SENTENCES.map(([, key]) => translate(locale, key, {}, region)));
+  });
+
+  it('stay as they are while the app starts, which has nothing to complain of', async () => {
+    forgetSentences();
+    vi.useFakeTimers();
+    openFrame(['de-CH']);
+    const german = FRAME_SENTENCES.map(([, key]) => LANGUAGES.de[key]);
+    const seen: (string | null)[][] = [];
+    const watch = new MutationObserver(() => seen.push(frame()));
+    watch.observe(document.body, { subtree: true, childList: true, characterData: true });
+    const complaints = vi.fn();
+    const said = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const root = await act(async () => hydrateRoot(document.getElementById('page')!, app, { onRecoverableError: complaints }));
+    await settle(10);
+    expect(frame()).toEqual(german);
+    expect(seen.filter(sentences => sentences.join() !== german.join())).toEqual([]);
+    expect(complaints).not.toHaveBeenCalled();
+    expect(said).not.toHaveBeenCalled();
+    watch.disconnect();
+    await act(async () => root.unmount());
   });
 });

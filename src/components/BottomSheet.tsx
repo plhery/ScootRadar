@@ -628,8 +628,9 @@ export default function BottomSheet({
         <div className="sheet-title-row">
           <div className="dock-summary">
             {dock.lead && <LeadLine lead={dock.lead} vehicles={vehicles} onSelect={onSelectNearest} />}
-            {/* With the nearest scooter in front the count is on "All"; a screen reader still finds it here. */}
-            <div className={`sheet-count${dock.lead ? ' sr-only' : ''}`}>
+            {/* With the nearest scooter in front the count is on "All"; a screen reader still finds it here.
+                "Finding scooters…" the page has written in the visitor's language already (frameWords.ts). */}
+            <div className={`sheet-count${dock.lead ? ' sr-only' : ''}`} suppressHydrationWarning>
               {dock.count.value === null ? (
                 <>
                   {dock.phase === 'finding' && <span className="mini-spinner" aria-hidden="true" />}

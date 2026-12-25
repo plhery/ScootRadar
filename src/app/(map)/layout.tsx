@@ -10,6 +10,7 @@ import { MAP_CODE_SCRIPT } from "@/components/mapCode";
 import { ROTATE_PANES_STYLE, ROTATE_PANES_STYLE_ID } from "@/lib/mapRotation";
 import { MAP_SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { firstLanguageScript } from "@/languages/firstLanguage";
+import { FRAME_WORDS_SCRIPT } from "@/languages/frameWords";
 import { display, geistSans, text } from "../fonts";
 import "../globals.css";
 
@@ -84,6 +85,8 @@ export default async function RootLayout({
             chosen Light or Dark. The same text in every response, so the service
             worker sees the same page; the Worker adds the nonce of the response. */}
         <script dangerouslySetInnerHTML={{ __html: FIRST_PAINT_THEME_SCRIPT }} />
+        {/* And its three sentences, in the visitor's language. */}
+        <script dangerouslySetInnerHTML={{ __html: FRAME_WORDS_SCRIPT }} />
         {/* And the scooters where the map opens, asked for while the app's code is on its way. */}
         <script dangerouslySetInnerHTML={{ __html: FIRST_SCOOTERS_SCRIPT }} />
         <ServiceWorkerRegistration />

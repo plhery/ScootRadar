@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 import { isolated } from '@/lib/bidi';
 import { formatLocale, formatRegion, pageLanguage, placeNameLanguage } from '@/lib/formatLocale';
+import { inLatinAmerica, LATIN_AMERICAN_SPANISH_REGIONS } from '@/lib/latinAmericanSpanish';
 import { timeZoneUnitsRegion, type UnitsChoice } from '@/lib/walking';
 import { SITE_NAME } from '@/lib/site';
 
@@ -468,23 +469,10 @@ async function bringSentences(locale: AppLocale): Promise<void> {
 
 type TranslationValues = Record<string, string | number>;
 
-// Spanish as Mexico, the US and the rest of Latin America write it: "scooter"
-// where Spain's copy says "patinete" ("Scooter de Lime", "3 scooters cerca").
-// Both words are masculine, so the sentence around the word stays as it is.
-// The format region picks it (formatLocale.ts); it is not a language of its
-// own. The regions are those CLDR gives es-419 as parent; iOS does the same in
-// ScooterLanguage.swift.
-const LATIN_AMERICAN_SPANISH_REGIONS: ReadonlySet<string> = new Set([
-  '419', 'AR', 'BO', 'BR', 'BZ', 'CL', 'CO', 'CR', 'CU', 'DO', 'EC', 'GT',
-  'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'PY', 'SV', 'US', 'UY', 'VE',
-]);
-
 /** Whether the UI language in the region says "scooter" for Spain's "patinete": Spanish in Latin America and the US. */
 export function saysScooter(locale: AppLocale, region: string | undefined): boolean {
   return locale === 'es' && region !== undefined && LATIN_AMERICAN_SPANISH_REGIONS.has(region);
 }
-
-const inLatinAmerica = (sentence: string) => sentence.replaceAll('Patinete', 'Scooter').replaceAll('patinete', 'scooter');
 
 /**
  * The sentence of the key in the language, its {placeholders} replaced by the

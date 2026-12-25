@@ -199,7 +199,8 @@ export default function ZoneLegend({ state, zones, rules = [], view }: {
   };
   return (
     <div className="zone-legend glass" role="group" aria-label={t('zones.label')} data-placed={placed || undefined}>
-      {note && <span className="zone-legend-note">{t(note)}</span>}
+      {/* "Zoom in to see the zones" the page has written in the visitor's language already (frameWords.ts). */}
+      {note && <span className="zone-legend-note" suppressHydrationWarning>{t(note)}</span>}
       {RULE_KINDS.filter(kind => kinds.has(kind)).map(kind => (
         <span key={kind} className="zone-legend-item">
           <span className={`zone-swatch zone-swatch-${kind}`} aria-hidden="true" />
