@@ -304,12 +304,13 @@ enum ScooterCatalog {
     }
 
     private static let state = Mutex(State())
+    /// The catalog this launch starts with, read and checked once: whoever reads it first meanwhile waits for it.
+    private static let launch = launchSnapshot()
 
     static var current: ScooterCatalogSnapshot {
         if let snapshot = state.withLock({ $0.replaced ?? $0.installed }) { return snapshot }
-        // Read and checked outside the lock, so that nothing waits on it but the first reads. Two first reads at once
-        // both read the saved copy, and the first to finish is installed for both.
-        let launch = launchSnapshot()
+        // Read and checked outside the lock, so that nothing waits on it but the first reads.
+        let launch = Self.launch
         return state.withLock { state in
             let installed = state.installed ?? launch
             state.installed = installed
@@ -317,8 +318,8 @@ enum ScooterCatalog {
         }
     }
 
-    /// Installs the catalog of this launch, which reading `current` does the first time: at the app's start, so that
-    /// the saved copy is read and checked once, there.
+    /// Installs the catalog of this launch, which reading `current` does the first time: at the app's start, aside, so
+    /// that the saved copy is read and checked while the system opens the app's window, not before it.
     @discardableResult
     static func installAtLaunch() -> ScooterCatalogSnapshot {
         current
