@@ -246,11 +246,21 @@ object ScooterMapLook {
         val reach = overlapShare * (sorted.maxOfOrNull { it.footprint } ?: 0.0)
         if (!(sorted.size > 1 && reach > 0)) return emptyMap()
 
-        // Only the dots of the neighbouring cells can be close enough.
-        fun cell(point: ScreenPoint) = SpreadCell(floor(point.x / reach).toInt(), floor(point.y / reach).toInt())
-        val cells = HashMap<SpreadCell, MutableList<Int>>()
-        for ((index, dot) in sorted.withIndex()) {
-            cells.getOrPut(cell(dot.point)) { mutableListOf() } += index
+        // Only the dots of the neighbouring cells can be close enough. The cells share the places of a table, as at a
+        // step of a zoom this is done for thousands of dots within a frame: a place's dots are a chain, each naming the
+        // next, and one of another cell is too far to join.
+        val columns = IntArray(sorted.size) { floor(sorted[it].point.x / reach).toInt() }
+        val rows = IntArray(sorted.size) { floor(sorted[it].point.y / reach).toInt() }
+        val places = IntArray(max(16, (sorted.size * 2).takeHighestOneBit() * 2)) { NO_DOT }
+        fun place(column: Int, row: Int): Int {
+            val mixed = (column * 31 + row) * CELL_MIX
+            return (mixed xor (mixed ushr 16)) and (places.size - 1)
+        }
+        val next = IntArray(sorted.size)
+        for (index in sorted.indices) {
+            val place = place(columns[index], rows[index])
+            next[index] = places[place]
+            places[place] = index
         }
 
         val isGrouped = BooleanArray(sorted.size)
@@ -258,23 +268,27 @@ object ScooterMapLook {
         for ((index, seed) in sorted.withIndex()) {
             if (isGrouped[index]) continue
             isGrouped[index] = true
-            val members = mutableListOf(index)
-            val home = cell(seed.point)
-            for (x in home.x - 1..home.x + 1) {
-                for (y in home.y - 1..home.y + 1) {
-                    for (other in cells[SpreadCell(x, y)].orEmpty()) {
-                        if (isGrouped[other]) continue
-                        val candidate = sorted[other]
-                        val limit = overlapShare * (seed.footprint + candidate.footprint) / 2
-                        val distance = hypot(candidate.point.x - seed.point.x, candidate.point.y - seed.point.y)
-                        if (distance < limit) {
-                            isGrouped[other] = true
-                            members += other
+            var found: MutableList<Int>? = null
+            for (column in columns[index] - 1..columns[index] + 1) {
+                for (row in rows[index] - 1..rows[index] + 1) {
+                    var other = places[place(column, row)]
+                    while (other != NO_DOT) {
+                        if (!isGrouped[other]) {
+                            val candidate = sorted[other]
+                            val limit = overlapShare * (seed.footprint + candidate.footprint) / 2
+                            val x = candidate.point.x - seed.point.x
+                            val y = candidate.point.y - seed.point.y
+                            // Most are too far along one side alone, which spares them the root.
+                            if (abs(x) < limit && abs(y) < limit && hypot(x, y) < limit) {
+                                isGrouped[other] = true
+                                (found ?: mutableListOf(index).also { found = it }) += other
+                            }
                         }
+                        other = next[other]
                     }
                 }
             }
-            if (members.size <= 1) continue
+            val members = found ?: continue
             members.sort()
 
             val count = members.size.toDouble()
@@ -315,7 +329,9 @@ object ScooterMapLook {
     private const val ringLimit = 8
     private val goldenAngle = PI * (3 - sqrt(5.0))
 
-    private data class SpreadCell(val x: Int, val y: Int)
+    /** The end of a chain of dots in [spread]'s table, and what mixes a cell into a place of it. */
+    private const val NO_DOT = -1
+    private const val CELL_MIX = -1640531527
 
     /** A dot a touch may mean: where its centre is drawn, and how far from it a touch still means it. */
     data class TouchableDot(val id: String, val centre: ScreenPoint, val reach: Double)

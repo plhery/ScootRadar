@@ -249,6 +249,47 @@ class ScooterMapLookTest {
     }
 
     @Test
+    fun theDotsOfABigTownAreGroupedAsIfEachWereComparedWithAllTheOthers() {
+        val random = java.util.Random(11)
+        // On both sides of 0, crowded enough for groups of every size, some of the dots wider.
+        val dots = List(3_000) { index ->
+            ScooterSpreadDot(
+                id = "s$index",
+                point = ScreenPoint(random.nextGaussian() * 80, random.nextGaussian() * 120),
+                footprint = if (index % 97 == 0) 22.0 else 8.0 + index % 3 * 2,
+            )
+        }.sortedBy { it.id }
+
+        val grouped = HashSet<String>()
+        val expected = LinkedHashSet<Set<String>>()
+        for (seed in dots) {
+            if (!grouped.add(seed.id)) continue
+            val group = dots.filter {
+                it.id !in grouped &&
+                    hypot(it.point.x - seed.point.x, it.point.y - seed.point.y) < 0.7 * (it.footprint + seed.footprint) / 2
+            }.map { it.id }
+            grouped += group
+            if (group.isNotEmpty()) expected += group.toSet() + seed.id
+        }
+        assertTrue(expected.maxOf { it.size } > 8)
+
+        // A group's dots stand around their shared centre, together, in the order of its first.
+        val offsets = ScooterMapLook.spread(dots)
+        val places = dots.associate { it.id to it.point }
+        val order = offsets.keys.toMutableList()
+        for (group in expected) {
+            assertEquals(group, order.subList(0, group.size).toSet())
+            order.subList(0, group.size).clear()
+            val centre = group.map { places.getValue(it) }.let { all -> ScreenPoint(all.sumOf { it.x } / all.size, all.sumOf { it.y } / all.size) }
+            if (group.size > 8) continue
+            for (axis in listOf<(ScreenPoint) -> Double>({ it.x }, { it.y })) {
+                assertEquals(axis(centre), group.sumOf { axis(places.getValue(it)) + axis(offsets.getValue(it)) } / group.size, 1e-6)
+            }
+        }
+        assertTrue(order.isEmpty())
+    }
+
+    @Test
     fun aNeighbourStaysClearOfTheRingOfAHeadOrOfTheSelectedDot() {
         val head = ScooterDotLook(state = ScooterDotState.Head, diameter = 14.0)
         val plain = ScooterDotLook()

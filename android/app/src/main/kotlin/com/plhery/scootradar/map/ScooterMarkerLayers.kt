@@ -360,38 +360,66 @@ object MarkerFeatures {
  * The text of numbers written lately, by their bits. Double.toString takes long to find the shortest text of a number
  * of 16 or 17 digits, as a scooter's place, its sort key from a Float and its strength mostly are, and a step of a
  * zoom writes the same ones again for hundreds of scooters at every frame (app-ax). The text is Double.toString's,
- * so what is written is the same. A table open on its own slots, emptied once three quarters full.
+ * so what is written is the same. A table open on its own slots, three quarters full at most: it grows with the map's
+ * markers, two numbers each or a little more, and is emptied once full at its largest. At one size, of 6,144 numbers, it
+ * was emptied at every step over more than 3,000 markers, as Berlin's scooters and bikes, and found none of them.
  */
 internal class NumberTexts {
-    private val keys = LongArray(SIZE)
-    private val texts = arrayOfNulls<String>(SIZE)
+    private var bits = LEAST_BITS
+    private var keys = LongArray(1 shl bits)
+    private var texts = arrayOfNulls<String>(1 shl bits)
     private var count = 0
 
     fun of(value: Double): String {
-        val bits = value.toRawBits()
-        var slot = slot(bits)
-        while (true) {
-            val text = texts[slot] ?: break
-            if (keys[slot] == bits) return text
-            slot = (slot + 1) and (SIZE - 1)
-        }
+        val number = value.toRawBits()
+        val slot = slot(number)
+        texts[slot]?.let { return it }
         val text = value.toString()
-        if (count >= SIZE / 4 * 3) {
-            texts.fill(null)
-            count = 0
-            slot = slot(bits)
+        if (count < texts.size / 4 * 3) {
+            keep(slot, number, text)
+        } else {
+            if (bits < MOST_BITS) grow() else empty()
+            keep(slot(number), number, text)
         }
-        keys[slot] = bits
-        texts[slot] = text
-        count += 1
         return text
     }
 
-    private fun slot(bits: Long): Int = ((bits xor (bits ushr 31)) * MIX ushr (64 - BITS)).toInt()
+    /** Where [number] is, or the free slot it goes in. */
+    private fun slot(number: Long): Int {
+        var slot = ((number xor (number ushr 31)) * MIX ushr (64 - bits)).toInt()
+        while (texts[slot] != null && keys[slot] != number) slot = (slot + 1) and (texts.size - 1)
+        return slot
+    }
+
+    private fun keep(slot: Int, number: Long, text: String) {
+        keys[slot] = number
+        texts[slot] = text
+        count += 1
+    }
+
+    private fun grow() {
+        val oldKeys = keys
+        val oldTexts = texts
+        bits += 1
+        keys = LongArray(1 shl bits)
+        texts = arrayOfNulls(1 shl bits)
+        for ((index, text) in oldTexts.withIndex()) {
+            if (text == null) continue
+            val slot = slot(oldKeys[index])
+            keys[slot] = oldKeys[index]
+            texts[slot] = text
+        }
+    }
+
+    private fun empty() {
+        texts.fill(null)
+        count = 0
+    }
 
     private companion object {
-        const val BITS = 13
-        const val SIZE = 1 shl BITS
+        /** 1,024 slots for a small town's markers, 32,768 for the 10,000 of the largest answer. */
+        const val LEAST_BITS = 10
+        const val MOST_BITS = 15
 
         /** 2^64 over the golden ratio: Fibonacci hashing spreads close numbers over the table. */
         const val MIX = -7046029254386353131L

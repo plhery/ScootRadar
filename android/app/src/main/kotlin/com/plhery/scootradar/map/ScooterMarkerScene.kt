@@ -74,7 +74,7 @@ class ScooterMark(scooter: Scooter) {
     var isStyled = false
     var usesDarkArt = false
 
-    /** From the origin; null without one. */
+    /** From the origin; null without one, and from a move of its own until the next look. */
     var metres: Double? = null
 
     /** The name beside the dot, and where it sits from the centre of the dot. */
@@ -108,7 +108,10 @@ class ScooterMark(scooter: Scooter) {
         if (scooter == with) return false
         val moved = scooter.latitude != with.latitude || scooter.longitude != with.longitude
         scooter = with
-        if (moved) mapPoint = MapPoint(with.coordinate)
+        if (moved) {
+            mapPoint = MapPoint(with.coordinate)
+            metres = null
+        }
         return true
     }
 
@@ -446,6 +449,9 @@ class ScooterMarkerScene(
 
     /** The dots without a name around each named one, from its centre. */
     private var pillNeighbours = HashMap<String, List<ScreenRect>>()
+
+    /** The nearest scooter of each provider, as of the last look's pass. */
+    private var heads: List<ScooterDistance> = emptyList()
 
     /** The marks of the last look's pass, and the order of their ids: [inOrderOfIDs]. */
     private var orderedMarks: List<ScooterMark> = emptyList()
@@ -838,8 +844,10 @@ class ScooterMarkerScene(
 
         val marks = marksByID.values.toList()
         if (previous?.revision != inputs.revision || previous?.origin != inputs.origin) {
+            // An answer moves few of a town's scooters: the others are as far as they were.
+            val all = previous?.origin != inputs.origin
             for (mark in marks) {
-                mark.metres = inputs.origin?.let { mark.scooter.distance(from = it) }
+                if (all || mark.metres == null) mark.metres = inputs.origin?.let { mark.scooter.distance(from = it) }
             }
         }
         // The clusters and the faded markers take the dark art, and the balloons, which only the markers' source
@@ -847,14 +855,19 @@ class ScooterMarkerScene(
         if (previous?.isDark != inputs.isDark || previous?.balloons != inputs.balloons) markersVersion += 1
         if (previous?.isDark != inputs.isDark) lastSeenVersion += 1
 
-        // A name needs single scooters to stand beside and an origin to be near.
-        val heads = if (inputs.isStreetLevel) {
-            ScooterMapLook.heads(
-                among = marks.mapNotNull { mark -> mark.metres?.let { ScooterDistance(mark.id, mark.scooter.provider, it) } },
-                countedInGroups = inputs.usesServerClusters,
-            )
-        } else {
-            emptyList()
+        // A name needs single scooters to stand beside and an origin to be near. The nearest stay the nearest whatever
+        // the zoom.
+        if (previous?.revision != inputs.revision || previous?.origin != inputs.origin ||
+            previous?.isStreetLevel != inputs.isStreetLevel || previous.usesServerClusters != inputs.usesServerClusters
+        ) {
+            heads = if (inputs.isStreetLevel) {
+                ScooterMapLook.heads(
+                    among = marks.mapNotNull { mark -> mark.metres?.let { ScooterDistance(mark.id, mark.scooter.provider, it) } },
+                    countedInGroups = inputs.usesServerClusters,
+                )
+            } else {
+                emptyList()
+            }
         }
         val headIDs = heads.mapTo(HashSet()) { it.id }
         val named = heads.mapTo(mutableListOf()) { it.id }
@@ -894,19 +907,29 @@ class ScooterMarkerScene(
         }
         val offsets = ScooterMapLook.spread(inOrderOfIDs(marks, dots))
 
+        // Where each dot is drawn, found once: each of the names looks through all of them for those around it.
+        val drawnX = DoubleArray(dots.size)
+        val drawnY = DoubleArray(dots.size)
+        val isNamed = BooleanArray(dots.size)
+        for ((index, dot) in dots.withIndex()) {
+            val offset = offsets[dot.id] ?: ScreenPoint.zero
+            drawnX[index] = dot.point.x + offset.x
+            drawnY[index] = dot.point.y + offset.y
+            isNamed[index] = dot.id in namedSet
+        }
         pillNeighbours = HashMap()
-        for (namedDot in dots.filter { it.id in namedSet }) {
-            val offset = offsets[namedDot.id] ?: ScreenPoint.zero
-            val centreX = namedDot.point.x + offset.x
-            val centreY = namedDot.point.y + offset.y
-            pillNeighbours[namedDot.id] = dots.mapNotNull { dot ->
-                if (dot.id in namedSet) return@mapNotNull null
-                val dotOffset = offsets[dot.id] ?: ScreenPoint.zero
-                val x = dot.point.x + dotOffset.x - centreX
-                val y = dot.point.y + dotOffset.y - centreY
-                if (!(abs(x) < 160 && abs(y) < 60)) return@mapNotNull null
-                ScreenRect(x, y, 0.0, 0.0).insetBy(-dot.footprint / 2, -dot.footprint / 2)
+        for (name in dots.indices) {
+            if (!isNamed[name]) continue
+            val around = mutableListOf<ScreenRect>()
+            for (index in dots.indices) {
+                if (isNamed[index]) continue
+                val x = drawnX[index] - drawnX[name]
+                val y = drawnY[index] - drawnY[name]
+                if (!(abs(x) < 160 && abs(y) < 60)) continue
+                val reach = dots[index].footprint / 2
+                ScreenRect(x, y, 0.0, 0.0).insetBy(-reach, -reach)?.let { around += it }
             }
+            pillNeighbours[dots[name].id] = around
         }
 
         val changed = mutableListOf<ScooterMark>()
