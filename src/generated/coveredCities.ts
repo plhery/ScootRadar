@@ -871,7 +871,7 @@ export const COVERED_CITY_ROWS: readonly CoveredCityRow[] = [
   ["br:Ubatuba","Ubatuba","BR",-23.447472,-45.072997],
   ["br:Vila Velha","Vila Velha","BR",-20.361785,-40.308233],
   ["br:Rio de Janeiro","Rio de Janeiro","BR",-22.94598,-43.19508],
-  ["cl:Santiago","Santiago","CL",-33.4264,-70.6171],
+  ["cl:Santiago","Santiago","CL",-33.506119,-70.654009],
   ["cl:Temuco","Temuco","CL",-38.73589,-72.59054],
   ["cl:Pucón","Pucón","CL",-39.27807,-71.95947],
   ["cl:Villarrica","Villarrica","CL",-39.28573,-72.22597],
