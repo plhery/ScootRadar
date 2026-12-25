@@ -198,8 +198,9 @@ function winding(ring: number[][], lat: number, lng: number): number {
 async function fresh() {
   vi.resetModules();
   const zones = await import('./cityZones');
+  const { CITY_ZONE_FILES } = await import('./cityZoneFiles');
   const { ZONE_CITIES } = await import('./zoneCityCatalog');
-  return { ...zones, ZONE_CITIES, zoneCitiesInView: (view: Parameters<typeof zones.zoneCitiesInView>[0]) => zones.zoneCitiesInView(view, ZONE_CITIES) };
+  return { ...zones, CITY_ZONE_FILES, ZONE_CITIES, zoneCitiesInView: (view: Parameters<typeof zones.zoneCitiesInView>[0]) => zones.zoneCitiesInView(view, ZONE_CITIES) };
 }
 
 describe('the cities\' zones', () => {

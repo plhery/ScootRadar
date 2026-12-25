@@ -131,5 +131,5 @@ know, so the generator adds one only with the Kotlin that reads it.
 Add it to `data/city-zones.json` with `"download": true` (and
 `"website": false` only if it is to wait for a release), run
 `node scripts/update-city-zones.mjs <id>` and `npm run generate:providers`,
-and add its loader to `CITY_ZONE_FILES` in `src/lib/cityZones.ts`. The next
+and add its loader to `CITY_ZONE_FILES` in `src/lib/cityZoneFiles.ts`. The next
 deploy publishes it, and every app that downloads shows it from then on.

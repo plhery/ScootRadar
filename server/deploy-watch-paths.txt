@@ -62,4 +62,5 @@ tsconfig.json
 !src/lib/uiText.ts
 !src/lib/unusedTileParts.ts
 !src/lib/walking.ts
+!src/lib/zonePacking.ts
 !src/lib/zoneShapes.ts

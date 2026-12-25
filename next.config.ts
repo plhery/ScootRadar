@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       '@protomaps/basemaps': './src/lib/unusedTileParts.ts',
       pmtiles: './src/lib/unusedTileParts.ts',
     },
+    // The cities' zones in half the bytes (src/lib/zonePacking.ts).
+    rules: { '**/data/city-zones/*.json': { loaders: ['./scripts/zone-file-loader.mjs'], as: '*.js' } },
   },
   // The deployment's settings, from the vars of wrangler.jsonc, which the Worker is given too: written into
   // the pages and their scripts where src/lib/site.ts reads them (README.md, "Run your own").

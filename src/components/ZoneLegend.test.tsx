@@ -3,7 +3,8 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import ZoneLegend, { formatSpeedLimits } from '@/components/ZoneLegend';
-import { CITY_ZONE_FILES, cityRuleZones } from '@/lib/cityZones';
+import { CITY_ZONE_FILES } from '@/lib/cityZoneFiles';
+import { cityRuleZones } from '@/lib/cityZones';
 import { ZONE_CITIES } from '@/lib/zoneCityCatalog';
 import { I18nProvider } from '@/lib/i18n';
 import { ruleZonesInView as rulesIn, type RuleKind, type RuleZone, type RuleZoneShape } from '@/lib/ruleZones';

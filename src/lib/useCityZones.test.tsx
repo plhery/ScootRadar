@@ -13,7 +13,7 @@ type View = { bounds: MapBounds; zoom: number } | null;
 async function fresh() {
   vi.resetModules();
   const [{ useCityZones: hook }, { CITY_ZONE_FILES }, { ZONE_CITIES }] = await Promise.all([
-    import('@/lib/useCityZones'), import('@/lib/cityZones'), import('@/lib/zoneCityCatalog'),
+    import('@/lib/useCityZones'), import('@/lib/cityZoneFiles'), import('@/lib/zoneCityCatalog'),
   ]);
   const useCityZones = (view: View, cities: Parameters<typeof hook>[1] = ZONE_CITIES) => hook(view, cities);
   return { useCityZones, ZONE_CITIES, bergen: vi.spyOn(CITY_ZONE_FILES, 'bergen'), porto: vi.spyOn(CITY_ZONE_FILES, 'porto') };

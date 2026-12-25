@@ -145,14 +145,19 @@ export function bandPolygons(lines: [number, number][][], widthM = BAND_WIDTH_M)
   }
 }
 
-function linesBounds(lines: [number, number][][]): MapBounds {
-  const points = lines.flat();
-  return {
-    south: Math.min(...points.map(([lat]) => lat)),
-    north: Math.max(...points.map(([lat]) => lat)),
-    west: Math.min(...points.map(([, lng]) => lng)),
-    east: Math.max(...points.map(([, lng]) => lng)),
-  };
+/** Point by point, without a copy of them: Berlin's zones have 66,000. */
+function lineBounds(line: [number, number][]): MapBounds {
+  let south = Infinity;
+  let north = -Infinity;
+  let west = Infinity;
+  let east = -Infinity;
+  for (const [lat, lng] of line) {
+    if (lat < south) south = lat;
+    if (lat > north) north = lat;
+    if (lng < west) west = lng;
+    if (lng > east) east = lng;
+  }
+  return { south, north, west, east };
 }
 
 /**
@@ -202,9 +207,9 @@ const PIECE_POINTS = 16;
 function boundsOf(zone: RuleZone) {
   let bounds = zoneBounds.get(zone.id);
   if (!bounds) {
-    bounds = zone.ring ? [linesBounds([zone.ring])] : zone.lines.flatMap(line =>
+    bounds = zone.ring ? [lineBounds(zone.ring)] : zone.lines.flatMap(line =>
       Array.from({ length: Math.max(1, Math.ceil((line.length - 1) / PIECE_POINTS)) },
-        (_, index) => linesBounds([line.slice(index * PIECE_POINTS, (index + 1) * PIECE_POINTS + 1)])));
+        (_, index) => lineBounds(line.slice(index * PIECE_POINTS, (index + 1) * PIECE_POINTS + 1))));
     zoneBounds.set(zone.id, bounds);
   }
   return bounds;
