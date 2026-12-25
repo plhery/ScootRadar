@@ -1395,12 +1395,9 @@ banned shared scooters, and feeds that were empty when checked.
   - **Bird `tel-aviv`:** a duplicate of Bird `israel`: 1,502 of its 1,517
     positions are also in `israel`, under other ids, so reading both would
     count about 1,550 scooters twice.
-  - **Holon** decided to ban shared scooters from 17 September 2026; the
-    court froze the ban until the city decides again, after a review due by
-    15 October, with at least two weeks' notice before any stop. By 29
-    October 2026 no new decision or ruling had been reported, and Bird's
-    feed held 131 to 137 available scooters there that afternoon, with 19
-    arrivals in 80 minutes, so Holon is covered.
+  - **Holon** ends shared scooters with 2026: Lime, Dott and Bird may rent
+    there until 31 December, and the shared bikes stay (press of 30 November
+    and 1 December 2026). Look on 1 January 2027 (Dates to check again).
   - **Open data:** data.gov.il has cycle networks only; tel-aviv.gov.il
     answers HTTP 571 outside Israel, and gov.il 403 to scripts.
   - **No shared scooters found** in Jerusalem, Haifa or Be'er Sheva on 16
@@ -1973,26 +1970,6 @@ hold none but paused feeds, and can end the same way.
   none from the evening of 6 November, and is paused from 7 November until 1
   April; its city gave the 2026 season no end. Kamloops and Mankato are paused
   from their first empty day (Winter breaks of 2026, below).
-- **November 2026:** Holon, Israel. The city decided to ban shared scooters
-  from 17 September 2026
-  ([ice, 9 August 2026](https://www.ice.co.il/local-news/news/article/1124736));
-  the court froze the ban until the city decides again, after a review due by
-  15 October
-  ([ice, 10 September 2026](https://www.ice.co.il/law/news/article/1129448)).
-  If the city decides again to stop the service, the operators get at least
-  two weeks' notice
-  ([Globes, 10 September 2026](https://www.globes.co.il/news/article.aspx?did=1001555199)).
-  On 29 October 2026 no new decision or ruling had been reported in the
-  press, and Bird's feed held 131 to 137 available scooters in Holon that
-  afternoon, with 19 arrivals in 80 minutes; on 30 October nothing new was
-  reported either, and the map showed 651 inside Holon's boundary at 08:08
-  Israel time (Lime 384, Bird 151, Dott 116). On 1 November still no
-  decision or ruling had been reported, and the map showed 627 there at 14:44
-  Israel time (Lime 374, Dott 130, Bird 123). Search the Hebrew press again
-  (ice, Globes, Walla, Israel Hayom; Holon's site doesn't answer outside
-  Israel). If the ban goes ahead and the feeds empty there, remove Holon's
-  areas from Bird's, Dott's and Lime's feeds and its outline from
-  `data/town-outlines.json`.
 - **Saturday 28 November 2026, or a Saturday after:** Hatta, in Dott's Dubai
   feed, by day: 12 or 13 scooters, which none rode on 15 October 2026. On the
   evening of Saturday 21 November it held 24, and none moved, left or came in
@@ -2138,6 +2115,17 @@ hold none but paused feeds, and can end the same way.
   silence its "feed empty" alert, which fires three
   days later, until its month there ends; then do as for Dott (17 January,
   below). Dott's scooters went on 18 December.
+- **1 January 2027:** Holon, Israel. The city ends shared scooters; Lime,
+  Dott and Bird may rent until 31 December and the shared bikes stay
+  ([news08, 30 November 2026](https://www.news08.net/holon-shared-electric-scooters-end-january-2027/);
+  kipa.co.il, 1 December 2026). An earlier ban, from 17 September 2026, was
+  frozen by the court. Once the three feeds empty there, show them as gone in
+  Holon alone (`data/departed-providers.json`); Lime's e-bikes stay. The
+  guide still says the ban is frozen.
+- **1 January 2027:** Tampa, Florida. The city ends Spin's contract, and Lime
+  is the only operator from that day (Yahoo News, 24 December 2026). Spin
+  listed 471 scooters there on 25 December: show it as gone once they are.
+  The guide gives Spin's contract to 5 November 2028.
 - **1 January 2027:** Münster's cap goes from 6,400 scooters to 4,000 and its
   fee doubles; Bolt, Dott, Qick and Voi listed 4,616 on 23 December. A drop
   there is no outage.
