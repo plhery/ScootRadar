@@ -320,7 +320,7 @@
 /* Slow with the limit of the slow zones it counts, "6 km/h" or "6–15 km/h" */
 "Slow: %@" = "Slow: %@";
 "Zoom in to see the zones" = "Zoom in to see the zones";
-"No zones published here" = "No zones published here";
+"Zones not known here" = "Zones not known here";
 "not now" = "not now";
 "Zones unavailable right now" = "Zones unavailable right now";
 "Loading %@’s zones…" = "Loading %@’s zones…";

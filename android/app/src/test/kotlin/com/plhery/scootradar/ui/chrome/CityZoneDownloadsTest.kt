@@ -84,9 +84,9 @@ class CityZoneDownloadsTest {
         compose.onNodeWithTag(ZONE_LEGEND_TAG).assertExists()
         compose.onNodeWithText("Loading Berlin’s zones…").assertExists()
         assertTrue(model.mapZones.value.isEmpty())
-        // Never "No zones published here" over a city whose zones are not drawn.
+        // Never "Zones not known here" over a city whose zones are not drawn.
         assertNull(zoneLegendNote(ScooterZoneState.Shown, count = 0, rules = false, notices = true))
-        assertEquals("No zones published here", zoneLegendNote(ScooterZoneState.Shown, count = 0, rules = false, notices = false))
+        assertEquals("Zones not known here", zoneLegendNote(ScooterZoneState.Shown, count = 0, rules = false, notices = false))
 
         // Drawn once the file has come, and credited to the city.
         api.release("berlin.json")

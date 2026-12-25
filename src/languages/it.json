@@ -260,7 +260,7 @@
   "zones.racksOnly": "Sosta solo nelle rastrelliere o negli stalli segnalati",
   "zones.pavement": "Sul marciapiede a {speed}",
   "zones.zoomIn": "Ingrandisci per vedere le zone",
-  "zones.none": "Nessuna zona pubblicata qui",
+  "zones.none": "Zone non note qui",
   "zones.failed": "Zone non disponibili al momento",
   "zones.ruleNotNow": "non ora",
   "set.language": "Lingua",

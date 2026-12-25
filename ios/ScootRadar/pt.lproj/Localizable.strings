@@ -320,7 +320,7 @@
 /* Slow with the limit of the slow zones it counts, "6 km/h" or "6–15 km/h" */
 "Slow: %@" = "Velocidade reduzida: %@";
 "Zoom in to see the zones" = "Amplie para ver as zonas";
-"No zones published here" = "Sem zonas publicadas aqui";
+"Zones not known here" = "Zonas não conhecidas aqui";
 "not now" = "agora não";
 "Zones unavailable right now" = "Zonas indisponíveis de momento";
 "Loading %@’s zones…" = "A carregar as zonas de %@…";

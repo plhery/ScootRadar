@@ -268,9 +268,9 @@ final class CityZoneDownloadsTests: XCTestCase {
         XCTAssertTrue(model.mapZones.isEmpty)
         let notice = try XCTUnwrap(model.mapZoneNotices.first)
         XCTAssertEqual(ZoneLegend.text(of: notice), String(format: String(localized: "%@’s zones unavailable right now"), "Berlin"))
-        // Never "No zones published here" over a city whose zones are not drawn.
+        // Never "Zones not known here" over a city whose zones are not drawn.
         XCTAssertNil(ZoneLegend(state: .shown, count: 0, rules: [], notices: model.mapZoneNotices).note(hasRules: false))
-        XCTAssertEqual(ZoneLegend(state: .shown, count: 0).note(hasRules: false), String(localized: "No zones published here"))
+        XCTAssertEqual(ZoneLegend(state: .shown, count: 0).note(hasRules: false), String(localized: "Zones not known here"))
 
         await api.set("berlin.json", file)
         now += CityZoneDownloads.retryAfter

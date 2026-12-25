@@ -373,7 +373,7 @@ internal fun zoneLegendNote(state: ScooterZoneState, count: Int, rules: Boolean,
     state == ScooterZoneState.ZoomIn || state == ScooterZoneState.Partial -> localized("Zoom in to see the zones")
     // Some could not be read: those of the others drawn are named under it.
     state == ScooterZoneState.Failed -> localized("Zones unavailable right now")
-    state == ScooterZoneState.Shown && count == 0 && !rules && !notices -> localized("No zones published here")
+    state == ScooterZoneState.Shown && count == 0 && !rules && !notices -> localized("Zones not known here")
     else -> null
 }
 

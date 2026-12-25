@@ -103,7 +103,7 @@ class ZoneLegendScreenshotTest(private val case: Case, private val look: Look) {
 
         /**
          * No operator's zones here, and two cities whose zones are downloaded and not drawn, one on its way and one
-         * unavailable: their lines, and no "No zones published here" (UI-409).
+         * unavailable: their lines, and no "Zones not known here" (UI-409).
          */
         NoticesOnly(ScooterZoneState.Shown, 0, emptyList(), cityNotices),
 

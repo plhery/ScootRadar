@@ -88,7 +88,7 @@ so the map says when a city's zones are not drawn rather than show none:
   was built (`CityZoneDownloads.builtIn`, generated), so a view over one says
   its zones are loading or unavailable, never nothing. Once an index arrives
   it alone says which cities there are.
-- "No zones published here" is never said over a city whose zones are
+- "Zones not known here" is never said over a city whose zones are
   loading or unavailable.
 
 A city both built into the app and in the index (one moved to downloads

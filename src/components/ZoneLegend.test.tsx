@@ -51,7 +51,7 @@ function listed(container: HTMLElement) {
 it('says there are none only of an area whose zones are all known, and to zoom in where some were left out', () => {
   const note = (container: HTMLElement) => container.querySelector('.zone-legend-note')?.textContent;
   const { container, rerender } = render(<I18nProvider><ZoneLegend state="shown" zones={[]} /></I18nProvider>);
-  expect(note(container)).toBe('No zones published here');
+  expect(note(container)).toBe('Zones not known here');
   // Unknown rules are not no rules.
   rerender(<I18nProvider><ZoneLegend state="failed" zones={[]} /></I18nProvider>);
   expect(note(container)).toBe('Zones unavailable right now');

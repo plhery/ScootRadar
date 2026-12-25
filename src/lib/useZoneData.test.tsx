@@ -90,7 +90,7 @@ it('asks again for the zones the Worker kept while the server was down, and draw
   origin = () => new Response('error code: 1033', { status: 530 });
   const { result } = renderHook(() => useZoneData(view, true));
   await act(() => vi.advanceTimersByTimeAsync(250));
-  // Not "No zones published here": what is kept may no longer be the operators'.
+  // Not "Zones not known here": what is kept may no longer be the operators'.
   expect(result.current).toEqual({ zones: [], state: 'failed' });
   await act(() => vi.advanceTimersByTimeAsync(30_000));
   origin = () => answer(false);

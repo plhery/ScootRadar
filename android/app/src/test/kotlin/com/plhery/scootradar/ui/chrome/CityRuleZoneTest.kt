@@ -111,7 +111,7 @@ class CityRuleZoneTest {
     }
 
     /**
-     * "No zones published here" only of an area whose zones are all known: where some could not be read, or were still on
+     * "Zones not known here" only of an area whose zones are all known: where some could not be read, or were still on
      * their way after the last try, the legend says they are unavailable; where some were left out, it names the kinds
      * drawn and asks to zoom in, as on the web (ZoneLegend.test.tsx). The iPhone's test is in its ScooterZonesTests.
      */
@@ -120,7 +120,7 @@ class CityRuleZoneTest {
         Locale.setDefault(Locale.forLanguageTag("en-CH"))
         ScooterLanguage.current = ScooterLanguage.En
         fun note(state: ScooterZoneState, count: Int) = zoneLegendNote(state, count, rules = false, notices = false)
-        assertEquals("No zones published here", note(ScooterZoneState.Shown, 0))
+        assertEquals("Zones not known here", note(ScooterZoneState.Shown, 0))
         // Unknown rules are not no rules.
         assertEquals("Zones unavailable right now", note(ScooterZoneState.Failed, 0))
         assertEquals(emptyList<ScooterZoneKind>(), legendKinds(ScooterZoneState.Failed, 0, emptyList(), besideNote = true))

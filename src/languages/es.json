@@ -260,7 +260,7 @@
   "zones.racksOnly": "Aparcar solo en aparcabicis o plazas marcadas",
   "zones.pavement": "Por la acera a {speed}",
   "zones.zoomIn": "Acerca el mapa para ver las zonas",
-  "zones.none": "Aquí no hay zonas publicadas",
+  "zones.none": "Aquí no conocemos las zonas",
   "zones.failed": "Zonas no disponibles ahora",
   "zones.ruleNotNow": "ahora no",
   "set.language": "Idioma",

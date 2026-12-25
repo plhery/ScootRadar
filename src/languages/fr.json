@@ -260,7 +260,7 @@
   "zones.racksOnly": "Stationnement : arceaux ou places marquées",
   "zones.pavement": "Sur le trottoir à {speed}",
   "zones.zoomIn": "Zoomez pour voir les zones",
-  "zones.none": "Aucune zone publiée ici",
+  "zones.none": "Zones non connues ici",
   "zones.failed": "Zones indisponibles pour le moment",
   "zones.ruleNotNow": "pas en ce moment",
   "set.language": "Langue",

@@ -280,7 +280,7 @@ const en = {
   'zones.racksOnly': 'Park only in racks or marked places',
   'zones.pavement': 'Pavement riding at {speed}',
   'zones.zoomIn': 'Zoom in to see the zones',
-  'zones.none': 'No zones published here',
+  'zones.none': 'Zones not known here',
   'zones.failed': 'Zones unavailable right now',
   'zones.ruleNotNow': 'not now',
   'set.language': 'Language',

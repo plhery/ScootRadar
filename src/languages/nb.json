@@ -260,7 +260,7 @@
   "zones.racksOnly": "Parkering kun i sykkelstativ eller på merkede plasser",
   "zones.pavement": "På fortauet i {speed}",
   "zones.zoomIn": "Zoom inn for å se sonene",
-  "zones.none": "Ingen soner publisert her",
+  "zones.none": "Soner ikke kjent her",
   "zones.failed": "Sonene er ikke tilgjengelige nå",
   "zones.ruleNotNow": "ikke nå",
   "set.language": "Språk",

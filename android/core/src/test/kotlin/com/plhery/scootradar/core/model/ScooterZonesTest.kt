@@ -111,7 +111,7 @@ class ScooterZonesTest {
     fun everyLanguageNamesTheZones() {
         val keys = listOf(
             "Ride and parking zones", "Zones", "No riding", "No parking", "Slow", "Parking",
-            "Zoom in to see the zones", "No zones published here", "Zones unavailable right now", "not now",
+            "Zoom in to see the zones", "Zones not known here", "Zones unavailable right now", "not now",
         )
         for (language in listOf("de", "fr", "it", "nl", "nb", "pt", "es", "is")) {
             val strings = unwrap(ScooterLanguage.fromRawValue(language)).strings

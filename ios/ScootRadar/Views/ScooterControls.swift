@@ -3964,7 +3964,7 @@ struct ZoneLegend: View {
         case .zoomIn, .partial: String(localized: "Zoom in to see the zones")
         // Also where a feed's zones could not be read: the others' drawn are named still.
         case .failed: String(localized: "Zones unavailable right now")
-        case .shown where count == 0 && !hasRules && notices.isEmpty: String(localized: "No zones published here")
+        case .shown where count == 0 && !hasRules && notices.isEmpty: String(localized: "Zones not known here")
         default: nil
         }
     }

@@ -260,7 +260,7 @@
   "zones.racksOnly": "Estacionar só em suportes ou lugares marcados",
   "zones.pavement": "No passeio a {speed}",
   "zones.zoomIn": "Amplie para ver as zonas",
-  "zones.none": "Sem zonas publicadas aqui",
+  "zones.none": "Zonas não conhecidas aqui",
   "zones.failed": "Zonas indisponíveis de momento",
   "zones.ruleNotNow": "agora não",
   "set.language": "Idioma",

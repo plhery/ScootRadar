@@ -320,7 +320,7 @@
 /* Slow with the limit of the slow zones it counts, "6 km/h" or "6–15 km/h" */
 "Slow: %@" = "Hægur akstur: %@";
 "Zoom in to see the zones" = "Þysjaðu inn til að sjá svæðin";
-"No zones published here" = "Engin svæði birt hér";
+"Zones not known here" = "Svæði ekki þekkt hér";
 "not now" = "ekki núna";
 "Zones unavailable right now" = "Svæðin eru ekki tiltæk núna";
 "Loading %@’s zones…" = "Sækir svæðin í %@…";

@@ -260,7 +260,7 @@
   "zones.racksOnly": "Aðeins má leggja í hjólagrindur eða merkt stæði",
   "zones.pavement": "Akstur á gangstétt, {speed}",
   "zones.zoomIn": "Þysjaðu inn til að sjá svæðin",
-  "zones.none": "Engin svæði birt hér",
+  "zones.none": "Svæði ekki þekkt hér",
   "zones.failed": "Svæðin eru ekki tiltæk núna",
   "zones.ruleNotNow": "ekki núna",
   "set.language": "Tungumál",

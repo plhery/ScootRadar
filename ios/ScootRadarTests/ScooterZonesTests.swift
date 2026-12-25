@@ -71,7 +71,7 @@ final class ScooterZonesTests: XCTestCase {
 
     @MainActor
     func testTheLegendSaysThereAreNoneOnlyWhereAllTheAreasZonesAreKnownAndToZoomInWhereSomeWereLeftOut() {
-        XCTAssertEqual(ZoneLegend(state: .shown, count: 0).note(hasRules: false), String(localized: "No zones published here"))
+        XCTAssertEqual(ZoneLegend(state: .shown, count: 0).note(hasRules: false), String(localized: "Zones not known here"))
         // Unknown rules are not no rules.
         let failed = ZoneLegend(state: .failed, count: 0)
         XCTAssertEqual(failed.note(hasRules: false), String(localized: "Zones unavailable right now"))
@@ -100,7 +100,7 @@ final class ScooterZonesTests: XCTestCase {
     func testEveryLanguageNamesTheZones() throws {
         let keys = [
             "Ride and parking zones", "Zones", "No riding", "No parking", "Slow", "Parking",
-            "Zoom in to see the zones", "No zones published here", "Zones unavailable right now", "not now"
+            "Zoom in to see the zones", "Zones not known here", "Zones unavailable right now", "not now"
         ]
         for language in ["de", "fr", "it", "nl", "nb", "pt", "es", "is"] {
             let strings = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)))

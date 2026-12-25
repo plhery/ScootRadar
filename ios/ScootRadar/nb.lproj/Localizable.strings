@@ -320,7 +320,7 @@
 /* Slow with the limit of the slow zones it counts, "6 km/h" or "6–15 km/h" */
 "Slow: %@" = "Lav fart: %@";
 "Zoom in to see the zones" = "Zoom inn for å se sonene";
-"No zones published here" = "Ingen soner publisert her";
+"Zones not known here" = "Soner ikke kjent her";
 "not now" = "ikke nå";
 "Zones unavailable right now" = "Sonene er ikke tilgjengelige nå";
 "Loading %@’s zones…" = "Laster inn sonene i %@…";

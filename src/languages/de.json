@@ -260,7 +260,7 @@
   "zones.racksOnly": "Parken nur an Radständern oder markierten Flächen",
   "zones.pavement": "Auf dem Gehweg mit {speed}",
   "zones.zoomIn": "Vergrössern, um die Zonen zu sehen",
-  "zones.none": "Hier sind keine Zonen veröffentlicht",
+  "zones.none": "Zonen hier nicht bekannt",
   "zones.failed": "Zonen gerade nicht verfügbar",
   "zones.ruleNotNow": "jetzt nicht",
   "set.language": "Sprache",

@@ -260,7 +260,7 @@
   "zones.racksOnly": "Parkeren alleen in fietsenrek of gemarkeerd vak",
   "zones.pavement": "Op de stoep met {speed}",
   "zones.zoomIn": "Zoom in om de zones te zien",
-  "zones.none": "Hier zijn geen zones gepubliceerd",
+  "zones.none": "Zones hier niet bekend",
   "zones.failed": "Zones nu niet beschikbaar",
   "zones.ruleNotNow": "nu niet",
   "set.language": "Taal",
