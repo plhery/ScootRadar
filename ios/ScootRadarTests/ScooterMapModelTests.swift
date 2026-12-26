@@ -7030,6 +7030,61 @@ extension ScooterMapModelTests {
         XCTAssertTrue(presenting, "\(keyCommands(in: window).map { $0.input ?? "?" })")
     }
 
+    /// The panel opens Filters in a popover and the dock in a sheet. On an
+    /// iPad, a window made small with the popover open lost it, and the sheet
+    /// didn't come: Filters counted as open with nothing on screen, and
+    /// neither its button nor Settings' opened anything until the window was
+    /// wide again (26 December 2026). Only dragging a real window's corner
+    /// does that, not a view resized here, so this holds the rule that rules
+    /// it out: a change of layout, either way, closes Filters.
+    func testAChangeOfLayoutClosesTheFiltersAndTheButtonsStillOpen() async throws {
+        let (model, _) = modelLocatedByTheTest()
+        let (window, _) = try await panelWindow(showing: model, resizable: true)
+        defer { window.isHidden = true }
+        let host = try XCTUnwrap(window.rootViewController?.children.first)
+        let wide = CGSize(width: 951, height: 669)
+        let narrow = CGSize(width: 669, height: 951)
+        func resize(to size: CGSize) async throws {
+            UIView.animate(withDuration: 0.3) {
+                host.view.frame = CGRect(origin: .zero, size: size)
+                window.layoutIfNeeded()
+            }
+            try await Task.sleep(for: .milliseconds(1500))
+        }
+        // The screen leaves its keys to what is open over it.
+        func takesKeys() -> Bool {
+            command(input: "f", flags: .command, in: keyCommands(in: window)) != nil
+        }
+        func open(_ input: String, _ flags: UIKeyModifierFlags, _ name: String) async throws {
+            try perform(input, flags, in: window)
+            let opened = await waitUntil { host.presentedViewController != nil && !takesKeys() }
+            XCTAssertTrue(opened, name)
+            try await Task.sleep(for: .milliseconds(800))
+        }
+        func assertNothingIsOpen(_ when: String) {
+            XCTAssertNil(host.presentedViewController, when)
+            XCTAssertTrue(takesKeys(), when)
+        }
+        try await Task.sleep(for: .milliseconds(300))
+
+        try await open("f", [.command, .alternate], "Filters beside the panel")
+        try await resize(to: narrow)
+        assertNothingIsOpen("made small")
+        try await open("f", [.command, .alternate], "Filters over the dock")
+        try await resize(to: wide)
+        assertNothingIsOpen("made wide")
+        try await open("f", [.command, .alternate], "Filters beside the panel again")
+        try await resize(to: narrow)
+        assertNothingIsOpen("made small again")
+
+        // Settings is one sheet for both, and stays open.
+        try await open(",", .command, "Settings over the dock")
+        for size in [wide, narrow] {
+            try await resize(to: size)
+            XCTAssertNotNil(host.presentedViewController, "Settings at \(size)")
+        }
+    }
+
     /// The key commands of every responder in a window.
     private func keyCommands(in window: UIWindow) -> [UIKeyCommand] {
         responders(in: window).flatMap { $0.keyCommands ?? [] }

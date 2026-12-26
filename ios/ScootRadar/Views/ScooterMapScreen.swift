@@ -116,6 +116,10 @@ struct ScooterMapScreen: View {
                 }
             }
             .onChange(of: layout, initial: true) { _, layout in
+                // Each layout opens Filters its own way. Handed over from one
+                // to the other, an iPad window made small lost them: open with
+                // nothing on screen, and nothing else could open.
+                if layout != chromeLayout { filtersPresented = false }
                 chromeLayout = layout
             }
         }
@@ -195,7 +199,7 @@ struct ScooterMapScreen: View {
             requestReview()
             ScooterAnalytics.shared.track("review_ask", result: "calm_map")
         }
-        .sheet(isPresented: filtersSheetPresented) {
+        .sheet(isPresented: filtersPresented(in: .dock)) {
             ScooterFilterSheet(model: model)
                 // Half of a short window shows the first settings only, so
                 // there Filters opens at full height, its providers in view.
@@ -360,7 +364,7 @@ struct ScooterMapScreen: View {
                 // in view, where what the filters change shows as they change.
                 // The system places it there; a trailing arrow edge squeezed
                 // it into the window's leading margin, its controls cut off.
-                .popover(isPresented: $filtersPresented) {
+                .popover(isPresented: filtersPresented(in: .panel)) {
                     ScooterFilterSheet(model: model, inPopover: true)
                 }
                 .zIndex(1)
@@ -501,9 +505,9 @@ struct ScooterMapScreen: View {
 
     /// Filters open in a sheet over a phone's layout. Beside a panel they
     /// open in a popover from its search bar instead.
-    private var filtersSheetPresented: Binding<Bool> {
+    private func filtersPresented(in layout: ScooterChromeLayout) -> Binding<Bool> {
         Binding(
-            get: { filtersPresented && chromeLayout == .dock },
+            get: { filtersPresented && chromeLayout == layout },
             set: { filtersPresented = $0 }
         )
     }
