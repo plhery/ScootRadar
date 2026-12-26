@@ -238,6 +238,10 @@ describe('the feeds whose zones bind nobody', () => {
     expect(zonesLeft(tampa, record(tampa, 471, evening), evening)).toBe(false);
     expect(zonesLeft(tampa, record(tampa, 38, evening), evening)).toBe(true);
     expect(zonesLeft(tampa, undefined, evening)).toBe(true);
+    // Its feed taken down that evening: its last scooters stay on the map for three hours, and in the record until it goes.
+    const down = record(tampa, 471, evening, { failed: true, stale: true });
+    expect(zonesLeft(tampa, down, evening + 2 * 3_600_000)).toBe(false);
+    expect(zonesLeft(tampa, down, evening + 4 * 3_600_000)).toBe(true);
     // The day before, whatever it lists; and a town it stays in.
     expect(zonesLeft(tampa, record(tampa, 0, evening - 3_600_000), evening - 3_600_000)).toBe(false);
     expect(zonesLeft('us:spin_us_orlando', record('us:spin_us_orlando', 0, evening), evening)).toBe(false);

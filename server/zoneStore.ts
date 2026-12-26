@@ -1,3 +1,4 @@
+import { LAST_SEEN_MAX_AGE_MS } from '../src/lib/dataFreshness';
 import { feedLeft } from '../src/lib/departedProviders';
 import { coverageIntersects } from '../src/lib/feedCoverage';
 import type { CollectableScooterFeed, FeedQuery } from '../src/lib/scooterFeeds';
@@ -114,9 +115,10 @@ const LEFT_BEHIND = 50;
 /**
  * Whether the feed's operator has left the town with its scooters (feedLeft). While it still lists hundreds, the map
  * shows them, and so their zones: Spin's day in Tampa, 1 January 2027, begins in UTC at seven on New Year's Eve there.
+ * A feed taken down with its operator keeps the scooters of its last read, which the map shows for three hours more.
  */
 export const zonesLeft = (feedId: string, feed: FeedSnapshot | undefined, now: number): boolean => feedLeft(feedId, now) &&
-  (feed?.vehicles.filter(vehicle => !isBike(vehicle)).length ?? 0) < LEFT_BEHIND;
+  !(feed && now - feed.observedAt <= LAST_SEEN_MAX_AGE_MS && feed.vehicles.filter(vehicle => !isBike(vehicle)).length >= LEFT_BEHIND);
 
 /**
  * The zones of the feeds whose areas reach into the query's, waiting up to
