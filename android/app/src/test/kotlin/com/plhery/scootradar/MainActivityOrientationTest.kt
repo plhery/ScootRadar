@@ -3,8 +3,11 @@ package com.plhery.scootradar
 import android.content.pm.ActivityInfo
 import android.util.DisplayMetrics
 import android.view.Display
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.scootradar.app.ScooterMapViewModel
 import com.plhery.scootradar.app.ScreenOrientation
+import com.plhery.scootradar.core.model.ScreenSize
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -46,6 +49,13 @@ class MainActivityOrientationTest {
         val activity = Robolectric.buildActivity(MainActivity::class.java).create().get()
         assertEquals(412, ScreenOrientation.smallestWidth(activity))
         assertEquals(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, activity.requestedOrientation)
+    }
+
+    @Test
+    @Config(qualifiers = "w412dp-h915dp-xxhdpi")
+    fun theMapKnowsItsWindowBeforeItIsMade() {
+        val activity = Robolectric.buildActivity(MainActivity::class.java).create().get()
+        assertEquals(ScreenSize(412.0, 915.0), ViewModelProvider(activity)[ScooterMapViewModel::class.java].controller.window)
     }
 
     @Test

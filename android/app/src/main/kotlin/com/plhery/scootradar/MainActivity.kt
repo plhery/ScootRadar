@@ -31,6 +31,7 @@ import com.plhery.scootradar.app.ScreenOrientation
 import com.plhery.scootradar.app.storeReviewRequester
 import com.plhery.scootradar.core.api.ScooterAPIClient
 import com.plhery.scootradar.core.model.ScooterMapLink
+import com.plhery.scootradar.core.model.ScreenSize
 import com.plhery.scootradar.map.ScooterMap
 import com.plhery.scootradar.ui.ReviewRequester
 import com.plhery.scootradar.ui.ScooterMapScreen
@@ -108,6 +109,7 @@ class MainActivity : AppCompatActivity() {
         model.controller.phoneLanguagesChanged(languages.platformChoice())
         // Only this activity asks the rider, and only while it exists: the location service outlives it.
         model.location.permissionRequester = permissionRequester
+        model.controller.window = windowSize()
         lifecycle.addObserver(model)
         lifecycle.addObserver(headingOrientation)
         setContent {
@@ -263,6 +265,13 @@ class MainActivity : AppCompatActivity() {
         data += keyboardShortcutGroups(shortcuts.situation, applicationInfo.loadLabel(packageManager))
     }
 
+    /** The window the map fills from edge to edge, under the system bars, in dp. */
+    private fun windowSize(): ScreenSize {
+        val bounds = windowManager.currentWindowMetrics.bounds
+        val density = resources.displayMetrics.density.toDouble()
+        return ScreenSize(width = bounds.width() / density, height = bounds.height() / density)
+    }
+
     override fun onDestroy() {
         if (model.location.permissionRequester === permissionRequester) model.location.permissionRequester = null
         super.onDestroy()
@@ -274,6 +283,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         // A foldable unfolded or folded is on another screen.
         ScreenOrientation.apply(this)
+        model.controller.window = windowSize()
         headingOrientation.displayChanged()
         // The phone's languages changed while the map is open (locale is among the changes the activity takes
         // itself): the region and units follow, and on Automatic the app's text at once, the card, the search and the

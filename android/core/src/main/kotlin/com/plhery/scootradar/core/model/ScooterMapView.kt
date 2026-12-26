@@ -2,7 +2,10 @@ package com.plhery.scootradar.core.model
 
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.math.atan
+import kotlin.math.cos
 import kotlin.math.pow
+import kotlin.math.sin
 
 // ScooterMapScalePolicy, ScooterMapCameraPolicy, ScooterScreenshotCamera and the coordinator's static rules
 // from ios/ScootRadar/Views/ScooterMapView.swift; the rest of that file is the map view.
@@ -197,6 +200,27 @@ object ScooterMapCameraPolicy {
      * windows more of them around. 1 up to the widest phone, so phones are as they were.
      */
     fun spanScale(across: Double): Double = swiftMax(1.0, across / phoneWidth)
+
+    /**
+     * The ground a map as large as `size` shows once it has gone to `point` with `meters` across, facing north and
+     * tilted as it opens: known from the window alone, so that its scooters can be asked for before there is a map.
+     * MapLibre looks from one and a half times the map's height away, along which half of that height is a third on
+     * either side. Tilted, it shows more ground ahead than behind, and the most across at the far edge. A panel or a
+     * fold moves what is shown to one side, which this leaves out.
+     */
+    fun openingView(point: GeoPoint, meters: Double, size: ScreenSize): GeoBounds {
+        val across = swiftMin(size.width, size.height)
+        val metersPerPoint = meters * spanScale(across) / across
+        val distance = 1.5 * size.height * metersPerPoint
+        val half = atan(1.0 / 3)
+        val tilt = Math.toRadians(openingPitch)
+        val ahead = distance * sin(half) / cos(half + tilt)
+        val behind = distance * sin(half) / cos(half - tilt)
+        val beside = size.width / 2 * metersPerPoint * (1 + ahead * sin(tilt) / distance)
+        val north = GeoBounds(MapRegion.around(point, latitudinalMeters = 2 * ahead, longitudinalMeters = 2 * beside))
+        val south = GeoBounds(MapRegion.around(point, latitudinalMeters = 2 * behind, longitudinalMeters = 2 * beside))
+        return GeoBounds(south = south.south, west = north.west, north = north.north, east = north.east)
+    }
 }
 
 /**

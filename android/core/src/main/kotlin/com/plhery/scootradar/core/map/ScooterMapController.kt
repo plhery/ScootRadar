@@ -40,6 +40,7 @@ import com.plhery.scootradar.core.model.ScooterLinks
 import com.plhery.scootradar.core.model.ScooterLastSeenStatus
 import com.plhery.scootradar.core.model.ScooterLoadIssue
 import com.plhery.scootradar.core.model.ScooterLocationIssue
+import com.plhery.scootradar.core.model.ScooterMapCameraPolicy
 import com.plhery.scootradar.core.model.ScooterMapLink
 import com.plhery.scootradar.core.model.ScooterMapLook
 import com.plhery.scootradar.core.model.ScooterMapStart
@@ -66,6 +67,7 @@ import com.plhery.scootradar.core.model.ScooterZone
 import com.plhery.scootradar.core.model.ScooterZoneArea
 import com.plhery.scootradar.core.model.ScooterZoneSpeeds
 import com.plhery.scootradar.core.model.ScooterZoneState
+import com.plhery.scootradar.core.model.ScreenSize
 import com.plhery.scootradar.core.model.CityRuleZone
 import com.plhery.scootradar.core.model.CityZoneCache
 import com.plhery.scootradar.core.model.CityZoneDownloads
@@ -1292,7 +1294,17 @@ class ScooterMapController(
         focusAndLoad(location.coordinate)
     }
 
-    /** The map goes to the rider's place at the zoom of Near me, and the scooters there are asked for at once. */
+    /**
+     * The size of the window, which the map fills, in points; null while nobody has told it. With it the scooters are
+     * asked for where the map is going to show, before it gets there or is even made.
+     */
+    var window: ScreenSize? = null
+
+    /**
+     * The map goes to the rider's place at the zoom of Near me, and the scooters there are asked for at once: all those
+     * of the view the map comes to, so that it asks for nothing more when it gets there. Where it comes to another
+     * view, as turned or beside a panel, it asks for that one's then.
+     */
     private fun focusAndLoad(point: GeoPoint) {
         requestUserFocus(point)
         val focusedViewport = GeoBounds(
@@ -1300,7 +1312,9 @@ class ScooterMapController(
         )
         setViewport(focusedViewport)
         _viewportZoom.value = USER_FOCUS_ZOOM
-        fetchIfNeeded(focusedViewport, zoom = viewportZoom.value)
+        val view = window?.takeIf { it.width > 0 && it.height > 0 }
+            ?.let { ScooterMapCameraPolicy.openingView(point, meters = userFocusMeters, size = it) }
+        fetchIfNeeded(view ?: focusedViewport, zoom = viewportZoom.value)
     }
 
     fun becameActive() {

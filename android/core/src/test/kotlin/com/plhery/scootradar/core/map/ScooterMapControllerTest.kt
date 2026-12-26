@@ -656,6 +656,30 @@ class ScooterMapControllerTest {
     }
 
     @Test
+    fun aStartWhereTheRiderIsAsksForItsScootersOnce() = runTest {
+        val rider = GeoPoint(52.52, 13.40)
+        // Where the map of a phone of 360 by 640 dp comes to rest, and what it shows there.
+        val landed = MapRegion(center = GeoPoint(52.520365, 13.40), latitudeDelta = 0.00602, longitudeDelta = 0.00586)
+        // The window tells the view the map comes to; without it only the place is known, and the map asks again there.
+        for ((window, asks) in listOf(ScreenSize(360.0, 640.0) to 1, null to 2)) {
+            val api = StubScooterAPI(ScooterResponse(vehicles = emptyList()))
+            val manager = FakeLocationManager(status = ScooterAuthorizationStatus.AuthorizedWhenInUse)
+            manager.cachedLocation = ScooterLocationFix(rider, horizontalAccuracy = 20.0, timestamp = Instant.now())
+            val model = makeController(api, locationManager = manager)
+            model.window = window
+
+            model.start()
+            assertTrue(waitUntil { api.calls == 1 && !model.isLoading.value })
+            model.updateViewport(landed, zoom = 17)
+            // Longer than a moved map waits before it asks.
+            waitUntil(attempts = 50) { api.calls > 1 }
+
+            assertEquals("window $window", asks, api.calls)
+            assertTrue(api.askedBounds.last().contains(GeoBounds(landed)))
+        }
+    }
+
+    @Test
     fun withoutAFreshFixInTimeTheMapStaysOnTheLastFixAndSaysItWasNotFound() = runTest {
         val lastFix = ScooterLocationFix(GeoPoint(47.3769, 8.5417), horizontalAccuracy = 30.0, timestamp = Instant.now().addingTimeInterval(-240.0))
         val api = StubScooterAPI(ScooterResponse(vehicles = emptyList()))

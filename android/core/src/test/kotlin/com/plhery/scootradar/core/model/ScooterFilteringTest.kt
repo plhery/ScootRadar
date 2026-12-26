@@ -360,6 +360,19 @@ class ScooterFilteringTest {
     }
 
     @Test
+    fun theViewTheMapOpensOnIsKnownFromTheWindow() {
+        // What the app asked for on a phone of 360 by 640 dp once its map had come to the rider: the view and a
+        // quarter more on every side.
+        val asked = ScooterMapCameraPolicy
+            .openingView(GeoPoint(52.52, 13.40), meters = 350.0, size = ScreenSize(width = 360.0, height = 640.0))
+            .expanded(by = 0.25)
+        assertEquals(52.51585, asked.south, 0.000_02)
+        assertEquals(52.52488, asked.north, 0.000_02)
+        assertEquals(13.39560, asked.west, 0.000_02)
+        assertEquals(13.40440, asked.east, 0.000_02)
+    }
+
+    @Test
     fun centringAScooterBesideAPanelShowsItInTheMiddleOfTheMapLeftVisible() {
         val scooter = GeoPoint(latitude = 47.3769, longitude = 8.5417)
         val mapView = FlatMapView(
