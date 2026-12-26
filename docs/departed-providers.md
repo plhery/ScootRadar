@@ -52,9 +52,11 @@ empty too (`emptyNearby`: Bird's Porto and Matosinhos feeds, whose boxes a view
 of Maia meets). Scooters only: bikes are not affected.
 
 Its ride and parking zones go with it: from the day it left, the cache reads no
-zones of a feed in this file (`feedLeft` in `src/lib/departedProviders.ts`),
-unless its bikes stay. Until 24 December 2026 they were still drawn, for riders
-of the operators that remained to keep to: 189 of Bird's in the middle of
+zones of a feed in this file (`zonesLeft` in `server/zoneStore.ts`), unless its
+bikes stay, or the feed still lists 50 scooters or more, which the map shows: a
+leaving day written ahead begins in UTC, on the evening before in Tampa. Until
+24 December 2026 they were still drawn, for riders of the operators that
+remained to keep to: 189 of Bird's in the middle of
 Dallas, 70 in Rome, and Spin's in San Francisco.
 
 ## How it gets to riders

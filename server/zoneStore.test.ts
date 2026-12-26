@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { answerZones, createZoneStore } from './zoneStore';
+import { answerZones, createZoneStore, zonesLeft, zonesPaused } from './zoneStore';
 import { REGIONAL_BIKE_SYSTEMS, regionalSource } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed } from '../src/lib/scooterFeeds';
+import type { FeedSnapshot } from '../src/lib/scooterSnapshots';
 import type { StoredZone } from '../src/lib/zones';
 
 const zone = (id: string, provider = 'dott'): StoredZone => ({ id, provider, kind: 'noRide',
@@ -205,5 +206,40 @@ describe('zones answer', () => {
     slow.resolve([zone('dott:0')]);
     expect(await answerZones(store, [feed('dott', 'dott')], query, 5, () => slow.promise))
       .toMatchObject({ zones: [{ id: 'dott:0' }], meta: { pending: false } });
+  });
+});
+
+describe('the feeds whose zones bind nobody', () => {
+  const DAY_MS = 86_400_000;
+  const record = (id: string, scooters: number, readAt: number, more: Partial<FeedSnapshot> = {}) => ({ id, source: id.split(':')[0], provider: 'voi',
+    coverage: [], observedAt: readAt, attemptedAt: readAt, collectedAt: readAt, failed: false, stale: false, skipped: false,
+    vehicles: Array.from({ length: scooters }, (_, i) => ({ provider: 'voi', vehicle_id: String(i), lat: 59.4, lng: 10.7, battery: 80, range_m: null,
+      distance_m: null, deep_link: null })), ...more }) as FeedSnapshot;
+
+  it('are those in their winter break, but not one whose operator is back before it ends', () => {
+    // Voi put 405 scooters back in Kristiansand from 21 December 2026; its Moss feed's pause runs from the 17th.
+    const [moss, later] = ['norway:voi_no_moss', Date.UTC(2026, 11, 21, 23)];
+    const paused = (feed: FeedSnapshot | { id: string }) => zonesPaused(feed, later);
+    expect(paused(record(moss, 1, later - 60_000))).toBe(false);
+    // Listing none, last read before the pause, failing since, not read at all, or said by its operator to be over.
+    expect(paused(record(moss, 0, later - 60_000))).toBe(true);
+    expect(paused(record(moss, 1, later - 6 * DAY_MS))).toBe(true);
+    expect(paused(record(moss, 1, later - 60_000, { failed: true }))).toBe(true);
+    expect(paused({ id: moss })).toBe(true);
+    expect(paused(record(moss, 1, later - 60_000, { seasonOver: true }))).toBe(true);
+    // One that lists nothing in the town, whatever the day; one out of any pause.
+    expect(paused(record('national:bird-biel', 0, later, { skipped: true }))).toBe(true);
+    expect(paused(record('switzerland:voi-zurich', 1, later))).toBe(false);
+  });
+
+  it('are those whose operator has left the town, once it lists no more than the few it left behind', () => {
+    const [tampa, evening] = ['us:spin_us_tampa', Date.UTC(2027, 0, 1, 0, 30)];
+    // Half past seven on New Year's Eve in Tampa, its scooters on the map.
+    expect(zonesLeft(tampa, record(tampa, 471, evening), evening)).toBe(false);
+    expect(zonesLeft(tampa, record(tampa, 38, evening), evening)).toBe(true);
+    expect(zonesLeft(tampa, undefined, evening)).toBe(true);
+    // The day before, whatever it lists; and a town it stays in.
+    expect(zonesLeft(tampa, record(tampa, 0, evening - 3_600_000), evening - 3_600_000)).toBe(false);
+    expect(zonesLeft('us:spin_us_orlando', record('us:spin_us_orlando', 0, evening), evening)).toBe(false);
   });
 });

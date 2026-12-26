@@ -38,7 +38,7 @@ import { initErrorReporting, reportDiscoveryFailing, reportedWorkerSilence, repo
 import { cadenceFromEnv, ownIdleExpiries, RETENTION_CAPS_MS, retained, retentionCaps, withRetentionCaps } from './cadence';
 import { createZoneEdges } from './zoneEdges';
 import { checkMap, type MapChecks } from './mapChecks';
-import { answerZones, createZoneStore } from './zoneStore';
+import { answerZones, createZoneStore, zonesLeft, zonesPaused } from './zoneStore';
 import { createStrayHold } from './strayHold';
 import { runInSlices } from './inSlices';
 import { watchStalls } from './stallLog';
@@ -206,14 +206,6 @@ const workerSilent = (feedId: string, now: number) => workerOf.get(feedId)?.sile
  * keeps them from the feed-stopped and feed-empty alerts until the worker asks again.
  */
 const pausedNow = (feed: { id: string; seasonOver?: boolean }, now: number) => snapshotPaused(feed, now) || workerSilent(feed.id, now);
-/**
- * Whether nobody can ride with the feed now, so that its zones bind nobody and may be gone too: its operator lists nothing there (skipped), as Dott in
- * Düsseldorf, or has put them away for the season; not where it rents bikes on (bikesRunInPause).
- */
-const zonesPaused = (feedId: string) => {
-  const feed = records.get(feedId);
-  return feed?.skipped || (snapshotPaused(feed ?? { id: feedId }, Date.now()) && !(feed && bikesRunInPause(feed)));
-};
 const zoneEdges = createZoneEdges(() => records.values());
 const zoneStore = createZoneStore({ edges: zoneEdges, onError: (feed, error) => console.warn(JSON.stringify({ event: 'zones_feed_failed', feed,
   error: (error instanceof Error ? error.message : String(error)).slice(0, 300) })) });
@@ -300,7 +292,9 @@ const metrics = createSnapshotMetrics(process.env.SOURCE_COMMIT, { cadence, visi
 const server = createSnapshotServer({ rydeBridge, rydeViews, snapshot: () => snapshot,
   token: process.env.SCOOTER_SNAPSHOT_API_TOKEN, production: process.env.NODE_ENV === 'production',
   version: process.env.SOURCE_COMMIT, metrics, metricsToken: process.env.METRICS_TOKEN, cadence, refresher: scheduler, visitors, vehicleIds,
-  zones: query => answerZones(zoneStore, collectable, query, COLD_WAIT_MS, undefined, zonesPaused), retention: id => retentionCap(id),
+  zones: query => answerZones(zoneStore, collectable, query, COLD_WAIT_MS, undefined,
+    id => zonesPaused(records.get(id) ?? { id }, Date.now()), id => zonesLeft(id, records.get(id), Date.now())),
+  retention: id => retentionCap(id),
   // A slow feed's last positions stand faded until it is due again while nobody looks: Lime's for three days.
   lastSeenMaxAgeMs: id => ownLastSeenMaxAge(id) ?? Math.max(LAST_SEEN_MAX_AGE_MS, ownIdleExpiry(id) ?? 0), draining: () => draining,
   // Lime's groups are swept for their e-bikes only while a view of bikes looks at them (limeApp.ts).

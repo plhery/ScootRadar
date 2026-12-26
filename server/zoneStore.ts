@@ -2,7 +2,9 @@ import { feedLeft } from '../src/lib/departedProviders';
 import { coverageIntersects } from '../src/lib/feedCoverage';
 import type { CollectableScooterFeed, FeedQuery } from '../src/lib/scooterFeeds';
 import { isBikesOnlyFeed } from '../src/lib/regionalScooterSystems';
-import { feedPaused } from '../src/lib/seasonalPauses';
+import { backInPause, bikesRunInPause, type FeedSnapshot } from '../src/lib/scooterSnapshots';
+import { feedPaused, snapshotPaused } from '../src/lib/seasonalPauses';
+import { isBike } from '../src/lib/vehicleKinds';
 import { fetchFeedZones } from '../src/lib/zoneFeeds';
 import { zoneResponse, zonesForAll, type StoredZone, type ZoneResponse } from '../src/lib/zones';
 
@@ -96,6 +98,25 @@ export function createZoneStore(options: ZoneStoreOptions = {}) {
 }
 
 export type ZoneStore = ReturnType<typeof createZoneStore>;
+
+/**
+ * Whether nobody can ride with the feed now, so that its zones bind nobody and may be gone too: its operator lists
+ * nothing there (skipped), as Dott in Düsseldorf, or has put its vehicles away for the season; not where it rents bikes
+ * on (bikesRunInPause), or is back before its pause ends (backInPause), as Voi in Kristiansand.
+ */
+export const zonesPaused = (feed: FeedSnapshot | { id: string }, now: number): boolean => !('vehicles' in feed)
+  ? snapshotPaused(feed, now)
+  : feed.skipped || (snapshotPaused(feed, now) && !bikesRunInPause(feed) && !backInPause(feed));
+
+/** The scooters a feed still lists where its operator left behind a few: Bird's listed 38 in Rome and 8 in Los Angeles. */
+const LEFT_BEHIND = 50;
+
+/**
+ * Whether the feed's operator has left the town with its scooters (feedLeft). While it still lists hundreds, the map
+ * shows them, and so their zones: Spin's day in Tampa, 1 January 2027, begins in UTC at seven on New Year's Eve there.
+ */
+export const zonesLeft = (feedId: string, feed: FeedSnapshot | undefined, now: number): boolean => feedLeft(feedId, now) &&
+  (feed?.vehicles.filter(vehicle => !isBike(vehicle)).length ?? 0) < LEFT_BEHIND;
 
 /**
  * The zones of the feeds whose areas reach into the query's, waiting up to
