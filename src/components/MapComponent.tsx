@@ -202,8 +202,9 @@ function createDestinationIcon(): L.DivIcon {
   });
 }
 
-// The ground is asked for again after these waits when its address cannot be had.
-const GROUND_RETRY_MS = [2_000, 5_000, 15_000, 30_000];
+// The ground is asked for again after these waits when its address cannot be had. The first time at once: what failed
+// is then the request the page made before the map was there (MapWrapper.tsx), and the line may long be back.
+const GROUND_RETRY_MS = [0, 2_000, 5_000, 15_000, 30_000];
 // Names on the ground are drawn in the system's typeface when the app's own takes longer than this.
 const GROUND_FONT_WAIT_MS = 1_500;
 const DARK_SCHEME = '(prefers-color-scheme: dark)';
@@ -1117,6 +1118,8 @@ export default function MapComponent({
     let layer: GroundLayer | null = null;
     const font = groundFont(container);
     const start = () => {
+      window.clearTimeout(timer);
+      timer = 0;
       groundTileUrl().then(url => {
         if (stopped) return;
         const look = groundLookRef.current;
@@ -1135,17 +1138,20 @@ export default function MapComponent({
         groundLayerRef.current = layer;
       }).catch(() => {
         if (stopped) return;
-        streetsHere();
+        if (attempt > 0) streetsHere();
         timer = window.setTimeout(start, GROUND_RETRY_MS[Math.min(attempt, GROUND_RETRY_MS.length - 1)]);
         attempt += 1;
       });
     };
     start();
+    const online = () => { if (timer) start(); };
+    window.addEventListener('online', online);
 
     return () => {
       stopped = true;
       streetsHere();
       window.clearTimeout(timer);
+      window.removeEventListener('online', online);
       layer?.remove();
       if (groundLayerRef.current === layer) groundLayerRef.current = null;
     };

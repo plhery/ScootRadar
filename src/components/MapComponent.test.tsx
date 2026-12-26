@@ -8,9 +8,10 @@ import type { LastSeenStatus } from '@/lib/scooterDataState';
 import type { BikeStation, Vehicle } from '@/lib/types';
 
 // The ground's tiles are never asked for: the map stays the plain colour of the land.
+const groundTileUrl = vi.hoisted(() => vi.fn(() => new Promise<string>(() => {})));
 vi.mock('@/lib/quietGround', async importOriginal => ({
   ...await importOriginal<typeof import('@/lib/quietGround')>(),
-  groundTileUrl: () => new Promise<string>(() => {}),
+  groundTileUrl,
 }));
 
 beforeEach(() => {
@@ -259,4 +260,20 @@ describe('the keyboard on the map', () => {
     await waitFor(() => expect(document.querySelector('.cluster-marker-wrap')).toBeNull());
     expect(theMap()).toHaveFocus();
   });
+});
+
+it('asks for the ground again at once where the page\'s own request was lost, then after waits, and at once when back online', async () => {
+  groundTileUrl.mockClear();
+  groundTileUrl.mockImplementation(() => Promise.reject(new TypeError('Failed to fetch')));
+  const view = render(map({ seenAt: Date.now(), updating: false }));
+  await waitFor(() => expect(groundTileUrl).toHaveBeenCalledTimes(2), { timeout: 1_000 });
+  await new Promise(resolve => { setTimeout(resolve, 300); });
+  expect(groundTileUrl).toHaveBeenCalledTimes(2);
+  groundTileUrl.mockImplementation(() => new Promise(() => {}));
+  window.dispatchEvent(new Event('online'));
+  expect(groundTileUrl).toHaveBeenCalledTimes(3);
+  // It is on its way now: another sign of the line asks for nothing more.
+  window.dispatchEvent(new Event('online'));
+  expect(groundTileUrl).toHaveBeenCalledTimes(3);
+  view.unmount();
 });
