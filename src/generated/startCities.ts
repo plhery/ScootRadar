@@ -11,7 +11,7 @@ export const START_CITIES: readonly (readonly [latitude: number, longitude: numb
   [47.7594, 8.8403, "Europe/Busingen"], // de:Singen
   [49.2375, 6.9972, "Europe/Luxembourg"], // de:Saarbrücken
   [48.20835, 16.3725, "Europe/Vienna"], // at:Wien
-  [41.9028, 12.4964, "Europe/Rome Europe/Vatican"], // it:Roma
+  [41.89332, 12.48293, "Europe/Rome Europe/Vatican"], // it:Roma
   [43.8876, 8.0279, "Europe/Monaco"], // it:Imperia
   [44.05755, 12.56528, "Europe/San_Marino"], // it:Rimini
   [36.78465, 14.5496, "Europe/Malta"], // it:Marina di Ragusa
@@ -23,7 +23,7 @@ export const START_CITIES: readonly (readonly [latitude: number, longitude: numb
   [38.6969, -9.4204, "Atlantic/Azores"], // pt:Cascais
   [38.7078, -9.1366, "Europe/Lisbon Portugal WET"], // pt:Lisboa
   [37.1376, -8.5368, "Atlantic/Madeira"], // pt:Portimão
-  [38.6024, -0.1296, "Europe/Madrid"], // es:La Nucía
+  [38.61337, -0.12573, "Europe/Madrid"], // es:La Nucía
   [36.427, -5.1504, "Africa/Ceuta Europe/Gibraltar"], // es:Estepona
   [28.4723, -16.2537, "Atlantic/Canary"], // es:Santa Cruz de Tenerife
   [64.146, -21.9422, "Atlantic/Reykjavik Iceland"], // is:Reykjavík
@@ -65,7 +65,7 @@ export const START_CITIES: readonly (readonly [latitude: number, longitude: numb
   [50.0405, -110.6766, "America/Swift_Current"], // ca:ab:Medicine Hat
   [53.545, -113.9008, "America/Dawson America/Dawson_Creek America/Fort_Nelson"], // ca:ab:Spruce Grove
   [53.6369, -113.6255, "America/Cambridge_Bay America/Inuvik America/Resolute"], // ca:ab:St. Albert
-  [49.2684, -123.1047, "America/Vancouver Canada/Pacific"], // ca:bc:Vancouver
+  [49.2827, -123.1207, "America/Vancouver Canada/Pacific"], // ca:bc:Vancouver
   [46.09857, -64.80043, "America/Blanc-Sablon America/Goose_Bay America/Iqaluit America/Moncton America/Pangnirtung"], // ca:nb:Moncton
   [50.45008, -104.6178, "America/Atikokan America/Regina America/Winnipeg America/Rainy_River Canada/Central Canada/Saskatchewan"], // ca:sk:Regina
   [52.13238, -106.66892, "America/Rankin_Inlet"], // ca:sk:Saskatoon
@@ -81,11 +81,11 @@ export const START_CITIES: readonly (readonly [latitude: number, longitude: numb
   [35.6896, 139.7006, "Asia/Tokyo Japan"], // jp:Tokyo
   [-1.45056, -48.46825, "America/Araguaina America/Belem America/Boa_Vista America/Manaus America/Santarem Brazil/West"], // br:Belém
   [-20.46402, -54.61629, "America/Campo_Grande America/Cuiaba America/Eirunepe America/Porto_Velho America/Rio_Branco America/Porto_Acre Brazil/Acre"], // br:Campo Grande
-  [-3.736919, -38.514842, "America/Fortaleza"], // br:Fortaleza
+  [-3.7265, -38.4925, "America/Fortaleza"], // br:Fortaleza
   [-9.645789, -35.711892, "America/Maceio"], // br:Maceió
   [-5.8054, -35.20809, "America/Noronha Brazil/DeNoronha"], // br:Natal
   [-8.05849, -34.88482, "America/Recife"], // br:Recife
-  [-12.946962, -38.4275, "America/Bahia"], // br:Salvador
+  [-13.0095, -38.5325, "America/Bahia"], // br:Salvador
   [-23.55065, -46.63338, "America/Sao_Paulo Brazil/East"], // br:São Paulo
   [-33.506119, -70.654009, "America/Santiago Chile/Continental"], // cl:Santiago
   [-38.73589, -72.59054, "Pacific/Easter Chile/EasterIsland"], // cl:Temuco

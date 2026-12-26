@@ -13,7 +13,7 @@ describe('searchCoveredCities', () => {
       { lat: 49.82245, lng: 19.04686, display_name: 'Bielsko-Biała, Poland', title: 'Bielsko-Biała', subtitle: 'Poland', covered: true },
     ]);
     expect(searchCoveredCities('Roma')).toEqual([
-      { lat: 41.9028, lng: 12.4964, display_name: 'Roma, Italy', title: 'Roma', subtitle: 'Italy', covered: true },
+      { lat: 41.89332, lng: 12.48293, display_name: 'Roma, Italy', title: 'Roma', subtitle: 'Italy', covered: true },
       { lat: 47.5654, lng: 9.3776, display_name: 'Romanshorn, Switzerland', title: 'Romanshorn', subtitle: 'Switzerland', covered: true },
     ]);
     expect(names('Bern')).toEqual(['Bern, Switzerland']);

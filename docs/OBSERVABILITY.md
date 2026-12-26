@@ -264,9 +264,12 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   [Scraping](#scraping)). Since 6 November 2026.
 - `scootradar_town_requests_total{town,agent="browser|app|unknown"}`: the requests for
   scooters that kept their view collected, at a zoom past the city totals, by the town
-  whose box holds the view's centre (`townAt` in `src/lib/catalogCoverage.ts`: the
-  smallest box where they overlap, a town of bikes alone too) and the agent the Worker
-  named. An open map asks about once a minute, so a town's count is near the minutes
+  whose box holds the view's centre (`townAt` in `src/lib/catalogCoverage.ts`: where
+  boxes overlap, the town whose centre is nearest within 3 km, or else the smallest
+  box; a town of bikes alone too) and the agent the Worker named. Until 26 December
+  2026 it was the smallest box alone, so the middle of Düsseldorf counted as Neuss,
+  of Detroit as Windsor and of Mannheim as Ludwigshafen, some 40 towns in all: add
+  the two for a week before. An open map asks about once a minute, so a town's count is near the minutes
   its map was looked at; a held request, the city totals and a view outside every
   town are not counted. It is counted from the request alone, linked to no visitor.
   It answers which towns are looked at and whether a town's audience follows its

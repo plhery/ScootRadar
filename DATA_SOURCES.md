@@ -546,13 +546,20 @@ catalogs give as the middle of the operator's area or as the point of one zone.
 On 25 December 2026 the 1,778 towns found by name in GeoNames were compared with
 it: 558 lay over 1 km off, a phone's width at street level. Each of those was
 asked once of OpenStreetMap's Nominatim, and the vehicles standing in a phone's
-view of each point were counted. `data/town-centres.json` moves the 153 where
-both gazetteers agree on another place and no fewer vehicles stand there: Wien
-from Erdberg to Stephansplatz, Duisburg by 3 km, Joinville by 4 km from a place with
-none in view. A few are set by hand: Tokyo opens at Shinjuku station. The
-others stay: where few or none stand in the centre (Santiago, Seoul, Perth, Mersin), where the centre is another town's
-box, and where the two differ. The points are OpenStreetMap's (ODbL), or
-GeoNames' (CC BY 4.0) in the countries that credit it.
+view of each point were counted. `data/town-centres.json` moves the 223 whose
+centre shows vehicles enough. On 25 December the 153 where both gazetteers agree
+and no fewer stand there: Wien from Erdberg to Stephansplatz, Duisburg by 3 km,
+Joinville by 4 km from a place with none in view. On the 26th 70 more, counted by
+scooters in a scooter town, where at least half as many stand there as before:
+Frankfurt from the west end to the Römer, Klosterneuburg from a side valley,
+Bottrop from a place with one bike in view to 30. A few are set by hand: Tokyo
+opens at Shinjuku station, Salvador and Fortaleza at the beach where their
+scooters are, Usedom in Heringsdorf. The others stay: where few or none stand in
+the centre (Santiago, Seoul, Perth, Mersin, Coventry's scooters), where the centre
+lies outside the town's own area, where the town opens in its centre whatever the
+gazetteers' point (Thessaloniki by the White Tower, Budapest in Erzsébetváros),
+and where the two differ. The points are OpenStreetMap's (ODbL), or GeoNames'
+(CC BY 4.0) in the countries that credit it.
 
 ## Address data
 

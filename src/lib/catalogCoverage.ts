@@ -33,14 +33,22 @@ export const BIKE_CATALOG_CITIES: (CoveredCity & { bounds: MapBounds })[] =
 
 const boxArea = ({ south, north, west, east }: MapBounds) => (north - south) * (east >= west ? east - west : east + 360 - west);
 let townBoxes: (CoveredCity & { bounds: MapBounds })[] | undefined;
+/** How near its centre a view is the town's own, whatever box holds it too. */
+const TOWN_CENTRE_KM = 3;
 /**
- * The id of the town of scooters or of bikes alone whose box holds the point, the smallest where boxes overlap (a
- * town's inside its region's); none outside every box. The cache counts the
- * views of each town by it (scootradar_town_requests_total, docs/OBSERVABILITY.md).
+ * The id of the town of scooters or of bikes alone whose box holds the point: the one whose centre is nearest within
+ * 3 km, or else the smallest, a town's inside its region's; none outside every box. Boxes overlap: Neuss's, the
+ * smaller, holds the middle of Düsseldorf, whose views all counted as Neuss's until 26 December 2026. The cache counts
+ * the views of each town by it (scootradar_town_requests_total, docs/OBSERVABILITY.md).
  */
 export function townAt(lat: number, lng: number): string | undefined {
   townBoxes ??= [...CATALOG_CITIES, ...BIKE_CATALOG_CITIES].sort((a, b) => boxArea(a.bounds) - boxArea(b.bounds));
-  return townBoxes.find(town => boundsContainPoint(town.bounds, lat, lng))?.id;
+  const holding = townBoxes.filter(town => boundsContainPoint(town.bounds, lat, lng));
+  if (holding.length < 2) return holding[0]?.id;
+  const kmPerLng = 111.32 * Math.cos(lat * Math.PI / 180);
+  const near = holding.map(({ id, center }) => ({ id, km: Math.hypot((center[0] - lat) * 111.2, (center[1] - lng) * kmPerLng) }))
+    .filter(({ km }) => km <= TOWN_CENTRE_KM).sort((a, b) => a.km - b.km)[0];
+  return (near ?? holding[0]).id;
 }
 
 /** Bikes chosen without scooters. */

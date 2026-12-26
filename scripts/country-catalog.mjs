@@ -611,7 +611,7 @@ export function bikesOnlyProblem(systems, cities) {
       const town = towns.get(id);
       if (!town) {
         const previous = bikeTowns.get(id);
-        bikeTowns.set(id, { id, country: system.country, center: TOWN_CENTRES[id] ?? previous?.center ?? area.center, bounds: previous ? {
+        bikeTowns.set(id, { id, country: system.country, center: previous?.center ?? area.center, bounds: previous ? {
           south: Math.min(previous.bounds.south, area.bounds.south), west: Math.min(previous.bounds.west, area.bounds.west),
           north: Math.max(previous.bounds.north, area.bounds.north), east: Math.max(previous.bounds.east, area.bounds.east),
         } : area.bounds });

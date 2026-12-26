@@ -28,6 +28,14 @@ describe('the towns of the catalog', () => {
 });
 
 describe('townAt', () => {
+  it('names a town at its own centre, whatever smaller box holds it too', () => {
+    // Neuss's box holds the middle of Düsseldorf, Windsor's that of Detroit, Ludwigshafen's that of Mannheim.
+    const others = [...CATALOG_CITIES, ...BIKE_CATALOG_CITIES].filter(town => townAt(...town.center) !== town.id);
+    expect(others.map(({ id }) => id)).toEqual([]);
+    expect(townAt(51.2277, 6.7735)).toBe('de:Düsseldorf');
+    expect(townAt(51.1983, 6.6917)).toBe('de:Neuss');
+  });
+
   it('names the town whose box holds the point, the smallest where boxes overlap, towns of bikes alone too', () => {
     expect(townAt(47.3769, 8.5417)).toBe('ch:zurich');
     expect(townAt(-41.2092, 174.9081)).toBe('nz:wgn:Lower Hutt');
