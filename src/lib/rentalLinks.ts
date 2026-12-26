@@ -131,14 +131,3 @@ export function operatorAppLink(provider: string, platform: RentalPlatform): str
 export function operatorSite(provider: string): string | null {
   return PROVIDERS[provider]?.site ?? null;
 }
-
-export function browserRentalLink(
-  vehicle: Vehicle,
-  userAgent: string,
-  maximumTouchPoints = 0
-): string | null {
-  return rentalLinkForPlatform(
-    vehicle,
-    rentalPlatform(userAgent, maximumTouchPoints)
-  );
-}

@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { RENTAL_LINK_POLICIES } from '@/generated/providers';
 import { PROVIDERS, type Vehicle } from '@/lib/types';
 import {
-  browserRentalLink,
   legacyRentalLink,
   normalizeRentalUris,
   operatorAppLink,
@@ -207,7 +206,7 @@ describe('rental links', () => {
       },
     });
 
-    expect(browserRentalLink(scooter, 'Mozilla/5.0 (Linux; Android 16)')).toContain(
+    expect(rentalLinkForPlatform(scooter, rentalPlatform('Mozilla/5.0 (Linux; Android 16)'))).toContain(
       'platform=android'
     );
   });
