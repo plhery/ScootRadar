@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { byOurClock, retryAfterAt, UpstreamEmptyDocumentError, UpstreamHttpError, UpstreamJsonCache, upstreamCacheEntriesFor,
   type UpstreamJsonOptions } from '@/lib/upstreamJsonCache';
+import { documentPacker } from '../../server/documentPacker';
 import { fetchedStatusObservedAt, statusObservedAt } from '@/lib/feedValidation';
 
 const options: UpstreamJsonOptions = {
@@ -41,6 +42,43 @@ describe('UpstreamJsonCache', () => {
       stale: false, fetchedAt: expect.any(Number),
     });
     expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
+  it('holds a large metadata document packed, unpacked once for a reader that asks for its data, and a small or status one as before', async () => {
+    let zone = 'a'.repeat(30_000), up = true, now = 0;
+    const cache = new UpstreamJsonCache({ now: () => now, fetcher: async url => up ? jsonResponse({ url: String(url), zone }) : jsonResponse({}, 500) });
+    const unpack = vi.fn(documentPacker.unpack);
+    cache.packWith({ ...documentPacker, unpack });
+    const hourly = { ...options, freshSeconds: 3_600 };
+    const held = (url: string) => (cache as unknown as { entries: Map<string, { packed?: Uint8Array; value?: unknown; text?: string }> }).entries.get(url)!;
+    const zones = 'https://example.com/zones', status = 'https://example.com/status', types = 'https://example.com/types';
+    const large = await cache.fetch<{ zone: string }>(zones, hourly);
+    await cache.fetch(status, options);
+    zone = 'small';
+    await cache.fetch(types, hourly);
+    await vi.waitFor(() => expect(held(zones).packed!.byteLength).toBeLessThan(1_000));
+    expect(held(zones).value).toBeUndefined();
+    expect(held(status)).toMatchObject({ text: expect.any(String), packed: undefined });
+    expect(held(types)).toMatchObject({ value: { zone: 'small' }, packed: undefined });
+
+    now = 60_000;
+    const again = await cache.fetch<{ zone: string }>(zones, hourly);
+    expect(again).toMatchObject({ stale: false, fetchedAt: large.fetchedAt });
+    expect(unpack).not.toHaveBeenCalled();
+    expect(again.data).toEqual(large.data);
+    expect(again.data).toBe(again.data);
+    expect(unpack).toHaveBeenCalledTimes(1);
+
+    // Served stale while its host fails, and let go for the next one.
+    up = false; now = 3_600_001;
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const stale = await cache.fetch<{ zone: string }>(zones, hourly);
+    expect(stale).toMatchObject({ stale: true, fetchedAt: large.fetchedAt, failure: expect.any(UpstreamHttpError) });
+    expect(stale.data.zone).toHaveLength(30_000);
+    warning.mockRestore();
+    up = true; now += 20_000; zone = 'next';
+    expect((await cache.fetch<{ zone: string }>(zones, hourly)).data.zone).toBe('next');
+    expect(held(zones)).toMatchObject({ value: { zone: 'next' }, packed: undefined });
   });
 
   it('drops the least recently used document when full, keeping metadata read every pass', async () => {

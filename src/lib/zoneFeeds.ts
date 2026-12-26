@@ -17,7 +17,8 @@ export interface CollectedZoneSource { read: () => Promise<StoredZone[]> }
 /** A GBFS feed's documents, GCOO's area file, which has its American towns' zones (gcooZones.ts), or what the cache collected. */
 export type ZoneSource = GbfsZoneSource | GcooZoneSource | CollectedZoneSource;
 
-const normalized = new Map<string, { types: ZoneTypesFeed; zones: ZonesFeed; until: number; result: StoredZone[] }>();
+/** Each feed's zones, and which documents they were made of (CachedJson.fetchedAt): the documents themselves are not kept here. */
+const normalized = new Map<string, { documents: string; until: number; result: StoredZone[] }>();
 
 /** The zones of one feed, from documents kept for an hour: none when it publishes none, or no scooter type. */
 export async function fetchFeedZones(feedId: string, provider: string, source: ZoneSource): Promise<StoredZone[]> {
@@ -34,11 +35,12 @@ export async function fetchFeedZones(feedId: string, provider: string, source: Z
     fetchJson<ZoneTypesFeed>(typesUrl, { ...options, validate: validateTypes }),
     fetchJson<ZonesFeed>(zonesUrl, { ...options, validate: validateZones }),
   ]);
+  const documents = `${types.fetchedAt},${zones.fetchedAt}`;
   const now = Date.now();
   let cached = normalized.get(feedId);
   // A zone applies only from its start to its end, so it is read again at the next of those times.
-  if (!cached || cached.types !== types.data || cached.zones !== zones.data || now >= cached.until) {
-    cached = { types: types.data, zones: zones.data, until: nextZoneChange(zones.data, now),
+  if (!cached || cached.documents !== documents || now >= cached.until) {
+    cached = { documents, until: nextZoneChange(zones.data, now),
       result: normalizeZones(feedId, provider, types.data, zones.data, now) };
     normalized.set(feedId, cached);
   }

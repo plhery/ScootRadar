@@ -17,6 +17,7 @@ import { feedPaused, snapshotPaused } from '../src/lib/seasonalPauses';
 import { withListedPricing } from '../src/lib/listedPrices';
 import { upstreamCacheEntriesFor, upstreamJsonCache, UpstreamEmptyDocumentError, UpstreamHttpError } from '../src/lib/upstreamJsonCache';
 import { fetchRegionalParking } from '../src/lib/parkingFeeds';
+import { documentPacker } from './documentPacker';
 import { statusAge } from '../src/lib/feedValidation';
 import { FeedScheduler, restoredFrom, type CollectionAttention } from './feedScheduler';
 import { withinCollection } from './sweeps';
@@ -124,6 +125,7 @@ upstreamJsonCache.paceHost('api.ridecheck.app', 1200);
 for (const host of new Set(REGIONAL_SCOOTER_SYSTEMS.map(system => new URL(system.discoveryUrl).hostname))) {
   if (host.endsWith('.rideatom.com')) upstreamJsonCache.paceHost(host, 500);
 }
+upstreamJsonCache.packWith(documentPacker);
 feedFields.know(knownFeedFields);
 upstreamJsonCache.onDocument = (url, document) => feedFields.noteDocument(url, document);
 // Bird's, Spin's and Bolt's vehicles are not kept, nor served stale, past their licences' 15 minutes.

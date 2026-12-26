@@ -104,6 +104,8 @@ interface CacheEntry {
    * traced, and few documents are asked for twice in their half minute.
    */
   text?: string;
+  /** A large metadata document once packed (packWith), its value then let go. */
+  packed?: Uint8Array;
   /** Why the held value is being served: the error of the last request, until one succeeds. */
   failure?: unknown;
   pending?: Promise<CachedJson<unknown>>;
@@ -112,6 +114,10 @@ interface CacheEntry {
 export interface CachedJson<T> {
   data: T;
   stale: boolean;
+  /**
+   * A reader that keeps what it made of a document tells the next one by this, never by `data`, which a packed document
+   * (packWith) has anew in each answer.
+   */
   fetchedAt: number;
   /** For a stale answer, the error of the request that failed (fetchedStatusObservedAt). */
   failure?: unknown;
@@ -137,8 +143,13 @@ export interface UpstreamJsonOptions {
 /** A status document, kept a minute or less, holds the vehicles or the parking; metadata is kept longer. */
 const documentKind = (options: UpstreamJsonOptions) => options.freshSeconds <= 60 ? 'status' : 'metadata';
 
-/** The document an entry holds: a status document parsed anew from its text (CacheEntry.text), metadata as it was parsed. */
-const valueOf = <T>(entry: CacheEntry): T => (entry.text !== undefined ? JSON.parse(entry.text) : entry.value) as T;
+/** How large metadata documents are held between their reads (packWith). */
+export interface DocumentPacker {
+  pack: (text: string) => Promise<Uint8Array>;
+  unpack: (packed: Uint8Array) => string;
+  /** A document of at least so many characters is packed; a smaller one stays parsed. */
+  minChars: number;
+}
 
 /** When a GBFS document says its data dates from: seconds in version 2, a date in version 3. */
 function lastUpdated(data: unknown) {
@@ -185,6 +196,7 @@ export class UpstreamJsonCache {
    * kept for a minute or less, `metadata` for longer.
    */
   readonly requests = { status: 0, metadata: 0 };
+  private packer?: DocumentPacker;
   /** Told of each document as it was fetched and found valid: the cache lists the fields it holds (feedFields.ts). */
   onDocument?: (url: string, document: unknown) => void;
   /** Documents dropped to make room while they could still be served. */
@@ -206,10 +218,10 @@ export class UpstreamJsonCache {
 
     const young = options.maxAgeSeconds === undefined || now - (entry?.fetchedAt ?? 0) < options.maxAgeSeconds * 1000;
     if (entry?.hasValue && entry.freshUntil > now && young) {
-      return { data: valueOf<T>(entry), stale: false, fetchedAt: entry.fetchedAt };
+      return this.answer<T>(entry, false);
     }
     if (entry?.hasValue && entry.staleUntil > now && entry.retryAfter > now) {
-      return { data: valueOf<T>(entry), stale: true, fetchedAt: entry.fetchedAt, failure: entry.failure };
+      return this.answer<T>(entry, true, entry.failure);
     }
     if (entry?.pending) {
       return entry.pending as Promise<CachedJson<T>>;
@@ -226,6 +238,36 @@ export class UpstreamJsonCache {
     } finally {
       if (entry.pending === request) entry.pending = undefined;
     }
+  }
+
+  /**
+   * Holds metadata documents of `minChars` or more packed, outside the garbage collector's reach, and unpacks one for a
+   * reader that asks for its `data`: of an operator's zones, 3 MB of text for some, the map keeps what it draws, and the
+   * document is read again only when the next one comes, an hour later, or when one of its rules starts or ends.
+   */
+  packWith(packer: DocumentPacker): void {
+    this.packer = packer;
+  }
+
+  /** An answer from what is held: a packed document is unpacked once for it, when its `data` is first read. */
+  private answer<T>(entry: CacheEntry, stale: boolean, failure?: unknown): CachedJson<T> {
+    const { packed, text, fetchedAt } = entry;
+    const said = { stale, fetchedAt, ...(failure !== undefined ? { failure } : {}) };
+    if (!packed) return { data: (text !== undefined ? JSON.parse(text) : entry.value) as T, ...said };
+    const unpack = this.packer!.unpack;
+    let data: T | undefined;
+    return { get data() { return data ??= JSON.parse(unpack(packed)) as T; }, ...said };
+  }
+
+  /** Packs the document just held, unless it is small or another has come meanwhile. */
+  private pack(entry: CacheEntry, text: string): void {
+    if (!this.packer || text.length < this.packer.minChars) return;
+    const { fetchedAt } = entry;
+    this.packer.pack(text).then(packed => {
+      if (entry.fetchedAt !== fetchedAt || !entry.hasValue) return;
+      entry.packed = packed;
+      entry.value = undefined;
+    }, (error: unknown) => console.warn(JSON.stringify({ event: 'upstream_pack_failed', error: error instanceof Error ? error.message : String(error) })));
   }
 
   /** Grows the cache to hold at least `entries` documents; it never shrinks. */
@@ -355,6 +397,7 @@ export class UpstreamJsonCache {
       const status = documentKind(options) === 'status';
       entry.value = status ? undefined : data;
       entry.text = status ? text : undefined;
+      entry.packed = undefined;
       entry.hasValue = true;
       const cap = status ? this.hostCaps.get(new URL(url).hostname) : undefined;
       entry.keepUntil = cap === undefined ? Infinity : Math.min(completedAt, lastUpdated(data) ?? completedAt) + cap;
@@ -362,6 +405,7 @@ export class UpstreamJsonCache {
       entry.staleUntil = Math.min(entry.keepUntil, entry.freshUntil + options.staleIfErrorSeconds * 1000);
       entry.retryAfter = 0;
       entry.failure = undefined;
+      if (!status) this.pack(entry, text);
       return { data, stale: false, fetchedAt: completedAt };
     } catch (error) {
       const failedAt = this.now();
@@ -376,7 +420,7 @@ export class UpstreamJsonCache {
             : { errorType: error instanceof Error ? error.name : 'UnknownError', ...errorCode(error),
                 stage: answered ? 'body' : 'request', ...statusAge(error) }),
         }));
-        return { data: valueOf<T>(entry), stale: true, fetchedAt: entry.fetchedAt, failure: error };
+        return this.answer<T>(entry, true, error);
       }
 
       this.entries.delete(url);
@@ -414,7 +458,7 @@ export class UpstreamJsonCache {
       if (entry.hasValue && entry.staleUntil > now && entry.keepUntil > now + aheadMs) continue;
       // A request under way keeps its entry, but not a document it may no longer serve.
       if (!entry.pending) this.entries.delete(key);
-      else if (entry.hasValue) { entry.hasValue = false; entry.value = undefined; entry.text = undefined; }
+      else if (entry.hasValue) { entry.hasValue = false; entry.value = undefined; entry.text = undefined; entry.packed = undefined; }
     }
   }
 }

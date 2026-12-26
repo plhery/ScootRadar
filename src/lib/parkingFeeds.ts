@@ -6,8 +6,8 @@ import { filterReturningParking, nextParkingRuleChange, normalizeParkingLocation
 import type { ParkingLocation } from './types';
 import { fetchLilleParking } from './lilleParking';
 
-const normalized = new Map<string, { information: ParkingStationsFeed; types: ParkingTypesFeed;
-  zones: ParkingZonesFeed; until: number; locations: ParkingLocation[] }>();
+/** Each system's parking, and which documents it was made of (CachedJson.fetchedAt): the documents themselves are not kept here. */
+const normalized = new Map<string, { documents: string; until: number; locations: ParkingLocation[] }>();
 
 export async function fetchRegionalParking(system: RegionalScooterSystem) {
   if (system.id === 'lime_fr_lille') return fetchLilleParking(system);
@@ -21,15 +21,16 @@ export async function fetchRegionalParking(system: RegionalScooterSystem) {
   const [information, types, zones] = await Promise.all([
     fetchJson<ParkingStationsFeed>(informationUrl, { revalidate: 3600, validate: validateStations }),
     fetchJson<ParkingTypesFeed>(typesUrl, { revalidate: 3600, validate: validateTypes }),
-    zonesUrl ? fetchJson<ParkingZonesFeed>(zonesUrl, { revalidate: 3600 }) : { data: {}, stale: false },
+    zonesUrl ? fetchJson<ParkingZonesFeed>(zonesUrl, { revalidate: 3600 }) : { data: {}, stale: false, fetchedAt: 0 },
   ]);
-  if (!Array.isArray(information.data.data?.stations) || !Array.isArray(types.data.data?.vehicle_types)) throw new Error('Invalid parking metadata');
+  const documents = [information, types, zones].map(document => document.fetchedAt).join();
   const now = Date.now();
   let cached = normalized.get(system.id);
   // A zone's rules apply only from its start to its end, so evaluate them again at the next of those times
   // even when no document changed.
-  if (!cached || cached.information !== information.data || cached.types !== types.data || cached.zones !== zones.data || now >= cached.until) {
-    cached = { information: information.data, types: types.data, zones: zones.data, until: nextParkingRuleChange(zones.data, now),
+  if (!cached || cached.documents !== documents || now >= cached.until) {
+    if (!Array.isArray(information.data.data?.stations) || !Array.isArray(types.data.data?.vehicle_types)) throw new Error('Invalid parking metadata');
+    cached = { documents, until: nextParkingRuleChange(zones.data, now),
       locations: normalizeParkingLocations(system, types.data, information.data, zones.data, now) };
     normalized.set(system.id, cached);
   }
