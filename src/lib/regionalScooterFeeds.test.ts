@@ -832,6 +832,24 @@ describe('German and Italian scooter coverage', () => {
     }
   });
 
+  it('takes six towns off until spring that emptied in December 2026 with no snow on the ground', () => {
+    const winter = Date.UTC(2026, 11, 26, 12);
+    for (const [feed, city, start] of [
+      ['lithuania:bolt_lt_app_455', 'Panevėžys', Date.UTC(2026, 11, 6, 22)],
+      ['ukraine:bolt_ua_app_496', 'Lviv', Date.UTC(2026, 11, 21, 22)],
+      ['ukraine:bolt_ua_app_990', 'Ivano-Frankivsk', Date.UTC(2026, 11, 21, 22)],
+      ['norway:voi_no_app_412', 'Knarvik', Date.UTC(2026, 11, 21, 23)],
+      ['norway:voi_no_app_411', 'Askøy', Date.UTC(2026, 11, 22, 23)],
+      ['finland:voi_fi_app_122', 'Turku', Date.UTC(2026, 11, 23, 22)],
+    ] as const) {
+      expect(feedPaused(feed, start - 1_800_000), feed).toBe(false);
+      expect(feedPaused(feed, start + 1_800_000), feed).toBe(true);
+      expect(springPaused(feed, winter), feed).toBe(true);
+      expect(feedPaused(feed, Date.UTC(2027, 4, 2, 12)), feed).toBe(false);
+      expect(activeSeasonalPause(town(city).center, winter)).toEqual({ city, spring: true });
+    }
+  });
+
   it('takes Turku\'s city bikes off from 11 December 2026, their first day without a bike, until spring, and Donkey\'s Helsinki from the 10th, by the city\'s licence', () => {
     expect(feedPaused('finland:donkey_fi_turku', Date.UTC(2026, 11, 10, 21))).toBe(false);
     expect(feedPaused('finland:donkey_fi_turku', Date.UTC(2026, 11, 10, 23))).toBe(true);

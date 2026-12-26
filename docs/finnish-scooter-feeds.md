@@ -167,10 +167,11 @@ scooter on the map, has none.
   such as Vappu Eve, May Day, Midsummer Eve, Midsummer Day and New Year's Eve
   ([permit terms](https://www.turku.fi/sites/default/files/document/turun-kaupungin-mikroliikenneluvan-lupaehdot_2026.pdf),
   clause 2.5, adopted 11 November 2025; the City's page says "at least"
-  these). The map gives Turku no season (`seasonal`): the licence's basic
+  these). The map gives Turku no dated season: the licence's basic
   season, 1 April to 31 October, gives way to the City's written consent,
   which let the 2026 season start on 18 March (Yle); the City had announced no
-  time past 31 October by 29 October 2026.
+  time past 31 October by 29 October 2026. Voi took its scooters in by 24
+  December 2026, and the map says since then that they are back in spring.
 - **Lahti:** no renting from Friday to Saturday and from Saturday to Sunday,
   00:00 to 05:00, across the whole city, nor on weekday holidays, such as
   the nights that start on Maundy Thursday, 30 April and the day before

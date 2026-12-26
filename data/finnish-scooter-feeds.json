@@ -535,6 +535,11 @@
       },
       "timeZone": "Europe/Helsinki",
       "discoveryUrl": "https://api.voiapp.io/v2/rides/vehicles?zone_id=122&include_suggestion=false",
+      "seasonal": {
+        "from": "12-24",
+        "until": "spring",
+        "timeZone": "Europe/Helsinki"
+      },
       "voiAppZone": "122"
     },
     {

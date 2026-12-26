@@ -69,6 +69,11 @@
         "east": 24.0928
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-22",
+        "until": "spring",
+        "timeZone": "Europe/Kyiv"
+      },
       "boltAppCity": "496",
       "boltAppCategories": [
         "288"
@@ -180,6 +185,11 @@
         "east": 24.7584
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-22",
+        "until": "spring",
+        "timeZone": "Europe/Kyiv"
+      },
       "boltAppCity": "990",
       "boltAppCategories": [
         "801"

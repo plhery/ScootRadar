@@ -172,6 +172,11 @@
         "east": 24.4113
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
+      "seasonal": {
+        "from": "12-07",
+        "until": "spring",
+        "timeZone": "Europe/Vilnius"
+      },
       "boltAppCity": "455",
       "boltAppCategories": [
         "135",

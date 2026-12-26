@@ -3105,17 +3105,18 @@ extension ScooterModelsTests {
         // from 15 to 20 December until the streets are clear, and Hopp's Egilsstaðir from 15 December until 1 May (Desk [778]).
         // The towns whose feeds emptied from 29 October to 19 December 2026 pause from that day until the streets are
         // clear, where no other operator runs on (docs/coverage-gaps.md, "Winter breaks of 2026").
-        // Międzyzdroje and Rewal from 18 November, Kos from the 3rd and Zakynthos from 27 October pause until spring.
+        // Międzyzdroje and Rewal from 18 November, Kos from the 3rd and Zakynthos from 27 October pause until spring, as
+        // do Panevėžys, Lviv, Ivano-Frankivsk, Knarvik, Askøy and Turku, emptied in December with no snow on the ground.
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
                        ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien",
-                        "no:Tromsø", "no:Arendal", "no:Moss", "no:Grimstad", "no:Lillesand", "no:Sotra", "is:Dalvík", "is:Egilsstaðir",
+                        "no:Tromsø", "no:Arendal", "no:Moss", "no:Grimstad", "no:Lillesand", "no:Askøy", "no:Knarvik", "no:Sotra", "is:Dalvík", "is:Egilsstaðir",
                         "is:Húsavík", "is:Ólafsvík", "is:Hellissandur", "is:Sauðárkrókur", "is:Stykkishólmur", "is:Vestmannaeyjar", "is:Vík",
                         "se:Kiruna", "se:Borås", "se:Falun", "se:Borlänge", "pl:Oświęcim", "pl:Knurów", "pl:Września", "pl:Brzeg", "pl:Chrzanów",
                         "pl:Leszno", "pl:Lubliniec", "pl:Międzyzdroje", "pl:Nowy Targ", "pl:Oleśnica", "pl:Płock", "pl:Radzionków", "pl:Rewal", "pl:Skawina", "pl:Świdnica",
                         "pl:Świnoujście", "pl:Tarnowskie Góry", "pl:Zawiercie", "pl:Bielsko-Biała", "pl:Tarnów", "gr:Kos", "gr:Zakynthos", "fi:Mariehamn", "fi:Helsinki", "fi:Hyvinkää",
                         "fi:Järvenpää", "fi:Pietarsaari", "fi:Espoo", "fi:Kerava", "fi:Kirkkonummi", "fi:Kokkola", "fi:Kouvola", "fi:Lahti",
                         "fi:Lappeenranta", "fi:Nokia", "fi:Nurmijärvi", "fi:Porvoo", "fi:Rauma", "fi:Riihimäki", "fi:Salo", "fi:Tampere", "fi:Vaasa",
-                        "fi:Vantaa", "fi:Jyväskylä", "ua:Zaporizhzhia", "ua:Vinnytsia", "ua:Bila Tserkva", "ua:Zhytomyr", "ua:Rivne", "ua:Cherkasy", "ua:Uzhhorod",
+                        "fi:Vantaa", "fi:Turku", "fi:Jyväskylä", "ua:Lviv", "ua:Zaporizhzhia", "ua:Vinnytsia", "ua:Ivano-Frankivsk", "ua:Bila Tserkva", "ua:Zhytomyr", "ua:Rivne", "ua:Cherkasy", "ua:Uzhhorod",
                         "us:in:Bloomington", "us:mn:Mankato", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn", "us:in:West Lafayette", "us:mi:Lansing",
                         "us:ca:South Lake Tahoe", "us:mn:St. Louis Park", "us:mn:Rochester",
                         "ca:ab:Edmonton", "ca:on:Hamilton", "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton",
@@ -3124,7 +3125,7 @@ extension ScooterModelsTests {
                         "ca:bc:Vernon", "ca:ab:Beaumont", "ca:nb:Moncton", "ca:on:Ajax", "ca:qc:Laval", "ca:qc:Montréal", "ca:ab:Blackfalds",
                         "ca:on:Waterloo Region", "ca:ab:Lacombe", "ca:ab:Red Deer", "ca:sk:Regina", "ca:sk:Saskatoon", "jp:Sapporo", "uz:Fergana",
                         "uz:Urgench", "ro:Arad", "ro:Oradea", "ro:Târgu Mureș", "ro:Botoșani", "ro:Târgoviște", "ee:Tallinn", "ee:Tartu",
-                        "ee:Pärnu", "ee:Narva", "ee:Haapsalu", "ee:Viljandi", "ee:Rakvere", "ee:Kohtla-Järve", "ee:Jõhvi", "ee:Võru", "lt:Alytus", "lt:Jonava", "lt:Kėdainiai"])
+                        "ee:Pärnu", "ee:Narva", "ee:Haapsalu", "ee:Viljandi", "ee:Rakvere", "ee:Kohtla-Järve", "ee:Jõhvi", "ee:Võru", "lt:Alytus", "lt:Jonava", "lt:Panevėžys", "lt:Kėdainiai"])
         let tignes = GeoPoint(latitude: 45.4687, longitude: 6.9063)
         XCTAssertEqual(ScooterSeasonalPause.active(at: tignes, on: january), ScooterSeasonalPause.Active(city: "Tignes", back: .month(6)))
         XCTAssertNil(ScooterSeasonalPause.active(at: tignes, on: try at("2026-09-07T21:30:00Z")))
