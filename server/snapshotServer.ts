@@ -17,7 +17,8 @@ import { collectsParking, isAppMapFeed } from '../src/lib/regionalScooterSystems
 import { snapshotPaused } from '../src/lib/seasonalPauses';
 import { zoneQueryError, type ZoneResponse } from '../src/lib/zones';
 import { townAt } from '../src/lib/catalogCoverage';
-import { boundsCenter } from '../src/lib/geo';
+import { boundsCenter, boundsIntersect } from '../src/lib/geo';
+import cityZones from '../data/city-zones.json';
 import type { FeedQuery } from '../src/lib/scooterFeeds';
 import type { MapBounds } from '../src/lib/types';
 import { standbyNationalFeed } from '../src/lib/feedCoverage';
@@ -297,8 +298,10 @@ export function createSnapshotServer(options: ServerOptions) {
       const asked = performance.now();
       const body = await zones(parsed.query);
       const read = performance.now();
-      if (!body.zones.length && !body.meta.pending && !body.meta.unavailable) {
-        const town = townAt(...boundsCenter(parsed.query.bounds));
+      if (!body.zones.length && !body.meta.near?.length && !body.meta.pending && !body.meta.unavailable) {
+        // A city that sets its own zones has them on the map from its own files.
+        const town = cityZones.cities.some(city => boundsIntersect(city.bounds, parsed.query.bounds))
+          ? null : townAt(...boundsCenter(parsed.query.bounds));
         if (town) options.metrics?.recordNoZones(town);
       }
       const json = JSON.stringify(body);

@@ -62,9 +62,6 @@ export interface ZoneData {
   near?: readonly string[];
 }
 
-/** The answer, with what the cache tells of the zones around the area (`near`), from its next deploy on. */
-type ZoneAnswer = ZoneResponse & { meta?: { near?: string[] } };
-
 const NO_ZONES: MapZone[] = [];
 
 /**
@@ -100,7 +97,7 @@ export function useZoneData(query: { bounds: MapBounds; zoom: number } | null, e
         const response = await fetch(`/api/zones?${key}`, { signal: controller.signal, headers: { Accept: 'application/json' } });
         if (response.status === 429) noteRefusal(response, Date.now());
         if (!response.ok) { status = response.status; throw new Error(`HTTP ${response.status}`); }
-        const body = await response.json() as ZoneAnswer;
+        const body = await response.json() as ZoneResponse;
         // What draws overlapping zones as one shape, on its way since the request.
         if (body.zones?.length) await union;
         if (controller.signal.aborted) return;

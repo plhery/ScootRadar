@@ -960,8 +960,9 @@ describe('collection on demand', () => {
       { headers: { Authorization: `Bearer ${token}` } })).status).toBe(404);
     let pending = false;
     let unavailable = false;
+    let near: string[] = [];
     const zones = vi.fn(async () => ({
-      zones: [], meta: { generatedAt: new Date().toISOString(), pending, unavailable, truncated: false },
+      zones: [], meta: { generatedAt: new Date().toISOString(), pending, unavailable, truncated: false, near },
     }));
     const metrics = createSnapshotMetrics('test');
     const recordNoZones = vi.spyOn(metrics, 'recordNoZones');
@@ -984,8 +985,16 @@ describe('collection on demand', () => {
     pending = false;
     unavailable = true;
     expect((await fetch(url(`${view}&zoom=15`), { headers })).headers.get('X-Scooter-Public-Cache-Control')).toBe('private, no-store');
-    // Counted by town, once every feed's zones were read and there were none.
-    expect(recordNoZones.mock.calls).toEqual([['ch:zurich']]);
+    // Counted by town, once every feed's zones were read and there were none there or near: not in Zürich, which sets its own.
+    const winterthur = url('south=47.49&west=8.71&north=47.51&east=8.73&zoom=15');
+    await fetch(winterthur, { headers });
+    unavailable = false;
+    near = ['voi'];
+    await fetch(winterthur, { headers });
+    expect(recordNoZones).not.toHaveBeenCalled();
+    near = [];
+    await fetch(winterthur, { headers });
+    expect(recordNoZones.mock.calls).toEqual([['ch:winterthur']]);
   });
 });
 

@@ -1,4 +1,4 @@
-import { boundsIntersect, lngSpan } from './geo';
+import { boundsIntersect, lngSpan, viewBounds } from './geo';
 import { isElectricScooter, type GbfsVehicleType } from './scooterTypes';
 import type { MapBounds } from './types';
 
@@ -12,6 +12,13 @@ export const ZONES_MIN_ZOOM = 14;
 export const ZONES_MAX_SPAN_DEGREES = 1;
 /** The points one answer holds at most: past them, slow zones are left out first, then no-parking zones. */
 export const ZONES_MAX_POINTS = 60_000;
+/**
+ * An operator with a zone this close to the area has its zones known there, though none may lie in it: the map then never
+ * says that they are not. On 26 December 2026 every scooter of the 12 towns looked at with zones had one this close, as
+ * far as 8 % of them in Uppsala and 3 % in Bochum had none in the area itself; at 10 km a suburb's would have counted in
+ * Paris, whose own nobody publishes.
+ */
+const ZONES_NEAR_KM = 3;
 /** Corners closer than this to the line between their neighbours are dropped. */
 const SIMPLIFY_TOLERANCE_M = 2;
 /**
@@ -74,6 +81,8 @@ export interface ZoneResponse {
     unavailable: boolean;
     /** Zones were left out to keep the answer small. */
     truncated: boolean;
+    /** The operators with zones in the area or within ZONES_NEAR_KM of it. An older cache leaves it out. */
+    near?: string[];
   };
 }
 
@@ -272,9 +281,17 @@ export function zoneQueryError(zoom: number | null, bounds: MapBounds): string |
 
 export function zoneResponse(zones: Iterable<StoredZone>, bounds: MapBounds,
   { pending, unavailable = false }: { pending: boolean; unavailable?: boolean }, now = Date.now()): ZoneResponse {
-  const found = zonesInBounds(zones, bounds);
+  const known = [...zones];
+  const found = zonesInBounds(known, bounds);
   return {
     zones: found.zones,
-    meta: { generatedAt: new Date(now).toISOString(), pending, unavailable, truncated: found.truncated },
+    meta: { generatedAt: new Date(now).toISOString(), pending, unavailable, truncated: found.truncated, near: operatorsNear(known, bounds) },
   };
+}
+
+function operatorsNear(zones: readonly StoredZone[], bounds: MapBounds): string[] {
+  const lat = ZONES_NEAR_KM / 111.2;
+  const lng = lat / Math.max(0.01, Math.cos((bounds.south + bounds.north) / 2 * Math.PI / 180));
+  const around = viewBounds(bounds.south - lat, bounds.west - lng, bounds.north + lat, bounds.west + lngSpan(bounds) + lng);
+  return [...new Set(zones.filter(zone => boundsIntersect(zone.bounds, around)).map(zone => zone.provider))].sort();
 }

@@ -282,8 +282,9 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   21 December 2026 read 0, and Berlin 2% less. The weekly review's queries are in
   `~/lane-notes/scootradar/metrics.md`. Since 5 December 2026.
 - `scootradar_town_no_zones_total{town}`: the answers to a map of the town that had no
-  zone though every feed's zones were read: the map says "Zones not known here". A map
-  Cloudflare answers from its copy of the last five minutes is not counted.
+  zone there or within 3 km (`near` in the answer) though every feed's zones were read, and
+  no city that sets its own: the map says "Zones not known here". A map Cloudflare answers
+  from its copy of the last five minutes is not counted.
 - `scootradar_feed_heap_vehicles{feed,provider}`, `scootradar_town_opens_on_nothing_vehicles{town}`,
   `scootradar_zone_edges{feed}` and `scootradar_zone_bans_doubted{feed}`: see
   [What a rider would see wrong](#what-a-rider-would-see-wrong). The first two are of the

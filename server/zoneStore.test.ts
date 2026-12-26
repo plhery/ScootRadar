@@ -114,6 +114,19 @@ describe('zones answer', () => {
     expect(answer).toMatchObject({ zones: [{ id: 'dott:0' }], meta: { pending: false, unavailable: false, truncated: false } });
   });
 
+  it('names the operators with zones in the area or a few kilometres off it, of those shown', async () => {
+    const at = (id: string, provider: string, lat: number) => ({ ...zone(id, provider), bounds: { south: lat, west: 8.54, north: lat + 0.001, east: 8.541 } });
+    // In the area, 2 km north of it, 2 km south of it and 5 km north of it.
+    const zones: Record<string, StoredZone[]> = { dott: [at('in', 'dott', 47.37)], voi: [at('north', 'voi', 47.398)],
+      lime: [at('south', 'lime', 47.342), at('south2', 'lime', 47.341)], bird: [at('far', 'bird', 47.425)] };
+    const load = async (id: string) => zones[id];
+    const feeds = Object.keys(zones).map(id => feed(id, id));
+    const answer = await answerZones(createZoneStore(), feeds, query, 1000, load);
+    expect(answer.zones.map(item => item.id)).toEqual(['in']);
+    expect(answer.meta.near).toEqual(['dott', 'lime', 'voi']);
+    expect((await answerZones(createZoneStore(), feeds, { ...query, providers: new Set(['bird', 'voi']) }, 1000, load)).meta.near).toEqual(['voi']);
+  });
+
   it('says the zones of a feed whose first read failed are unavailable, beside those of the others', async () => {
     const load = vi.fn(async (id: string, provider: string) => {
       if (id === 'lime') throw new Error('HTTP 502');

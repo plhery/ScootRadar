@@ -217,7 +217,7 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
     recordCollectionStart(reason: CollectionReason) { starts.set(reason, (starts.get(reason) ?? 0) + 1); },
     /** A request waited for the collection of feeds whose positions had expired. */
     recordWait(collected: boolean) { waits[collected ? 'collected' : 'timeout']++; },
-    /** An answer about a town's zones that had none, though all were read: its map says "Zones not known here". */
+    /** An answer about a town's zones that had none there or near, though all were read: its map says "Zones not known here". */
     recordNoZones(town: string) { noZones.set(town, (noZones.get(town) ?? 0) + 1); },
     /** Requests an address search on the Worker sent to Geoapify. */
     recordGeoapifyRequests(count: number) { geoapifyRequests += count; },
@@ -585,7 +585,7 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
       // By build: during a deploy the old and the new container both answer for a minute,
       // and one count read from each in turn would look reset again and again.
       metric('scootradar_town_no_zones_total', 'counter',
-        'Answers to a map of the town that had no zone though every feed\'s were read, by town: it says "Zones not known here". Not the maps answered from Cloudflare\'s copy of the last five minutes.',
+        'Answers to a map of the town that had no zone there or within 3 km though every feed\'s were read, by town: it says "Zones not known here". Not the maps answered from Cloudflare\'s copy of the last five minutes.',
         [...noZones].map(([town, count]): [Labels, number] => [{ town }, count]));
       metric('scootradar_geoapify_requests_total', 'counter',
         'Requests address searches sent to Geoapify, as the Worker reports them: its free plan allows 3,000 a day.',
