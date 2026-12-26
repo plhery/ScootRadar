@@ -1,7 +1,7 @@
 {
   "uid": "scootradar-features",
   "title": "ScootRadar — Feature use",
-  "description": "How often a feature of the apps is shown and how often it is used, from the events the apps send to Umami (Desk 604). Reads Umami's database through the read-only Postgres (Umami) data source, counts only. See docs/analytics.md, Feature use.",
+  "description": "How often a feature of the apps is shown and how often it is used, from the events the apps send to Umami (Desk 604). Reads Umami's database through the read-only Postgres (Umami) data source, counts only, without the visits that are mostly scripts. See docs/analytics.md, Feature use.",
   "tags": [
     "scootradar"
   ],
@@ -76,7 +76,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS platform, e.session_id,\n         (e.event_type = 1 AND e.url_path = '/settings') AS settings,\n         (e.event_name = 'review_link_open') AS tap,\n         (e.event_name = 'review_ask') AS ask\n  FROM website_event e\n  WHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\n    AND ((e.event_type = 1 AND e.url_path = '/settings') OR e.event_name IN ('review_link_open', 'review_ask')))\nSELECT p.platform AS \"Platform\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.settings) AS \"Sessions that opened Settings\",\n       count(*) FILTER (WHERE ev.tap) AS \"Taps on Rate ScootRadar\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.tap) AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.tap)\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.settings), 0), 1) AS \"Tapped, of Settings sessions (%)\",\n       count(*) FILTER (WHERE ev.ask) AS \"Store's rating card asked\"\nFROM (VALUES ('iOS', 1), ('Android', 2)) AS p(platform, ord) LEFT JOIN ev ON ev.platform = p.platform\nGROUP BY p.platform, p.ord ORDER BY p.ord"
+          "rawSql": "WITH website_event AS NOT MATERIALIZED (SELECT e.* FROM public.website_event e WHERE NOT EXISTS (SELECT 1 FROM ops_metrics.mostly_scripts m WHERE m.session_id = e.session_id)),\nev AS (\n  SELECT CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS platform, e.session_id,\n         (e.event_type = 1 AND e.url_path = '/settings') AS settings,\n         (e.event_name = 'review_link_open') AS tap,\n         (e.event_name = 'review_ask') AS ask\n  FROM website_event e\n  WHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\n    AND ((e.event_type = 1 AND e.url_path = '/settings') OR e.event_name IN ('review_link_open', 'review_ask')))\nSELECT p.platform AS \"Platform\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.settings) AS \"Sessions that opened Settings\",\n       count(*) FILTER (WHERE ev.tap) AS \"Taps on Rate ScootRadar\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.tap) AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.tap)\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.settings), 0), 1) AS \"Tapped, of Settings sessions (%)\",\n       count(*) FILTER (WHERE ev.ask) AS \"Store's rating card asked\"\nFROM (VALUES ('iOS', 1), ('Android', 2)) AS p(platform, ord) LEFT JOIN ev ON ev.platform = p.platform\nGROUP BY p.platform, p.ord ORDER BY p.ord"
         }
       ]
     },
@@ -164,7 +164,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT date_trunc('week', e.created_at AT TIME ZONE 'UTC') AS time, CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS metric, count(*) AS value\nFROM website_event e\nWHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85') AND e.event_name = 'review_link_open'\n  AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\nGROUP BY 1, 2 ORDER BY 1, 2"
+          "rawSql": "WITH website_event AS NOT MATERIALIZED (SELECT e.* FROM public.website_event e WHERE NOT EXISTS (SELECT 1 FROM ops_metrics.mostly_scripts m WHERE m.session_id = e.session_id))\nSELECT date_trunc('week', e.created_at AT TIME ZONE 'UTC') AS time, CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS metric, count(*) AS value\nFROM website_event e\nWHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85') AND e.event_name = 'review_link_open'\n  AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\nGROUP BY 1, 2 ORDER BY 1, 2"
         }
       ]
     },
@@ -252,7 +252,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT date_trunc('week', e.created_at AT TIME ZONE 'UTC') AS time, CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS metric, count(*) AS value\nFROM website_event e\nWHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85') AND e.event_name = 'review_ask'\n  AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\nGROUP BY 1, 2 ORDER BY 1, 2"
+          "rawSql": "WITH website_event AS NOT MATERIALIZED (SELECT e.* FROM public.website_event e WHERE NOT EXISTS (SELECT 1 FROM ops_metrics.mostly_scripts m WHERE m.session_id = e.session_id))\nSELECT date_trunc('week', e.created_at AT TIME ZONE 'UTC') AS time, CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS metric, count(*) AS value\nFROM website_event e\nWHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85') AND e.event_name = 'review_ask'\n  AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\nGROUP BY 1, 2 ORDER BY 1, 2"
         }
       ]
     },
@@ -310,7 +310,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "WITH brands(provider, brand, ord) AS (VALUES ('felyx', 'felyx', 1), ('cooltra', 'Cooltra', 2), ('check', 'Check', 3), ('dublinbikes', 'dublinbikes', 4), ('veloh', 'vel''OH!', 5), ('lovelo', 'Lovélo', 6), ('verona_bike', 'Verona Bike', 7), ('oslo_bysykkel', 'Oslo Bysykkel', 8), ('metro_bike_share', 'Metro Bike Share', 9), ('tugo', 'Tugo', 10), ('lundahoj', 'Lundahoj', 11), ('bublr', 'Bublr Bikes', 12), ('careem_bike', 'Careem BIKE', 13), ('hsl_city_bikes', 'HSL city bikes', 14), ('malmo_by_bike', 'Malmö by bike', 15), ('le_velo_tbm', 'Le Vélo par TBM', 16), ('moin', 'MOIN', 17), ('stadtrad_hamburg', 'StadtRAD Hamburg', 18), ('carvelo', 'carvelo', 19), ('pick_e_bike', 'Pick-e-Bike', 20), ('bleeper', 'Bleeper', 21), ('moby', 'Moby', 22), ('bcycle', 'BCycle', 23), ('lastenvelo', 'LastenVelo Freiburg', 24), ('esel', 'esel.ac', 25), ('whitebikes', 'WhiteBikes', 26), ('trondheim_bysykkel', 'Trondheim Bysykkel', 27), ('cyclocity_vilnius', 'Cyclocity', 28), ('levelo', 'levélo', 29), ('bizi', 'Bizi', 30), ('aar_bike', 'AAR Bike', 31), ('bilbaobizi', 'Bilbaobizi', 32), ('kolumbus', 'Kolumbus Bysykkel', 33), ('bicikelj', 'BicikeLJ', 34), ('biki', 'BIKI', 35), ('avelo', 'àVélo', 36), ('mibicitubici', 'Mi bici tu bici', 37), ('vilvolt', 'Vilvolt', 38), ('velivert', 'Vélivert', 39), ('c_velo', 'C.vélo', 40), ('bicicoruna', 'BiciCoruña', 41), ('dbizi', 'Dbizi', 42), ('tanlib', 'Vélo Tanlib', 43), ('velo_star', 'LE vélo STAR', 44), ('velonecy', 'Vélonecy', 45), ('sobi_hamilton', 'Hamilton Bike Share', 46), ('mbajk', 'MBajk', 47), ('pogoh', 'POGOH', 48), ('monabike', 'MonaBike', 49)),\nev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS provider\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicle_select', 'station_select', 'rental_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT b.brand AS \"Brand\",\n       count(ev.provider) FILTER (WHERE ev.event_name <> 'rental_open') AS \"Cards opened\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'Web') AS \"Rental taps, web\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'iOS') AS \"Rental taps, iPhone\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'Android') AS \"Rental taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'rental_open') AS \"Sessions that tapped\",\n       round(100.0 * count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open')\n             / nullif(count(ev.provider) FILTER (WHERE ev.event_name <> 'rental_open'), 0), 1) AS \"Taps per card opened (%)\"\nFROM (SELECT provider, brand, ord FROM brands UNION ALL SELECT NULL, 'Every brand, scooters too, for scale', 99) AS b\nLEFT JOIN ev ON ev.provider = b.provider OR b.provider IS NULL\nGROUP BY b.brand, b.ord ORDER BY b.ord"
+          "rawSql": "WITH website_event AS NOT MATERIALIZED (SELECT e.* FROM public.website_event e WHERE NOT EXISTS (SELECT 1 FROM ops_metrics.mostly_scripts m WHERE m.session_id = e.session_id)),\nbrands(provider, brand, ord) AS (VALUES ('felyx', 'felyx', 1), ('cooltra', 'Cooltra', 2), ('check', 'Check', 3), ('dublinbikes', 'dublinbikes', 4), ('veloh', 'vel''OH!', 5), ('lovelo', 'Lovélo', 6), ('verona_bike', 'Verona Bike', 7), ('oslo_bysykkel', 'Oslo Bysykkel', 8), ('metro_bike_share', 'Metro Bike Share', 9), ('tugo', 'Tugo', 10), ('lundahoj', 'Lundahoj', 11), ('bublr', 'Bublr Bikes', 12), ('careem_bike', 'Careem BIKE', 13), ('hsl_city_bikes', 'HSL city bikes', 14), ('malmo_by_bike', 'Malmö by bike', 15), ('le_velo_tbm', 'Le Vélo par TBM', 16), ('moin', 'MOIN', 17), ('stadtrad_hamburg', 'StadtRAD Hamburg', 18), ('carvelo', 'carvelo', 19), ('pick_e_bike', 'Pick-e-Bike', 20), ('bleeper', 'Bleeper', 21), ('moby', 'Moby', 22), ('bcycle', 'BCycle', 23), ('lastenvelo', 'LastenVelo Freiburg', 24), ('esel', 'esel.ac', 25), ('whitebikes', 'WhiteBikes', 26), ('trondheim_bysykkel', 'Trondheim Bysykkel', 27), ('cyclocity_vilnius', 'Cyclocity', 28), ('levelo', 'levélo', 29), ('bizi', 'Bizi', 30), ('aar_bike', 'AAR Bike', 31), ('bilbaobizi', 'Bilbaobizi', 32), ('kolumbus', 'Kolumbus Bysykkel', 33), ('bicikelj', 'BicikeLJ', 34), ('biki', 'BIKI', 35), ('avelo', 'àVélo', 36), ('mibicitubici', 'Mi bici tu bici', 37), ('vilvolt', 'Vilvolt', 38), ('velivert', 'Vélivert', 39), ('c_velo', 'C.vélo', 40), ('bicicoruna', 'BiciCoruña', 41), ('dbizi', 'Dbizi', 42), ('tanlib', 'Vélo Tanlib', 43), ('velo_star', 'LE vélo STAR', 44), ('velonecy', 'Vélonecy', 45), ('sobi_hamilton', 'Hamilton Bike Share', 46), ('mbajk', 'MBajk', 47), ('pogoh', 'POGOH', 48), ('monabike', 'MonaBike', 49)),\nev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS provider\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicle_select', 'station_select', 'rental_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT b.brand AS \"Brand\",\n       count(ev.provider) FILTER (WHERE ev.event_name <> 'rental_open') AS \"Cards opened\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'Web') AS \"Rental taps, web\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'iOS') AS \"Rental taps, iPhone\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'Android') AS \"Rental taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'rental_open') AS \"Sessions that tapped\",\n       round(100.0 * count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open')\n             / nullif(count(ev.provider) FILTER (WHERE ev.event_name <> 'rental_open'), 0), 1) AS \"Taps per card opened (%)\"\nFROM (SELECT provider, brand, ord FROM brands UNION ALL SELECT NULL, 'Every brand, scooters too, for scale', 99) AS b\nLEFT JOIN ev ON ev.provider = b.provider OR b.provider IS NULL\nGROUP BY b.brand, b.ord ORDER BY b.ord"
         }
       ]
     },
@@ -368,7 +368,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name\n  FROM website_event e\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('unsupported_view', 'unsupported_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT c.client AS \"Client\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_view') AS \"Sessions shown a greyed provider\",\n       count(*) FILTER (WHERE ev.event_name = 'unsupported_open') AS \"Taps for why\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_open') AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_open')\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_view'), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM (VALUES ('Web', 1), ('iOS', 2), ('Android', 3)) AS c(client, ord) LEFT JOIN ev ON ev.client = c.client\nGROUP BY c.client, c.ord ORDER BY c.ord"
+          "rawSql": "WITH website_event AS NOT MATERIALIZED (SELECT e.* FROM public.website_event e WHERE NOT EXISTS (SELECT 1 FROM ops_metrics.mostly_scripts m WHERE m.session_id = e.session_id)),\nev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name\n  FROM website_event e\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('unsupported_view', 'unsupported_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT c.client AS \"Client\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_view') AS \"Sessions shown a greyed provider\",\n       count(*) FILTER (WHERE ev.event_name = 'unsupported_open') AS \"Taps for why\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_open') AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_open')\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_view'), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM (VALUES ('Web', 1), ('iOS', 2), ('Android', 3)) AS c(client, ord) LEFT JOIN ev ON ev.client = c.client\nGROUP BY c.client, c.ord ORDER BY c.ord"
         }
       ]
     },
@@ -426,7 +426,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS brand\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('not_yet_view', 'not_yet_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT ev.brand AS \"Brand\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_view') AS \"Sessions shown its greyed chip\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'Web') AS \"Taps, web\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'iOS') AS \"Taps, iPhone\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'Android') AS \"Taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_open') AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_open')\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_view'), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM ev GROUP BY ev.brand\nORDER BY count(*) FILTER (WHERE ev.event_name = 'not_yet_open') DESC, ev.brand"
+          "rawSql": "WITH website_event AS NOT MATERIALIZED (SELECT e.* FROM public.website_event e WHERE NOT EXISTS (SELECT 1 FROM ops_metrics.mostly_scripts m WHERE m.session_id = e.session_id)),\nev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS brand\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('not_yet_view', 'not_yet_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT ev.brand AS \"Brand\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_view') AS \"Sessions shown its greyed chip\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'Web') AS \"Taps, web\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'iOS') AS \"Taps, iPhone\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'Android') AS \"Taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_open') AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_open')\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_view'), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM ev GROUP BY ev.brand\nORDER BY count(*) FILTER (WHERE ev.event_name = 'not_yet_open') DESC, ev.brand"
         }
       ]
     },
@@ -484,7 +484,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS provider,\n         CASE WHEN e.event_name LIKE 'departed%' THEN '👋 Left' ELSE '☃️ Seasonal break' END AS kind,\n         e.event_name LIKE '%_open' AS opened\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('departed_view', 'departed_open', 'on_break_view', 'on_break_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT ev.provider AS \"Provider\", ev.kind AS \"Kind\",\n       count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.opened) AS \"Sessions shown its chip\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'Web') AS \"Taps, web\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'iOS') AS \"Taps, iPhone\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'Android') AS \"Taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.opened) AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.opened)\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.opened), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM ev GROUP BY ev.provider, ev.kind\nORDER BY count(*) FILTER (WHERE ev.opened) DESC, ev.provider, ev.kind"
+          "rawSql": "WITH website_event AS NOT MATERIALIZED (SELECT e.* FROM public.website_event e WHERE NOT EXISTS (SELECT 1 FROM ops_metrics.mostly_scripts m WHERE m.session_id = e.session_id)),\nev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS provider,\n         CASE WHEN e.event_name LIKE 'departed%' THEN '👋 Left' ELSE '☃️ Seasonal break' END AS kind,\n         e.event_name LIKE '%_open' AS opened\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('departed_view', 'departed_open', 'on_break_view', 'on_break_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT ev.provider AS \"Provider\", ev.kind AS \"Kind\",\n       count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.opened) AS \"Sessions shown its chip\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'Web') AS \"Taps, web\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'iOS') AS \"Taps, iPhone\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'Android') AS \"Taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.opened) AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.opened)\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.opened), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM ev GROUP BY ev.provider, ev.kind\nORDER BY count(*) FILTER (WHERE ev.opened) DESC, ev.provider, ev.kind"
         }
       ]
     },
@@ -525,7 +525,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.event_id, e.session_id, e.event_name,\n         max(d.string_value) FILTER (WHERE d.data_key = 'provider') AS provider,\n         max(d.string_value) FILTER (WHERE d.data_key = 'kind') AS kind,\n         max(d.string_value) FILTER (WHERE d.data_key = 'result') AS result\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id\n  WHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicle_select', 'station_select', 'rental_open', 'catalog_update')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\n  GROUP BY e.event_id, e.website_id, e.session_id, e.event_name),\nlive AS (SELECT * FROM ev WHERE kind = 'live' AND event_name <> 'catalog_update')\nSELECT \"Brand\", \"Cards opened\", \"Rental taps, iPhone\", \"Rental taps, Android\", \"Sessions that tapped\",\n       \"Catalogs saved, iPhone\", \"Catalogs saved, Android\", \"Files refused\"\nFROM (\n  SELECT coalesce(provider, 'Every brand from the live catalog') AS \"Brand\", CASE WHEN provider IS NULL THEN 1 ELSE 0 END AS ord,\n         count(*) FILTER (WHERE event_name <> 'rental_open') AS \"Cards opened\",\n         count(*) FILTER (WHERE event_name = 'rental_open' AND client = 'iOS') AS \"Rental taps, iPhone\",\n         count(*) FILTER (WHERE event_name = 'rental_open' AND client = 'Android') AS \"Rental taps, Android\",\n         count(*) FILTER (WHERE event_name = 'rental_open') AS taps,\n         count(DISTINCT session_id) FILTER (WHERE event_name = 'rental_open') AS \"Sessions that tapped\",\n         NULL::bigint AS \"Catalogs saved, iPhone\", NULL::bigint AS \"Catalogs saved, Android\", NULL::bigint AS \"Files refused\"\n  FROM live GROUP BY GROUPING SETS ((provider), ())\n  UNION ALL\n  SELECT 'Catalog updates', 2, NULL, NULL, NULL, NULL, NULL,\n         count(*) FILTER (WHERE event_name = 'catalog_update' AND result = 'saved' AND client = 'iOS'),\n         count(*) FILTER (WHERE event_name = 'catalog_update' AND result = 'saved' AND client = 'Android'),\n         count(*) FILTER (WHERE event_name = 'catalog_update' AND result = 'invalid')\n  FROM ev) AS rows\nORDER BY ord, taps DESC NULLS LAST, \"Brand\""
+          "rawSql": "WITH website_event AS NOT MATERIALIZED (SELECT e.* FROM public.website_event e WHERE NOT EXISTS (SELECT 1 FROM ops_metrics.mostly_scripts m WHERE m.session_id = e.session_id)),\nev AS (\n  SELECT CASE e.website_id WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.event_id, e.session_id, e.event_name,\n         max(d.string_value) FILTER (WHERE d.data_key = 'provider') AS provider,\n         max(d.string_value) FILTER (WHERE d.data_key = 'kind') AS kind,\n         max(d.string_value) FILTER (WHERE d.data_key = 'result') AS result\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id\n  WHERE e.website_id IN ('72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicle_select', 'station_select', 'rental_open', 'catalog_update')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\n  GROUP BY e.event_id, e.website_id, e.session_id, e.event_name),\nlive AS (SELECT * FROM ev WHERE kind = 'live' AND event_name <> 'catalog_update')\nSELECT \"Brand\", \"Cards opened\", \"Rental taps, iPhone\", \"Rental taps, Android\", \"Sessions that tapped\",\n       \"Catalogs saved, iPhone\", \"Catalogs saved, Android\", \"Files refused\"\nFROM (\n  SELECT coalesce(provider, 'Every brand from the live catalog') AS \"Brand\", CASE WHEN provider IS NULL THEN 1 ELSE 0 END AS ord,\n         count(*) FILTER (WHERE event_name <> 'rental_open') AS \"Cards opened\",\n         count(*) FILTER (WHERE event_name = 'rental_open' AND client = 'iOS') AS \"Rental taps, iPhone\",\n         count(*) FILTER (WHERE event_name = 'rental_open' AND client = 'Android') AS \"Rental taps, Android\",\n         count(*) FILTER (WHERE event_name = 'rental_open') AS taps,\n         count(DISTINCT session_id) FILTER (WHERE event_name = 'rental_open') AS \"Sessions that tapped\",\n         NULL::bigint AS \"Catalogs saved, iPhone\", NULL::bigint AS \"Catalogs saved, Android\", NULL::bigint AS \"Files refused\"\n  FROM live GROUP BY GROUPING SETS ((provider), ())\n  UNION ALL\n  SELECT 'Catalog updates', 2, NULL, NULL, NULL, NULL, NULL,\n         count(*) FILTER (WHERE event_name = 'catalog_update' AND result = 'saved' AND client = 'iOS'),\n         count(*) FILTER (WHERE event_name = 'catalog_update' AND result = 'saved' AND client = 'Android'),\n         count(*) FILTER (WHERE event_name = 'catalog_update' AND result = 'invalid')\n  FROM ev) AS rows\nORDER BY ord, taps DESC NULLS LAST, \"Brand\""
         }
       ]
     },
@@ -566,7 +566,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'cargo' AND d.string_value = 'true'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicle_select', 'station_select', 'rental_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz),\nclients(client, label, ord) AS (VALUES ('Web', 'Website', 1), ('iOS', 'iPhone', 2), ('Android', 'Android', 3))\nSELECT c.label AS \"Client\",\n       count(ev.event_name) FILTER (WHERE ev.event_name = 'vehicle_select') AS \"Cargo bike cards opened\",\n       count(ev.event_name) FILTER (WHERE ev.event_name = 'station_select') AS \"Station cards with cargo bikes opened\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name <> 'rental_open') AS \"Sessions shown\",\n       count(ev.event_name) FILTER (WHERE ev.event_name = 'rental_open') AS \"Rental taps\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'rental_open') AS \"Sessions that tapped\",\n       round(100.0 * count(ev.event_name) FILTER (WHERE ev.event_name = 'rental_open')\n             / nullif(count(ev.event_name) FILTER (WHERE ev.event_name <> 'rental_open'), 0), 1) AS \"Taps per card opened (%)\"\nFROM (SELECT client, label, ord FROM clients UNION ALL SELECT NULL, 'Every client', 4) AS c\nLEFT JOIN ev ON ev.client = c.client OR c.client IS NULL\nGROUP BY c.label, c.ord ORDER BY c.ord"
+          "rawSql": "WITH website_event AS NOT MATERIALIZED (SELECT e.* FROM public.website_event e WHERE NOT EXISTS (SELECT 1 FROM ops_metrics.mostly_scripts m WHERE m.session_id = e.session_id)),\nev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'cargo' AND d.string_value = 'true'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicle_select', 'station_select', 'rental_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz),\nclients(client, label, ord) AS (VALUES ('Web', 'Website', 1), ('iOS', 'iPhone', 2), ('Android', 'Android', 3))\nSELECT c.label AS \"Client\",\n       count(ev.event_name) FILTER (WHERE ev.event_name = 'vehicle_select') AS \"Cargo bike cards opened\",\n       count(ev.event_name) FILTER (WHERE ev.event_name = 'station_select') AS \"Station cards with cargo bikes opened\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name <> 'rental_open') AS \"Sessions shown\",\n       count(ev.event_name) FILTER (WHERE ev.event_name = 'rental_open') AS \"Rental taps\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'rental_open') AS \"Sessions that tapped\",\n       round(100.0 * count(ev.event_name) FILTER (WHERE ev.event_name = 'rental_open')\n             / nullif(count(ev.event_name) FILTER (WHERE ev.event_name <> 'rental_open'), 0), 1) AS \"Taps per card opened (%)\"\nFROM (SELECT client, label, ord FROM clients UNION ALL SELECT NULL, 'Every client', 4) AS c\nLEFT JOIN ev ON ev.client = c.client OR c.client IS NULL\nGROUP BY c.label, c.ord ORDER BY c.ord"
         }
       ]
     },
@@ -718,7 +718,295 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.event_id, e.session_id, e.event_name,\n         max(d.string_value) FILTER (WHERE d.data_key = 'result') AS result,\n         max(d.number_value) FILTER (WHERE d.data_key IN ('count', 'value')) AS hidden\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicles_filter', 'vehicles_start', 'bikes_only_view')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\n  GROUP BY 1, 2, 3, 4),\nalone AS (SELECT * FROM ev WHERE event_name = 'bikes_only_view' OR result = 'bike'),\nclients(client, label, ord) AS (VALUES ('Web', 'Website', 1), ('iOS', 'iPhone', 2), ('Android', 'Android', 3))\nSELECT c.label AS \"Client\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'vehicles_filter') AS \"Bikes alone chosen\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'vehicles_start') AS \"Maps opened on Bikes alone\",\n       count(DISTINCT alone.session_id) AS \"Sessions\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'bikes_only_view') AS \"Town views with Bikes alone\",\n       coalesce(sum(alone.hidden) FILTER (WHERE alone.event_name = 'bikes_only_view'), 0)::int AS \"Apps hidden\",\n       round(avg(alone.hidden) FILTER (WHERE alone.event_name = 'bikes_only_view'), 1) AS \"Apps hidden per town view\"\nFROM (SELECT client, label, ord FROM clients UNION ALL SELECT NULL, 'Every client', 4) AS c\nLEFT JOIN alone ON alone.client = c.client OR c.client IS NULL\nGROUP BY c.label, c.ord ORDER BY c.ord"
+          "rawSql": "WITH website_event AS NOT MATERIALIZED (SELECT e.* FROM public.website_event e WHERE NOT EXISTS (SELECT 1 FROM ops_metrics.mostly_scripts m WHERE m.session_id = e.session_id)),\nev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.event_id, e.session_id, e.event_name,\n         max(d.string_value) FILTER (WHERE d.data_key = 'result') AS result,\n         max(d.number_value) FILTER (WHERE d.data_key IN ('count', 'value')) AS hidden\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicles_filter', 'vehicles_start', 'bikes_only_view')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\n  GROUP BY 1, 2, 3, 4),\nalone AS (SELECT * FROM ev WHERE event_name = 'bikes_only_view' OR result = 'bike'),\nclients(client, label, ord) AS (VALUES ('Web', 'Website', 1), ('iOS', 'iPhone', 2), ('Android', 'Android', 3))\nSELECT c.label AS \"Client\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'vehicles_filter') AS \"Bikes alone chosen\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'vehicles_start') AS \"Maps opened on Bikes alone\",\n       count(DISTINCT alone.session_id) AS \"Sessions\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'bikes_only_view') AS \"Town views with Bikes alone\",\n       coalesce(sum(alone.hidden) FILTER (WHERE alone.event_name = 'bikes_only_view'), 0)::int AS \"Apps hidden\",\n       round(avg(alone.hidden) FILTER (WHERE alone.event_name = 'bikes_only_view'), 1) AS \"Apps hidden per town view\"\nFROM (SELECT client, label, ord FROM clients UNION ALL SELECT NULL, 'Every client', 4) AS c\nLEFT JOIN alone ON alone.client = c.client OR c.client IS NULL\nGROUP BY c.label, c.ord ORDER BY c.ord"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "row",
+      "title": "As counted before 26 December 2026 (goes on 26 January 2027)",
+      "collapsed": true,
+      "gridPos": {
+        "x": 0,
+        "y": 82,
+        "w": 24,
+        "h": 1
+      },
+      "panels": [
+        {
+          "id": 13,
+          "type": "table",
+          "title": "Rental taps by new brand, as before",
+          "description": "As counted before 26 December 2026, visits that are mostly scripts included.",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 83,
+            "w": 24,
+            "h": 10
+          },
+          "fieldConfig": {
+            "defaults": {
+              "custom": {
+                "align": "auto"
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Taps per card opened (%)"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "percent"
+                  },
+                  {
+                    "id": "decimals",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "unfollowmonkey-umami"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "WITH brands(provider, brand, ord) AS (VALUES ('felyx', 'felyx', 1), ('cooltra', 'Cooltra', 2), ('check', 'Check', 3), ('dublinbikes', 'dublinbikes', 4), ('veloh', 'vel''OH!', 5), ('lovelo', 'Lovélo', 6), ('verona_bike', 'Verona Bike', 7), ('oslo_bysykkel', 'Oslo Bysykkel', 8), ('metro_bike_share', 'Metro Bike Share', 9), ('tugo', 'Tugo', 10), ('lundahoj', 'Lundahoj', 11), ('bublr', 'Bublr Bikes', 12), ('careem_bike', 'Careem BIKE', 13), ('hsl_city_bikes', 'HSL city bikes', 14), ('malmo_by_bike', 'Malmö by bike', 15), ('le_velo_tbm', 'Le Vélo par TBM', 16), ('moin', 'MOIN', 17), ('stadtrad_hamburg', 'StadtRAD Hamburg', 18), ('carvelo', 'carvelo', 19), ('pick_e_bike', 'Pick-e-Bike', 20), ('bleeper', 'Bleeper', 21), ('moby', 'Moby', 22), ('bcycle', 'BCycle', 23), ('lastenvelo', 'LastenVelo Freiburg', 24), ('esel', 'esel.ac', 25), ('whitebikes', 'WhiteBikes', 26), ('trondheim_bysykkel', 'Trondheim Bysykkel', 27), ('cyclocity_vilnius', 'Cyclocity', 28), ('levelo', 'levélo', 29), ('bizi', 'Bizi', 30), ('aar_bike', 'AAR Bike', 31), ('bilbaobizi', 'Bilbaobizi', 32), ('kolumbus', 'Kolumbus Bysykkel', 33), ('bicikelj', 'BicikeLJ', 34), ('biki', 'BIKI', 35), ('avelo', 'àVélo', 36), ('mibicitubici', 'Mi bici tu bici', 37), ('vilvolt', 'Vilvolt', 38), ('velivert', 'Vélivert', 39), ('c_velo', 'C.vélo', 40), ('bicicoruna', 'BiciCoruña', 41), ('dbizi', 'Dbizi', 42), ('tanlib', 'Vélo Tanlib', 43), ('velo_star', 'LE vélo STAR', 44), ('velonecy', 'Vélonecy', 45), ('sobi_hamilton', 'Hamilton Bike Share', 46), ('mbajk', 'MBajk', 47), ('pogoh', 'POGOH', 48), ('monabike', 'MonaBike', 49)),\nev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS provider\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicle_select', 'station_select', 'rental_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT b.brand AS \"Brand\",\n       count(ev.provider) FILTER (WHERE ev.event_name <> 'rental_open') AS \"Cards opened\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'Web') AS \"Rental taps, web\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'iOS') AS \"Rental taps, iPhone\",\n       count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open' AND ev.client = 'Android') AS \"Rental taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'rental_open') AS \"Sessions that tapped\",\n       round(100.0 * count(ev.provider) FILTER (WHERE ev.event_name = 'rental_open')\n             / nullif(count(ev.provider) FILTER (WHERE ev.event_name <> 'rental_open'), 0), 1) AS \"Taps per card opened (%)\"\nFROM (SELECT provider, brand, ord FROM brands UNION ALL SELECT NULL, 'Every brand, scooters too, for scale', 99) AS b\nLEFT JOIN ev ON ev.provider = b.provider OR b.provider IS NULL\nGROUP BY b.brand, b.ord ORDER BY b.ord"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "type": "table",
+          "title": "Providers no longer shown: greyed chip seen and tapped, as before",
+          "description": "As counted before 26 December 2026, visits that are mostly scripts included.",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 93,
+            "w": 24,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "custom": {
+                "align": "auto"
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Tapped, of sessions shown (%)"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "percent"
+                  },
+                  {
+                    "id": "decimals",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "unfollowmonkey-umami"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name\n  FROM website_event e\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('unsupported_view', 'unsupported_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT c.client AS \"Client\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_view') AS \"Sessions shown a greyed provider\",\n       count(*) FILTER (WHERE ev.event_name = 'unsupported_open') AS \"Taps for why\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_open') AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_open')\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'unsupported_view'), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM (VALUES ('Web', 1), ('iOS', 2), ('Android', 3)) AS c(client, ord) LEFT JOIN ev ON ev.client = c.client\nGROUP BY c.client, c.ord ORDER BY c.ord"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "type": "table",
+          "title": "Brands not on ScootRadar yet: greyed chip seen and tapped, by brand, as before",
+          "description": "As counted before 26 December 2026, visits that are mostly scripts included.",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 101,
+            "w": 24,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "custom": {
+                "align": "auto"
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Tapped, of sessions shown (%)"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "percent"
+                  },
+                  {
+                    "id": "decimals",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "unfollowmonkey-umami"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS brand\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('not_yet_view', 'not_yet_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT ev.brand AS \"Brand\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_view') AS \"Sessions shown its greyed chip\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'Web') AS \"Taps, web\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'iOS') AS \"Taps, iPhone\",\n       count(*) FILTER (WHERE ev.event_name = 'not_yet_open' AND ev.client = 'Android') AS \"Taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_open') AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_open')\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE ev.event_name = 'not_yet_view'), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM ev GROUP BY ev.brand\nORDER BY count(*) FILTER (WHERE ev.event_name = 'not_yet_open') DESC, ev.brand"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "type": "table",
+          "title": "Providers gone or on a break: 👋 and ☃️ chips seen and tapped, by provider, as before",
+          "description": "As counted before 26 December 2026, visits that are mostly scripts included.",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 109,
+            "w": 24,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "custom": {
+                "align": "auto"
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Tapped, of sessions shown (%)"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "percent"
+                  },
+                  {
+                    "id": "decimals",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "unfollowmonkey-umami"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.session_id, e.event_name, d.string_value AS provider,\n         CASE WHEN e.event_name LIKE 'departed%' THEN '👋 Left' ELSE '☃️ Seasonal break' END AS kind,\n         e.event_name LIKE '%_open' AS opened\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id AND d.data_key = 'provider'\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('departed_view', 'departed_open', 'on_break_view', 'on_break_open')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz)\nSELECT ev.provider AS \"Provider\", ev.kind AS \"Kind\",\n       count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.opened) AS \"Sessions shown its chip\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'Web') AS \"Taps, web\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'iOS') AS \"Taps, iPhone\",\n       count(*) FILTER (WHERE ev.opened AND ev.client = 'Android') AS \"Taps, Android\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.opened) AS \"Sessions that tapped\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.opened)\n             / nullif(count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.opened), 0), 1) AS \"Tapped, of sessions shown (%)\"\nFROM ev GROUP BY ev.provider, ev.kind\nORDER BY count(*) FILTER (WHERE ev.opened) DESC, ev.provider, ev.kind"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "type": "table",
+          "title": "Bikes alone: how often chosen, and how many apps it hid, by client, as before",
+          "description": "As counted before 26 December 2026, visits that are mostly scripts included.",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 117,
+            "w": 24,
+            "h": 7
+          },
+          "fieldConfig": {
+            "defaults": {
+              "custom": {
+                "align": "auto"
+              },
+              "decimals": 1
+            },
+            "overrides": []
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "unfollowmonkey-umami"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "WITH ev AS (\n  SELECT CASE e.website_id WHEN '6e60b4ab-b4ee-4785-9699-a7f32127b358' THEN 'Web' WHEN '72c49567-e00d-4a92-bfaf-d1ae7b083fd8' THEN 'iOS' ELSE 'Android' END AS client,\n         e.event_id, e.session_id, e.event_name,\n         max(d.string_value) FILTER (WHERE d.data_key = 'result') AS result,\n         max(d.number_value) FILTER (WHERE d.data_key IN ('count', 'value')) AS hidden\n  FROM website_event e JOIN event_data d ON d.website_event_id = e.event_id\n  WHERE e.website_id IN ('6e60b4ab-b4ee-4785-9699-a7f32127b358', '72c49567-e00d-4a92-bfaf-d1ae7b083fd8', '2bba24f8-8180-4616-ae0e-4bc528957c85')\n    AND e.event_name IN ('vehicles_filter', 'vehicles_start', 'bikes_only_view')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\n  GROUP BY 1, 2, 3, 4),\nalone AS (SELECT * FROM ev WHERE event_name = 'bikes_only_view' OR result = 'bike'),\nclients(client, label, ord) AS (VALUES ('Web', 'Website', 1), ('iOS', 'iPhone', 2), ('Android', 'Android', 3))\nSELECT c.label AS \"Client\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'vehicles_filter') AS \"Bikes alone chosen\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'vehicles_start') AS \"Maps opened on Bikes alone\",\n       count(DISTINCT alone.session_id) AS \"Sessions\",\n       count(alone.event_id) FILTER (WHERE alone.event_name = 'bikes_only_view') AS \"Town views with Bikes alone\",\n       coalesce(sum(alone.hidden) FILTER (WHERE alone.event_name = 'bikes_only_view'), 0)::int AS \"Apps hidden\",\n       round(avg(alone.hidden) FILTER (WHERE alone.event_name = 'bikes_only_view'), 1) AS \"Apps hidden per town view\"\nFROM (SELECT client, label, ord FROM clients UNION ALL SELECT NULL, 'Every client', 4) AS c\nLEFT JOIN alone ON alone.client = c.client OR c.client IS NULL\nGROUP BY c.label, c.ord ORDER BY c.ord"
+            }
+          ]
         }
       ]
     }

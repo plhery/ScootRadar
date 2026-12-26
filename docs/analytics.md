@@ -216,6 +216,14 @@ over time. It reads Umami's database with SQL through the data source "Postgres
 (Umami)" (`grafana_reader`, SELECT only), so it needs no exporter, and shows counts
 only, never an ID.
 
+## Visits that are mostly scripts
+
+Automated browsers run the website's analytics as riders' do, and tap too. One rule for all of
+the owner's sites marks their sessions, hourly, in `ops_metrics.mostly_scripts` of Umami's
+database, by the browser, screen, language and first page they send. Every query of
+the dashboards starts with a `website_event` of its own that leaves these sessions out, and a
+new panel copies that line. They are only counted apart: nothing refuses them.
+
 ## Feature use
 
 A change that adds something riders see or use also counts how often it is shown and how
