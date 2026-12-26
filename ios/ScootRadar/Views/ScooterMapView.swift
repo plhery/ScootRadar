@@ -3469,6 +3469,24 @@ final class ScooterLastSeenView: MKAnnotationView {
         breathe()
     }
 
+    // As its tip says it, "Ryde · last seen 02:46", "May have moved since", written when VoiceOver asks, as a live
+    // scooter's: in the language and on the day of that moment.
+
+    override var accessibilityLabel: String? {
+        get { tip?.title }
+        set {}
+    }
+
+    override var accessibilityValue: String? {
+        get { tip?.body }
+        set {}
+    }
+
+    private var tip: ScooterLastSeenTip? {
+        guard case let .scooter(provider?, status?, _) = (annotation as? ScooterLastSeenAnnotation)?.mark else { return nil }
+        return ScooterLastSeenTip(provider: provider, status: status)
+    }
+
     func refreshAppearance() {
         guard let annotation = annotation as? ScooterLastSeenAnnotation else { return }
         let image: UIImage
@@ -3476,12 +3494,8 @@ final class ScooterLastSeenView: MKAnnotationView {
         case let .scooter(provider, status, isBike):
             image = ScooterDotArt.lastSeenImage(for: .init(provider: provider, isDark: usesDarkArt, isBike: isBike))
             countLabel.isHidden = true
-            // As its tip says it: "Ryde · last seen 02:46", "May have moved since".
-            let tip = provider.flatMap { provider in status.map { ScooterLastSeenTip(provider: provider, status: $0) } }
-            isAccessibilityElement = tip != nil
-            accessibilityElementsHidden = tip == nil
-            accessibilityLabel = tip?.title
-            accessibilityValue = tip?.body
+            isAccessibilityElement = provider != nil && status != nil
+            accessibilityElementsHidden = !isAccessibilityElement
         case let .group(count, provider, _):
             image = ScooterDotArt.lastSeenClusterImage(for: .init(
                 provider: provider,
@@ -3493,8 +3507,6 @@ final class ScooterLastSeenView: MKAnnotationView {
             countLabel.isHidden = false
             isAccessibilityElement = false
             accessibilityElementsHidden = true
-            accessibilityLabel = nil
-            accessibilityValue = nil
         }
         CATransaction.begin()
         CATransaction.setDisableActions(true)

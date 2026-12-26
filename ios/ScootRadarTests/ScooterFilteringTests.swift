@@ -420,6 +420,27 @@ final class ScooterFilteringTests: XCTestCase {
     }
 
     @MainActor
+    func testVoiceOverReadsAFadedScooterInTheLanguageChosenAfterItWasDrawn() {
+        defer { ScooterLanguage.current = .atLaunch }
+        ScooterLanguage.current = .en
+        let status = ScooterLastSeenStatus(seenAt: Date().addingTimeInterval(-600), updating: false)
+        let annotation = ScooterLastSeenAnnotation(
+            id: "v:lime:seen",
+            coordinate: CLLocationCoordinate2D(latitude: 47.3769, longitude: 8.5417),
+            mark: .scooter(.lime, status: status)
+        )
+        let view = ScooterLastSeenView(annotation: annotation, reuseIdentifier: nil)
+        view.refreshAppearance()
+        XCTAssertEqual(view.accessibilityValue, "May have moved since")
+
+        ScooterLanguage.current = .de
+        let tip = ScooterLastSeenTip(provider: .lime, status: status)
+        XCTAssertNotEqual(tip.body, "May have moved since")
+        XCTAssertEqual(view.accessibilityLabel, tip.title)
+        XCTAssertEqual(view.accessibilityValue, tip.body)
+    }
+
+    @MainActor
     func testOnlyFadedMarkersWhoseNewPositionsAreOnTheirWayBreathe() {
         let updating = ScooterLastSeenStatus(seenAt: Date(timeIntervalSince1970: 1_790_000_000), updating: true)
         typealias Look = ScooterLastSeenView
