@@ -10,7 +10,9 @@ emoji in place of a count, and a tap says why:
   Zürich on 7 December." The towns are in
   [`data/departed-providers.json`](../data/departed-providers.json), each with
   the day it left, its bounds, and a source: the operator's notice, the press,
-  or its own feed emptying. An area's id is the id of the feed read there.
+  or its own feed emptying. An area's id is the id of the feed read there, or, where
+  the feed goes on in the towns around, as in Holon, one of its own, with the feed in
+  `emptyNearby`: its zones are still read.
   An operator that took its scooters away but still rents bikes in the town,
   as Dott in Brussels, has not left it: its area says `"bikesStay": true`, the
   answer carries it, and the map says "Dott no longer rents scooters in
@@ -27,6 +29,11 @@ emoji in place of a count, and a tap says why:
   that day too, and Roma to 15 January, when its feed comes out: Bird's Dallas,
   Los Angeles and New York, and Spin's five in California. Thirty days would
   have ended on 31 December, and left them at 0 without a word over New Year.
+  A day to come may be written in advance: nothing changes before it, and after it the
+  operator's scooters still show for as long as it lists any in view. On 26 December 2026
+  the four departures of the turn of the year were, each named by the city or the press:
+  Spin from Tampa, Lime from Uppsala, Bolt's scooters from Bruxelles, and Lime, Dott and
+  Bird from Holon.
 - **☃️ On a seasonal break**: an operator whose scooters are away for the
   season in the town at the view's centre, from the catalogs' seasonal pauses
   (`seasonal` in the `data/*-scooter-feeds.json` catalogs) or a feed its operator closed for

@@ -2107,25 +2107,28 @@ hold none but paused feeds, and can end the same way.
   `deelstep-brussel`, `e-scooters-brussels`, `louer-trottinette-electrique`,
   `deelstep-huren`, `elektrische-step-regels-belgie` and
   `e-scooter-rules-belgium`. Read Bolt's feed first.
-- **1 January 2027:** Brussels's ban starts; Bolt Bruxelles
-  (`bolt_be_bruxelles`) should empty of scooters (2,412 on 21 December 2026,
-  beside 2,178 e-bikes). Once it has, add it to
-  [`data/departed-providers.json`](../data/departed-providers.json) with the
-  day its scooters went and, as its e-bikes stay, `"bikesStay": true`, and
-  silence its "feed empty" alert, which fires three
-  days later, until its month there ends; then do as for Dott (17 January,
-  below). Dott's scooters went on 18 December.
-- **1 January 2027:** Holon, Israel. The city ends shared scooters; Lime,
-  Dott and Bird may rent until 31 December and the shared bikes stay
-  ([news08, 30 November 2026](https://www.news08.net/holon-shared-electric-scooters-end-january-2027/);
-  kipa.co.il, 1 December 2026). An earlier ban, from 17 September 2026, was
-  frozen by the court. Once the three feeds empty there, show them as gone in
-  Holon alone (`data/departed-providers.json`); Lime's e-bikes stay. The
-  guide still says the ban is frozen.
-- **1 January 2027:** Tampa, Florida. The city ends Spin's contract, and Lime
-  is the only operator from that day (Yahoo News, 24 December 2026). Spin
-  listed 471 scooters there on 25 December: show it as gone once they are.
-  The guide gives Spin's contract to 5 November 2028.
+- **30 December 2026, then 1 January 2027:** four departures of the turn of the year are
+  in [`data/departed-providers.json`](../data/departed-providers.json) already, dated 1
+  January: the map says so from that day, and only where the operator lists no scooter in
+  view. On the 30th look for a delay or a court ruling, and take out the one that has
+  changed before the evening of the 31st; on the 1st see which feeds have emptied, and take
+  each area out once its month is over (30 January), with its feed if nothing else is read
+  from it.
+  - Brussels's ban starts: Bolt (`bolt_be_bruxelles`, 2,412 scooters on 21 December and 677
+    on the 26th, beside its e-bikes, which stay). Dott's scooters went on 18 December (17
+    January, below).
+  - Holon, Israel, ends shared scooters; Lime, Dott and Bird may rent until 31 December and
+    the shared bikes, Lime's too, stay
+    ([news08, 30 November 2026](https://www.news08.net/holon-shared-electric-scooters-end-january-2027/);
+    kipa.co.il, 1 December 2026). An earlier ban, from 17 September 2026, was frozen by the
+    court, and the guide still says so.
+  - Tampa, Florida, ends Spin's contract, and Lime is the only operator (Yahoo News, 24
+    December 2026). Spin listed 471 scooters there on 25 December. The guide gives Spin's
+    contract to 5 November 2028.
+  - Uppsala refused Lime a new permit, and its scooters must be gone by the turn of the year
+    ([UNT, 2 December 2026](https://www.unt.se/nyheter/uppsala/artikel/uppsala-kommun-stoppar-limes-elsparkcyklar/rkygd5vj);
+    nu.se, 6 December): 93 on 10 December, 4 on the 26th. Kick is said to come: add it only
+    once it is there.
 - **1 January 2027:** Münster's cap goes from 6,400 scooters to 4,000 and its
   fee doubles; Bolt, Dott, Qick and Voi listed 4,616 on 23 December. A drop
   there is no outage.
@@ -2167,9 +2170,6 @@ hold none but paused feeds, and can end the same way.
   - Potsdam: whether the 39 parking places planned by the end of 2026 are there.
   - Turkey: the 2027 fines, in the guides of Istanbul and Antalya, which give
     those of 2026 and the rise of 27.83 % set in November.
-  - Uppsala: Lime went from 93 scooters on 10 December to 7 on the 24th, and
-    about 700 in October, with no notice found. Permits run by the year.
-    Pause it once it has listed no more than a stray for three days.
   - Poland: a draft would let shared scooters be left only at marked points
     "od 1 stycznia 2027"; on 12 October it was still being written
     ([Instalki](https://www.instalki.pl/news/internet/hulajnogi-elektryczne-zakaz-parkowania-nowe-przepisy/)),

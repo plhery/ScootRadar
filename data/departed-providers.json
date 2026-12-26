@@ -660,6 +660,24 @@
           "source": "https://mds.bird.co/gbfs/v2/public/provider/bird/oeiras-portugal/gbfs.json",
           "checked": "2026-12-25",
           "note": "Bird’s own feed listed its last scooter here on 10 December 2026, and none since; Bird’s list of its towns (bird.co) no longer names Oeiras. Both read on 25 December 2026; no notice found."
+        },
+        {
+          "id": "bird_il_israel-holon",
+          "city": "Holon",
+          "country": "IL",
+          "bounds": {
+            "south": 31.9887,
+            "west": 34.762,
+            "north": 32.0387,
+            "east": 34.8148
+          },
+          "left": "2027-01-01",
+          "emptyNearby": [
+            "bird_il_israel"
+          ],
+          "source": "https://www.news08.net/holon-shared-electric-scooters-end-january-2027/",
+          "checked": "2026-12-25",
+          "note": "Holon ends shared scooters with 2026: Lime, Dott and Bird may rent there until 31 December, and the shared bikes stay (also kipa.co.il, 1 December 2026). Their feed goes on in Tel Aviv, Bat Yam and the other towns around, so this area has an id of its own and names that feed. Its box is the city's by OpenStreetMap, without the strip in which Bat Yam lies beside it."
         }
       ]
     },
@@ -805,6 +823,21 @@
           "source": "https://gbfs.spin.pm/api/gbfs/v2_3/university_of_utah/gbfs",
           "checked": "2026-12-22",
           "note": "Spin’s own feed for the University of Utah’s campus, about 290 scooters on 26 October 2026, emptied on 1 December. The City had replaced Spin with Veo in July 2026 (KDXU)."
+        },
+        {
+          "id": "spin_us_tampa",
+          "city": "Tampa",
+          "country": "US",
+          "bounds": {
+            "south": 27.8124,
+            "west": -82.6231,
+            "north": 28.1804,
+            "east": -82.2439
+          },
+          "left": "2027-01-01",
+          "source": "https://www.yahoo.com/news/us/articles/tampa-drops-spin-makes-lime-205606162.html",
+          "checked": "2026-12-25",
+          "note": "The city ends Spin’s contract, and Lime is Tampa’s only operator from 1 January 2027 (article updated 24 December 2026). Spin’s feed still listed 471 scooters on 25 December: the map shows those for as long as it lists any in view, and this only once it lists none."
         }
       ]
     },
@@ -826,6 +859,24 @@
           "source": "https://gbfs.api.ridedott.com/public/v2/brussels/free_bike_status.json",
           "checked": "2026-12-21",
           "note": "Dott took its scooters out of Brussels ahead of the Region’s ban on shared scooters from 1 January 2027: its own feed fell from 764 (7 December 2026) to 243 (14 December), 20 (17 December) and none from 14:00 UTC on 18 December, while it still lists its e-bikes (1,945 on 21 December), which stay on the map."
+        },
+        {
+          "id": "dott_il_tel_aviv-holon",
+          "city": "Holon",
+          "country": "IL",
+          "bounds": {
+            "south": 31.9887,
+            "west": 34.762,
+            "north": 32.0387,
+            "east": 34.8148
+          },
+          "left": "2027-01-01",
+          "emptyNearby": [
+            "dott_il_tel_aviv"
+          ],
+          "source": "https://www.news08.net/holon-shared-electric-scooters-end-january-2027/",
+          "checked": "2026-12-25",
+          "note": "Holon ends shared scooters with 2026: Lime, Dott and Bird may rent there until 31 December, and the shared bikes stay (also kipa.co.il, 1 December 2026). Their feed goes on in Tel Aviv, Bat Yam and the other towns around, so this area has an id of its own and names that feed. Its box is the city's by OpenStreetMap, without the strip in which Bat Yam lies beside it."
         }
       ]
     },
@@ -846,6 +897,66 @@
           "source": "https://www.gd.se/gavle/voi-avtalet-slut-nu-vantar-ny-upphandling",
           "checked": "2026-12-22",
           "note": "Voi’s contract with Gävle has run out, and the municipality chooses the operator for 2027 by a new tender (Gefle Dagblad, 25 November 2026); Voi’s rider map there emptied on 29 November."
+        }
+      ]
+    },
+    {
+      "provider": "lime",
+      "areas": [
+        {
+          "id": "lime_il_tel_aviv-holon",
+          "city": "Holon",
+          "country": "IL",
+          "bounds": {
+            "south": 31.9887,
+            "west": 34.762,
+            "north": 32.0387,
+            "east": 34.8148
+          },
+          "left": "2027-01-01",
+          "emptyNearby": [
+            "lime_il_tel_aviv"
+          ],
+          "bikesStay": true,
+          "source": "https://www.news08.net/holon-shared-electric-scooters-end-january-2027/",
+          "checked": "2026-12-25",
+          "note": "Holon ends shared scooters with 2026: Lime, Dott and Bird may rent there until 31 December, and the shared bikes stay (also kipa.co.il, 1 December 2026). Their feed goes on in Tel Aviv, Bat Yam and the other towns around, so this area has an id of its own and names that feed. Its box is the city's by OpenStreetMap, without the strip in which Bat Yam lies beside it."
+        },
+        {
+          "id": "lime_se_uppsala",
+          "city": "Uppsala",
+          "country": "SE",
+          "bounds": {
+            "south": 59.8076,
+            "west": 17.5747,
+            "north": 59.9021,
+            "east": 17.7203
+          },
+          "left": "2027-01-01",
+          "source": "https://www.unt.se/nyheter/uppsala/artikel/uppsala-kommun-stoppar-limes-elsparkcyklar/rkygd5vj",
+          "checked": "2026-12-25",
+          "note": "The municipality refused Lime a new permit (2 December 2026), and its scooters must be gone by the turn of the year (nu.se, 6 December 2026). Lime’s own feed fell from 93 on 10 December to 4 on the 26th."
+        }
+      ]
+    },
+    {
+      "provider": "bolt",
+      "areas": [
+        {
+          "id": "bolt_be_bruxelles",
+          "city": "Bruxelles",
+          "country": "BE",
+          "bounds": {
+            "south": 50.7705,
+            "west": 4.2448,
+            "north": 50.918,
+            "east": 4.4816
+          },
+          "left": "2027-01-01",
+          "bikesStay": true,
+          "source": "https://www.vrt.be/vrtnws/nl/2026/06/11/brussel-verbiedt-deelsteps-vanaf-2027/",
+          "checked": "2026-12-26",
+          "note": "Brussels bans shared scooters from 1 January 2027. Bolt’s own feed fell from 2,412 scooters on 21 December 2026 to 677 on the 26th, while it still lists its e-bikes (2,218), which stay on the map."
         }
       ]
     }
