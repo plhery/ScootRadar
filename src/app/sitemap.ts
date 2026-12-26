@@ -64,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${SITE}/privacy`,
       // The day the notice says it was last updated.
-      lastModified: new Date('2026-12-25'),
+      lastModified: new Date('2026-12-26'),
       changeFrequency: 'yearly',
       priority: 0.3,
     },

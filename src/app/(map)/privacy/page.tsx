@@ -44,7 +44,7 @@ export default function PrivacyPage() {
       <article className="legal-content">
         <Link className="legal-back" href="/map">← Back to {SITE_NAME}</Link>
         <h1>Privacy</h1>
-        <p>Last updated: 25 December 2026</p>
+        <p>Last updated: 26 December 2026</p>
 
         <h2>Overview</h2>
         <p>
@@ -162,7 +162,8 @@ export default function PrivacyPage() {
         <p>
           Appearance, map style, language, units, filters, whether the map shows ride and parking zones,
           the ride length you choose for price
-          estimates and, in the iOS and Android apps, the ride passes you enter are stored locally on your
+          estimates, the ride passes you enter in the iOS and Android apps and, in the iOS app, how large an
+          area the map last showed around you (its size, never the place) are stored locally on your
           device, as is the fact that this device has found
           your location before (a yes or no, never the position) and, in the Android app, the fact that you refused
           it your location, until you allow it. The website also keeps what you did with its invitation to install the

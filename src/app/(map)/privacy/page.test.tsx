@@ -34,6 +34,12 @@ it('lists the zones shown or not among the settings stored on the device, as PRI
     .toMatch(/whether the map shows ride and parking zones/);
 });
 
+it('lists the size of the view the iPhone app keeps among what is stored on the device, as PRIVACY.md does', () => {
+  // focused-view (ScooterMapModel.swift).
+  expect(text().match(/Local storage and service worker (.*?) are stored locally/)?.[1])
+    .toMatch(/in the iOS app, how large an area the map last showed around you \(its size, never the place\)$/);
+});
+
 it('is shared as the privacy notice, not as the map', () => {
   expect(metadata.openGraph?.url).toBe('/privacy');
   expect(metadata.openGraph?.title).toBe(metadata.title);

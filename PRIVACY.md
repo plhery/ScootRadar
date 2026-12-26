@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated: 25 December 2026
+Last updated: 26 December 2026
 
 ScootRadar has no accounts or advertising. It does not intentionally retain precise user locations or address
 searches, except the last place chosen in the search, which stays on the device (see below).
@@ -36,7 +36,8 @@ searches, except the last place chosen in the search, which stays on the device 
 - OpenFreeMap receives normal map tile requests from the user's device: from the website, with its origin as the referrer (no page path or query string), and from the Android app. The iOS app's map comes from Apple Maps. The tiles hold OpenStreetMap data and are drawn on the device.
 - Language, units, filters, appearance, map style, whether the map shows ride and
   parking zones, the ride length chosen for price
-  estimates and, in the iOS and Android apps, the ride passes entered are stored locally, as is the fact that the device has found its
+  estimates, the ride passes entered in the iOS and Android apps and, in the iOS app, how large an area the
+  map last showed around the user (its size, never the place; `focused-view`) are stored locally, as is the fact that the device has found its
   location before (a yes or no, never the position) and, in the Android app, the fact that the user refused it
   location, until it is allowed (`android-location-refused`). The website also keeps what was done with its
   invitation to test the Android app (`scooters-android-test`): until when it is hidden, whether it is never to
