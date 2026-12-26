@@ -453,10 +453,11 @@ async function bringSentences(locale: AppLocale): Promise<void> {
   let written: unknown;
   if (early?.locale === locale && early.sentences) {
     const asked = early.sentences;
-    // Once: where it failed, the next try asks again.
     early.sentences = undefined;
-    written = await asked;
-  } else {
+    // One lost on the way was lost some time ago: its file is asked for at once, not after the wait of a try that failed.
+    written = await asked.catch(() => null);
+  }
+  if (!written) {
     const file = early?.files[locale];
     if (!file) throw new Error(`No file for ${locale}`);
     const response = await fetch(file);

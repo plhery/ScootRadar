@@ -141,15 +141,27 @@ describe('the reader\'s language', () => {
     expect(asked).toHaveBeenCalledTimes(1);
   });
 
+  it('is asked for by the app as it starts, where it was lost before', async () => {
+    answers.de = () => Promise.reject(new TypeError('Failed to fetch'));
+    openPage(['de-CH']);
+    await settle(8_000);
+    delete answers.de;
+    start();
+    await settle();
+    await settle();
+    expect(says()).toBe('Einstellungen de auto -');
+    expect(asked).toHaveBeenCalledTimes(2);
+  });
+
   it('is asked for again when it does not come, and at once when the connection is back', async () => {
     answers.de = () => Promise.reject(new TypeError('Failed to fetch'));
     openPage(['de-CH']);
     start();
     await settle();
     await settle(1_900);
-    expect(asked).toHaveBeenCalledTimes(1);
-    await settle(200);
     expect(asked).toHaveBeenCalledTimes(2);
+    await settle(200);
+    expect(asked).toHaveBeenCalledTimes(3);
     expect(says()).toBe('Settings en auto -');
 
     delete answers.de;
@@ -157,7 +169,7 @@ describe('the reader\'s language', () => {
     await settle();
     expect(says()).toBe('Einstellungen de auto -');
     await settle(300_000);
-    expect(asked).toHaveBeenCalledTimes(3);
+    expect(asked).toHaveBeenCalledTimes(4);
   });
 
   it('is not asked for without end', async () => {
@@ -166,7 +178,7 @@ describe('the reader\'s language', () => {
     start();
     await settle();
     await settle(3_600_000);
-    expect(asked).toHaveBeenCalledTimes(6);
+    expect(asked).toHaveBeenCalledTimes(7);
     expect(says()).toBe('Settings en auto -');
   });
 
