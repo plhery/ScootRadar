@@ -54,6 +54,8 @@
 "Hides this provider" = "Oculta este operador";
 "Adds this provider" = "Añade este operador";
 "%@, one scooter" = "%@, un patinete";
+/* What VoiceOver reads of a group of one, where a city isn't named. */
+"One scooter" = "Un patinete";
 "≈%lld min walk" = "≈%lld min a pie";
 "One address suggestion" = "Una sugerencia de dirección";
 "%lld address suggestions" = "%lld sugerencias de dirección";
@@ -424,6 +426,8 @@
 "%@ vehicles" = "%@ vehículos";
 "%@, %lld bikes" = "%@, %lld bicis";
 "%@, one bike" = "%@, una bici";
+"One bike" = "Una bici";
+"One vehicle" = "Un vehículo";
 "Zooms in to show individual bikes" = "Acerca el mapa para mostrar cada bici";
 "Tap a city to see its bikes." = "Toca una ciudad para ver sus bicis.";
 "Tap a city to see its vehicles." = "Toca una ciudad para ver sus vehículos.";

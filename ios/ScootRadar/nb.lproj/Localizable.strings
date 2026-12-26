@@ -54,6 +54,8 @@
 "Hides this provider" = "Skjuler denne operatøren";
 "Adds this provider" = "Legger til denne operatøren";
 "%@, one scooter" = "%@, én elsparkesykkel";
+/* What VoiceOver reads of a group of one, where a city isn't named. */
+"One scooter" = "Én elsparkesykkel";
 "≈%lld min walk" = "≈%lld min gange";
 "One address suggestion" = "Ett adresseforslag";
 "%lld address suggestions" = "%lld adresseforslag";
@@ -424,6 +426,8 @@
 "%@ vehicles" = "%@ kjøretøy";
 "%@, %lld bikes" = "%@, %lld sykler";
 "%@, one bike" = "%@, én sykkel";
+"One bike" = "Én sykkel";
+"One vehicle" = "Ett kjøretøy";
 "Zooms in to show individual bikes" = "Zoomer inn for å vise hver enkelt sykkel";
 "Tap a city to see its bikes." = "Trykk på en by for å se syklene der.";
 "Tap a city to see its vehicles." = "Trykk på en by for å se kjøretøyene der.";

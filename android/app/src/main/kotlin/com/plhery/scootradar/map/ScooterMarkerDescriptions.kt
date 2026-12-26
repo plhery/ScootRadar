@@ -60,12 +60,19 @@ object MarkerDescriptions {
     )
 
     /**
-     * "Zürich, 1’288 scooters" for a city total; "40 scooters" for any other cluster
+     * "Zürich, 1’288 scooters" for a city total; "40 scooters", or "One scooter", for any other cluster
      * (ScooterClusterAnnotationView.accessibilityLabel); bikes or vehicles as [kinds] names them.
      */
     fun clusterLabel(count: Int, city: String?, kinds: ScooterVehicleKinds = ScooterVehicleKinds.Scooters): String {
         val locale = ScooterLanguage.current.locale
         if (city.isNullOrEmpty()) {
+            if (count == 1) {
+                return when (kinds) {
+                    ScooterVehicleKinds.Scooters -> localized("One scooter")
+                    ScooterVehicleKinds.Bikes -> localized("One bike")
+                    ScooterVehicleKinds.Both -> localized("One vehicle")
+                }
+            }
             val format = when (kinds) {
                 ScooterVehicleKinds.Scooters -> localized("%@ scooters")
                 ScooterVehicleKinds.Bikes -> localized("%@ bikes")

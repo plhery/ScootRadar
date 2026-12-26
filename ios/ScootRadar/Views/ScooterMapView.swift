@@ -3319,9 +3319,16 @@ final class ScooterClusterAnnotationView: MKAnnotationView {
     }
 
     /// "Zürich, 1’288 scooters" for a city total, so a rider who cannot see the
-    /// map can pick a city; "40 scooters" for any other cluster.
+    /// map can pick a city; "40 scooters", or "One scooter", for any other cluster.
     static func accessibilityLabel(count: Int, city: String?, kinds: ScooterVehicleChoice = .scooters) -> String {
         guard let city, !city.isEmpty else {
+            if count == 1 {
+                return kinds.words(
+                    scooters: String(localized: "One scooter"),
+                    bikes: String(localized: "One bike"),
+                    vehicles: String(localized: "One vehicle")
+                )
+            }
             return String(
                 format: kinds.words(
                     scooters: String(localized: "%@ scooters"),

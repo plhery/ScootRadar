@@ -54,6 +54,8 @@
 "Hides this provider" = "Verbergt deze aanbieder";
 "Adds this provider" = "Voegt deze aanbieder toe";
 "%@, one scooter" = "%@, één deelstep";
+/* What VoiceOver reads of a group of one, where a city isn't named. */
+"One scooter" = "Eén deelstep";
 "≈%lld min walk" = "≈%lld min te voet";
 "One address suggestion" = "Eén adressuggestie";
 "%lld address suggestions" = "%lld adressuggesties";
@@ -424,6 +426,8 @@
 "%@ vehicles" = "%@ voertuigen";
 "%@, %lld bikes" = "%@, %lld deelfietsen";
 "%@, one bike" = "%@, één deelfiets";
+"One bike" = "Eén deelfiets";
+"One vehicle" = "Eén voertuig";
 "Zooms in to show individual bikes" = "Zoomt in om afzonderlijke deelfietsen te tonen";
 "Tap a city to see its bikes." = "Tik op een stad om de deelfietsen daar te zien.";
 "Tap a city to see its vehicles." = "Tik op een stad om de voertuigen daar te zien.";

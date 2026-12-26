@@ -54,6 +54,8 @@
 "Hides this provider" = "Felur þetta fyrirtæki";
 "Adds this provider" = "Bætir þessu fyrirtæki við";
 "%@, one scooter" = "%@, ein rafskúta";
+/* What VoiceOver reads of a group of one, where a city isn't named. */
+"One scooter" = "Ein rafskúta";
 "≈%lld min walk" = "≈%lld mín. gangur";
 "One address suggestion" = "Ein tillaga að heimilisfangi";
 "%lld address suggestions" = "Tillögur að heimilisföngum: %lld";
@@ -424,6 +426,8 @@
 "%@ vehicles" = "Farartæki: %@";
 "%@, %lld bikes" = "%@, hjól: %lld";
 "%@, one bike" = "%@, eitt hjól";
+"One bike" = "Eitt hjól";
+"One vehicle" = "Eitt farartæki";
 "Zooms in to show individual bikes" = "Þysjar inn til að sýna hvert hjól fyrir sig";
 "Tap a city to see its bikes." = "Ýttu á stað til að sjá hjólin þar.";
 "Tap a city to see its vehicles." = "Ýttu á stað til að sjá farartækin þar.";

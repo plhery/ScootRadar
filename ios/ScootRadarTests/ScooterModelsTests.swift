@@ -2112,6 +2112,25 @@ extension ScooterModelsTests {
         }
     }
 
+    /// A group of one was read "1 scooters": it takes the words of "%@, one scooter", without the city.
+    func testAGroupOfOneIsReadInTheSingularInEveryLanguage() throws {
+        for language in ScooterLanguage.allCases {
+            let strings = try XCTUnwrap(
+                Bundle.main.path(forResource: language.rawValue, ofType: "lproj").flatMap(Bundle.init(path:))
+            )
+            for kind in ["scooter", "bike", "vehicle"] {
+                let named = strings.localizedString(forKey: "%@, one \(kind)", value: "?", table: nil)
+                let alone = strings.localizedString(forKey: "One \(kind)", value: "?", table: nil)
+                // Dutch writes "één" and, with a capital, "Eén".
+                XCTAssertEqual(
+                    "%@, \(alone)".compare(named, options: [.caseInsensitive, .diacriticInsensitive]), .orderedSame,
+                    "\(language.rawValue): \(alone), \(named)"
+                )
+                XCTAssertEqual(alone.first?.isUppercase, true, "\(language.rawValue): \(alone)")
+            }
+        }
+    }
+
     func testPercentagesAndTheShownStateReadAsOnTheWeb() throws {
         for language in ["en", "de", "fr", "it", "nl", "nb", "pt", "es", "is"] {
             let strings = try XCTUnwrap(

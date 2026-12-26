@@ -54,6 +54,8 @@
 "Hides this provider" = "Hides this provider";
 "Adds this provider" = "Adds this provider";
 "%@, one scooter" = "%@, one scooter";
+/* What VoiceOver reads of a group of one, where a city isn't named. */
+"One scooter" = "One scooter";
 "≈%lld min walk" = "≈%lld min walk";
 "One address suggestion" = "One address suggestion";
 "%lld address suggestions" = "%lld address suggestions";
@@ -424,6 +426,8 @@
 "%@ vehicles" = "%@ vehicles";
 "%@, %lld bikes" = "%@, %lld bikes";
 "%@, one bike" = "%@, one bike";
+"One bike" = "One bike";
+"One vehicle" = "One vehicle";
 "Zooms in to show individual bikes" = "Zooms in to show individual bikes";
 "Tap a city to see its bikes." = "Tap a city to see its bikes.";
 "Tap a city to see its vehicles." = "Tap a city to see its vehicles.";
