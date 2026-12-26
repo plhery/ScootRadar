@@ -104,7 +104,7 @@ interface CacheEntry {
    * traced, and few documents are asked for twice in their half minute.
    */
   text?: string;
-  /** A large metadata document once packed (packWith), its value then let go. */
+  /** A large document once packed (packWith), its value or its text then let go. */
   packed?: Uint8Array;
   /** Why the held value is being served: the error of the last request, until one succeeds. */
   failure?: unknown;
@@ -143,11 +143,11 @@ export interface UpstreamJsonOptions {
 /** A status document, kept a minute or less, holds the vehicles or the parking; metadata is kept longer. */
 const documentKind = (options: UpstreamJsonOptions) => options.freshSeconds <= 60 ? 'status' : 'metadata';
 
-/** How large metadata documents are held between their reads (packWith). */
+/** How large documents are held between their reads (packWith). */
 export interface DocumentPacker {
   pack: (text: string) => Promise<Uint8Array>;
   unpack: (packed: Uint8Array) => string;
-  /** A document of at least so many characters is packed; a smaller one stays parsed. */
+  /** A document of at least so many characters is packed; a smaller one stays parsed, or its text if a status document. */
   minChars: number;
 }
 
@@ -241,9 +241,10 @@ export class UpstreamJsonCache {
   }
 
   /**
-   * Holds metadata documents of `minChars` or more packed, outside the garbage collector's reach, and unpacks one for a
-   * reader that asks for its `data`: of an operator's zones, 3 MB of text for some, the map keeps what it draws, and the
-   * document is read again only when the next one comes, an hour later, or when one of its rules starts or ends.
+   * Holds documents of `minChars` or more packed, outside the garbage collector's reach, and unpacks one for a reader
+   * that asks for its `data`: of an operator's zones, 3 MB of text for some, the map keeps what it draws, and the
+   * document is read again only when the next one comes, an hour later, or when one of its rules starts or ends. A status
+   * document is held a quarter of an hour for an error that seldom comes.
    */
   packWith(packer: DocumentPacker): void {
     this.packer = packer;
@@ -267,6 +268,7 @@ export class UpstreamJsonCache {
       if (entry.fetchedAt !== fetchedAt || !entry.hasValue) return;
       entry.packed = packed;
       entry.value = undefined;
+      entry.text = undefined;
     }, (error: unknown) => console.warn(JSON.stringify({ event: 'upstream_pack_failed', error: error instanceof Error ? error.message : String(error) })));
   }
 
@@ -405,7 +407,7 @@ export class UpstreamJsonCache {
       entry.staleUntil = Math.min(entry.keepUntil, entry.freshUntil + options.staleIfErrorSeconds * 1000);
       entry.retryAfter = 0;
       entry.failure = undefined;
-      if (!status) this.pack(entry, text);
+      this.pack(entry, text);
       return { data, stale: false, fetchedAt: completedAt };
     } catch (error) {
       const failedAt = this.now();
