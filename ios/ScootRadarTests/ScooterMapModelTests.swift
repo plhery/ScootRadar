@@ -2049,6 +2049,28 @@ extension ScooterMapModelTests {
         XCTAssertTrue(loaded)
     }
 
+    func testARequestSentBeforeTheAppWasLeftIsAskedForAgainAtOnceIfItFailsOnTheReturn() async {
+        let clock = TestClock()
+        let api = HeldScooterAPI(response: timedResponse(generatedAt: clock.now, expiresIn: 300))
+        let model = makeModel(api: api, clock: clock)
+        await api.holdNextRequest()
+        model.refresh()
+        let sent = await waitUntil { await api.isHolding }
+        XCTAssertTrue(sent)
+        model.becameInactive()
+        clock.advance(30)
+        model.becameActive()
+
+        await api.release(failing: .offline)
+        let failed = await waitUntil { model.loadIssue != nil && !model.isLoading }
+        XCTAssertTrue(failed)
+        await api.holdNextRequest()
+        clock.advance(0.5)
+        model.autoRefreshIfNeeded()
+        let sentAgain = await waitUntil { await api.isHolding }
+        XCTAssertTrue(sentAgain)
+    }
+
     func testAnotherNetworkDoesNotCutShortTheWaitTheServerAskedFor() async {
         for failure in [ScooterAPIError.refused(retryAfter: 60), .serverDown(ScooterMaintenance(retryAfter: 60))] {
             let clock = TestClock()
