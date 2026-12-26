@@ -211,14 +211,22 @@ enum ScooterMapLook {
 
     /// Plain dots keep MapKit's default and rise with their nearness; a head
     /// is above them, a selected dot above the heads and the rider above all.
+    ///
+    /// The nearness counts in steps of three metres. A map view keeps every
+    /// depth it was ever given, in order, and at each one it has not had yet
+    /// goes through them all and places all its markers again. With the exact
+    /// distance that was each marker near a rider on foot at each fix, a tenth
+    /// of a second in a town, and more the longer the walk (26 December 2026).
     static func zPriority(metres: CLLocationDistance?, state: ScooterDotState) -> Float {
-        let nearness = metres.map { Float(1 - min(1, max(0, $0) / 620)) } ?? 0
+        let nearness = metres.map { Float(((1 - min(1, max(0, $0) / 620)) * depthSteps).rounded() / depthSteps) } ?? 0
         switch state {
         case .plain: return 500 + 200 * nearness
         case .head: return 720 + 60 * nearness
         case .selected: return 900
         }
     }
+
+    private static let depthSteps = 200.0
 
     /// The gap and the ring around a head or a selected dot.
     static func ringReach(for state: ScooterDotState) -> CGFloat {

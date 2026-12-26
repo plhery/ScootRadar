@@ -76,6 +76,23 @@ final class ScooterMapLookTests: XCTestCase {
         XCTAssertLessThan(selected, MKAnnotationViewZPriority.max.rawValue)
     }
 
+    /// MapKit places every marker again at each depth it has not had yet, and forgets none.
+    func testAWalkGivesTheMapFewDepths() {
+        let metres = Array(stride(from: 0.0, through: 700, by: 0.37))
+        for state in [ScooterDotState.plain, .head] {
+            let depths = metres.map { ScooterMapLook.zPriority(metres: $0, state: state) }
+            XCTAssertLessThanOrEqual(Set(depths).count, 201)
+            XCTAssertEqual(depths, depths.sorted(by: >), "The nearer of two dots is never under the other")
+            // Two dots a few steps apart are still told apart.
+            for metre in stride(from: 0.0, through: 600, by: 5) {
+                XCTAssertGreaterThan(
+                    ScooterMapLook.zPriority(metres: metre, state: state),
+                    ScooterMapLook.zPriority(metres: metre + 5, state: state)
+                )
+            }
+        }
+    }
+
     // MARK: Scale
 
     func testDotsGrowAsTheMapClosesInAndNameThemselvesCloseUp() {
