@@ -168,7 +168,8 @@ within one edge, and no parking's and slow zones' edges give way within no
 riding's zones and along their edge. Zones follow the provider filter: only the
 providers shown are merged, so one provider shown shows its own. A legend beside
 the locate button says what the colours mean, or asks to zoom in, or says that
-none are published here or that they can't be had right now. It names each kind
+none are known here or that they can't be had right now; where the map holds
+zones of the place and none is in view, there is no legend. It names each kind
 once, whether the operators or a city set it: a city's rule has a line of its
 own only for its hours. A rule with hours, such as Seoul's streets, is hatched
 the other way, on the map and on its line, and drawn apart from no riding at
@@ -284,7 +285,7 @@ the last eight serve for five minutes, in memory. While the server is still
 reading some feeds' zones, the app asks again every 3 seconds, three times, while
 the legend names the kinds of those that came. Where some are still on their way
 after the last try, or a feed's zones could not be read (`meta.unavailable`), the
-legend says the zones are unavailable, not that none are published: those that
+legend says the zones are unavailable, not that none are known: those that
 came stay drawn, their kinds named beside it, the answer is not kept, and the next three refreshes of the
 scooters ask for it again, as the web asks three more times; then it is asked for
 when the map comes to the area anew. An answer with zones left out to keep it small
