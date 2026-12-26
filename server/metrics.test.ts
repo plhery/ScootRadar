@@ -405,6 +405,8 @@ it('judges feeds by their cadence and shows what the cadence costs', () => {
     ridemoviUnknownTypes: () => new Map([['E2', 3]]),
     feedFieldsUnread: () => [{ reader: 'gbfs/vehicle_types', field: 'data.vehicle_types[].eco_label', hosts: 4 }],
     upstreamCache: () => ({ entries: 1_900, capacity: 2_322, evictions: 4 }),
+    mapChecks: () => ({ at: now - 60_000, heaps: [{ feed: 'us:veo_us_rochester', provider: 'veo', vehicles: 60, heap: 40 }], openOnNothing: [{ town: 'cl:Santiago', vehicles: 900 }] }),
+    zoneEdges: () => [{ feed: 'us:gcoo_us_arlington', edges: 2, doubted: 0 }, { feed: 'germany:dott_de_cologne', edges: 0, doubted: 1 }],
   });
   metrics.recordCollectionStart('idle');
   metrics.recordCollectionStart('wake');
@@ -441,6 +443,13 @@ it('judges feeds by their cadence and shows what the cadence costs', () => {
   // RideMovi's vehicles of a type the cache does not know, left off the map.
   expect(sample(text, 'scootradar_ridemovi_unknown_vehicles_total{type="E2"}')).toBe('3');
   expect(sample(text, 'scootradar_feed_field_unread{reader="gbfs/vehicle_types",field="data.vehicle_types[].eco_label"}')).toBe('4');
+  // What a rider would see wrong: the feeds and towns with nothing to look at have no series.
+  expect(sample(text, 'scootradar_map_checked_timestamp_seconds')).toBe(String((now - 60_000) / 1000));
+  expect(sample(text, 'scootradar_feed_heap_vehicles{feed="us:veo_us_rochester",provider="veo"}')).toBe('40');
+  expect(sample(text, 'scootradar_town_opens_on_nothing_vehicles{town="cl:Santiago"}')).toBe('900');
+  expect(sample(text, 'scootradar_zone_edges{feed="us:gcoo_us_arlington"}')).toBe('2');
+  expect(sample(text, 'scootradar_zone_edges{feed="germany:dott_de_cologne"}')).toBeUndefined();
+  expect(sample(text, 'scootradar_zone_bans_doubted{feed="germany:dott_de_cologne"}')).toBe('1');
   expect(sample(text, 'scootradar_upstream_cache_entries{kind="used"}')).toBe('1900');
   expect(sample(text, 'scootradar_upstream_cache_entries{kind="capacity"}')).toBe('2322');
   expect(sample(text, 'scootradar_upstream_cache_evictions_total')).toBe('4');

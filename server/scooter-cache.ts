@@ -28,7 +28,7 @@ import { createFeedStateLog, expiredBeside, expiredReportDelay, feedState, resto
   type FeedFailure, type FeedStateEntry } from './feedStateLog';
 import { createSnapshotMetrics } from './metrics';
 import { createVisitorLedger } from './visitorLedger';
-import { townAt } from '../src/lib/catalogCoverage';
+import { BIKE_CATALOG_CITIES, CATALOG_CITIES, townAt } from '../src/lib/catalogCoverage';
 import { feedFields } from '../src/lib/feedFields';
 import { sourceShapeErrors } from '../src/lib/sourceShape';
 import { createPublicVehicleIds, readPublicVehicleIds, writePublicVehicleIds } from './publicVehicleIds';
@@ -37,6 +37,7 @@ import { initErrorReporting, reportDiscoveryFailing, reportedWorkerSilence, repo
   restoreWorkerSilence } from './errorReporting';
 import { cadenceFromEnv, ownIdleExpiries, RETENTION_CAPS_MS, retained, retentionCaps, withRetentionCaps } from './cadence';
 import { createZoneEdges } from './zoneEdges';
+import { checkMap, type MapChecks } from './mapChecks';
 import { answerZones, createZoneStore } from './zoneStore';
 import { createStrayHold } from './strayHold';
 import { runInSlices } from './inSlices';
@@ -213,7 +214,8 @@ const zonesPaused = (feedId: string) => {
   const feed = records.get(feedId);
   return feed?.skipped || (snapshotPaused(feed ?? { id: feedId }, Date.now()) && !(feed && bikesRunInPause(feed)));
 };
-const zoneStore = createZoneStore({ edges: createZoneEdges(() => records.values()), onError: (feed, error) => console.warn(JSON.stringify({ event: 'zones_feed_failed', feed,
+const zoneEdges = createZoneEdges(() => records.values());
+const zoneStore = createZoneStore({ edges: zoneEdges, onError: (feed, error) => console.warn(JSON.stringify({ event: 'zones_feed_failed', feed,
   error: (error instanceof Error ? error.message : String(error)).slice(0, 300) })) });
 const stalls = watchStalls(console.warn);
 
@@ -270,6 +272,17 @@ if (!visitors.countsNetworks) {
   console.log(JSON.stringify({ event: 'network_limits_off', reason: visitorCountSecret
     ? 'VISITOR_COUNT_SECRET has fewer than 32 characters' : 'VISITOR_COUNT_SECRET is not set' }));
 }
+// What a rider would see wrong though every feed answers (server/mapChecks.ts), looked for an hour after the start, when
+// every feed has been read, and every six hours.
+let mapChecks: MapChecks | undefined;
+const CHECKED_TOWNS = [...CATALOG_CITIES.map(town => ({ ...town, bikes: false })), ...BIKE_CATALOG_CITIES.map(town => ({ ...town, bikes: true }))];
+let nextMapCheckAt = Date.now() + 60 * 60_000;
+function lookThroughMap(now: number) {
+  if (!snapshot || now < nextMapCheckAt) return;
+  nextMapCheckAt = now + 6 * 60 * 60_000;
+  void checkMap(snapshot.feeds.filter(feed => feedState(feed, now, cadence) !== 'expired'), CHECKED_TOWNS, now)
+    .then(found => { mapChecks = found; }, error => console.warn(JSON.stringify({ event: 'map_check_failed', error: String(error).slice(0, 300) })));
+}
 const metrics = createSnapshotMetrics(process.env.SOURCE_COMMIT, { cadence, visitors: now => visitors.counts(now),
   voiFallback: () => nrwVoiFallback.counts(),
   paused: (feedId, now) => feedPaused(feedId, now) || workerSilent(feedId, now),
@@ -281,7 +294,7 @@ const metrics = createSnapshotMetrics(process.env.SOURCE_COMMIT, { cadence, visi
       boltMapRequests.metadata + birdMapRequests.metadata + jetRiderMapRequests.metadata,
   }),
   planRefreshes: () => planRefreshCounts,
-  limeAccountRequests, limeAddressHeld, limeParentReads: () => limeParentReads, ridemoviUnknownTypes: () => ridemoviUnknownTypes, sourceShapeErrors, feedFieldsUnread: () => feedFields.unread(), whooshRideAreaOvershoots,
+  limeAccountRequests, limeAddressHeld, limeParentReads: () => limeParentReads, ridemoviUnknownTypes: () => ridemoviUnknownTypes, sourceShapeErrors, feedFieldsUnread: () => feedFields.unread(), mapChecks: () => mapChecks, zoneEdges: zoneEdges.counts, whooshRideAreaOvershoots,
   upstreamCache: () => ({ entries: upstreamJsonCache.size, capacity: upstreamJsonCache.capacity,
     evictions: upstreamJsonCache.evictions }) });
 const server = createSnapshotServer({ rydeBridge, rydeViews, snapshot: () => snapshot,
@@ -726,6 +739,7 @@ const persistenceTimer = setInterval(() => {
     if (overview !== snapshot.overview) snapshot = { ...snapshot, overview };
     logFeedStates(snapshot.feeds);
     reportRydeWorkerSilent(now);
+    lookThroughMap(now);
   }
   void persist();
 }, TICK_MS);

@@ -3304,7 +3304,7 @@
       "id": 49,
       "type": "table",
       "title": "Towns that list no scooter",
-      "description": "Every town whose feeds answer but have listed no available scooter for 3 days, or a stray or two, and that is not paused. The new ones come first: they had scooters 3 to 6 days ago, and the 'ScootRadar towns newly empty' alert counts them by operator and country for about 3 days. The others stay here until they are paused, retired or have scooters again; the dates to look again are in docs/coverage-gaps.md. 'Highest before' is the most of eight counts from 4 to 90 days ago.",
+      "description": "Every town whose feeds answer but have listed no available scooter for 3 days, or a stray or two, and that is neither paused nor in data/departed-providers.json. The new ones come first: they had scooters 3 to 6 days ago, and the 'ScootRadar towns newly empty' alert counts them by operator and country for about 3 days. The others stay here until they are paused, retired or have scooters again; the dates to look again are in docs/coverage-gaps.md. At 0 in 'Most, last 14 days' an operator may have left for good: look, then pause the town, take it out or say on the map that it left. 'Highest before' is the most of eight counts from 4 to 90 days ago.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -3322,7 +3322,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "((sum by (town, provider) (label_replace(label_replace(max by (feed, provider) (max_over_time(scootradar_feed_vehicles{job=\"scootradar-cache\"}[3d:1h])), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) <= on (town) group_left () (clamp_min((sum by (town) (label_replace(label_replace(max by (feed) (label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 4d, \"before\", \"4d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 8d16h, \"before\", \"8d16h\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 13d8h, \"before\", \"13d8h\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 20d, \"before\", \"20d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 30d, \"before\", \"30d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 45d, \"before\", \"45d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 60d, \"before\", \"60d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 90d, \"before\", \"90d\", \"\", \"\")), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) >= 20) * 0.02, 2) or max by (town) (label_replace(label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"}, \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) * 0)) and on (town) label_replace(label_replace(max by (feed) (scootradar_feed_vehicles{job=\"scootradar-cache\"}) unless on (feed) (max by (feed) (scootradar_feed_paused{job=\"scootradar-cache\"}) == 1) unless on (feed) (max by (feed) (avg_over_time(scootradar_feed_state{job=\"scootradar-cache\", state=\"expired\"}[1d:30m])) > 0.5), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) * on (town) group_left (country) max by (town, country) (label_replace(label_replace(max by (feed, country) (scootradar_feed_info{job=\"scootradar-cache\"}), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\"))",
+          "expr": "((sum by (town, provider) (label_replace(label_replace(max by (feed, provider) (max_over_time(scootradar_feed_vehicles{job=\"scootradar-cache\"}[3d:1h])), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) <= on (town) group_left () (clamp_min((sum by (town) (label_replace(label_replace(max by (feed) (label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 4d, \"before\", \"4d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 8d16h, \"before\", \"8d16h\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 13d8h, \"before\", \"13d8h\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 20d, \"before\", \"20d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 30d, \"before\", \"30d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 45d, \"before\", \"45d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 60d, \"before\", \"60d\", \"\", \"\") or label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"} offset 90d, \"before\", \"90d\", \"\", \"\")), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) >= 20) * 0.02, 2) or max by (town) (label_replace(label_replace(scootradar_feed_vehicles{job=\"scootradar-cache\"}, \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) * 0)) and on (town) label_replace(label_replace(max by (feed) (scootradar_feed_vehicles{job=\"scootradar-cache\"}) unless on (feed) (max by (feed) (scootradar_feed_paused{job=\"scootradar-cache\"}) == 1) unless on (feed) max by (feed) (scootradar_feed_left{job=\"scootradar-cache\"}) unless on (feed) (max by (feed) (avg_over_time(scootradar_feed_state{job=\"scootradar-cache\", state=\"expired\"}[1d:30m])) > 0.5), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) * on (town) group_left (country) max by (town, country) (label_replace(label_replace(max by (feed, country) (scootradar_feed_info{job=\"scootradar-cache\"}), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\"))",
           "legendFormat": "__auto",
           "range": false,
           "instant": true,
@@ -3353,6 +3353,19 @@
           "range": false,
           "instant": true,
           "refId": "C",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (town) (label_replace(label_replace(max by (feed) (max_over_time(scootradar_feed_vehicles{job=\"scootradar-cache\"}[14d:6h])), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) and on (town) (sum by (town) (label_replace(label_replace(max by (feed) (scootradar_feed_vehicles{job=\"scootradar-cache\"}), \"town\", \"$1\", \"feed\", \"(.*)\"), \"town\", \"${1}_000\", \"feed\", \"(.+_app_.+)_[0-9]{3}\")) <= 2)",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "D",
           "format": "table"
         }
       ],
@@ -3392,7 +3405,8 @@
               "Time": true,
               "Time 1": true,
               "Time 2": true,
-              "Time 3": true
+              "Time 3": true,
+              "Time 4": true
             },
             "indexByName": {
               "provider": 0,
@@ -3400,7 +3414,8 @@
               "town": 2,
               "Value #A": 3,
               "Value #B": 4,
-              "Value #C": 5
+              "Value #C": 6,
+              "Value #D": 5
             },
             "renameByName": {
               "provider": "Operator",
@@ -3408,7 +3423,514 @@
               "town": "Town",
               "Value #A": "Most at once, last 3 days",
               "Value #B": "3 to 6 days ago",
-              "Value #C": "Highest before"
+              "Value #C": "Highest before",
+              "Value #D": "Most, last 14 days"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "type": "row",
+      "title": "What a rider would see wrong",
+      "gridPos": {
+        "x": 0,
+        "y": 160,
+        "w": 24,
+        "h": 1
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 51,
+      "type": "table",
+      "title": "Vehicles in one spot",
+      "description": "Feeds with half of their free vehicles, and 30 or more, within 180 m: a storehouse, as a rule, after the season or before it, which the map shows as vehicles to rent. Vehicles at a station don't count. Looked for an hour after the cache's start and every 6 hours. The 'ScootRadar storehouse on the map' alert tells of the new ones.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 161,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (feed, provider) (scootradar_feed_heap_vehicles{job=\"scootradar-cache\"})",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "A",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "(max by (feed) (scootradar_feed_vehicles{job=\"scootradar-cache\"}) + max by (feed) (scootradar_feed_bikes{job=\"scootradar-cache\"})) and on (feed) scootradar_feed_heap_vehicles{job=\"scootradar-cache\"}",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "B",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (feed) (scootradar_feed_paused{job=\"scootradar-cache\"}) and on (feed) scootradar_feed_heap_vehicles{job=\"scootradar-cache\"}",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "C",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Paused"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "no",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "yes",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "In one spot",
+            "desc": true
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "feed",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true
+            },
+            "renameByName": {
+              "feed": "Feed",
+              "provider": "Operator",
+              "Value #A": "In one spot",
+              "Value #B": "All",
+              "Value #C": "Paused"
+            },
+            "indexByName": {
+              "provider": 0,
+              "feed": 1,
+              "Value #A": 2,
+              "Value #B": 3,
+              "Value #C": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "type": "table",
+      "title": "Feeds standing still",
+      "description": "Feeds asked in vain for more than a day: they answer with old data, or not at all, and the map says there is no data. Neither the paused ones nor the groups Lime's and Ryde's maps are read in, which are read once in 72 hours when nobody looks. The 'ScootRadar feed standing still' alert names each until it moves again or is silenced.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 161,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "((max by (feed, provider) (scootradar_feed_attempt_timestamp_seconds{job=\"scootradar-cache\", feed!~\".+_app_.+_[0-9]{3}\"}) - max by (feed, provider) (scootradar_feed_observation_timestamp_seconds{job=\"scootradar-cache\", feed!~\".+_app_.+_[0-9]{3}\"})) > 86400) unless on (feed) (max by (feed) (scootradar_feed_paused{job=\"scootradar-cache\"}) == 1)",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "A",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 0,
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "Age of the data",
+            "desc": true
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "feed": "Feed",
+              "provider": "Operator",
+              "Value": "Age of the data"
+            },
+            "indexByName": {
+              "provider": 0,
+              "feed": 1,
+              "Value": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "type": "table",
+      "title": "Towns that open on nothing",
+      "description": "Towns with 20 vehicles or more and none in a phone's first view of them, 1 km by 2 at their centre (data/town-centres.json), with the requests of the last 7 days: the town's centre should move to where the scooters are. A town in whose box only a neighbour's vehicles stand shows here too.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 171,
+        "w": 12,
+        "h": 12
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (town) (scootradar_town_opens_on_nothing_vehicles{job=\"scootradar-cache\"})",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "A",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (town) (increase(scootradar_town_requests_total{job=\"scootradar-cache\"}[7d]) + (min_over_time(scootradar_town_requests_total{job=\"scootradar-cache\"}[7d]) unless scootradar_town_requests_total{job=\"scootradar-cache\"} offset 7d) or increase(scootradar_town_requests_total{job=\"scootradar-cache\"}[7d])) and on (town) scootradar_town_opens_on_nothing_vehicles{job=\"scootradar-cache\"}",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "B",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "Requests, 7 days",
+            "desc": true
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "town",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 2": true
+            },
+            "renameByName": {
+              "town": "Town",
+              "Value #A": "Vehicles",
+              "Value #B": "Requests, 7 days"
+            },
+            "indexByName": {
+              "town": 0,
+              "Value #B": 1,
+              "Value #A": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "type": "table",
+      "title": "\"Zones not known here\", last 7 days",
+      "description": "Answers to a town's map that had no zone, though every feed's zones were read, by town: where a city's rules would help the most riders. Cloudflare answers the same map again for five minutes from its own copy, which isn't counted.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 171,
+        "w": 12,
+        "h": 12
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (town) (increase(scootradar_town_no_zones_total{job=\"scootradar-cache\"}[7d]) + (min_over_time(scootradar_town_no_zones_total{job=\"scootradar-cache\"}[7d]) unless scootradar_town_no_zones_total{job=\"scootradar-cache\"} offset 7d) or increase(scootradar_town_no_zones_total{job=\"scootradar-cache\"}[7d]))",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "A",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (town) (increase(scootradar_town_requests_total{job=\"scootradar-cache\"}[7d]) + (min_over_time(scootradar_town_requests_total{job=\"scootradar-cache\"}[7d]) unless scootradar_town_requests_total{job=\"scootradar-cache\"} offset 7d) or increase(scootradar_town_requests_total{job=\"scootradar-cache\"}[7d])) and on (town) sum by (town) (scootradar_town_no_zones_total{job=\"scootradar-cache\"})",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "B",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "Map requests",
+            "desc": true
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "town",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 2": true
+            },
+            "renameByName": {
+              "town": "Town",
+              "Value #A": "Without zones",
+              "Value #B": "Map requests"
+            },
+            "indexByName": {
+              "town": 0,
+              "Value #A": 1,
+              "Value #B": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "type": "table",
+      "title": "Edges and bans to look at",
+      "description": "No-riding and no-parking areas of one operator, by feed. 'Edges' only say where its own service ends: the map draws them when it is shown alone (server/zoneEdges.ts). 'To look at' stay bans for everyone though 20 or more of the others' scooters stand in them and none of its own; an airport is right here, as Newark's.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 183,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (feed) (scootradar_zone_bans_doubted{job=\"scootradar-cache\"})",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "A",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (feed) (scootradar_zone_edges{job=\"scootradar-cache\"})",
+          "legendFormat": "__auto",
+          "range": false,
+          "instant": true,
+          "refId": "B",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "To look at",
+            "desc": true
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "feed",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 2": true
+            },
+            "renameByName": {
+              "feed": "Feed",
+              "Value #A": "To look at",
+              "Value #B": "Edges"
+            },
+            "indexByName": {
+              "feed": 0,
+              "Value #A": 1,
+              "Value #B": 2
             }
           }
         }

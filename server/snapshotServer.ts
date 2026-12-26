@@ -16,6 +16,8 @@ import { scooterResponseHeaders, serverTiming } from '../src/lib/scooterResponse
 import { collectsParking, isAppMapFeed } from '../src/lib/regionalScooterSystems';
 import { snapshotPaused } from '../src/lib/seasonalPauses';
 import { zoneQueryError, type ZoneResponse } from '../src/lib/zones';
+import { townAt } from '../src/lib/catalogCoverage';
+import { boundsCenter } from '../src/lib/geo';
 import type { FeedQuery } from '../src/lib/scooterFeeds';
 import type { MapBounds } from '../src/lib/types';
 import { standbyNationalFeed } from '../src/lib/feedCoverage';
@@ -295,6 +297,10 @@ export function createSnapshotServer(options: ServerOptions) {
       const asked = performance.now();
       const body = await zones(parsed.query);
       const read = performance.now();
+      if (!body.zones.length && !body.meta.pending && !body.meta.unavailable) {
+        const town = townAt(...boundsCenter(parsed.query.bounds));
+        if (town) options.metrics?.recordNoZones(town);
+      }
       const json = JSON.stringify(body);
       // Zones change rarely: a complete answer may be kept for five minutes. One that lacks some feeds' zones,
       // on their way or failed, is not kept: asked again, it has them.

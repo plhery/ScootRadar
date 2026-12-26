@@ -963,7 +963,9 @@ describe('collection on demand', () => {
     const zones = vi.fn(async () => ({
       zones: [], meta: { generatedAt: new Date().toISOString(), pending, unavailable, truncated: false },
     }));
-    const { port } = await start(undefined, { zones });
+    const metrics = createSnapshotMetrics('test');
+    const recordNoZones = vi.spyOn(metrics, 'recordNoZones');
+    const { port } = await start(undefined, { zones, metrics });
     const url = (query: string) => `http://127.0.0.1:${port}/api/zones?${query}`;
     const headers = { Authorization: `Bearer ${token}` };
     expect((await fetch(url(`${view}&zoom=15`))).status).toBe(401);
@@ -982,6 +984,8 @@ describe('collection on demand', () => {
     pending = false;
     unavailable = true;
     expect((await fetch(url(`${view}&zoom=15`), { headers })).headers.get('X-Scooter-Public-Cache-Control')).toBe('private, no-store');
+    // Counted by town, once every feed's zones were read and there were none.
+    expect(recordNoZones.mock.calls).toEqual([['ch:zurich']]);
   });
 });
 

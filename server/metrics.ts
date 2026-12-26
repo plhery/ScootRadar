@@ -7,11 +7,13 @@ import { COUNTRY_SOURCES, collectsParking, isBikesOnlyFeed } from '../src/lib/re
 import type { MobilitySnapshot } from '../src/lib/scooterSnapshots';
 import { feedCurfewed } from '../src/lib/feedCurfews';
 import { feedPaused } from '../src/lib/seasonalPauses';
+import { feedLeft } from '../src/lib/departedProviders';
 import type { Vehicle } from '../src/lib/types';
 import { isBike } from '../src/lib/vehicleKinds';
 import { ALWAYS_FAST, feedState, parkingUp, type FeedCadence, type FeedState } from './feedStateLog';
 import type { CollectionReason, FeedCadenceMode } from './feedScheduler';
 import type { VisitorCounts } from './visitorLedger';
+import type { MapChecks } from './mapChecks';
 
 interface FeedLabels { id: string; source: string; provider: string }
 type Labels = Record<string, string>;
@@ -63,6 +65,10 @@ interface MetricsSources {
   sourceShapeErrors?: () => ReadonlyMap<string, number>;
   /** Fields of the replies that data/feed-fields.json doesn't know, by reader, and how many hosts fill each (src/lib/feedFields.ts). */
   feedFieldsUnread?: () => { reader: string; field: string; hosts: number }[];
+  /** What a rider would see wrong though every feed answers (server/mapChecks.ts), once looked for. */
+  mapChecks?: () => MapChecks | undefined;
+  /** Of each feed whose zones were read, the areas told to be its operator's edge, and the bans to look at (server/zoneEdges.ts). */
+  zoneEdges?: () => { feed: string; edges: number; doubted: number }[];
   /** How far each swept Whoosh feed's ride area reached past its reviewed coverage, in metres (whooshRideAreaOvershoots). */
   whooshRideAreaOvershoots?: () => ReadonlyMap<string, number>;
   /** Voi's NRW.Mobidrom feeds: whether each one's rider-map zone stands in now, its stops and their calls (nrwVoiFallback.ts). */
@@ -137,6 +143,7 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
   const requests = new Map<string, { labels: Labels; count: number }>();
   const requestSeconds = new Map<string, { count: number; seconds: number }>();
   let geoapifyRequests = 0;
+  const noZones = new Map<string, number>();
   const auditPlaces = { elsewhere: 0, daily: 0 };
   let auditElsewhereAt = 0;
   let loweredZooms = 0;
@@ -210,6 +217,8 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
     recordCollectionStart(reason: CollectionReason) { starts.set(reason, (starts.get(reason) ?? 0) + 1); },
     /** A request waited for the collection of feeds whose positions had expired. */
     recordWait(collected: boolean) { waits[collected ? 'collected' : 'timeout']++; },
+    /** An answer about a town's zones that had none, though all were read: its map says "Zones not known here". */
+    recordNoZones(town: string) { noZones.set(town, (noZones.get(town) ?? 0) + 1); },
     /** Requests an address search on the Worker sent to Geoapify. */
     recordGeoapifyRequests(count: number) { geoapifyRequests += count; },
     /** A request with our audit token from none of our places, as the Worker tells (src/lib/auditPlaces.ts). */
@@ -361,6 +370,10 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
           'Whether every service area of the feed is in its seasonal pause, as Montréal each winter, or its operator says its season is over, as Whoosh in Almaty: it may serve nothing, the map says the town is paused for the season, and the feed-stopped and feed-empty alerts ignore it. In the cache, a feed collected through a worker that has stopped asking for jobs, as the Ryde bridge paused on its Mac, is paused too until the worker asks again, though the map does not say so.',
           counted, feed => feed.seasonOver || paused(feed.id, now) ? 1 : 0);
         yield flush();
+        feedMetric('scootradar_feed_left', 'gauge',
+          '1 for a feed still read in a town its operator has left (data/departed-providers.json); the others have none.',
+          counted.filter(feed => feedLeft(feed.id, now)), () => 1);
+        yield flush();
         feedMetric('scootradar_feed_curfewed', 'gauge',
           'Whether a night ban holds at every service area of the feed, as in Trondheim on Friday and Saturday nights, or at the one its operator closes them all for, as Voi closes Sandnes with Stavanger: its operator may take the feed down until morning, and the feed-stopped alert waits for the ban to end.',
           counted, feed => curfewed(feed.id, now) ? 1 : 0);
@@ -455,6 +468,25 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
         metric('scootradar_feed_field_unread', 'gauge',
           'Hosts that fill a field no reader of ours has decided on, by reader and field, since the cache started: read it, or say in data/feed-fields.json why not (src/lib/feedFields.ts).',
           sources.feedFieldsUnread().map(({ reader, field, hosts }): [Labels, number] => [{ reader, field }, hosts]));
+      }
+      const checks = countersOnly ? undefined : sources.mapChecks?.();
+      if (checks) {
+        metric('scootradar_map_checked_timestamp_seconds', 'gauge', 'When the snapshot was last looked through for what a rider would see wrong.', [[{}, seconds(checks.at)]]);
+        metric('scootradar_feed_heap_vehicles', 'gauge',
+          'Vehicles of the feed that stand in one spot of 180 m, for the feeds with half of theirs there and 30 or more: a storehouse, as a rule.',
+          checks.heaps.map(({ feed, provider, heap }): [Labels, number] => [{ feed, provider }, heap]));
+        metric('scootradar_town_opens_on_nothing_vehicles', 'gauge',
+          'Vehicles of the town, for the towns that have 20 or more and none in a phone\'s first view of them: their centre (data/town-centres.json) is not where the scooters are.',
+          checks.openOnNothing.map(({ town, vehicles }): [Labels, number] => [{ town }, vehicles]));
+      }
+      if (sources.zoneEdges && !countersOnly) {
+        const told = sources.zoneEdges();
+        metric('scootradar_zone_edges', 'gauge',
+          'No-riding and no-parking areas of the feed told to be its operator\'s own edge, which are drawn when it is shown alone.',
+          told.filter(({ edges }) => edges).map(({ feed, edges }): [Labels, number] => [{ feed }, edges]));
+        metric('scootradar_zone_bans_doubted', 'gauge',
+          'No-riding and no-parking areas of the feed over 1 km² that stay bans for all, though 20 or more of the others\' scooters stand in them and none of its own: fewer than around them, as at an airport.',
+          told.filter(({ doubted }) => doubted).map(({ feed, doubted }): [Labels, number] => [{ feed }, doubted]));
       }
       if (sources.whooshRideAreaOvershoots && !countersOnly) {
         metric('scootradar_whoosh_ride_area_overshoot_meters', 'gauge',
@@ -552,6 +584,9 @@ export function createSnapshotMetrics(version = 'local', sources: MetricsSources
       yield flush();
       // By build: during a deploy the old and the new container both answer for a minute,
       // and one count read from each in turn would look reset again and again.
+      metric('scootradar_town_no_zones_total', 'counter',
+        'Answers to a map of the town that had no zone though every feed\'s were read, by town: it says "Zones not known here". Not the maps answered from Cloudflare\'s copy of the last five minutes.',
+        [...noZones].map(([town, count]): [Labels, number] => [{ town }, count]));
       metric('scootradar_geoapify_requests_total', 'counter',
         'Requests address searches sent to Geoapify, as the Worker reports them: its free plan allows 3,000 a day.',
         [[{ version }, geoapifyRequests]]);

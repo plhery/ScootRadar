@@ -38,6 +38,9 @@ const REGION_OTHERS_TIMES = 3;
 /** With fewer scooters of its own, as at night where they are out of use, where they are not tells nothing. */
 const EDGE_MIN_OWN_FLEET = 20;
 
+/** A ban kept with this many of the others' scooters in it, and none of its operator's, is one to look at (counts). */
+const DOUBT_MIN_OTHERS = 20;
+
 const SLICE_MS = 20;
 
 type CountedFeed = Pick<FeedSnapshot, 'id' | 'provider' | 'coverage' | 'vehicles'>;
@@ -95,7 +98,8 @@ function densityOfAround(area: Area, feeds: readonly CountedFeed[]): number {
  */
 export function createZoneEdges(feeds: () => Iterable<CountedFeed>) {
   const found = new Map<string, Set<string>>();
-  return async (feedId: string, zones: StoredZone[]): Promise<StoredZone[]> => {
+  const doubted = new Map<string, number>();
+  const tell = async (feedId: string, zones: StoredZone[]): Promise<StoredZone[]> => {
     const all = [...feeds()];
     const feed = all.find(candidate => candidate.id === feedId);
     const fleet = feed?.vehicles.filter(vehicle => !isBike(vehicle)).length ?? 0;
@@ -103,6 +107,7 @@ export function createZoneEdges(feeds: () => Iterable<CountedFeed>) {
     if (!feed || (fleet < EDGE_MIN_OWN_FLEET && !before)) return zones;
     const others = all.filter(candidate => candidate.provider !== feed.provider);
     const edges = new Set<string>();
+    let doubts = 0;
     const isEdge = (polygon: ZonePolygon): boolean => {
       const [outer] = polygon;
       const km2 = ringKm2(outer);
@@ -117,7 +122,14 @@ export function createZoneEdges(feeds: () => Iterable<CountedFeed>) {
       const inside = standingIn(area, [feed], most + 1);
       if (inside > most) return false;
       const needed = Math.max(EDGE_MIN_OTHERS, inside * (region ? REGION_OTHERS_TIMES : EDGE_OTHERS_TIMES));
-      if (!known && (standingIn(area, others, needed) < needed || (!region && densityOfAround(area, others) < EDGE_OTHERS_DENSITY))) return false;
+      if (!known) {
+        const standing = standingIn(area, others, Math.max(needed, DOUBT_MIN_OTHERS));
+        if (standing < needed) return false;
+        if (!region && densityOfAround(area, others) < EDGE_OTHERS_DENSITY) {
+          if (!inside && standing >= DOUBT_MIN_OTHERS) doubts++;
+          return false;
+        }
+      }
       edges.add(key);
       return true;
     };
@@ -130,7 +142,10 @@ export function createZoneEdges(feeds: () => Iterable<CountedFeed>) {
       }
       return seen;
     }(), SLICE_MS);
-    if (fleet >= EDGE_MIN_OWN_FLEET) found.set(feedId, edges);
+    if (fleet >= EDGE_MIN_OWN_FLEET) { found.set(feedId, edges); doubted.set(feedId, doubts); }
     return told;
   };
+  /** By feed, its areas told to be edges, and those kept as bans though many of the others' scooters stand in them. */
+  const counts = () => [...found].map(([feed, { size }]) => ({ feed, edges: size, doubted: doubted.get(feed) ?? 0 }));
+  return Object.assign(tell, { counts });
 }

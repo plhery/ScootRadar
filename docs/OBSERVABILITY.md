@@ -95,6 +95,8 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   has not asked for a job for 10 minutes, as the Ryde bridge's 1,332 feeds since the user
   paused it on 5 November 2026, until the worker asks again; the map says nothing of it,
   and Sentry hears once of the worker's silence, and why (see [Sentry](#sentry)).
+- `scootradar_feed_left`: 1 for a feed still read in a town its operator has left
+  (`data/departed-providers.json`, docs/departed-providers.md); the others have none.
 - `scootradar_feed_curfewed`: 1 while a night ban (data/rental-curfews.json) holds at
   every service area of the feed, or at the one its operator closes them all for, as
   Voi closes Sandnes with Stavanger (`CLOSED_BY` in `src/lib/feedCurfews.ts`), else 0.
@@ -279,6 +281,13 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   Without it a small town loses most: 270 of the 607 towns looked at from 15 to
   21 December 2026 read 0, and Berlin 2% less. The weekly review's queries are in
   `~/lane-notes/scootradar/metrics.md`. Since 5 December 2026.
+- `scootradar_town_no_zones_total{town}`: the answers to a map of the town that had no
+  zone though every feed's zones were read: the map says "Zones not known here". A map
+  Cloudflare answers from its copy of the last five minutes is not counted.
+- `scootradar_feed_heap_vehicles{feed,provider}`, `scootradar_town_opens_on_nothing_vehicles{town}`,
+  `scootradar_zone_edges{feed}` and `scootradar_zone_bans_doubted{feed}`: see
+  [What a rider would see wrong](#what-a-rider-would-see-wrong). The first two are of the
+  last look through the snapshot, at `scootradar_map_checked_timestamp_seconds`.
 - `scootradar_unwatched_requests_total`: requests for scooters answered from what the
   cache holds without collecting their view: their visitor had already asked for 32
   other areas that quarter hour.
@@ -687,9 +696,11 @@ The alert rules:
 | ScootRadar down for 15 minutes | either of the two above has held for 15 minutes: users see no scooters. The one rule sent to Telegram (see below) |
 | ScootRadar collector stalled | no collection has finished for 5 minutes (Swiss feeds alone finish one every few seconds) |
 | ScootRadar feed stopped | a feed served more than half of the last 7 days has been expired for 10 minutes (15 for Voi Switzerland, as Sentry), by its cadence's rule; one alert per feed, but one for Voi's twelve feeds through NRW.Mobidrom, `germany:voi_de_nrw`, whose value is how many of them are expired: the platform stalls them together, three times in the week of 14 December 2026, when they fired up to 12 alerts at once (silence it on that feed label). Not in its seasonal pause, whose days count as served, so a feed that does not come back after its season is reported; nor under a night ban at all its service areas, until 30 minutes after it, as Sentry (the ban holds the feed out for 20 minutes after it ends, then the rule waits its 10). |
+| ScootRadar feed standing still | a feed outside its seasonal pause has had no new data for a day though it is asked: it answers with the same old data, or not at all; one alert per feed until it moves again, a warning in Grafana only (see [What a rider would see wrong](#what-a-rider-would-see-wrong)) |
 | ScootRadar towns newly empty | towns of an operator in a country have listed no available scooter for 3 days, or no more than a stray or two, and did in the 3 days before, outside their seasonal pause (see [Empty feeds](#empty-feeds)); one alert per operator and country, with the number of towns in its label `towns`, for about 3 days; a warning in Grafana only. "Feed empty" until 24 December 2026 |
 | ScootRadar fleet dropped | of the feeds that answered an hour ago and still do, a provider lists at least 40% fewer scooters than an hour before, from 500 or more, for 25 minutes; one alert per provider, a warning in Grafana only. Several at once is a failure of the mobile networks, not ours (see [Fleets that fall together](#fleets-that-fall-together)) |
 | ScootRadar town halved | a feed, or a town read in groups, that listed 200 scooters or more at this hour yesterday lists at most half of them, for 2 hours, while its feed answers; one alert per town, grouped by provider, a warning in Grafana only (see [Towns that lose half their scooters](#towns-that-lose-half-their-scooters)) |
+| ScootRadar storehouse on the map | half of a feed's free vehicles, and 30 or more, have stood within 180 m of each other for a day, and did not a week before; one alert per feed, grouped by provider, until the seventh day, a warning in Grafana only (see [What a rider would see wrong](#what-a-rider-would-see-wrong)) |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
 | ScootRadar source changed shape | a reader of a docked share's own station list that is not a GBFS feed (Malmö by bike's, Le Vélo par TBM's, StadtRAD Hamburg's, NS's list of OV-fiets' locations) did not know the shape of its answer twice or more in an hour, for 10 minutes (`scootradar_source_shape_errors_total`); one alert per reader, a warning in Grafana only. The source changed without a word: read it by hand, mend the reader and its saved sample, deploy the cache |
 | ScootRadar field nobody reads | a kind of reply has had, in the last 6 hours, a filled field that neither its reader nor `data/feed-fields.json` knows (`scootradar_feed_field_unread`), for an hour; one alert per kind of reply, with the number of fields in its label `fields`, a warning in Grafana only (see [Fields nobody reads](#fields-nobody-reads)) |
@@ -923,6 +934,49 @@ It misses a slower fall, and may miss a Lime town's: when nobody looks at one, e
 its groups is read once in 72 hours, so the town falls in steps over three days. Lime's
 Milwaukee went from 2,788 on 9 December to 717 on the 24th and never by half in a day;
 Minneapolis and St. Paul had lost over half of theirs by the 11th, which it would have told.
+
+### What a rider would see wrong
+
+A feed can answer on time and the map still mislead. On 25 December 2026 a hundred towns,
+drawn from the week's map requests, were looked at as a rider sees them: a third were right,
+two thirds had a small blemish and three misled, all with every feed "ok". Six counts
+now find by themselves what that look found by eye, and two of them, the first ones here,
+have an alert. They are on the dashboard, in the row "What a rider would see wrong", and in
+a line each by `npm run check:map`, which asks the same questions for now and for the day
+before and names what is new. It is part of the daily check.
+
+- **Vehicles in one spot.** Half of a feed's free vehicles or more, and at least 30, within
+  180 m: a storehouse, as a rule. The cache looks through its snapshot an hour after its
+  start and every six hours (`server/mapChecks.ts`), under a second in slices of 20 ms.
+  Vehicles at a station do not count. The first look, on 26 December, named nine of 1,500
+  feeds: Veo's Syracuse (487 of 561), Rochester (all 341), Cleveland, New Brunswick and
+  Toledo, Bird's Eau Claire, nextbike in Kosovo and Banja Luka, and Zippy's Langebaan. It
+  misses a yard that holds less than half, as Veo's in Columbus with a fifth.
+  "Storehouse on the map" tells of each new one after a day. Pause the town if its season is
+  over; a fleet on its way in or out passes by itself.
+- **Feeds standing still.** Asked for more than a day without new data. The map says there
+  is none, which is right, but "feed stopped" ends after three and a half days and the feed
+  was then forgotten. "Feed standing still" stays until the data moves or somebody silences
+  it, with the day to look again in [coverage gaps](coverage-gaps.md#dates-to-check-again).
+  Over the three weeks to 26 December it would have named four: Bird Zürich, OV-fiets,
+  Whoosh São Paulo and StadtRAD Hamburg.
+- **Towns that open on nothing.** 20 vehicles or more in the town and none in a phone's first
+  view of it, 1 km by 2 at its centre. Sorted by the week's requests. Move the centre in
+  `data/town-centres.json` to where the vehicles are, if that is still the town's middle.
+  A town in whose box only a neighbour's vehicles stand is in the list too, and stays.
+- **"Zones not known here".** By town, how often the map had to say so: where reading a
+  city's rules would serve the most riders. It is no fault, and never an alert.
+- **Bans to look at.** A no-riding or no-parking area over 1 km² with 20 or more of the
+  others' scooters inside and none of its own operator's. Where the others stand as close
+  together inside as around it, it is taken for the operator's own edge and drawn only when
+  that operator is shown alone (`server/zoneEdges.ts`); where they are fewer, it may be a ban
+  for everyone, as at Newark's airport, and is drawn. The panel lists the second kind, and
+  how many of the first each feed has. Counted when a town's zones are read, so a town nobody
+  opened since the last start is missing.
+- **Towns empty for two weeks**, neither paused nor in `data/departed-providers.json`: the
+  older table "Towns that list no scooter" (row Towns), where "Most, last 14 days" is 0.
+  "Towns newly empty" tells of a town for three days only, so one that nobody settled then
+  would show an operator with 0 scooters for good.
 
 ### Fields nobody reads
 
@@ -1239,7 +1293,8 @@ devices behind one address or a client that is not our map.
 
 ### Daily check
 
-The controller lane checks the day before (UTC) each day:
+The controller lane checks the day before (UTC) each day, and what the map shows wrong now
+(`npm run check:map`, see [What a rider would see wrong](#what-a-rider-would-see-wrong)):
 
 ```bash
 npm run check:scrapers                    # yesterday; --date=2026-11-05 for another day, today's so far

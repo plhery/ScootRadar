@@ -53,6 +53,19 @@ describe('an operator\'s own edge', () => {
     expect(await told(60)).toBe(1);
   });
 
+  it('is counted, as are the bans that many of the others\' scooters stand in and none of its own', async () => {
+    const counts = async (inside: number, around: number, own = 0) => {
+      const told = createZoneEdges(() => [feed('gcoo', 'gcoo', [...stand(100, 0), ...stand(own, 10)]),
+        feed('lime', 'lime', [...stand(inside, 10), ...stand(around, 13)])]);
+      await told('gcoo', [past]);
+      return told.counts();
+    };
+    expect(await counts(20, 20)).toEqual([{ feed: 'gcoo', edges: 1, doubted: 0 }]);
+    expect(await counts(20, 80)).toEqual([{ feed: 'gcoo', edges: 0, doubted: 1 }]);
+    expect(await counts(19, 80)).toEqual([{ feed: 'gcoo', edges: 0, doubted: 0 }]);
+    expect(await counts(20, 80, 1)).toEqual([{ feed: 'gcoo', edges: 0, doubted: 0 }]);
+  });
+
   it('is told of a whole region from a tenth of its own scooters, but not of a town that parks at marked places alone', async () => {
     const region = zone('region', 'noParking', [square(8, 10)]);
     const told = async (inside: number, others: number) => drawn(await createZoneEdges(() => [
