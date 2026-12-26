@@ -79,8 +79,8 @@ export function formatterSystem({ region, unitsRegion, units }: Pick<DistanceFor
 // The time zones of the regions that measure in US units (the US, Liberia, Myanmar), and of the UK and its Crown
 // dependencies, which write miles and yards: the same lists as Peek's website (delivery-tracker src/lib/units.ts).
 const US_UNIT_TIME_ZONE = new RegExp('^(America/(New_York|Detroit|Chicago|Menominee|Denver|Boise|Phoenix|Los_Angeles|Anchorage'
-  + '|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Indianapolis|Fort_Wayne|Knox_IN|Louisville|(Indiana|Kentucky|North_Dakota)/.+)'
-  + '|Pacific/Honolulu|US/.+|Africa/Monrovia|Asia/(Yangon|Rangoon))$');
+  + '|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Atka|Shiprock|Indianapolis|Fort_Wayne|Knox_IN|Louisville|(Indiana|Kentucky|North_Dakota)/.+)'
+  + '|Pacific/(Honolulu|Johnston)|US/.+|Africa/Monrovia|Asia/(Yangon|Rangoon))$');
 const UK_TIME_ZONE = /^Europe\/(London|Belfast|Guernsey|Isle_of_Man|Jersey)$/;
 
 /**

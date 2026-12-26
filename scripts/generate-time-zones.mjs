@@ -13,11 +13,13 @@
 // is in the public domain. zone.tab gives one line per zone and country with
 // its point, Europe/Oslo and Europe/Amsterdam included, which zone1970.tab
 // folds into other zones. backward gives the older names a device may still
-// report, such as Europe/Kiev, America/Montreal and US/Eastern.
+// report, such as Europe/Kiev, America/Montreal and US/Eastern. Chrome reports
+// many of them to this day (Asia/Calcutta, Asia/Saigon, America/Coral_Harbour),
+// whatever the device calls its zone.
 //
 // To regenerate, with the release named in the generated files or a newer one:
 //   mkdir -p /tmp/tzdata
-//   curl -sS https://data.iana.org/time-zones/releases/tzdata2026d.tar.gz | tar -xz -C /tmp/tzdata
+//   curl -sS https://data.iana.org/time-zones/releases/tzdata2026f.tar.gz | tar -xz -C /tmp/tzdata
 //   node scripts/generate-time-zones.mjs /tmp/tzdata
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -53,6 +55,25 @@ for (const line of read('zone.tab').split('\n')) {
   zones.set(name, { country, point: parsePoint(point) });
 }
 
+// Older names that backward sends to a zone of another country, whose clock is the same since 1970, or does not list
+// any more. Unicode's list, which Chrome's names come from, has each of them in the country given here
+// (common/bcp47/timezone.xml), but for EST, which it too puts in Panama, and the four after it, which it puts nowhere:
+// a device that says so is in the US far sooner.
+const PLACE_OF_ALIAS = {
+  'Africa/Timbuktu': 'Africa/Bamako',
+  'America/Coral_Harbour': 'America/Atikokan',
+  'Antarctica/South_Pole': 'Antarctica/McMurdo',
+  'Atlantic/Jan_Mayen': 'Arctic/Longyearbyen',
+  'Canada/East-Saskatchewan': 'America/Regina',
+  'Pacific/Yap': 'Pacific/Chuuk',
+  'US/Pacific-New': 'America/Los_Angeles',
+  EST: 'America/New_York',
+  EST5EDT: 'America/New_York',
+  CST6CDT: 'America/Chicago',
+  MST7MDT: 'America/Denver',
+  PST8PDT: 'America/Los_Angeles',
+};
+
 // "Link TARGET ALIAS", and "#= NAME" where zone.tab knows the alias by another name than the target.
 const aliases = new Map();
 for (const line of read('backward').split('\n')) {
@@ -62,6 +83,10 @@ for (const line of read('backward').split('\n')) {
   if (zones.has(alias)) continue;
   const zone = [same, target].find(name => name && zones.has(name));
   if (zone) aliases.set(alias, zone);
+}
+for (const [alias, zone] of Object.entries(PLACE_OF_ALIAS)) {
+  if (!zones.has(zone)) throw new Error(`zone.tab has no ${zone}, the place of ${alias}`);
+  aliases.set(alias, zone);
 }
 
 const sorted = map => [...map].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));

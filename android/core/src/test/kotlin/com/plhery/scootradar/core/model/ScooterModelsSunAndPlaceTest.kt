@@ -172,4 +172,22 @@ class ScooterModelsSunAndPlaceTest {
             assertNotNull(alias, ScooterTimeZones.places[zone])
         }
     }
+
+    // IANA's own list sends some older names to a zone of another country with the same clock since 1970.
+    @Test
+    fun anOlderNameOfATimeZoneIsInTheCountryOfThePlaceItNames() {
+        val countries = mapOf(
+            "Asia/Calcutta" to "IN", "Asia/Katmandu" to "NP", "Asia/Rangoon" to "MM", "Asia/Saigon" to "VN",
+            "Europe/Kiev" to "UA", "America/Buenos_Aires" to "AR", "America/Godthab" to "GL", "Atlantic/Faeroe" to "FO",
+            "America/Coral_Harbour" to "CA", "Africa/Timbuktu" to "ML", "Atlantic/Jan_Mayen" to "SJ", "Pacific/Yap" to "FM",
+            "Antarctica/South_Pole" to "AQ", "US/Pacific-New" to "US", "EST" to "US", "PST8PDT" to "US",
+        )
+        for ((name, country) in countries) assertEquals(name, country, ScooterStartPlace.country(name))
+        // Every one Java knows, but for those that name no place.
+        val unknown = java.time.ZoneId.getAvailableZoneIds().filter { ScooterStartPlace.country(it) == null }
+        assertEquals(
+            emptyList<String>(),
+            unknown.filterNot { Regex("(Etc/|SystemV/).*|GMT0?|Greenwich|UCT|UTC|Universal|Zulu").matches(it) },
+        )
+    }
 }

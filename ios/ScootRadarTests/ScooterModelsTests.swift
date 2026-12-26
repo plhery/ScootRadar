@@ -3007,6 +3007,21 @@ extension ScooterModelsTests {
             XCTAssertNotNil(ScooterTimeZones.places[zone], alias)
         }
     }
+
+    // IANA's own list sends some older names to a zone of another country with the same clock since 1970.
+    func testAnOlderNameOfATimeZoneIsInTheCountryOfThePlaceItNames() {
+        let countries = [
+            "Asia/Calcutta": "IN", "Asia/Katmandu": "NP", "Asia/Rangoon": "MM", "Asia/Saigon": "VN",
+            "Europe/Kiev": "UA", "America/Buenos_Aires": "AR", "America/Godthab": "GL", "Atlantic/Faeroe": "FO",
+            "America/Coral_Harbour": "CA", "Africa/Timbuktu": "ML", "Atlantic/Jan_Mayen": "SJ", "Pacific/Yap": "FM",
+            "Antarctica/South_Pole": "AQ", "US/Pacific-New": "US", "EST": "US", "PST8PDT": "US",
+        ]
+        for (name, country) in countries {
+            XCTAssertEqual(ScooterStartPlace.country(forTimeZone: name), country, name)
+        }
+        // Every one an iPhone may be set to, but for the one that names no place.
+        XCTAssertEqual(TimeZone.knownTimeZoneIdentifiers.filter { ScooterStartPlace.country(forTimeZone: $0) == nil && $0 != "GMT" }, [])
+    }
 }
 
 // Spanish as Mexico, the US and the rest of Latin America write it.

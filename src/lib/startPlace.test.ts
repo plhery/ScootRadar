@@ -56,6 +56,34 @@ describe('timeZoneCountry', () => {
   });
 });
 
+// Chrome reports the name Unicode's list puts first, an older one in many places: Asia/Calcutta, Asia/Saigon,
+// Europe/Kiev, America/Coral_Harbour. IANA's own list of older names sends some to a zone of another country that has
+// had the same clock since 1970, as if Atikokan in Ontario were in Panama.
+describe('an older name of a time zone', () => {
+  it('is in the country of the place it names, as Unicode\'s list, which this Node has too, puts it', () => {
+    const names = [...Object.keys(TIME_ZONES), ...Object.keys(TIME_ZONE_ALIASES), ...Intl.supportedValuesOf('timeZone')];
+    const named = (timeZone: string) => new Intl.DateTimeFormat('en', { timeZone }).resolvedOptions().timeZone;
+    // EST is Panama's there too, and the four after it are nowhere.
+    const ofTheUS = ['EST', 'EST5EDT', 'CST6CDT', 'MST7MDT', 'PST8PDT'];
+    const elsewhere = names.filter(name => !ofTheUS.includes(name) && timeZoneCountry(name) !== timeZoneCountry(named(name)));
+    expect(elsewhere).toEqual([]);
+    expect(ofTheUS.map(timeZoneCountry)).toEqual(Array(5).fill('US'));
+    // Every one a browser may report is known, but for those that name no place.
+    expect(names.filter(name => !timeZoneCountry(name) && !/^(UTC|GMT|Etc\/.*)$/.test(name))).toEqual([]);
+  });
+
+  it('is right for those Chrome reports today and for those IANA sends abroad', () => {
+    expect(Object.fromEntries(['Asia/Calcutta', 'Asia/Katmandu', 'Asia/Rangoon', 'Asia/Saigon', 'Europe/Kiev', 'America/Buenos_Aires',
+      'America/Godthab', 'Atlantic/Faeroe', 'America/Coral_Harbour', 'Africa/Timbuktu', 'Atlantic/Jan_Mayen', 'Pacific/Yap',
+      'Antarctica/South_Pole', 'Canada/East-Saskatchewan', 'US/Pacific-New'].map(name => [name, timeZoneCountry(name)]))).toEqual({
+      'Asia/Calcutta': 'IN', 'Asia/Katmandu': 'NP', 'Asia/Rangoon': 'MM', 'Asia/Saigon': 'VN', 'Europe/Kiev': 'UA', 'America/Buenos_Aires': 'AR',
+      'America/Godthab': 'GL', 'Atlantic/Faeroe': 'FO', 'America/Coral_Harbour': 'CA', 'Africa/Timbuktu': 'ML', 'Atlantic/Jan_Mayen': 'SJ',
+      'Pacific/Yap': 'FM', 'Antarctica/South_Pole': 'AQ', 'Canada/East-Saskatchewan': 'CA', 'US/Pacific-New': 'US',
+    });
+    expect(startCentre('America/Coral_Harbour')).toEqual(startCentre('America/Atikokan'));
+  });
+});
+
 describe('the time zone table', () => {
   it('lists every zone of the world from a named IANA release, with each alias pointing at a zone it lists', () => {
     expect(TZDATA_VERSION).toMatch(/^\d{4}[a-z]$/);

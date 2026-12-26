@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { TIME_ZONES, TIME_ZONE_ALIASES } from '@/generated/timeZones';
 import { formatLocale } from '@/lib/formatLocale';
 import type { AppLocale } from '@/lib/i18n';
+import { timeZoneCountry } from '@/lib/timeZoneCountry';
 import {
   distanceParts,
   formatCityDistance,
@@ -111,6 +113,16 @@ describe('timeZoneUnitsRegion', () => {
     const zones = ['Europe/Zurich', 'Europe/Paris', 'Europe/Dublin', 'Europe/Oslo', 'America/Toronto', 'America/Mexico_City',
       'America/Puerto_Rico', 'Asia/Jerusalem', 'Australia/Sydney'];
     expect(zones.map(zone => measurementSystem(timeZoneUnitsRegion(zone)))).toEqual(Array(zones.length).fill('metric'));
+  });
+
+  it('takes every zone of the world, by its name or an older one, for its own country', () => {
+    const regionOf = (country: string) => ['US', 'LR', 'MM'].includes(country) ? 'US'
+      : ['GB', 'GG', 'IM', 'JE'].includes(country) ? 'GB' : '001';
+    // Older names without a continent, such as GB and Navajo, name no place here; US/Samoa measures as the US does.
+    const names = [...Object.keys(TIME_ZONES), ...Object.keys(TIME_ZONE_ALIASES)].filter(name => name.includes('/') && name !== 'US/Samoa');
+    const wrong = names.filter(name => timeZoneUnitsRegion(name) !== regionOf(timeZoneCountry(name)!));
+    expect(names.length).toBeGreaterThan(500);
+    expect(wrong).toEqual([]);
   });
 
   it('leaves the format region to decide where the zone names no place', () => {

@@ -7,7 +7,7 @@ export const START_CITIES: readonly (readonly [latitude: number, longitude: numb
   [49.6424, -1.6244, "Europe/Guernsey Europe/Jersey"], // fr:Cherbourg-en-Cotentin
   [48.9266, 2.1866, "Europe/Paris"], // fr:Houilles
   [42.6887, 2.8948, "Europe/Andorra"], // fr:Perpignan
-  [52.52, 13.405, "Europe/Berlin Atlantic/Jan_Mayen"], // de:Berlin
+  [52.52, 13.405, "Europe/Berlin"], // de:Berlin
   [47.7594, 8.8403, "Europe/Busingen"], // de:Singen
   [49.2375, 6.9972, "Europe/Luxembourg"], // de:Saarbrücken
   [48.20835, 16.3725, "Europe/Vienna"], // at:Wien
@@ -40,18 +40,18 @@ export const START_CITIES: readonly (readonly [latitude: number, longitude: numb
   [45.327, 14.4425, "Europe/Zagreb"], // hr:Rijeka
   [50.444, 30.518, "Europe/Kyiv Europe/Kiev Europe/Uzhgorod Europe/Zaporozhye"], // ua:Kyiv
   [46.48572, 30.74383, "Europe/Simferopol"], // ua:Odesa
-  [34.0522, -118.2437, "America/Los_Angeles US/Pacific"], // us:ca:Los Angeles
+  [34.0522, -118.2437, "America/Los_Angeles PST8PDT US/Pacific US/Pacific-New"], // us:ca:Los Angeles
   [39.7684, -86.1581, "America/Indiana/Indianapolis America/Fort_Wayne America/Indianapolis US/East-Indiana"], // us:in:Indianapolis
-  [40.7357, -74.1724, "America/New_York US/Eastern"], // us:nj:Newark
+  [40.7357, -74.1724, "America/New_York EST EST5EDT US/Eastern"], // us:nj:Newark
   [39.16708, -86.53424, "America/Indiana/Petersburg America/Indiana/Vincennes"], // us:in:Bloomington
   [35.95607, -83.92894, "America/Kentucky/Monticello"], // us:tn:Knoxville
   [44.14563, -93.99913, "America/North_Dakota/Beulah America/North_Dakota/Center America/North_Dakota/New_Salem"], // us:mn:Mankato
   [37.7749, -122.4194, "Pacific/Honolulu HST Pacific/Johnston US/Hawaii"], // us:ca:San Francisco
-  [41.8781, -87.6298, "America/Chicago US/Central"], // us:il:Chicago
+  [41.8781, -87.6298, "America/Chicago CST6CDT US/Central"], // us:il:Chicago
   [38.2527, -85.7585, "America/Indiana/Marengo America/Indiana/Tell_City America/Kentucky/Louisville America/Louisville"], // us:ky:Louisville
   [42.3314, -83.0458, "America/Detroit US/Michigan"], // us:mi:Detroit
   [33.4484, -112.074, "America/Phoenix MST US/Arizona"], // us:az:Phoenix
-  [39.7392, -104.9903, "America/Denver America/Shiprock Navajo US/Mountain"], // us:co:Denver
+  [39.7392, -104.9903, "America/Denver America/Shiprock MST7MDT Navajo US/Mountain"], // us:co:Denver
   [40.4259, -86.9081, "America/Indiana/Knox America/Indiana/Winamac America/Knox_IN US/Indiana-Starke"], // us:in:West Lafayette
   [39.12711, -84.51439, "America/Indiana/Vevay"], // us:oh:Cincinnati
   [43.6135, -116.20345, "America/Boise"], // us:id:Boise
@@ -67,14 +67,14 @@ export const START_CITIES: readonly (readonly [latitude: number, longitude: numb
   [53.6369, -113.6255, "America/Cambridge_Bay America/Inuvik America/Resolute"], // ca:ab:St. Albert
   [49.2827, -123.1207, "America/Vancouver Canada/Pacific"], // ca:bc:Vancouver
   [46.09857, -64.80043, "America/Blanc-Sablon America/Goose_Bay America/Iqaluit America/Moncton America/Pangnirtung"], // ca:nb:Moncton
-  [50.45008, -104.6178, "America/Atikokan America/Regina America/Winnipeg America/Rainy_River Canada/Central Canada/Saskatchewan"], // ca:sk:Regina
+  [50.45008, -104.6178, "America/Atikokan America/Regina America/Winnipeg America/Coral_Harbour America/Rainy_River Canada/Central Canada/East-Saskatchewan Canada/Saskatchewan"], // ca:sk:Regina
   [52.13238, -106.66892, "America/Rankin_Inlet"], // ca:sk:Saskatoon
   [25.2048, 55.2708, "Asia/Dubai"], // ae:Dubai
   [24.7136, 46.6753, "Asia/Riyadh"], // sa:Riyadh
   [31.7977, 34.653, "Asia/Gaza Asia/Hebron"], // il:Ashdod
   [32.0878, 34.886, "Asia/Amman"], // il:Petah Tikva
   [32.027, 34.863, "Asia/Jerusalem Asia/Tel_Aviv Israel"], // il:Or Yehuda
-  [-36.8485, 174.7633, "Pacific/Auckland Antarctica/South_Pole NZ"], // nz:auk:Auckland
+  [-36.8485, 174.7633, "Pacific/Auckland NZ"], // nz:auk:Auckland
   [-39.4926, 176.9142, "Pacific/Chatham NZ-CHAT"], // nz:hkb:Napier
   [10.2984, -85.84, "America/Costa_Rica"], // cr:Tamarindo
   [12.1473, -68.274, "America/Curacao America/Kralendijk"], // bq:Kralendijk
