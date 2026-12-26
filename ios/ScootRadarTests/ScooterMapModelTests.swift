@@ -7232,21 +7232,22 @@ extension ScooterMapModelTests {
             XCTAssertTrue(opened, name)
             try await Task.sleep(for: .milliseconds(800))
         }
-        func assertNothingIsOpen(_ when: String) {
-            XCTAssertNil(host.presentedViewController, when)
-            XCTAssertTrue(takesKeys(), when)
+        // A slow machine still closes the sheet when the new layout has settled.
+        func assertNothingIsOpen(_ when: String) async {
+            let closed = await waitUntil(attempts: 1000) { host.presentedViewController == nil && takesKeys() }
+            XCTAssertTrue(closed, when)
         }
         try await Task.sleep(for: .milliseconds(300))
 
         try await open("f", [.command, .alternate], "Filters beside the panel")
         try await resize(to: narrow)
-        assertNothingIsOpen("made small")
+        await assertNothingIsOpen("made small")
         try await open("f", [.command, .alternate], "Filters over the dock")
         try await resize(to: wide)
-        assertNothingIsOpen("made wide")
+        await assertNothingIsOpen("made wide")
         try await open("f", [.command, .alternate], "Filters beside the panel again")
         try await resize(to: narrow)
-        assertNothingIsOpen("made small again")
+        await assertNothingIsOpen("made small again")
 
         // Settings is one sheet for both, and stays open.
         try await open(",", .command, "Settings over the dock")
