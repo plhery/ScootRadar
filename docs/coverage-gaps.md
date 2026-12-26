@@ -1915,7 +1915,9 @@ hold none but paused feeds, and can end the same way.
   Riyadh time: none moved more than 50 m, none left the feed and one came,
   so it stays off. Dott's Sports Boulevard region (`sbf`), polled with it,
   held 29 or 30 scooters and 53 e-bikes at one spot (24.924° to 24.927° N),
-  and no scooter was ridden. If neither is ridden in December, stop checking
+  and no scooter was ridden. On Saturday 26 December, in five polls from 21:11
+  to 21:31 Riyadh time, `riyadh` held 50: none moved more than 50 m, left or
+  came. If a longer poll in December finds neither ridden, stop checking
   until the next Riyadh Season. Poll it every five minutes; Dott renews ids after each trip, so
   count rides as the [Saudi guide](saudi-scooter-feeds.md#rides) does, and
   add it to `data/saudi-scooter-feeds.json` if it is ridden. Read Dott from
@@ -1979,8 +1981,10 @@ hold none but paused feeds, and can end the same way.
   are ridden, add Hatta as an area of `dott_ae_dubai`, with bounds of Dott's
   Hatta zone plus 1 km.
 - **Late November 2026:** Dott Sharjah, at University City: 93 to 96
-  scooters and about 7 rides in 11 hours on 15 October 2026. Add it if it is
-  ridden more as the weather cools.
+  scooters and about 7 rides in 11 hours on 15 October 2026. On Saturday 26
+  December it held 84, and in five polls from 22:11 to 22:31 Dubai time none
+  moved more than 50 m, left or came: too short a look to settle it. Add it if
+  a day's poll finds it ridden more as the weather cools.
 - **Early 2027:** Bird Halifax (`bird_ca_halifax`), empty since 2 December
   2026. The pilot ended on 30 November, the scooters and e-bikes were taken
   in, and the council decides early in 2027 whether shared scooters come back
@@ -1994,7 +1998,9 @@ hold none but paused feeds, and can end the same way.
   empty" alert is silenced in Grafana until 1 May 2027 (`fb3a3258`). Retire it
   if the council ends the scheme or chooses another operator.
 - **December 2026:** Al Ain, in Dott's Abu Dhabi feed (16 to 18 scooters), and
-  Dott Ras Al Khaimah (32 to 34): about 2 rides each on 15 October 2026. Add
+  Dott Ras Al Khaimah (32 to 34): about 2 rides each on 15 October 2026. Ras
+  Al Khaimah held 28 to 30 on Saturday 26 December: in five polls from 22:11 to
+  22:31 Dubai time a few came and none moved more than 50 m. Add
   each if it holds about ten scooters that are ridden.
 - **December 2026:** London's trial, in its third phase since September 2026
   under two contracts, one of them Lime's: see who holds the other, and
