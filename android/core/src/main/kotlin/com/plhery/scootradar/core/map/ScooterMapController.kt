@@ -604,6 +604,13 @@ class ScooterMapController(
     internal val _mapOperatorZoneCount = MutableStateFlow(0)
     val mapOperatorZoneCount: StateFlow<Int> = _mapOperatorZoneCount.asStateFlow()
 
+    /**
+     * Whether the map holds zones of the place, though none may be in view: of the operators shown, in the area answered
+     * for or near it, or of a city. The legend then never says that they are not known.
+     */
+    internal val _mapHoldsZones = MutableStateFlow(false)
+    val mapHoldsZones: StateFlow<Boolean> = _mapHoldsZones.asStateFlow()
+
     /** The limits of the operators' slow zones among mapZones, which the legend's "Slow" says: "Slow: 6 km/h". */
     internal val _mapOperatorSlowSpeeds = MutableStateFlow(ScooterZoneSpeeds())
     val mapOperatorSlowSpeeds: StateFlow<ScooterZoneSpeeds> = _mapOperatorSlowSpeeds.asStateFlow()

@@ -68,6 +68,34 @@ final class ScooterZonesTests: XCTestCase {
         let response = try JSONDecoder().decode(ScooterZoneResponse.self, from: Data(older.utf8))
         XCTAssertFalse(response.unavailable)
         XCTAssertTrue(response.truncated)
+        // Nor a server of before 28 December 2026 of the operators with zones near.
+        XCTAssertEqual(response.near, [])
+        let near = #"{"zones":[],"meta":{"pending":false,"unavailable":false,"truncated":false,"near":["dott","voi"]}}"#
+        XCTAssertEqual(try JSONDecoder().decode(ScooterZoneResponse.self, from: Data(near.utf8)).near, ["dott", "voi"])
+    }
+
+    /// Zoomed in on a street of Bochum without a zone, the legend said "Zones not known here" of a town whose
+    /// no-parking areas the map had just drawn: there is none now, neither that nor a word that riding or parking is
+    /// allowed. What is on its way or could not be read is said as before.
+    @MainActor
+    func testThereIsNoLegendWhereTheMapHoldsZonesOfThePlaceAndNoneIsInView() throws {
+        let held = ZoneLegend(state: .shown, count: 0, held: true)
+        XCTAssertTrue(held.isEmpty)
+        XCTAssertNil(held.note(hasRules: false))
+        XCTAssertEqual(held.kinds(besideNote: false), [])
+        XCTAssertFalse(ZoneLegend(state: .shown, count: 0).isEmpty)
+        XCTAssertFalse(ZoneLegend(state: .shown, count: 1, held: true).isEmpty)
+        let rule = try XCTUnwrap(CityRuleZone.all.first)
+        XCTAssertFalse(ZoneLegend(state: .shown, count: 0, rules: [CityRuleZone.Shown(rule: rule, inForce: true)], held: true).isEmpty)
+        for (state, note) in [(ScooterZoneState.failed, "Zones unavailable right now"), (.zoomIn, "Zoom in to see the zones")] {
+            let legend = ZoneLegend(state: state, count: 0, held: true)
+            XCTAssertFalse(legend.isEmpty)
+            XCTAssertEqual(legend.note(hasRules: false), Bundle.main.localizedString(forKey: note, value: nil, table: nil))
+        }
+        let loading = ZoneLegend(state: .loading, count: 0, held: true)
+        XCTAssertFalse(loading.isEmpty)
+        XCTAssertEqual(loading.kinds(besideNote: false), ScooterZoneKind.operatorKinds)
+        XCTAssertTrue(ZoneLegend(state: .off, count: 0).isEmpty)
     }
 
     @MainActor
@@ -697,6 +725,54 @@ final class ScooterZonesModelTests: XCTestCase {
         XCTAssertEqual(model.mapOperatorZoneCount, 1)
     }
 
+    func testTheMapHoldsThePlacesZonesWhereTheOperatorsShownHaveSomeInTheAreaOrNearIt() async {
+        // A street in Bochum, whose own zones nobody has, and a park a kilometre off it, in the area asked for.
+        let street = MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 51.4893, longitude: 7.2135),
+            span: MKCoordinateSpan(latitudeDelta: 0.002, longitudeDelta: 0.002)
+        )
+        let park = [
+            GeoPoint(latitude: 51.481, longitude: 7.202), GeoPoint(latitude: 51.482, longitude: 7.202),
+            GeoPoint(latitude: 51.482, longitude: 7.203), GeoPoint(latitude: 51.481, longitude: 7.202)
+        ]
+        let answers: [(zones: [ScooterZone], near: Set<String>, held: Bool)] = [
+            ([], [], false),
+            ([ScooterZone(id: "lime:park", provider: "lime", kind: .noParking, maxSpeedKph: nil, polygons: [[park]])], [], true),
+            ([], ["lime"], true)
+        ]
+        for answer in answers {
+            let api = ZoneStubAPI()
+            await api.setOnly(answer.zones, near: answer.near)
+            let model = makeModel(api: api)
+            model.showsZones = true
+            model.updateViewport(street, zoom: 17)
+            let shown = await waitUntil { await api.zoneAreas().count == 1 && model.zoneState == .shown }
+            XCTAssertTrue(shown)
+            XCTAssertEqual(model.mapOperatorZoneCount, 0)
+            XCTAssertEqual(model.mapHoldsZones, answer.held)
+            // Lime's are not known to hold for the others, shown without it.
+            model.showProviders([.bird])
+            XCTAssertFalse(model.mapHoldsZones)
+        }
+    }
+
+    func testTheMapHoldsACitysZonesWhereverInTheCityTheyAre() async {
+        // In Bergen's outskirts, which none of the city's zones is near.
+        let outskirts = MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 60.31, longitude: 5.26),
+            span: MKCoordinateSpan(latitudeDelta: 0.002, longitudeDelta: 0.002)
+        )
+        let api = ZoneStubAPI()
+        await api.setOnly([])
+        let model = makeModel(api: api)
+        model.showsZones = true
+        model.updateViewport(outskirts, zoom: 17)
+        let held = await waitUntil { model.zoneState == .shown && model.mapHoldsZones }
+        XCTAssertTrue(held)
+        XCTAssertTrue(model.mapZones.isEmpty)
+        XCTAssertTrue(model.mapRuleZones.isEmpty)
+    }
+
     func testTheLegendSaysTheLimitsOfTheOperatorsSlowZonesDrawn() async {
         // Lime's at 15 km/h and Bird's at 20: "Slow: 15–20 km/h", then Lime's alone, and none where one has no limit.
         let porto = MKCoordinateRegion(
@@ -1067,6 +1143,9 @@ private actor ZoneStubAPI: ScooterAPIClient {
     private var scooterFailure: ScooterAPIError?
     private var areas: [ScooterZoneArea] = []
     private var more: [ScooterZone]
+    /// The zones of the answers instead of Lime's and Bird's, and the operators with some near.
+    private var only: [ScooterZone]?
+    private var near: Set<String> = []
     /// What the answers say besides their zones: some still on their way, unreadable, or left out.
     private var pending = false
     private var unavailable = false
@@ -1109,6 +1188,7 @@ private actor ZoneStubAPI: ScooterAPIClient {
         let (pending, unavailable, truncated, more) = (pending, unavailable, truncated, more)
         if held { await withCheckedContinuation { waiting.append($0) } }
         if let failure { throw failure }
+        if let only { return ScooterZoneResponse(zones: only, pending: pending, unavailable: unavailable, truncated: truncated, near: near) }
         let south = Double(area.south) / 50, north = Double(area.north) / 50
         let west = Double(area.west) / 50, east = Double(area.east) / 50
         let ring = [GeoPoint(latitude: south, longitude: west), GeoPoint(latitude: north, longitude: west),
@@ -1134,6 +1214,12 @@ private actor ZoneStubAPI: ScooterAPIClient {
         self.pending = pending
         self.unavailable = unavailable
         self.truncated = truncated
+    }
+
+    /// The zones of the answers asked for from now on, and the operators with some in the area or near it.
+    func setOnly(_ zones: [ScooterZone], near: Set<String> = []) {
+        only = zones
+        self.near = near
     }
 
     /// The zones after Lime's and Bird's in the answers asked for from now on.

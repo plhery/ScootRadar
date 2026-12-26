@@ -149,24 +149,28 @@ function onScreen(view: MapBounds | undefined, rings: readonly Ring[], filled = 
  * as the map draws it, or where its first day is still to come; dimmer while it does not hold. Slow
  * names the limit of the slow zones it counts on screen where each has one, "Slow: 6 km/h", and so does a
  * city's slow line. Who sets the cities' rules is credited once each, small, at the foot, linked to where they
- * say so.
+ * say so. "Zones not known here" only where the map holds none of the place's: where it does and none is near the
+ * screen, there is no legend, neither that nor a word that would let riding or parking pass for allowed, as another
+ * operator's may be missing.
  */
-export default function ZoneLegend({ state, zones, rules = [], view }: {
+export default function ZoneLegend({ state, zones, rules = [], held = false, view }: {
   state: ZoneDataState;
   /** The operators' zones drawn. */
   zones: readonly (Pick<MapZone, 'kind' | 'maxSpeedKph'> & Partial<Pick<MapZone, 'polygons'>>)[];
   rules?: RuleZoneShape[];
+  /** Whether the map holds zones of the place, an operator's or a city's, though none may be drawn. */
+  held?: boolean;
   /** The screen: the limits named are those of the slow zones on it. */
   view?: MapBounds;
 }) {
   const { t, locale, region, unitsRegion, units } = useI18n();
-  const shown = !(state === 'off' && !rules.length);
+  const count = zones.length;
+  const none = state === 'shown' && count === 0 && !rules.length;
+  const shown = !(state === 'off' && !rules.length) && !(none && held);
   // Where it appears it is placed at once; it glides with the sheet only after that frame.
   const placed = usePlaced(shown);
   if (!shown) return null;
-  const count = zones.length;
-  const note = state === 'off' ? null
-    : NOTES[state] ?? (state === 'shown' && count === 0 && !rules.length ? 'zones.none' : null);
+  const note = state === 'off' ? null : NOTES[state] ?? (none ? 'zones.none' : null);
   const named = state === 'partial' || (state === 'failed' && count > 0);
   const kinds = new Set<RuleKind>((note && !named) || state === 'off' || (state === 'shown' && count === 0) ? [] : KINDS);
   // The limits "Slow" names: the operators' slow zones' while their kinds are named, and those of the cities'

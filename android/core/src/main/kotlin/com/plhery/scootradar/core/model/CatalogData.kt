@@ -400,6 +400,9 @@ internal object CityZoneData {
     /** The zones, among those that have been read, of the cities that reach [area]. */
     fun read(over: GeoBounds): List<CityRuleZone> = cities.filter { it.isRead && it.bounds.intersects(over) }.flatMap { it.zones }
 
+    /** Whether the zones of a city that reaches [over] have been read. */
+    fun holds(over: GeoBounds): Boolean = cities.any { it.isRead && it.bounds.intersects(over) }
+
     /** Whether a city that reaches [over] has its zones yet to be read. */
     fun hasMore(over: GeoBounds): Boolean = cities.any { !it.isRead && it.bounds.intersects(over) }
 

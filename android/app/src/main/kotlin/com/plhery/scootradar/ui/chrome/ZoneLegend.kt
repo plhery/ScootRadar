@@ -364,9 +364,18 @@ private const val WORD_JOINER = '\u2060'
 private const val KM_PER_MILE = 1.609344
 
 /**
+ * Whether the legend has nothing to say: the zones are off, or none of those the map holds of the place ([held]), an
+ * operator's or a city's, is in view, where neither "Zones not known here" is true nor may riding or parking pass for
+ * allowed, as another operator's zones may be missing.
+ */
+internal fun zoneLegendIsEmpty(state: ScooterZoneState, count: Int, rules: Boolean, notices: Boolean, held: Boolean): Boolean =
+    !rules && !notices && (state == ScooterZoneState.Off || (state == ScooterZoneState.Shown && count == 0 && held))
+
+/**
  * What the legend says instead of the kinds, or above them where some zones were left out, or could not be read while
- * others are drawn: never that no zones are published where a city's are drawn ([rules]), or where a city's are on
- * their way or unavailable ([notices]).
+ * others are drawn: never that no zones are known where a city's are drawn ([rules]), or where a city's are on their
+ * way or unavailable ([notices]). Where the map holds zones of the place and none is in view, there is no legend
+ * ([zoneLegendIsEmpty]).
  */
 internal fun zoneLegendNote(state: ScooterZoneState, count: Int, rules: Boolean, notices: Boolean): String? = when {
     // Some zones were left out of the area's answer: those drawn are named, and zoomed in, all are.

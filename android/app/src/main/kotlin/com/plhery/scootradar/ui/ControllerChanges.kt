@@ -42,7 +42,7 @@ private fun ScooterMapController.chromeStates(): List<StateFlow<*>> = listOf(
     searchedDestination, recentPlace,
     walk, walkAnnouncement, reviewMoments,
     minimumRange, vehicleKinds, showsParking, batteryRanges, mapStyle, showsZones, zoneState, mapZones, mapZonesRevision, mapRuleZones, mapZoneNotices,
-    mapOperatorZoneCount, mapOperatorSlowSpeeds,
+    mapOperatorZoneCount, mapHoldsZones, mapOperatorSlowSpeeds,
     appearance, languageChoice, language, units,
     rideEstimateMinutes, ridePasses,
     mapScootersRevision, mapClustersRevision, mapLastSeenRevision, brandsRevision,

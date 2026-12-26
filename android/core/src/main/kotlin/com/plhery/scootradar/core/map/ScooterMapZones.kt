@@ -32,6 +32,8 @@ data class ScooterZoneAnswer(
     val pending: Boolean,
     /** Zones were left out to keep the answer small. */
     val truncated: Boolean = false,
+    /** The operators with zones in the area or near it (ScooterZoneResponse). */
+    val near: Set<String> = emptySet(),
     val receivedAt: Instant,
 ) {
     val isComplete: Boolean get() = !failed && !pending
@@ -128,7 +130,7 @@ private fun ScooterMapController.requestZones(area: ScooterZoneArea, after: Dura
             val unknown = !pending && (response.unavailable || response.pending)
             ScooterZoneAnswer(
                 area = area, zones = response.zones, failed = unknown, pending = pending, truncated = response.truncated,
-                receivedAt = clock(),
+                near = response.near, receivedAt = clock(),
             )
         } catch (_: CancellationException) {
             return@launch
@@ -221,13 +223,13 @@ private fun ScooterMapController.setZones(state: ScooterZoneState) {
  */
 internal fun ScooterMapController.rebuildMapZones() {
     val providers = shownProviders
+    val isShown = { provider: String -> ScooterProvider.fromRawValue(provider)?.let { it in providers } ?: false }
     val shown = if (zoneState.value == ScooterZoneState.Off || zoneState.value == ScooterZoneState.ZoomIn) {
         emptyList()
     } else {
-        (zoneAnswer?.zones ?: emptyList()).filter { zone ->
-            ScooterProvider.fromRawValue(zone.provider)?.let { it in providers } ?: false
-        }
+        (zoneAnswer?.zones ?: emptyList()).filter { isShown(it.provider) }
     }
+    var holdsZones = shown.isNotEmpty() || zoneAnswer?.near.orEmpty().any(isShown)
     val view = viewport.value
     if (viewportZoom.value < ScooterZoneArea.minimumZoom) {
         ruleZoneArea = null
@@ -247,12 +249,15 @@ internal fun ScooterMapController.rebuildMapZones() {
         rules = CityRuleZone.shown(over = area, zoom = viewportZoom.value, at = now, among = builtIn) +
             CityRuleZone.shown(over = area, zoom = viewportZoom.value, at = now, among = downloaded.zones)
         notices = downloaded.notices.filter { it.city.bounds.intersects(view) }
+        // Those of a city are all its zones, wherever in it they are.
+        if (rules.isNotEmpty() || catalog.holdsCityZones(area) || downloaded.zones.isNotEmpty()) holdsZones = true
     }
     val rulesInView = rules.filter { it.rule.reaches(view) }
     if (rulesInView != mapRuleZones.value) _mapRuleZones.value = rulesInView
     if (notices != mapZoneNotices.value) _mapZoneNotices.value = notices
     val visible = shown.filter { it.reaches(view) }
     if (visible.size != mapOperatorZoneCount.value) _mapOperatorZoneCount.value = visible.size
+    if (holdsZones != mapHoldsZones.value) _mapHoldsZones.value = holdsZones
     val slowSpeeds = ScooterZoneSpeeds.ofSlowZones(visible)
     if (slowSpeeds != mapOperatorSlowSpeeds.value) _mapOperatorSlowSpeeds.value = slowSpeeds
     val drawn = rules.map { it.mapZone } + shown

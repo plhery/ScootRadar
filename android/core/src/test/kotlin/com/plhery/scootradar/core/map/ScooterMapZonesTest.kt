@@ -605,6 +605,54 @@ class ScooterMapZonesTest {
         assertEquals(1, api.zoneAreas.size)
     }
 
+    /**
+     * Zoomed in on a street of Bochum without a zone, the legend said "Zones not known here" of a town whose no-parking
+     * areas the map had just drawn.
+     */
+    @Test
+    fun theMapHoldsThePlacesZonesWhereTheOperatorsShownHaveSomeInTheAreaOrNearIt() = runTest {
+        // The street, and a park a kilometre off it, in the area asked for.
+        val street = MapRegion(GeoPoint(51.4893, 7.2135), latitudeDelta = 0.002, longitudeDelta = 0.002)
+        val park = ScooterZone(
+            id = "lime:park", provider = "lime", kind = ScooterZoneKind.NoParking, maxSpeedKph = null,
+            polygons = listOf(listOf(listOf(GeoPoint(51.481, 7.202), GeoPoint(51.482, 7.202), GeoPoint(51.482, 7.203), GeoPoint(51.481, 7.202)))),
+        )
+        for ((zones, near, held) in listOf(
+            Triple(emptyList<ScooterZone>(), emptySet<String>(), false),
+            Triple(listOf(park), emptySet<String>(), true),
+            Triple(emptyList<ScooterZone>(), setOf("lime"), true),
+        )) {
+            val api = ZoneStubAPI()
+            api.only = zones
+            api.near = near
+            val model = makeController(api)
+            model.setShowsZones(true)
+            model.updateViewport(street, zoom = 17)
+            assertTrue(waitUntil { api.zoneAreas.size == 1 && model.zoneState.value == ScooterZoneState.Shown })
+            assertEquals(0, model.mapOperatorZoneCount.value)
+            assertEquals(held, model.mapHoldsZones.value)
+            // Lime's are not known to hold for the others, shown without it.
+            model.showProviders(setOf(ScooterProvider.Bird))
+            assertFalse(model.mapHoldsZones.value)
+        }
+    }
+
+    @Test
+    fun theMapHoldsACitysZonesWhereverInTheCityTheyAre() = runTest {
+        // In Bergen's outskirts, which none of the city's zones is near, with the app's own catalog.
+        val outskirts = MapRegion(GeoPoint(60.31, 5.26), latitudeDelta = 0.002, longitudeDelta = 0.002)
+        // Read before the map asks: aside, that takes real time, which the test's clock doesn't know.
+        ScooterCatalog.Generated.readRuleZones(GeoBounds(south = 60.30, west = 5.25, north = 60.32, east = 5.27))
+        val api = ZoneStubAPI()
+        api.only = emptyList()
+        val model = makeController(api, catalog = ScooterCatalog.Generated)
+        model.setShowsZones(true)
+        model.updateViewport(outskirts, zoom = 17)
+        assertTrue(waitUntil { model.zoneState.value == ScooterZoneState.Shown && model.mapHoldsZones.value })
+        assertTrue(model.mapZones.value.isEmpty())
+        assertTrue(model.mapRuleZones.value.isEmpty())
+    }
+
     @Test
     fun theLegendSaysTheLimitsOfTheOperatorsSlowZonesInView() = runTest {
         // Lime's at 15 km/h and Bird's at 20: "Slow: 15–20 km/h", then Lime's alone, and none where one has no limit.
@@ -1128,6 +1176,11 @@ private class ZoneStubAPI(
 
     /** The zones after Lime's and Bird's in the answers asked for from now on. */
     var more: List<ScooterZone> = more
+
+    /** The zones of the answers instead of Lime's and Bird's, and the operators with some in the area or near it. */
+    var only: List<ScooterZone>? = null
+    var near: Set<String> = emptySet()
+
     /** Whether some feeds' zones are still on their way. */
     var pending = false
 
@@ -1161,6 +1214,7 @@ private class ZoneStubAPI(
         val more = more
         gate?.await()
         failure?.let { throw it }
+        only?.let { return ScooterZoneResponse(it, pending = pending, unavailable = unavailable, truncated = truncated, near = near) }
         val south = area.south / 50.0
         val north = area.north / 50.0
         val west = area.west / 50.0

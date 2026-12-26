@@ -591,6 +591,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     private(set) var mapZoneNotices: [CityZoneDownloads.Notice] = []
     /// How many of mapZones are the operators'.
     private(set) var mapOperatorZoneCount = 0
+    /// Whether the map holds zones of the place, though none may be in view: of the operators shown, in the area
+    /// answered for or near it, or of a city. The legend then never says that they are not known.
+    private(set) var mapHoldsZones = false
     /// The limits of the operators' slow zones among mapZones, which the legend's "Slow" says: "Slow: 6 km/h".
     private(set) var mapOperatorSlowSpeeds = ScooterZoneSpeeds()
 
@@ -3817,6 +3820,8 @@ struct ScooterZoneAnswer: Sendable {
     let pending: Bool
     /// Zones were left out to keep the answer small.
     var truncated = false
+    /// The operators with zones in the area or near it (ScooterZoneResponse).
+    var near: Set<String> = []
     let receivedAt: Date
 
     var isComplete: Bool { !failed && !pending }
@@ -3922,7 +3927,7 @@ extension ScooterMapModel {
                 let unknown = !pending && (response.unavailable || response.pending)
                 answer = ScooterZoneAnswer(
                     area: area, zones: response.zones, failed: unknown, pending: pending, truncated: response.truncated,
-                    receivedAt: clock()
+                    near: response.near, receivedAt: clock()
                 )
             } catch {
                 guard !Task.isCancelled, zoneTaskArea == area, !(error is CancellationError) else { return }
@@ -3979,9 +3984,9 @@ extension ScooterMapModel {
     fileprivate func rebuildMapZones() {
         // The set of the vehicles chosen, and with Both that of a kind each has here (providersShown).
         let providers = providersShown
-        let shown = zoneState == .off || zoneState == .zoomIn ? [] : (zoneAnswer?.zones ?? []).filter { zone in
-            ScooterProvider(rawValue: zone.provider).map { providers.contains($0) } ?? false
-        }
+        let isShown = { (provider: String) in ScooterProvider(rawValue: provider).map { providers.contains($0) } ?? false }
+        let shown = zoneState == .off || zoneState == .zoomIn ? [] : (zoneAnswer?.zones ?? []).filter { isShown($0.provider) }
+        var holdsZones = !shown.isEmpty || zoneAnswer?.near.contains(where: isShown) == true
         if viewportZoom < ScooterZoneArea.minimumZoom {
             ruleZoneArea = nil
         } else if ruleZoneArea?.contains(viewport) != true {
@@ -3994,9 +3999,12 @@ extension ScooterMapModel {
             if !isPausedForIdle { cityZoneDownloads.request(over: ruleZoneArea) }
             let downloaded = cityZoneDownloads.shown(over: ruleZoneArea)
             let now = clock()
-            rules = [builtInZones ?? CityRuleZone.all, builtInCityZones.shown(over: ruleZoneArea), downloaded.zones].flatMap {
+            let builtIn = builtInCityZones.shown(over: ruleZoneArea)
+            rules = [builtInZones ?? CityRuleZone.all, builtIn, downloaded.zones].flatMap {
                 CityRuleZone.shown(over: ruleZoneArea, zoom: viewportZoom, at: now, among: $0)
             }
+            // Those of a city are all its zones, wherever in it they are.
+            if !rules.isEmpty || !builtIn.isEmpty || !downloaded.zones.isEmpty { holdsZones = true }
             notices = downloaded.notices.filter { $0.city.bounds.intersects(viewport) }
         }
         let rulesInView = rules.filter { $0.rule.reaches(viewport) }
@@ -4004,6 +4012,7 @@ extension ScooterMapModel {
         if notices != mapZoneNotices { mapZoneNotices = notices }
         let visible = shown.filter { $0.reaches(viewport) }
         if visible.count != mapOperatorZoneCount { mapOperatorZoneCount = visible.count }
+        if holdsZones != mapHoldsZones { mapHoldsZones = holdsZones }
         let slowSpeeds = ScooterZoneSpeeds(slowZonesOf: visible)
         if slowSpeeds != mapOperatorSlowSpeeds { mapOperatorSlowSpeeds = slowSpeeds }
         let drawn = rules.map(\.mapZone) + shown

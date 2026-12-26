@@ -90,7 +90,8 @@ so the map says when a city's zones are not drawn rather than show none:
   its zones are loading or unavailable, never nothing. Once an index arrives
   it alone says which cities there are.
 - "Zones not known here" is never said over a city whose zones are
-  loading or unavailable.
+  loading or unavailable, nor where the map holds zones of the place and
+  none is in view: there is then no legend.
 
 A city both built into the app and in the index (one moved to downloads
 after this app was built) is drawn from the built-in catalog; its entry in

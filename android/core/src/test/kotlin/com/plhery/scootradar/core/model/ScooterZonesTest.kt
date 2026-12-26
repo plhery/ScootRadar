@@ -105,6 +105,10 @@ class ScooterZonesTest {
         val older = decoded("""{"zones":[],"meta":{"generatedAt":"2026-11-08T10:00:00.000Z","pending":false,"truncated":true}}""")
         assertFalse(older.unavailable)
         assertTrue(older.truncated)
+        // Nor a server of before 28 December 2026 of the operators with zones near.
+        assertEquals(emptySet<String>(), older.near)
+        val near = """{"zones":[],"meta":{"pending":false,"unavailable":false,"truncated":false,"near":["dott","voi"]}}"""
+        assertEquals(setOf("dott", "voi"), decoded(near).near)
     }
 
     @Test

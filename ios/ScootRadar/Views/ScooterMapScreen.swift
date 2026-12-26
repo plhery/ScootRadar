@@ -447,11 +447,12 @@ struct ScooterMapScreen: View {
     /// the map; the names on the map keep clear of it.
     @ViewBuilder
     private func zoneLegend(maximumHeight: CGFloat = .infinity) -> some View {
-        if model.zoneState != .off || !model.mapRuleZones.isEmpty || !model.mapZoneNotices.isEmpty {
-            ZoneLegend(
-                state: model.zoneState, count: model.mapOperatorZoneCount, slowSpeeds: model.mapOperatorSlowSpeeds,
-                rules: model.mapRuleZones, notices: model.mapZoneNotices, maximumHeight: maximumHeight
-            )
+        let legend = ZoneLegend(
+            state: model.zoneState, count: model.mapOperatorZoneCount, slowSpeeds: model.mapOperatorSlowSpeeds,
+            rules: model.mapRuleZones, notices: model.mapZoneNotices, held: model.mapHoldsZones, maximumHeight: maximumHeight
+        )
+        if !legend.isEmpty {
+            legend
                 .onGeometryChange(for: CGRect.self) { geometry in
                     geometry.frame(in: .global)
                 } action: { frame in

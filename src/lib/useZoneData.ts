@@ -58,7 +58,12 @@ export type ZoneDataState = 'off' | 'zoomIn' | 'loading' | 'shown' | 'partial' |
 export interface ZoneData {
   zones: MapZone[];
   state: ZoneDataState;
+  /** The operators with zones in the area answered for or near it: known here, though none may be in view. */
+  near?: readonly string[];
 }
+
+/** The answer, with what the cache tells of the zones around the area (`near`), from its next deploy on. */
+type ZoneAnswer = ZoneResponse & { meta?: { near?: string[] } };
 
 const NO_ZONES: MapZone[] = [];
 
@@ -70,7 +75,7 @@ const NO_ZONES: MapZone[] = [];
 export function useZoneData(query: { bounds: MapBounds; zoom: number } | null, enabled: boolean, only?: string): ZoneData {
   const key = enabled ? zoneAreaKey(query, only) : null;
   const wanted = key !== null;
-  const [answer, setAnswer] = useState<{ key: string; zones: MapZone[]; state: 'loading' | 'shown' | 'partial' | 'failed' } | null>(null);
+  const [answer, setAnswer] = useState<(ZoneData & { key: string; state: 'loading' | 'shown' | 'partial' | 'failed' }) | null>(null);
 
   useEffect(() => {
     if (!key) return;
@@ -95,7 +100,7 @@ export function useZoneData(query: { bounds: MapBounds; zoom: number } | null, e
         const response = await fetch(`/api/zones?${key}`, { signal: controller.signal, headers: { Accept: 'application/json' } });
         if (response.status === 429) noteRefusal(response, Date.now());
         if (!response.ok) { status = response.status; throw new Error(`HTTP ${response.status}`); }
-        const body = await response.json() as ZoneResponse;
+        const body = await response.json() as ZoneAnswer;
         // What draws overlapping zones as one shape, on its way since the request.
         if (body.zones?.length) await union;
         if (controller.signal.aborted) return;
@@ -106,6 +111,7 @@ export function useZoneData(query: { bounds: MapBounds; zoom: number } | null, e
           key,
           zones: Array.isArray(body.zones) ? body.zones : [],
           state: pending ? 'loading' : unknown ? 'failed' : body.meta?.truncated ? 'partial' : 'shown',
+          near: body.meta?.near,
         });
         if (pending) timer = window.setTimeout(() => void load(retries - 1), PENDING_RETRY_MS);
         else if (body.meta?.unavailable && retries > 0) timer = window.setTimeout(() => void load(retries - 1), UNAVAILABLE_RETRY_MS);
@@ -140,5 +146,5 @@ export function useZoneData(query: { bounds: MapBounds; zoom: number } | null, e
   // Those of the area before stay drawn while the new area's are on their way.
   const zones = answer?.zones ?? NO_ZONES;
   if (answer?.key !== key) return { zones, state: 'loading' };
-  return { zones, state: answer.state };
+  return { zones, state: answer.state, near: answer.near };
 }

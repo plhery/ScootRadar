@@ -3889,10 +3889,18 @@ struct ZoneLegend: View {
     /// The cities over the map whose zones are downloaded and not drawn: a line for each, that they are on
     /// their way or unavailable, so that no zones drawn never reads as none published there.
     var notices: [CityZoneDownloads.Notice] = []
+    /// Whether the map holds zones of the place, an operator's or a city's, though none may be in view.
+    var held = false
     /// The most it may take, glass included. A phone's map screen gives it the room between the
     /// search bar and the dock (ScooterMapScreen); with very large text over a tall card that is
     /// less than its lines take, and they scroll there.
     var maximumHeight: CGFloat = .infinity
+
+    /// Nothing to say: the zones are off, or none of those the map holds is in view, where neither "Zones not known
+    /// here" is true nor may riding or parking pass for allowed, as another operator's zones may be missing.
+    var isEmpty: Bool {
+        rules.isEmpty && notices.isEmpty && (state == .off || (state == .shown && count == 0 && held))
+    }
 
     var body: some View {
         HeightLimit(maximum: maximumHeight) {
@@ -3971,15 +3979,15 @@ struct ZoneLegend: View {
     }
 
     /// What it says instead of the operators' kinds, or beside them where some were left out: never that no zones
-    /// are published where a city's are drawn, or where a city's are on their way or unavailable, nor where the
-    /// area's are not all known.
+    /// are known where a city's are drawn, or where a city's are on their way or unavailable, nor where the area's
+    /// could not all be read, nor where the map holds zones of the place and none is in view.
     func note(hasRules: Bool) -> String? {
         switch state {
         // Also where some zones were left out of the area's answer: those drawn are named, and zoomed in, all are.
         case .zoomIn, .partial: String(localized: "Zoom in to see the zones")
         // Also where a feed's zones could not be read: the others' drawn are named still.
         case .failed: String(localized: "Zones unavailable right now")
-        case .shown where count == 0 && !hasRules && notices.isEmpty: String(localized: "Zones not known here")
+        case .shown where count == 0 && !hasRules && notices.isEmpty && !held: String(localized: "Zones not known here")
         default: nil
         }
     }

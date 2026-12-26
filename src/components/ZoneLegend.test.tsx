@@ -49,7 +49,7 @@ function listed(container: HTMLElement) {
   };
 }
 
-it('says there are none only of an area whose zones are all known, and to zoom in where some were left out', () => {
+it('says they are not known only of an area all of whose feeds were read, and to zoom in where some were left out', () => {
   const note = (container: HTMLElement) => container.querySelector('.zone-legend-note')?.textContent;
   const { container, rerender } = render(<I18nProvider><ZoneLegend state="shown" zones={[]} /></I18nProvider>);
   expect(note(container)).toBe('Zones not known here');
@@ -62,6 +62,17 @@ it('says there are none only of an area whose zones are all known, and to zoom i
   rerender(<I18nProvider><ZoneLegend state="partial" zones={[{ kind: 'noRide' }]} /></I18nProvider>);
   expect(note(container)).toBe('Zoom in to see the zones');
   expect(listed(container).items).toEqual(['No riding', 'No parking', 'Slow']);
+});
+
+it('is not there where the map holds zones of the place and none is near the screen, and says as before what is on its way or unknown', () => {
+  const legend = (state: 'shown' | 'loading' | 'failed' | 'partial' | 'zoomIn', rules: RuleZoneShape[] = []) =>
+    render(<I18nProvider><ZoneLegend state={state} zones={[]} rules={rules} held /></I18nProvider>).container;
+  expect(legend('shown').innerHTML).toBe('');
+  expect(legend('failed').textContent).toBe('Zones unavailable right now');
+  expect(legend('zoomIn').textContent).toBe('Zoom in to see the zones');
+  expect(listed(legend('loading')).items).toEqual(['No riding', 'No parking', 'Slow']);
+  // Those of the city in view are named.
+  expect(listed(legend('shown', [bergen('parking-1', 'parking')]))).toEqual({ items: ['Parking'], credit: 'Bergen kommune' });
 });
 
 it('names the kinds of the zones drawn where those of one feed could not be read, and says the zones are unavailable', () => {

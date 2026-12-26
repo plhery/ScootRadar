@@ -139,6 +139,26 @@ class CityRuleZoneTest {
     }
 
     /**
+     * No legend where the map holds zones of the place and none is in view, neither "Zones not known here" nor a word
+     * that riding or parking is allowed; what is on its way or could not be read is said as before.
+     */
+    @Test
+    fun thereIsNoLegendWhereTheMapHoldsZonesOfThePlaceAndNoneIsInView() {
+        fun empty(state: ScooterZoneState, count: Int = 0, rules: Boolean = false, notices: Boolean = false, held: Boolean = true) =
+            zoneLegendIsEmpty(state, count, rules, notices, held)
+        assertTrue(empty(ScooterZoneState.Shown))
+        assertFalse(empty(ScooterZoneState.Shown, held = false))
+        assertFalse(empty(ScooterZoneState.Shown, count = 1))
+        assertFalse(empty(ScooterZoneState.Shown, rules = true))
+        assertFalse(empty(ScooterZoneState.Shown, notices = true))
+        for (state in listOf(ScooterZoneState.Loading, ScooterZoneState.Failed, ScooterZoneState.Partial, ScooterZoneState.ZoomIn)) {
+            assertFalse("$state", empty(state))
+        }
+        assertTrue(empty(ScooterZoneState.Off, held = false))
+        assertFalse(empty(ScooterZoneState.Off, rules = true))
+    }
+
+    /**
      * A street outside its hours: no kind of its own among the operators', and a line saying it is not now (5949217d).
      * The iPhone's test reads the catalog's Hongdae; this one has its own (LOG-370).
      */

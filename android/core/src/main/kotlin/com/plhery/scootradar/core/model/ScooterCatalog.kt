@@ -420,6 +420,9 @@ interface ScooterCatalog {
     /** Whether some of [ruleZones] over [area] are yet to be read. */
     fun hasRuleZonesToRead(area: GeoBounds): Boolean = false
 
+    /** Whether zones of a city that reaches [area] have been read, wherever in the city they are. */
+    fun holdsCityZones(area: GeoBounds): Boolean = false
+
     /** Reads those of [ruleZones] over [area], away from the caller's thread. */
     suspend fun readRuleZones(area: GeoBounds) {}
 
@@ -473,6 +476,7 @@ interface ScooterCatalog {
 
         override fun ruleZonesRead(area: GeoBounds): List<CityRuleZone> = CityRuleZone.all + CityZoneData.read(over = area)
         override fun hasRuleZonesToRead(area: GeoBounds): Boolean = CityZoneData.hasMore(over = area)
+        override fun holdsCityZones(area: GeoBounds): Boolean = CityZoneData.holds(over = area)
         override suspend fun readRuleZones(area: GeoBounds) = withContext(Dispatchers.IO) { CityZoneData.load(over = area) }
 
         /**

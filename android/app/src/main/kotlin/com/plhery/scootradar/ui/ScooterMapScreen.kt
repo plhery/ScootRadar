@@ -132,6 +132,7 @@ import com.plhery.scootradar.ui.chrome.LocationIssueCard
 import com.plhery.scootradar.ui.chrome.LocationSettings
 import com.plhery.scootradar.ui.chrome.MapStatusBanner
 import com.plhery.scootradar.ui.chrome.ZoneLegend
+import com.plhery.scootradar.ui.chrome.zoneLegendIsEmpty
 import com.plhery.scootradar.ui.dock.PANEL_FOOT
 import com.plhery.scootradar.ui.dock.ScooterControlDock
 import com.plhery.scootradar.ui.filters.ScooterFilterSheet
@@ -1048,10 +1049,11 @@ private fun ZoneLegendOverTheMap(
 ) {
     val state by controller.zoneState.collectAsStateWithLifecycle()
     val count by controller.mapOperatorZoneCount.collectAsStateWithLifecycle()
+    val held by controller.mapHoldsZones.collectAsStateWithLifecycle()
     val slowSpeeds by controller.mapOperatorSlowSpeeds.collectAsStateWithLifecycle()
     val rules by controller.mapRuleZones.collectAsStateWithLifecycle()
     val notices by controller.mapZoneNotices.collectAsStateWithLifecycle()
-    if (state == ScooterZoneState.Off && rules.isEmpty() && notices.isEmpty()) return
+    if (zoneLegendIsEmpty(state, count, rules = rules.isNotEmpty(), notices = notices.isNotEmpty(), held = held)) return
     val density = LocalDensity.current.density
     ZoneLegend(
         state = state,

@@ -116,6 +116,9 @@ struct ScooterZoneResponse: Equatable, Sendable {
     var unavailable = false
     /// Zones were left out to keep the answer small.
     var truncated: Bool
+    /// The operators with zones in the area or near it, though none may lie in it: theirs are known here. Older
+    /// servers leave it out.
+    var near: Set<String> = []
 }
 
 extension ScooterZoneResponse: Decodable {
@@ -124,6 +127,7 @@ extension ScooterZoneResponse: Decodable {
         let pending: Bool?
         let unavailable: Bool?
         let truncated: Bool?
+        let near: Set<String>?
     }
     /// A zone as it comes, with a kind this version may not know.
     private struct Payload: Decodable {
@@ -140,6 +144,7 @@ extension ScooterZoneResponse: Decodable {
         pending = meta?.pending ?? false
         unavailable = meta?.unavailable ?? false
         truncated = meta?.truncated ?? false
+        near = meta?.near ?? []
         // A kind added later is left out, and parking, which only cities set and the
         // operators' legend does not name, as is a ring with too few points.
         zones = try container.decode([Payload].self, forKey: .zones).compactMap { payload in

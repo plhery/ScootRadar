@@ -143,6 +143,11 @@ data class ScooterZoneResponse(
     val unavailable: Boolean = false,
     /** Zones were left out to keep the answer small. */
     val truncated: Boolean,
+    /**
+     * The operators with zones in the area or near it, though none may lie in it: theirs are known here. Older servers
+     * leave it out.
+     */
+    val near: Set<String> = emptySet(),
 ) {
     /** Reads the server's answer; the app never writes one. */
     internal object Serializer : KSerializer<ScooterZoneResponse> {
@@ -157,6 +162,7 @@ data class ScooterZoneResponse(
                 pending = body.meta?.pending ?: false,
                 unavailable = body.meta?.unavailable ?: false,
                 truncated = body.meta?.truncated ?: false,
+                near = body.meta?.near ?: emptySet(),
             )
         }
 
@@ -168,7 +174,12 @@ data class ScooterZoneResponse(
     private class Body(val zones: List<Payload>, val meta: Meta? = null)
 
     @Serializable
-    private class Meta(val pending: Boolean? = null, val unavailable: Boolean? = null, val truncated: Boolean? = null)
+    private class Meta(
+        val pending: Boolean? = null,
+        val unavailable: Boolean? = null,
+        val truncated: Boolean? = null,
+        val near: Set<String>? = null,
+    )
 
     /** A zone as it comes, with a kind this version may not know. */
     @Serializable

@@ -60,6 +60,7 @@ import { SITE_NAME } from '@/lib/site';
 import { useDesktopLayout } from '@/lib/useDesktopLayout';
 import { focusSearchBar } from '@/lib/useFocusHandover';
 import { useRecentPlace } from '@/lib/useRecentPlace';
+import { zoneCitiesInView } from '@/lib/cityZones';
 import { useCityZones } from '@/lib/useCityZones';
 import { useRuleCatalogs } from '@/lib/useRuleCatalogs';
 import { loadCatalogCoverage, useCatalogCoverage, useCatalogCoverageFailed, useCities } from '@/lib/useCatalogCoverage';
@@ -542,6 +543,10 @@ export default function Home() {
     () => visibleRules(zoneAreaAddress ? zoneArea(zoneAreaAddress) : null, [...rules.ruleZones, ...cityZones]),
     [cityZones, rules.ruleZones, zoneAreaAddress]
   );
+  // Whether a city's own are known here, once they are loaded, though none may be in view.
+  const cityZonesHeld = useMemo(() => areaRules.length > 0 || zoneCitiesInView(mapQuery, rules.zoneCities)
+    .some(city => cityZones.some(zone => zone.source === city.source)),
+  [areaRules, cityZones, mapQuery, rules.zoneCities]);
   const activeRules = areaRules.map(zone => ruleInForce(zone, now) ? '1' : '0').join('');
   const drawnRuleZones = useMemo(() => areaRules.map((zone, index) => ruleShape(zone, activeRules[index] === '1')),
     [areaRules, activeRules]);
@@ -1496,7 +1501,8 @@ export default function Home() {
 
         <MapCredits />
 
-        {!searchExpanded && <ZoneLegend state={zoneData.state} zones={mapZones} rules={ruleZones} view={viewportBounds ?? undefined} />}
+        {!searchExpanded && <ZoneLegend state={zoneData.state} zones={mapZones} rules={ruleZones}
+          held={cityZonesHeld || zoneData.near?.some(provider => shownProviders.has(provider))} view={viewportBounds ?? undefined} />}
       </div>
 
       <MapWrapper
