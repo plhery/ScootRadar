@@ -122,6 +122,7 @@ class ScooterMapViewModel(
         // The panel opens folded if it was left so, before the screen is drawn: it doesn't fold before the eyes.
         if (savedState.get<Boolean>(PANEL_COLLAPSED) == true) controller.setPanelCollapsed(true)
         scope.launch { controller.isPanelCollapsed.collect { savedState[PANEL_COLLAPSED] = it } }
+        scope.launch { container.networkBack.collect { controller.networkCameBack() } }
     }
 
     private var hasStarted = false

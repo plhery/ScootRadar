@@ -1895,6 +1895,177 @@ extension ScooterMapModelTests {
         XCTAssertEqual(callsAfterEarlyReturn, 4)
     }
 
+    private var bernRegion: MKCoordinateRegion {
+        MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 46.948, longitude: 7.4474),
+            span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+        )
+    }
+
+    /// Zürich loaded, then a move to Bern three seconds later whose load fails.
+    private func bernFailed(
+        _ api: StubScooterAPI,
+        clock: TestClock,
+        failure: ScooterAPIError = .offline
+    ) async -> ScooterMapModel {
+        let model = makeModel(api: api, clock: clock)
+        model.updateViewport(zurichRegion, zoom: 16)
+        let loaded = await waitUntil { await api.snapshot().calls == 1 && model.lastUpdated != nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        clock.advance(3)
+        await api.setFailure(failure)
+        model.updateViewport(bernRegion, zoom: 16)
+        let failed = await waitUntil { await api.snapshot().calls == 2 && model.loadIssue != nil && !model.isLoading }
+        XCTAssertTrue(failed)
+        return model
+    }
+
+    /// The view before it had been loaded three seconds earlier: its refresh a minute later was all the map waited for.
+    func testAViewThatFailedIsAskedForAgainAfterTheGapNotWithTheRefreshOfTheOneBefore() async {
+        let clock = TestClock()
+        let api = StubScooterAPI(response: timedResponse(generatedAt: clock.now, expiresIn: 300))
+        let model = await bernFailed(api, clock: clock)
+
+        clock.advance(9)
+        model.autoRefreshIfNeeded()
+        await settle()
+        let early = await api.snapshot().calls
+        XCTAssertEqual(early, 2)
+        await api.setFailure(nil)
+        clock.advance(1)
+        model.autoRefreshIfNeeded()
+        let loaded = await waitUntil { await api.snapshot().calls == 3 && model.loadIssue == nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+        let asked = await api.askedBounds()
+        XCTAssertEqual(asked.last?.contains(latitude: 46.948, longitude: 7.4474), true)
+
+        // Loaded, its own refresh is a minute away again.
+        clock.advance(55)
+        model.autoRefreshIfNeeded()
+        await settle()
+        let calls = await api.snapshot().calls
+        XCTAssertEqual(calls, 3)
+    }
+
+    func testReturningToTheAppAsksAtOnceForTheViewThatFailed() async {
+        let clock = TestClock()
+        let api = StubScooterAPI(response: timedResponse(generatedAt: clock.now, expiresIn: 300))
+        let model = await bernFailed(api, clock: clock)
+
+        model.becameInactive()
+        clock.advance(30)
+        model.autoRefreshIfNeeded()
+        await settle()
+        let away = await api.snapshot().calls
+        XCTAssertEqual(away, 2, "Nothing is asked for meanwhile")
+        await api.setFailure(nil)
+        model.becameActive()
+        let loaded = await waitUntil { await api.snapshot().calls == 3 && model.loadIssue == nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+    }
+
+    func testOnlineAgainWhatFailedIsAskedForAtOnce() async {
+        let clock = TestClock()
+        let api = StubScooterAPI(response: timedResponse(generatedAt: clock.now, expiresIn: 300))
+        let model = await bernFailed(api, clock: clock)
+
+        clock.advance(1)
+        await api.setFailure(nil)
+        model.networkCameBack()
+        let loaded = await waitUntil { await api.snapshot().calls == 3 && model.loadIssue == nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+
+        // With nothing failed, another network asks for nothing.
+        clock.advance(20)
+        model.networkCameBack()
+        await settle()
+        let calls = await api.snapshot().calls
+        XCTAssertEqual(calls, 3)
+    }
+
+    /// A phone leaving a Wi-Fi changes its network several times in a few seconds: one request, then the usual gap.
+    func testANetworkThatComesAndGoesIsAnsweredWithOneRequestAGap() async {
+        let clock = TestClock()
+        let api = StubScooterAPI(response: timedResponse(generatedAt: clock.now, expiresIn: 300))
+        let model = await bernFailed(api, clock: clock)
+
+        for _ in 0 ..< 9 {
+            model.networkCameBack()
+            await settle()
+            clock.advance(1)
+            model.autoRefreshIfNeeded()
+        }
+        await settle()
+        var calls = await api.snapshot().calls
+        XCTAssertEqual(calls, 3, "One in nine seconds")
+        clock.advance(1)
+        model.autoRefreshIfNeeded()
+        let again = await waitUntil { await api.snapshot().calls == 4 && !model.isLoading }
+        XCTAssertTrue(again, "Then the gap's")
+
+        // In the background it asks for nothing: the return does.
+        model.becameInactive()
+        clock.advance(20)
+        model.networkCameBack()
+        await settle()
+        calls = await api.snapshot().calls
+        XCTAssertEqual(calls, 4)
+    }
+
+    func testARequestSentBeforeTheNetworkChangedIsAskedForAgainAtOnceIfItFails() async {
+        let clock = TestClock()
+        let api = HeldScooterAPI(response: timedResponse(generatedAt: clock.now, expiresIn: 300))
+        let model = makeModel(api: api, clock: clock)
+        await api.holdNextRequest()
+        model.refresh()
+        let sent = await waitUntil { await api.isHolding }
+        XCTAssertTrue(sent)
+        model.networkCameBack()
+        await settle()
+        var calls = await api.callCount()
+        XCTAssertEqual(calls, 1, "It may still be answered")
+
+        await api.release(failing: .offline)
+        let failed = await waitUntil { model.loadIssue != nil && !model.isLoading }
+        XCTAssertTrue(failed)
+        await api.holdNextRequest()
+        clock.advance(0.5)
+        model.autoRefreshIfNeeded()
+        let sentAgain = await waitUntil { await api.isHolding }
+        XCTAssertTrue(sentAgain)
+
+        // The second was sent on the new network: failed too, it waits the gap out.
+        await api.release(failing: .offline)
+        let failedAgain = await waitUntil { await !api.isHolding && !model.isLoading }
+        XCTAssertTrue(failedAgain)
+        clock.advance(9)
+        model.autoRefreshIfNeeded()
+        await settle()
+        calls = await api.callCount()
+        XCTAssertEqual(calls, 2)
+        clock.advance(1)
+        model.autoRefreshIfNeeded()
+        let loaded = await waitUntil { await api.callCount() == 3 && model.loadIssue == nil && !model.isLoading }
+        XCTAssertTrue(loaded)
+    }
+
+    func testAnotherNetworkDoesNotCutShortTheWaitTheServerAskedFor() async {
+        for failure in [ScooterAPIError.refused(retryAfter: 60), .serverDown(ScooterMaintenance(retryAfter: 60))] {
+            let clock = TestClock()
+            let api = StubScooterAPI(response: timedResponse(generatedAt: clock.now, expiresIn: 300))
+            let model = await bernFailed(api, clock: clock, failure: failure)
+            clock.advance(30)
+            model.networkCameBack()
+            await settle()
+            let held = await api.snapshot().calls
+            XCTAssertEqual(held, 2, "\(failure)")
+            clock.advance(31)
+            model.autoRefreshIfNeeded()
+            let asked = await waitUntil { await api.snapshot().calls == 3 && !model.isLoading }
+            XCTAssertTrue(asked, "\(failure)")
+        }
+    }
+
     func testAutomaticRefreshPausesHalfAnHourAfterTheLastTouchUntilTheNext() async {
         let clock = TestClock()
         let api = StubScooterAPI(response: timedResponse(generatedAt: clock.now, expiresIn: 300))

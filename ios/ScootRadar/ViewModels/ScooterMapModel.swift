@@ -721,6 +721,10 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// (noteRefusal), and how many came in a row.
     @ObservationIgnored private var refusedUntil: Date?
     @ObservationIgnored private var refusals = 0
+    /// When a change of the phone's network was last answered with a request (takeNetworkAsk).
+    @ObservationIgnored private var networkAskedAt: Date?
+    /// The network changed with the request under way: sent before it, it is asked for again if it fails.
+    @ObservationIgnored private var networkCameBackMeanwhile = false
     /// The last response was refreshing, for this query; its follow-up was already granted.
     @ObservationIgnored private var followedUpQuery: ScooterFollowUpQuery?
     @ObservationIgnored private var vehiclesExpireAt: Date?
@@ -2157,6 +2161,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         return TimeInterval(seconds)
     }
 
+    /// When the data on the map was last what was asked for; nil while a load has failed, which stays due until one
+    /// succeeds: a view moved to as the line dropped waited for the refresh of the view before it, up to a minute with
+    /// the line long back.
+    private var freshSince: Date? { loadIssue == nil ? lastSuccessAt : nil }
+
     private func refreshIfDue(respectingAttemptGap: Bool) {
         // A request in flight decides the outcome; nothing is cleared meanwhile.
         guard isSceneActive, fetchTask == nil else { return }
@@ -2167,14 +2176,14 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
         let due = respectingAttemptGap || maintenance != nil
             ? refreshPolicy.nextAttempt(
-                lastSuccess: lastSuccessAt,
+                lastSuccess: freshSince,
                 refreshAfter: refreshAfter,
                 expiresAt: vehiclesExpireAt,
                 lastAttempt: lastAttemptAt,
                 attemptGap: followUpGap
             )
             : refreshPolicy.refreshDue(
-                lastSuccess: lastSuccessAt,
+                lastSuccess: freshSince,
                 refreshAfter: refreshAfter,
                 expiresAt: vehiclesExpireAt,
                 attemptGap: followUpGap
@@ -2190,6 +2199,25 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         } else {
             scheduleAutomaticRefresh()
         }
+    }
+
+    /// The phone is online again, or on another network: what failed is asked for at once, not at the end of the gap
+    /// between attempts, as on the website. A request still under way was sent before, and is asked for again at once
+    /// if it fails.
+    func networkCameBack() {
+        if fetchTask != nil {
+            networkCameBackMeanwhile = true
+        } else if isSceneActive, loadIssue != nil, takeNetworkAsk() {
+            refreshIfDue(respectingAttemptGap: false)
+        }
+    }
+
+    /// One such ask per gap: a phone leaving a Wi-Fi may change its network several times in a few seconds.
+    private func takeNetworkAsk() -> Bool {
+        let now = clock()
+        if let networkAskedAt, now.timeIntervalSince(networkAskedAt) < refreshPolicy.minimumAttemptGap { return false }
+        networkAskedAt = now
+        return true
     }
 
     /// A touch anywhere in the window, or a key: a paused map refreshes at once
@@ -2229,7 +2257,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         guard isSceneActive, fetchTask == nil, lastAttemptAt != nil else { return }
 
         let nextAttempt = refreshPolicy.nextAttempt(
-            lastSuccess: lastSuccessAt,
+            lastSuccess: freshSince,
             refreshAfter: refreshAfter,
             expiresAt: vehiclesExpireAt,
             lastAttempt: lastAttemptAt,
@@ -2880,6 +2908,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
 
             guard !Task.isCancelled else { return }
             isLoading = true
+            networkCameBackMeanwhile = false
             // The map went elsewhere, or shows other vehicles, than the launch asked for. On a slow phone it may only
             // not have come there yet: the view it opened on is then asked for, and the launch's answer still awaited.
             if askedAhead == nil, !isGoingToRider || usableLaunchAsk == nil { dropLaunchAsk() }
@@ -2967,6 +2996,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
                 // Asked again quietly while the server is down, when the Worker says.
                 maintenance = (error as? ScooterAPIError)?.maintenance
                 followUpGap = maintenance.map(refreshPolicy.maintenanceGap)
+                    ?? (networkCameBackMeanwhile && takeNetworkAsk() ? refreshPolicy.minimumFollowUp : nil)
                 handleLoadFailure(ScooterLoadFailure(error))
                 reviewAfterLoad()
             }

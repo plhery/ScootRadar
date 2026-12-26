@@ -13,6 +13,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.scootradar.RecordingAnalytics
 import com.plhery.scootradar.TrackedEvent
 import com.plhery.scootradar.core.api.ScooterAPIClient
+import com.plhery.scootradar.core.api.ScooterAPIError
 import com.plhery.scootradar.core.model.GeoBounds
 import com.plhery.scootradar.core.model.InMemoryScooterDefaults
 import com.plhery.scootradar.core.model.ScooterLanguageChoice
@@ -26,6 +27,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -133,6 +135,24 @@ class ScooterMapViewModelTest {
         assertEquals(1, api.cancelled)
     }
 
+    /** What failed without a connection comes as the phone's network is back, not at the end of the gap (watchNetwork). */
+    @Test
+    fun theMapAsksAgainAsTheNetworkIsBack() {
+        val container = AppContainer(context)
+        val model = model(container = container)
+        api.failure = ScooterAPIError.Offline()
+        model.controller.refresh()
+        idle()
+        assertEquals(1, api.calls)
+        assertNotNull(model.controller.loadIssue.value)
+
+        api.failure = null
+        container.networkBack.tryEmit(Unit)
+        idle()
+        assertEquals(2, api.calls)
+        assertNull(model.controller.loadIssue.value)
+    }
+
     @Test
     fun aPanelLeftFoldedOpensFoldedAfterTheProcessEndsAndNothingElseIsKept() {
         // X-AD18: `@SceneStorage("panelCollapsed")`, and nothing else of the screen.
@@ -154,8 +174,10 @@ class ScooterMapViewModelTest {
         assertFalse(model(open).controller.isPanelCollapsed.value)
     }
 
-    private fun model(savedState: SavedStateHandle = SavedStateHandle()): ScooterMapViewModel {
-        val container = AppContainer(context)
+    private fun model(
+        savedState: SavedStateHandle = SavedStateHandle(),
+        container: AppContainer = AppContainer(context),
+    ): ScooterMapViewModel {
         val factory = viewModelFactory {
             initializer {
                 ScooterMapViewModel(
@@ -173,9 +195,10 @@ class ScooterMapViewModelTest {
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 
-    /** A server with one scooter, which keeps the thread each request came on, or holds it until it is cancelled. */
+    /** A server with one scooter, which keeps the thread each request came on, or holds it until it is cancelled, or fails. */
     private class RecordingAPI : ScooterAPIClient {
         var holds = false
+        var failure: ScooterAPIError? = null
         val threads = mutableListOf<Thread>()
         var cancelled = 0
             private set
@@ -191,6 +214,7 @@ class ScooterMapViewModelTest {
                     throw e
                 }
             }
+            failure?.let { throw it }
             return ScooterResponse(vehicles = listOf(scooter(id = "one", provider = "lime")))
         }
     }

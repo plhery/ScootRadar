@@ -326,6 +326,11 @@ There is no refresh button. **Try again** appears only when something failed:
 - the data expired and the refresh after that failed: the map is cleared and the
   dock says the positions are out of date.
 
+What failed is asked for again ten seconds later, whatever was loaded before it,
+and at once when the app comes back to the front or the phone is online again or
+on another network (`networkCameBack`, at most once in ten seconds). The Android
+app and the website do the same.
+
 While the server behind the data is down, for maintenance or a reboot, the
 Worker says so (`X-Scooter-Origin: down`; DEPLOY.md, "Maintenance") and none of
 this applies: a calm notice under the search bar, with a clock and no button,

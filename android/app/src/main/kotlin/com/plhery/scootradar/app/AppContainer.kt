@@ -34,6 +34,8 @@ import com.plhery.scootradar.core.model.ScooterWalkTarget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
 
 /**
  * What the app's screens share for as long as the app runs: its defaults, the server, the formats :core asks
@@ -91,6 +93,9 @@ class AppContainer(
     } else {
         null
     }
+
+    /** That the phone's network reaches the internet again, or is another one, for the map to ask again (watchNetwork). */
+    val networkBack = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
     val directions = ScootRadarWalkingDirections()
 
@@ -158,13 +163,21 @@ class AppContainer(
      * tells a default network's callback of its loss only when no other network takes its place, and what it says of
      * the networks within the callback may be out of date, so the loss is enough (review-app-ah 2). A network taking
      * the place of another, as mobile data takes a Wi-Fi's that no longer reaches the internet, is [switched]: the
-     * server's connections kept on the one left close. Called once, as the app starts.
+     * server's connections kept on the one left close. A network that reaches the internet, where there was none or
+     * another, is [reached]: the map asks again for what failed ([networkBack]). Called once, as the app starts.
      */
-    fun watchNetwork(switched: () -> Unit = api::networkChanged, lost: () -> Unit = api::networkLost) {
+    fun watchNetwork(
+        switched: () -> Unit = api::networkChanged,
+        reached: () -> Unit = { networkBack.tryEmit(Unit) },
+        lost: () -> Unit = api::networkLost,
+    ) {
         val connectivity = context.getSystemService(ConnectivityManager::class.java) ?: return
         connectivity.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
             // The network the phone's requests go out on: Android calls a callback on one thread, one call at a time.
             private var current: Network? = null
+
+            /** The network that reached the internet last, that of the app's start among them; null once it no longer does. */
+            private var reaching: Network? = connectivity.activeNetwork.takeUnless { isOffline() }
 
             override fun onAvailable(network: Network) {
                 val previous = current
@@ -172,8 +185,16 @@ class AppContainer(
                 if (previous != null && previous != network) switched()
             }
 
+            // Told right after onAvailable, and again once Android has seen the network reach the internet.
+            override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
+                val previous = reaching
+                reaching = network.takeIf { capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) }
+                if (reaching != null && reaching != previous) reached()
+            }
+
             override fun onLost(network: Network) {
                 current = null
+                reaching = null
                 lost()
             }
         })

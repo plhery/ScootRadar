@@ -349,6 +349,40 @@ class AppContainerTest {
     }
 
     /**
+     * The map asks again once a network reaches the internet, not as it connects: there Android has not seen it do so
+     * yet, and a hotel's Wi-Fi may not before its login page. The network the app started on is no news.
+     */
+    @Test
+    fun aNetworkIsBackOnceItReachesTheInternet() {
+        val connectivity = context.getSystemService(ConnectivityManager::class.java)
+        val callbacks = shadowOf(connectivity).networkCallbacks.toSet()
+        val wifi = checkNotNull(connectivity.activeNetwork)
+        val mobile = connectivity.allNetworks.first { it != wifi }
+        val connected = ShadowNetworkCapabilities.newInstance().also { shadowOf(it).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) }
+        val reaching = ShadowNetworkCapabilities.newInstance().also { shadowOf(it).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) }
+        shadowOf(connectivity).setNetworkCapabilities(wifi, reaching)
+        var reached = 0
+        AppContainer(context).watchNetwork(reached = { reached++ })
+        val watch = (shadowOf(connectivity).networkCallbacks - callbacks).single()
+
+        watch.onAvailable(wifi)
+        watch.onCapabilitiesChanged(wifi, reaching)
+        assertEquals("the one the app started on", 0, reached)
+
+        watch.onLost(wifi)
+        watch.onAvailable(wifi)
+        watch.onCapabilitiesChanged(wifi, connected)
+        assertEquals("connected only", 0, reached)
+        watch.onCapabilitiesChanged(wifi, reaching)
+        watch.onCapabilitiesChanged(wifi, reaching)
+        assertEquals("told twice, back once", 1, reached)
+
+        watch.onAvailable(mobile)
+        watch.onCapabilitiesChanged(mobile, reaching)
+        assertEquals("another network", 2, reached)
+    }
+
+    /**
      * An idle connection of the app's own client (ScooterAPI.privateClient), to the phone itself, which stands for
      * the server's: [closed] counts down as the client closes it, which the server sees.
      */

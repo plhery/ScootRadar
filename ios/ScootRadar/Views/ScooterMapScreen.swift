@@ -1,4 +1,5 @@
 import CoreLocation
+import Network
 import StoreKit
 import SwiftUI
 import UIKit
@@ -148,6 +149,12 @@ struct ScooterMapScreen: View {
             }
         }
         .onDisappear { model.becameInactive() }
+        .task {
+            // The first path is the network the app started on: no news.
+            for await path in NWPathMonitor().dropFirst() where path.status == .satisfied {
+                model.networkCameBack()
+            }
+        }
         // The panel opens folded if it was left so, without folding before the eyes.
         .onAppear {
             guard panelCollapsed else { return }

@@ -101,6 +101,7 @@ import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.builtins.ListSerializer
@@ -1959,6 +1960,144 @@ class ScooterMapControllerTest {
         model.becameActive()
         settle()
         assertEquals(4, api.calls)
+    }
+
+    /** Zürich loaded, then a move to Bern three seconds later whose load fails. */
+    private fun TestScope.bernFailed(api: StubScooterAPI, failure: ScooterAPIError = ScooterAPIError.Offline()): ScooterMapController {
+        val model = makeController(api)
+        model.updateViewport(zurichRegion, zoom = 16)
+        assertTrue(waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
+        advanceTimeBy(3_000)
+        api.setFailure(failure)
+        model.updateViewport(bernRegion, zoom = 16)
+        assertTrue(waitUntil { api.calls == 2 && model.loadIssue.value != null && !model.isLoading.value })
+        return model
+    }
+
+    /** The view before it had been loaded three seconds earlier: its refresh a minute later was all the map waited for. */
+    @Test
+    fun aViewThatFailedIsAskedForAgainAfterTheGapNotWithTheRefreshOfTheOneBefore() = runTest {
+        val api = StubScooterAPI(timedResponse(generatedAt = TestClock().now, expiresIn = 300.0))
+        val model = bernFailed(api)
+
+        advanceTimeBy(9_000)
+        runCurrent()
+        assertEquals(2, api.calls)
+        api.setFailure(null)
+        advanceTimeBy(1_500)
+        runCurrent()
+        assertEquals(3, api.calls)
+        assertNull(model.loadIssue.value)
+        assertTrue(api.askedBounds.last().contains(latitude = 46.948, longitude = 7.4474))
+        // Loaded, its own refresh is a minute away again.
+        advanceTimeBy(55_000)
+        runCurrent()
+        assertEquals(3, api.calls)
+    }
+
+    @Test
+    fun returningToTheAppAsksAtOnceForTheViewThatFailed() = runTest {
+        val api = StubScooterAPI(timedResponse(generatedAt = TestClock().now, expiresIn = 300.0))
+        val model = bernFailed(api)
+
+        model.becameInactive()
+        advanceTimeBy(30_000)
+        runCurrent()
+        assertEquals("nothing is asked for meanwhile", 2, api.calls)
+        api.setFailure(null)
+        model.becameActive()
+        settle()
+        assertEquals(3, api.calls)
+        assertNull(model.loadIssue.value)
+    }
+
+    @Test
+    fun onlineAgainWhatFailedIsAskedForAtOnce() = runTest {
+        val api = StubScooterAPI(timedResponse(generatedAt = TestClock().now, expiresIn = 300.0))
+        val model = bernFailed(api)
+
+        advanceTimeBy(1_000)
+        api.setFailure(null)
+        model.networkCameBack()
+        settle()
+        assertEquals(3, api.calls)
+        assertNull(model.loadIssue.value)
+
+        // With nothing failed, another network asks for nothing.
+        advanceTimeBy(20_000)
+        model.networkCameBack()
+        settle()
+        assertEquals(3, api.calls)
+    }
+
+    /** A phone leaving a Wi-Fi changes its network several times in a few seconds: one request, then the usual gap. */
+    @Test
+    fun aNetworkThatComesAndGoesIsAnsweredWithOneRequestAGap() = runTest {
+        val api = StubScooterAPI(timedResponse(generatedAt = TestClock().now, expiresIn = 300.0))
+        val model = bernFailed(api)
+
+        repeat(9) {
+            model.networkCameBack()
+            advanceTimeBy(1_000)
+            runCurrent()
+        }
+        assertEquals("one in nine seconds", 3, api.calls)
+        advanceTimeBy(1_500)
+        runCurrent()
+        assertEquals("then the gap's", 4, api.calls)
+
+        // In the background it asks for nothing: the return does.
+        model.becameInactive()
+        advanceTimeBy(20_000)
+        model.networkCameBack()
+        settle()
+        assertEquals(4, api.calls)
+    }
+
+    @Test
+    fun aRequestSentBeforeTheNetworkChangedIsAskedForAgainAtOnceIfItFails() = runTest {
+        val api = HeldScooterAPI(timedResponse(generatedAt = TestClock().now, expiresIn = 300.0))
+        val model = makeController(api)
+        api.holdNextRequest()
+        model.refresh()
+        assertTrue(waitUntil { api.isHolding })
+        model.networkCameBack()
+        settle()
+        assertEquals("it may still be answered", 1, api.callCount())
+
+        api.holdNextRequest()
+        api.release(failing = ScooterAPIError.Offline())
+        assertTrue(waitUntil { api.isHolding })
+        assertEquals(2, api.callCount())
+
+        // The second was sent on the new network: failed too, it waits the gap out.
+        api.release(failing = ScooterAPIError.Offline())
+        advanceTimeBy(9_000)
+        runCurrent()
+        assertEquals(2, api.callCount())
+        advanceTimeBy(1_500)
+        runCurrent()
+        assertEquals(3, api.callCount())
+        assertNull(model.loadIssue.value)
+    }
+
+    @Test
+    fun anotherNetworkDoesNotCutShortTheWaitTheServerAskedFor() = runTest {
+        for (failure in listOf(
+            ScooterAPIError.Refused(retryAfter = 60.0),
+            ScooterAPIError.ServerDown(ScooterMaintenance(retryAfter = 60.0)),
+        )) {
+            val api = StubScooterAPI(timedResponse(generatedAt = TestClock().now.plusMillis(currentTime), expiresIn = 300.0))
+            val model = bernFailed(api, failure)
+            advanceTimeBy(30_000)
+            model.networkCameBack()
+            settle()
+            assertEquals("$failure", 2, api.calls)
+            advanceTimeBy(31_000)
+            runCurrent()
+            assertEquals("$failure", 3, api.calls)
+            model.becameInactive()
+        }
     }
 
     @Test
@@ -5057,6 +5196,7 @@ class ScooterMapControllerTest {
         ScreenRect(x.toDouble(), y.toDouble(), width.toDouble(), height.toDouble())
 
     private val zurichRegion =MapRegion(GeoPoint(47.3769, 8.5417), latitudeDelta = 0.01, longitudeDelta = 0.01)
+    private val bernRegion = zurichRegion.copy(center = GeoPoint(latitude = 46.948, longitude = 7.4474))
 
     /** A good first fix in Zürich. */
     private val zurichFix: ScooterLocationFix

@@ -705,6 +705,12 @@ class ScooterMapController(
     private var refusedUntil: Instant? = null
     private var refusals = 0
 
+    /** When a change of the phone's network was last answered with a request ([takeNetworkAsk]). */
+    private var networkAskedAt: Instant? = null
+
+    /** The network changed with the request under way: sent before it, it is asked for again if it fails. */
+    private var networkCameBackMeanwhile = false
+
     /** The last response was refreshing, for this query; its follow-up was already granted. */
     private var followedUpQuery: ScooterFollowUpQuery? = null
     private var vehiclesExpireAt: Instant? = null
@@ -1391,6 +1397,14 @@ class ScooterMapController(
             return seconds.toDouble()
         }
 
+    /**
+     * When the data on the map was last what was asked for; null while a load has failed, which stays due until one
+     * succeeds: a view moved to as the line dropped waited for the refresh of the view before it, up to a minute with
+     * the line long back.
+     */
+    private val freshSince: Instant?
+        get() = lastSuccessAt.takeIf { _loadIssue.value == null }
+
     private fun refreshIfDue(respectingAttemptGap: Boolean) {
         // A request in flight decides the outcome; nothing is cleared meanwhile.
         if (!isSceneActive || fetchTask != null) return
@@ -1401,7 +1415,7 @@ class ScooterMapController(
 
         val due = if (respectingAttemptGap || maintenance.value != null) {
             refreshPolicy.nextAttempt(
-                lastSuccess = lastSuccessAt,
+                lastSuccess = freshSince,
                 refreshAfter = refreshAfter,
                 expiresAt = vehiclesExpireAt,
                 lastAttempt = lastAttemptAt,
@@ -1409,7 +1423,7 @@ class ScooterMapController(
             )
         } else {
             refreshPolicy.refreshDue(
-                lastSuccess = lastSuccessAt,
+                lastSuccess = freshSince,
                 refreshAfter = refreshAfter,
                 expiresAt = vehiclesExpireAt,
                 attemptGap = followUpGap,
@@ -1426,6 +1440,27 @@ class ScooterMapController(
         } else {
             scheduleAutomaticRefresh()
         }
+    }
+
+    /**
+     * The phone is online again, or on another network: what failed is asked for at once, not at the end of the gap
+     * between attempts, as on the website. A request still under way was sent before, and is asked for again at once
+     * if it fails.
+     */
+    fun networkCameBack() {
+        if (fetchTask != null) {
+            networkCameBackMeanwhile = true
+        } else if (isSceneActive && _loadIssue.value != null && takeNetworkAsk()) {
+            refreshIfDue(respectingAttemptGap = false)
+        }
+    }
+
+    /** One such ask per gap: a phone leaving a Wi-Fi may change its network several times in a few seconds. */
+    private fun takeNetworkAsk(): Boolean {
+        val now = clock()
+        if (networkAskedAt?.let { now.timeIntervalSince(it) < refreshPolicy.minimumAttemptGap } == true) return false
+        networkAskedAt = now
+        return true
     }
 
     /** A touch anywhere in the window, or a key: a paused map refreshes at once if its data is due, and the automatic refreshes start again. */
@@ -1465,7 +1500,7 @@ class ScooterMapController(
         if (!isSceneActive || fetchTask != null || lastAttemptAt == null) return
 
         val nextAttempt = refreshPolicy.nextAttempt(
-            lastSuccess = lastSuccessAt,
+            lastSuccess = freshSince,
             refreshAfter = refreshAfter,
             expiresAt = vehiclesExpireAt,
             lastAttempt = lastAttemptAt,
@@ -2186,6 +2221,7 @@ class ScooterMapController(
                 if (wait > Duration.ZERO) delay(wait)
                 if (!isActive) return@launch
                 _isLoading.value = true
+                networkCameBackMeanwhile = false
 
                 val response = try {
                     api.scooters(
@@ -2208,6 +2244,7 @@ class ScooterMapController(
                     val maintenance = (error as? ScooterAPIError)?.maintenance
                     _maintenance.value = maintenance
                     followUpGap = maintenance?.let(refreshPolicy::maintenanceGap)
+                        ?: if (networkCameBackMeanwhile && takeNetworkAsk()) refreshPolicy.minimumFollowUp else null
                     handleLoadFailure(ScooterLoadFailure(error))
                     reviewAfterLoad()
                     return@launch
