@@ -114,7 +114,26 @@ describe('the providers gone from a town', () => {
       }
       expect(birdGone(lat, lng, Date.parse('2027-01-05T00:00:00Z')), city).toEqual([]);
     }
-    expect(DEPARTED_AREAS.filter(area => area.until).map(area => area.city)).toEqual(towns.map(([city]) => city));
+    expect(DEPARTED_AREAS.filter(area => area.until && !OVER_NEW_YEAR[area.id]).map(area => area.city)).toEqual(towns.map(([city]) => city));
+  });
+
+  // Their emptied feeds are read until then: thirty days would have ended on 31 December, and left them at 0 without a word.
+  const OVER_NEW_YEAR: Record<string, [until: string, lat: number, lng: number]> = {
+    bird_us_dallas: ['2027-01-04', 32.7767, -96.797], bird_us_los_angeles: ['2027-01-04', 34.0522, -118.2437],
+    bird_us_new_york: ['2027-01-04', 40.8448, -73.8648], bird_it_rome: ['2027-01-15', 41.8967, 12.4822],
+    spin_us_san_francisco: ['2027-01-04', 37.7793, -122.4193], spin_us_app_santa_monica: ['2027-01-04', 34.0195, -118.4912],
+    spin_us_app_sdsu: ['2027-01-04', 32.7757, -117.0719], spin_us_san_diego: ['2027-01-04', 32.8801, -117.234],
+    spin_us_davis: ['2027-01-04', 38.5449, -121.7405],
+  };
+
+  it('names Bird and Spin in nine places they left on 1 December until their feeds come out, over New Year too', () => {
+    for (const [id, [until, lat, lng]] of Object.entries(OVER_NEW_YEAR)) {
+      const area = DEPARTED_AREAS.find(entry => entry.id === id)!;
+      const named = (now: number) => departedProvidersForViewport({ south: lat - 0.05, north: lat + 0.05, west: lng - 0.0335, east: lng + 0.0335 }, now)
+        .some(gone => gone.provider === area.provider && gone.left === '2026-12-01');
+      expect([area.until, named(at('2027-01-02')), named(Date.parse(`${until}T23:59:59Z`))], id).toEqual([until, true, true]);
+      expect(named(Date.parse(`${until}T23:59:59Z`) + 1000), id).toBe(false);
+    }
   });
 
   it('says that Dott still rents bikes in Bruxelles, as Bolt will, and of no operator that left its town', () => {

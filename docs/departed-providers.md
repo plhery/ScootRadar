@@ -23,6 +23,10 @@ emoji in place of a count, and a tap says why:
   The 14 of them where others rent too are listed since 25 December only: Bird
   stood there with 0, in Lisboa, Porto and Innsbruck, or with "No data from Bird
   right now", in Long Beach.
+  So are the eight others left on 1 December whose emptied feeds are read until
+  that day too, and Roma to 15 January, when its feed comes out: Bird's Dallas,
+  Los Angeles and New York, and Spin's five in California. Thirty days would
+  have ended on 31 December, and left them at 0 without a word over New Year.
 - **☃️ On a seasonal break**: an operator whose scooters are away for the
   season in the town at the view's centre, from the catalogs' seasonal pauses
   (`seasonal` in the `data/*-scooter-feeds.json` catalogs) or a feed its operator closed for
