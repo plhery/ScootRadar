@@ -449,6 +449,10 @@ Complete sweeps are required before publication. Beam access and refresh
 tokens stay in a mode-0600 file on the cache's persistent volume; no Google
 credentials or visitor location are sent to Beam. Zones and parking guidance
 are not published yet. See [coverage, session renewal and live verification](docs/beam-app-map.md).
+Since the end of December 2026 the same map also supplies Neuron's scooters, in
+nine Australian towns ([Neuron](docs/beam-app-map.md#neuron)), under Neuron's
+own name. Wollongong's night-ban boundary is OpenStreetMap's (relation 6303077,
+ODbL), and the new towns' centres are GeoNames' (CC BY 4.0).
 
 ## LUUP rider app
 

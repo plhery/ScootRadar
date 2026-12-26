@@ -76,13 +76,56 @@ published. The sampled New Zealand, Thailand, Indonesia and US regions were
 empty. These observations do not establish that the operators have permanently
 left those markets. The public region list alone is not evidence of operation.
 
-`isNeuron: true` is a separate vehicle query: a Brisbane sample returned 2,267
-Neuron vehicles. Those are not included or labeled as Beam. The ordinary Beam
-query does include 459 Beam scooters in the initial Adelaide sample.
+Neuron's vehicles are a query of their own, below, and never in Beam's answer.
 
 Zones and parking guidance are not published yet. In particular, `CityGlobal`
 is a no-go mask containing holes for many service areas, not an ordinary local
 no-go polygon; publishing it as one would misrepresent the service area.
+
+## Neuron
+
+Beam and Neuron have been one company since September 2025, and the same map
+lists Neuron's vehicles when `vehiclesByH3` is given `isNeuron: true`, an
+argument Beam's app never sends. The user took the risk to Beam's account on
+26 December 2026, "in Brisbane or anywhere", and Neuron is on the map with it,
+under its own name and colour, with ids of its own (`neuron:<numeric id>`).
+Its regions are `neuron_au_*` in `data/australian-scooter-feeds.json`, with
+Beam's city id in `beamAppCity`; `server/beamApp.ts` asks for Neuron's
+vehicles where the region's `provider` is `neuron`, in the same pace and with
+the same session.
+
+The full sweeps of 26 December 2026, from Netcup at 17:47 UTC:
+
+| Town | City id | Scooters |
+| --- | ---: | ---: |
+| Brisbane | 6570 | 2,621 |
+| Adelaide | 7089 | 573 |
+| Townsville | 6665 | 411 |
+| Rockhampton | 1708 | 250 |
+| Wollongong | 2117 | 227 |
+| Bundaberg | 3165 | 213 |
+| Busselton, with Dunsborough | 6621 | 209, and one e-bike |
+| Port Phillip, with Hobsons Bay | 20 | 208 |
+| Yeppoon | 2124 | 96 |
+
+- **Apart from Beam's.** In ten towns asked both ways, no id, code or position
+  was in both answers. Adelaide has both brands: 468 of Beam's, 574 of
+  Neuron's. The other eight had none of Beam's, and Darwin none of Neuron's.
+- **Where it is not.** Five kilometres around the centres of 85 other places held
+  none: Neuron's former towns in New Zealand, Canada and the United Kingdom,
+  the rest of Australia, and Beam's cities in Asia and the United States.
+- **The rider's place counts.** The answer depends on the `latitude` and
+  `longitude` headers. At 04:46, 04:53 and 04:58 in Wollongong, a rider said to
+  stand there was given no scooter, one in Brisbane 224 and one in Sydney 220; at
+  05:00:09 the first was given the 224 too. Hire is closed there at night
+  ([Australia's guide](australian-scooter-feeds.md#night-bans)). The collector
+  sends the region's own centre, so a closed town empties on the map as it does
+  for its riders.
+- **Bounds.** Each is Neuron's service area, from the public `geoFences` around
+  the town, and every vehicle of the sweep, with about a kilometre to spare.
+- **No link.** Neuron's app (`Neuron.NeuronApp`, `com.hhyu.neuron`) was updated
+  in December 2026 and still rents them; no web address it claims was found, so
+  Open in opens its store page.
 
 ## Private session
 

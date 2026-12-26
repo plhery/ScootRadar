@@ -642,7 +642,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   RO: "Romania: Lime authenticated rider map; Bolt authenticated rider map; city centres from GeoNames",
   CZ: "Czechia: Lime authenticated rider map; city centres from GeoNames",
   QA: "Qatar: Lime authenticated rider map; city centres from GeoNames",
-  AU: "Australia: Lime authenticated rider map; city centres from GeoNames; Beam authenticated rider map; Geraldton's night-ban boundary from OpenStreetMap, ODbL",
+  AU: "Australia: Lime authenticated rider map; city centres from GeoNames; Beam authenticated rider map, which holds Neuron's scooters too; Geraldton's and Wollongong's night-ban boundaries from OpenStreetMap, ODbL",
   TR: "Turkey: BinBin anonymous app map; Beam authenticated rider map; Antalya's no-ride boulevard traced on OpenStreetMap, ODbL; AAR Bike GBFS",
   MY: "Malaysia: Beam authenticated rider map",
   KR: "South Korea: Beam authenticated rider map; GCOO anonymous app map; Kickgoing anonymous app map, Xingxing's scooters included; Swing anonymous app map, Deer's scooters included; Alpaca anonymous app map; DART anonymous app map; Seoul's no-ride streets traced on OpenStreetMap, ODbL",

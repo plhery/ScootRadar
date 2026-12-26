@@ -929,7 +929,13 @@ export const COVERED_CITY_ROWS: readonly CoveredCityRow[] = [
   ["au:Perth","Perth","AU",-31.882626,115.784912],
   ["au:Port Douglas","Port Douglas","AU",-16.4846,145.46363],
   ["au:Brisbane","Brisbane","AU",-27.46794,153.02809],
+  ["au:Bundaberg","Bundaberg","AU",-24.86621,152.3479],
+  ["au:Busselton","Busselton","AU",-33.65249,115.3455],
   ["au:Port Phillip","Port Phillip","AU",-37.8676,144.9808],
+  ["au:Rockhampton","Rockhampton","AU",-23.38032,150.50595],
+  ["au:Townsville","Townsville","AU",-19.26639,146.80569],
+  ["au:Wollongong","Wollongong","AU",-34.424,150.89345],
+  ["au:Yeppoon","Yeppoon","AU",-23.12683,150.74406],
   ["au:Canberra","Canberra","AU",-35.28346,149.12807],
   ["tr:İstanbul","İstanbul","TR",41.00824,28.97836],
   ["tr:Antalya","Antalya","TR",36.88414,30.70563],
@@ -1116,4 +1122,4 @@ export const COVERED_CITY_ROWS: readonly CoveredCityRow[] = [
 ];
 
 /** How many providers run their scooters, by the name riders see (COVERED_PROVIDER_TOTAL). */
-export const COVERED_PROVIDER_TOTAL = 40;
+export const COVERED_PROVIDER_TOTAL = 41;

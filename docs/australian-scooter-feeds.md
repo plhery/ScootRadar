@@ -50,9 +50,31 @@ contained 2,821 standing scooters. These entries preserve Lime's Brisbane
 coverage and use the [shared Beam collector](beam-app-map.md), with reviewed
 city ids, bounds and each city's canonical local time zone.
 
+## Neuron
+
+Neuron's scooters came on the map from [Beam's rider map](beam-app-map.md#neuron)
+at the end of December 2026: 4,808 of them on the 26th, in Brisbane, Adelaide,
+Townsville, Rockhampton, Wollongong, Bundaberg, Busselton with Dunsborough,
+Port Phillip with Hobsons Bay, and Yeppoon. Six are new towns; Brisbane and
+Port Phillip had Lime's, and Adelaide Beam's. Port Phillip keeps Lime's name for
+the town, with Melbourne as an alias, though Neuron's service area reaches north
+to Brimbank. New town centres are GeoNames'.
+
+Wollongong is New South Wales's trial, which ends on 22 January 2027
+([the state's page](https://www.nsw.gov.au/driving-boating-and-transport/bikes-e-bikes-e-scooters/e-micromobility-action-plan/related-projects-programs/shared-e-scooter-trial)).
+
 ## Night bans
 
-Geraldton is the one covered Australian town where renting stops at night, an
+Renting stops at night in two covered Australian towns, Geraldton and Wollongong.
+
+**Wollongong**, from 00:00 to 05:00, Sydney time, inside the council's area
+(OpenStreetMap relation 6303077). The end is measured: Neuron gave a rider there
+no scooter at 04:58 on 27 December 2026 and 224 at 05:00. The start is the
+council's rule, e-scooters from 5am until 12am in most areas, as a search engine
+quotes [its page](https://wollongong.nsw.gov.au/places/parking-transport/e-scooters),
+which refuses automated reading.
+
+**Geraldton** is an
 entry in [`rental-curfews.json`](../data/rental-curfews.json) from 01:00 to
 05:30, Perth time, inside the City of Greater Geraldton.
 

@@ -120,6 +120,7 @@ export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = 
   { label: "UZ/GE: JET app", href: "https://play.google.com/store/apps/details?id=com.jetscooters" },
   { label: "BR/CL/MX/KZ/CO/BY: Whoosh map", href: "https://whoosh.bike/" },
   { label: "ZA: Zippy rider map", href: "https://zippyride.app.link/" },
+  { label: "AU: Neuron map", href: "https://www.rideneuron.com/" },
   { label: "AU/TR/MY/KR: Beam map", href: "https://www.ridebeam.com/" },
   { label: "KR: GCOO map", href: "https://gcoo.io/" },
   { label: "KR: Kickgoing map", href: "https://kickgoing.io/" },
@@ -142,5 +143,5 @@ export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = 
 ];
 
 /** How many cities and countries ScootRadar covers (src/lib/coveredCities.ts). */
-export const COVERED_CITY_TOTAL = 1107;
+export const COVERED_CITY_TOTAL = 1113;
 export const COVERED_COUNTRY_TOTAL = 59;

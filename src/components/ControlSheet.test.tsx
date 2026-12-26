@@ -864,6 +864,7 @@ describe('ControlSheet settings', () => {
       'UZ/GE: JET app',
       'BR/CL/MX/KZ/CO/BY: Whoosh map',
       'ZA: Zippy rider map',
+      'AU: Neuron map',
       'AU/TR/MY/KR: Beam map',
       'KR: GCOO map',
       'KR: Kickgoing map',

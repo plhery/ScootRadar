@@ -202,12 +202,17 @@ export class BeamClient {
     return this.renewing;
   }
 
-  async vehicles(indexes: readonly string[], center: readonly number[], deadline = this.now() + 90_000): Promise<unknown> {
+  /**
+   * The vehicles in some H3 cells. Beam answers for the place the rider is said to stand, `center`: where Neuron's scooters
+   * can't be hired at night, a rider in the town is given none, and one elsewhere all of them (docs/beam-app-map.md, "Neuron").
+   */
+  async vehicles(indexes: readonly string[], center: readonly number[], deadline = this.now() + 90_000, neuron = false): Promise<unknown> {
     if (!indexes.length || indexes.length > BATCH_SIZE || indexes.some(index => !/^88[0-9a-f]{13}$/.test(index)) ||
       center.length !== 2 || !center.every(Number.isFinite) || Math.abs(center[0]) > 85 || Math.abs(center[1]) > 180) {
       throw new Error('Invalid Beam map request');
     }
-    const query = 'query($indexes:[String]!) { vehiclesByH3(indexes:$indexes) { id latitude longitude batteryLevel formFactor cityId } }';
+    // Neuron, one company with Beam since September 2025, is asked for apart: neither answer holds a vehicle of the other.
+    const query = `query($indexes:[String]!) { vehiclesByH3(indexes:$indexes${neuron ? ',isNeuron:true' : ''}) { id latitude longitude batteryLevel formFactor cityId } }`;
     let session = await this.current(center, deadline);
     const read = () => this.query(query, { indexes }, center, session.authToken, 'status', deadline);
     let data: Record<string, unknown>;
@@ -229,6 +234,8 @@ function invalidBeamField(v: Record<string, unknown>) {
     : typeof v.latitude !== 'number' || !Number.isFinite(v.latitude) || Math.abs(v.latitude) > 85 ? 'latitude' : 'longitude';
   return `${field} ${String(JSON.stringify(v[field])).slice(0, 20)}`;
 }
+/** Whose vehicles a region lists: Beam's, or Neuron's, which Beam's rider map holds too. */
+const brandOf = (system: RegionalScooterSystem) => system.provider === 'neuron' ? 'neuron' as const : 'beam' as const;
 /**
  * The standing scooters of a reply in the system's city and bounds, and since bikes came in beta its e-bikes
  * (`EBIKE`, vehicle_type "ebike"), with their charge (docs/bikes-beta.md). A scooter whose id, city or
@@ -238,7 +245,7 @@ function invalidBeamField(v: Record<string, unknown>) {
 export function parseBeamVehicles(payload: unknown, system: RegionalScooterSystem, malformed: string[] = []): BeamScooter[] {
   feedFields.noteReply('beam/vehicles', payload);
   if (!Array.isArray(payload) || payload.length > 30_000) throw new Error('Invalid Beam vehicle list');
-  const vehicles = new Map<string, BeamScooter>();
+  const vehicles = new Map<string, BeamScooter>(), provider = brandOf(system);
   for (const entry of payload) {
     const v = object(entry);
     if (!v || !['ESCOOTER', 'EBIKE', 'EMOPED', 'ESCOOTER_SEATED', ''].includes(String(v.formFactor))) throw new Error('Invalid Beam vehicle type');
@@ -252,12 +259,12 @@ export function parseBeamVehicles(payload: unknown, system: RegionalScooterSyste
     }
     if (v.cityId !== system.beamAppCity || !boundsContainPoint(system.bounds, v.latitude, v.longitude)) continue;
     // One id for every form factor, Beam's vehicle's: a bike's is never a scooter's.
-    const id = `beam:${v.id}`;
+    const id = `${provider}:${v.id}`;
     // A charge Beam does not know is unknown, as for the other app maps: on 26 October 2026 one
     // scooter's 255 in Cheongju failed the region's every collection.
     const battery = Number.isInteger(v.batteryLevel) && (v.batteryLevel as number) >= 0 && (v.batteryLevel as number) <= 100
       ? v.batteryLevel as number : null;
-    vehicles.set(id, { provider: 'beam', vehicle_id: id, lat: v.latitude, lng: v.longitude,
+    vehicles.set(id, { provider, vehicle_id: id, lat: v.latitude, lng: v.longitude,
       battery, range_m: null, deep_link: null, distance_m: null, ...bike && { vehicle_type: 'ebike' } });
   }
   return [...vehicles.values()];
@@ -268,10 +275,10 @@ export async function collectBeamRegion(system: RegionalScooterSystem,
   api: Pick<BeamClient, 'vehicles'> = defaultClient ??= new BeamClient()): Promise<SourceVehicles> {
   if (!Number.isSafeInteger(system.beamAppCity) || system.beamAppCity! <= 0) throw new Error('Not a Beam app map region');
   const observedAt = Date.now(), cells = beamRegionCells(system);
-  const vehicles = new Map<string, BeamScooter>();
+  const vehicles = new Map<string, BeamScooter>(), neuron = brandOf(system) === 'neuron';
   const malformed: string[] = [];
   for (let index = 0; index < cells.length; index += BATCH_SIZE) {
-    const batch = await api.vehicles(cells.slice(index, index + BATCH_SIZE), system.center, observedAt + 90_000);
+    const batch = await api.vehicles(cells.slice(index, index + BATCH_SIZE), system.center, observedAt + 90_000, neuron);
     for (const vehicle of parseBeamVehicles(batch, system, malformed)) vehicles.set(vehicle.vehicle_id, vehicle);
   }
   // Every scooter malformed is Beam's format changing, not one scooter's record: the map is kept. Its bikes

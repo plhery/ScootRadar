@@ -214,7 +214,8 @@ Left out, as of 4 November 2026, with the operators the map misses:
 - **Asia:** China (the ICP filing), the Philippines (Moovr), Uzbekistan,
   Kyrgyzstan, Mongolia and Armenia (JET, Yandex, Whoosh, Urent and local
   operators).
-- **Oceania and the Americas:** Australia (Neuron) and Colombia (Yango).
+- **Oceania and the Americas:** Australia (Neuron; on the map since the end of
+  December 2026, so the storefront waits only on the user) and Colombia (Yango).
 
 Added on 24 October 2026, once the app maps put them at "Almost": the United
 Kingdom, Italy, Sweden, Finland, Austria and Hungary, Japan, Brazil and Chile.

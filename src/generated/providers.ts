@@ -140,6 +140,7 @@ const PROVIDER_DEFINITIONS = {
   mbajk: { name: "MBajk", color: "#dc2f33", initial: "Mj", app: { link: "https://www.mbajk.si/", appStoreId: 1589937555 }, bikesOnly: true },
   pogoh: { name: "POGOH", color: "#00416b", initial: "Pg", app: { link: "https://pogoh.com/", appStoreId: 557237724, googlePlayId: "pbsc.bikes", storeOn: ["ios","android"] }, bikesOnly: true },
   monabike: { name: "MonaBike", color: "#607e28", initial: "Mk", app: { link: "https://monabike.mc/", appStoreId: 1542802881, googlePlayId: "group.flowbird.monaco", storeOn: ["ios","android"] }, bikesOnly: true },
+  neuron: { name: "Neuron", color: "#f16222", initial: "N", app: { link: "https://www.rideneuron.com/", appStoreId: 1240649186, googlePlayId: "com.hhyu.neuron", storeOn: ["ios","android"] } },
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DEFINITIONS;
@@ -213,6 +214,7 @@ const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: str
   bizi: {"prefixes":["bizi_es"]},
   biki: {"prefixes":["biki_es"]},
   vilvolt: {"prefixes":["vilvolt"]},
+  neuron: {"prefixes":["neuron_"]},
   naolib: {"prefixes":["naolib"]},
   zippy: {"prefixes":["zippy_"]},
   binbin: {"prefixes":["binbin"]},
@@ -734,4 +736,9 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // no station: Open in opens the app's store page. Its green is its logo's #94C23D, darkened for white text (4.7 to
   // 1).
   monabike: { schemes: [], httpsHosts: [] },
+  // Neuron Mobility has been one company with Beam since September 2025, and Beam's rider map lists its scooters when
+  // asked for them (docs/beam-app-map.md, "Neuron"); it gives no link. Neuron's own app rents them and claims no web
+  // address (none found on 26 December 2026), so Open in opens its store page. Its orange is its app icon's and its
+  // site's.
+  neuron: { schemes: [], httpsHosts: [] },
 };

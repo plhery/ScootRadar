@@ -88,6 +88,31 @@ describe('Beam H3 collection', () => {
     expect(vehicles[0]).not.toHaveProperty('vehicle_type');
   });
 
+  it("lists Neuron's scooters under Neuron, with ids of their own, from the same reply", () => {
+    const brisbane = { ...region, id: 'neuron_au_brisbane', provider: 'neuron', city: 'Brisbane', beamAppCity: 6570 } as RegionalScooterSystem;
+    expect(parseBeamVehicles([scooter({ cityId: 6570 }), scooter({ id: 2, cityId: 6570, formFactor: 'EBIKE' }), scooter({ id: 3 })], brisbane)).toEqual([
+      { provider: 'neuron', vehicle_id: 'neuron:91', lat: -12.46, lng: 130.85, battery: 74, range_m: null, deep_link: null, distance_m: null },
+      { provider: 'neuron', vehicle_id: 'neuron:2', lat: -12.46, lng: 130.85, battery: 74, range_m: null, deep_link: null, distance_m: null,
+        vehicle_type: 'ebike' },
+    ]);
+  });
+
+  it("asks Beam for Neuron's vehicles in Neuron's regions alone, from the town's own centre", async () => {
+    const asked: unknown[][] = [];
+    const api = { vehicles: async (...args: unknown[]) => { asked.push(args.slice(1)); return []; } };
+    await collectBeamRegion(region, api);
+    await collectBeamRegion({ ...region, id: 'neuron_au_wollongong', provider: 'neuron' } as RegionalScooterSystem, api);
+    // At night a rider said to stand in Wollongong is given none, and one elsewhere all of them: the centre is the town's.
+    expect(asked).toEqual([[region.center, expect.any(Number), false], [region.center, expect.any(Number), true]]);
+    const test = await fixture();
+    test.fetch.mockImplementation(async () => map());
+    await test.client.vehicles(cells, region.center);
+    await test.client.vehicles(cells, region.center, undefined, true);
+    const queries = test.fetch.mock.calls.map(([, init]) => JSON.parse(String(init!.body)).query as string);
+    expect(queries[0]).not.toContain('isNeuron');
+    expect(queries[1]).toBe(queries[0].replace('indexes:$indexes)', 'indexes:$indexes,isNeuron:true)'));
+  });
+
   it('leaves out a malformed bike alone, and fails the collection when every scooter is malformed, bikes or not', async () => {
     const malformed: string[] = [];
     expect(parseBeamVehicles([scooter({ id: 2, formFactor: 'EBIKE', latitude: 91 }), scooter()], region, malformed)

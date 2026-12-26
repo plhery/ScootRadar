@@ -215,6 +215,186 @@
       ]
     },
     {
+      "id": "neuron_au_adelaide",
+      "country": "AU",
+      "provider": "neuron",
+      "city": "Adelaide",
+      "timeZone": "Australia/Adelaide",
+      "center": [
+        -34.9285,
+        138.6007
+      ],
+      "bounds": {
+        "south": -34.952,
+        "north": -34.885,
+        "west": 138.57,
+        "east": 138.65
+      },
+      "discoveryUrl": "https://gateway.ridebeam.com/query",
+      "beamAppCity": 7089
+    },
+    {
+      "id": "neuron_au_brisbane",
+      "country": "AU",
+      "provider": "neuron",
+      "city": "Brisbane",
+      "timeZone": "Australia/Brisbane",
+      "center": [
+        -27.46794,
+        153.02809
+      ],
+      "bounds": {
+        "south": -27.545,
+        "north": -27.405,
+        "west": 152.96,
+        "east": 153.115
+      },
+      "discoveryUrl": "https://gateway.ridebeam.com/query",
+      "beamAppCity": 6570
+    },
+    {
+      "id": "neuron_au_bundaberg",
+      "country": "AU",
+      "provider": "neuron",
+      "city": "Bundaberg",
+      "timeZone": "Australia/Brisbane",
+      "center": [
+        -24.86621,
+        152.3479
+      ],
+      "bounds": {
+        "south": -24.909,
+        "north": -24.747,
+        "west": 152.295,
+        "east": 152.492
+      },
+      "discoveryUrl": "https://gateway.ridebeam.com/query",
+      "beamAppCity": 3165
+    },
+    {
+      "id": "neuron_au_busselton",
+      "country": "AU",
+      "provider": "neuron",
+      "city": "Busselton",
+      "timeZone": "Australia/Perth",
+      "center": [
+        -33.65249,
+        115.3455
+      ],
+      "bounds": {
+        "south": -33.679,
+        "north": -33.591,
+        "west": 115.083,
+        "east": 115.407
+      },
+      "discoveryUrl": "https://gateway.ridebeam.com/query",
+      "beamAppCity": 6621,
+      "aliases": [
+        "Dunsborough"
+      ]
+    },
+    {
+      "id": "neuron_au_port_phillip",
+      "country": "AU",
+      "provider": "neuron",
+      "city": "Port Phillip",
+      "timeZone": "Australia/Melbourne",
+      "center": [
+        -37.8676,
+        144.9808
+      ],
+      "bounds": {
+        "south": -37.902,
+        "north": -37.695,
+        "west": 144.79,
+        "east": 145.02
+      },
+      "discoveryUrl": "https://gateway.ridebeam.com/query",
+      "beamAppCity": 20,
+      "aliases": [
+        "Melbourne",
+        "St Kilda",
+        "Hobsons Bay",
+        "Williamstown"
+      ]
+    },
+    {
+      "id": "neuron_au_rockhampton",
+      "country": "AU",
+      "provider": "neuron",
+      "city": "Rockhampton",
+      "timeZone": "Australia/Brisbane",
+      "center": [
+        -23.38032,
+        150.50595
+      ],
+      "bounds": {
+        "south": -23.42,
+        "north": -23.28,
+        "west": 150.472,
+        "east": 150.55
+      },
+      "discoveryUrl": "https://gateway.ridebeam.com/query",
+      "beamAppCity": 1708
+    },
+    {
+      "id": "neuron_au_townsville",
+      "country": "AU",
+      "provider": "neuron",
+      "city": "Townsville",
+      "timeZone": "Australia/Brisbane",
+      "center": [
+        -19.26639,
+        146.80569
+      ],
+      "bounds": {
+        "south": -19.315,
+        "north": -19.185,
+        "west": 146.748,
+        "east": 146.845
+      },
+      "discoveryUrl": "https://gateway.ridebeam.com/query",
+      "beamAppCity": 6665
+    },
+    {
+      "id": "neuron_au_wollongong",
+      "country": "AU",
+      "provider": "neuron",
+      "city": "Wollongong",
+      "timeZone": "Australia/Sydney",
+      "center": [
+        -34.424,
+        150.89345
+      ],
+      "bounds": {
+        "south": -34.45,
+        "north": -34.32,
+        "west": 150.86,
+        "east": 150.937
+      },
+      "discoveryUrl": "https://gateway.ridebeam.com/query",
+      "beamAppCity": 2117
+    },
+    {
+      "id": "neuron_au_yeppoon",
+      "country": "AU",
+      "provider": "neuron",
+      "city": "Yeppoon",
+      "timeZone": "Australia/Brisbane",
+      "center": [
+        -23.12683,
+        150.74406
+      ],
+      "bounds": {
+        "south": -23.195,
+        "north": -23.104,
+        "west": 150.708,
+        "east": 150.802
+      },
+      "discoveryUrl": "https://gateway.ridebeam.com/query",
+      "beamAppCity": 2124
+    },
+    {
       "id": "lime_au_app_brisbane",
       "provider": "lime",
       "city": "Brisbane",
@@ -363,7 +543,9 @@
     "https://assets.lime.bike/zones_attributes/Melbourne_3330_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Canberra_285_exclude_new_type.json"
   ],
-  "notes": "Beam entries use reviewed authenticated rider-map regions. Empty, test and retired Beam regions are omitted; rider credentials remain private to the Node cache.",
+  "notes": "Beam and Neuron entries use reviewed regions of Beam's authenticated rider map, which lists Neuron's scooters when asked for them. Empty, test and retired regions are omitted; rider credentials remain private to the Node cache.",
   "beamVerifiedOn": "2026-10-24",
-  "beamCatalogSource": "https://www.ridebeam.com/"
+  "beamCatalogSource": "https://www.ridebeam.com/",
+  "neuronVerifiedOn": "2026-12-26",
+  "neuronCatalogSource": "https://www.rideneuron.com/"
 }

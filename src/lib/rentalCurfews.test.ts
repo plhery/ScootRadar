@@ -342,6 +342,16 @@ describe('holiday nights', () => {
     expect(activeCurfew([-31.9523, 115.8613], at('2026-11-01T18:00:00Z'))).toBeNull();
   });
 
+  it("closes Wollongong from midnight to 05:00, Sydney time, when Neuron gives a rider there no scooter", () => {
+    const wollongong: [number, number] = [-34.424, 150.8935];
+    // 23:50 AEDT, 11 hours ahead of UTC in December.
+    expect(activeCurfew(wollongong, at('2026-12-26T12:50:00Z'))).toBeNull();
+    expect(activeCurfew(wollongong, at('2026-12-26T13:00:00Z'))).toEqual({ city: 'Wollongong', until: at('2026-12-26T18:00:00Z'), timeZone: 'Australia/Sydney' });
+    expect(activeCurfew(wollongong, at('2026-12-26T18:00:00Z'))).toBeNull();
+    // Port Phillip, whose Neuron scooters were on the map at 04:50 that night.
+    expect(activeCurfew([-37.8676, 144.9808], at('2026-12-26T17:50:00Z'))).toBeNull();
+  });
+
   it("closes New Plymouth from 23:30 to 05:00, New Zealand time, JOLT's hours there and in none of its other towns", () => {
     const newPlymouth: [number, number] = [-39.0572, 174.0752];
     // 23:20 NZDT, 13 hours ahead of UTC in December.

@@ -92,7 +92,7 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    * and adds to the feed those the feed does not list (server/birdSupplement.ts).
    */
   birdAppSupplement?: { areas: string[]; withinM: number };
-  /** Beam rider-map city id, collected in bounded H3 cells by the Node cache. */
+  /** Beam rider-map city id, of Beam's scooters or of Neuron's, collected in bounded H3 cells by the Node cache. */
   beamAppCity?: number;
   /** Reviewed disjoint operating envelopes, to avoid querying empty gaps between campuses. */
   beamAppAreas?: MapBounds[];

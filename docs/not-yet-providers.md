@@ -13,7 +13,9 @@ evidence only, never enough alone. A town with any doubt is left out (see
 [`data/unsupported-providers.json`](../data/unsupported-providers.json)
 instead.
 
-Checked on 14 December 2026: 5 brands, 16 towns.
+Checked on 14 December 2026: 5 brands, 16 towns. Neuron left the list on 26 December
+2026, its scooters being on the map from Beam's rider map (docs/beam-app-map.md,
+"Neuron"): 4 brands, 14 towns.
 
 ## How each town was checked
 
@@ -59,24 +61,6 @@ BIT is not a key of `data/providers.json`, and no BIT feed is read.
 Mestre's bounds are Nominatim's box for the Mestre place node, as Mestre has
 no boundary of its own and the city of Venezia's box takes in the whole
 lagoon, where no scooter runs.
-
-### Neuron, Australia
-
-Neuron's own site names Australia but no towns. Beam and Neuron have been one
-company since September 2025, but Beam's reader leaves Neuron's vehicles out
-(docs/beam-app-map.md), so the map shows none of them.
-
-- **Adelaide.** Source:
-  [the City of Adelaide's e-scooter page](https://www.cityofadelaide.com.au/transport-parking/public-transport/e-scooters/)
-  (© 2026): "Beam and Neuron operate shared E-Scooters in the City of
-  Adelaide"; an expression of interest for the operators that follow is under
-  way. Map: Beam. Bounds: Adelaide City Council.
-- **Brisbane.** Source:
-  [Brisbane City Council's e-mobility strategy page](https://www.brisbane.qld.gov.au/traffic-and-transport/transport-plan-for-brisbane/transport-plan-for-brisbane-implementation-plan/brisbanes-e-mobility-strategy)
-  (© 2026): access to its shared e-scooter and e-bike scheme is provided by
-  Lime and Neuron Mobility. Map: Lime. Bounds: the City of Brisbane.
-  docs/coverage-gaps.md (13 December 2026) records that Neuron's Brisbane
-  scooters exist but wait for the apps to know the brand.
 
 ### Sitycleta (Sítyneta), Spain
 

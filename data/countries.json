@@ -1481,7 +1481,7 @@
         "au:Brisbane"
       ],
       "credits": {
-        "attribution": "Australia: Lime authenticated rider map; city centres from GeoNames; Beam authenticated rider map; Geraldton's night-ban boundary from OpenStreetMap, ODbL",
+        "attribution": "Australia: Lime authenticated rider map; city centres from GeoNames; Beam authenticated rider map, which holds Neuron's scooters too; Geraldton's and Wollongong's night-ban boundaries from OpenStreetMap, ODbL",
         "links": [
           {
             "label": "AU: Lime map",
@@ -1498,6 +1498,10 @@
           {
             "label": "AU: Beam map",
             "href": "https://www.ridebeam.com/"
+          },
+          {
+            "label": "AU: Neuron map",
+            "href": "https://www.rideneuron.com/"
           }
         ]
       }

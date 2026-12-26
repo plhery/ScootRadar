@@ -112,7 +112,7 @@ export const START_CITIES: readonly (readonly [latitude: number, longitude: numb
   [-31.882626, 115.784912, "Australia/Perth Australia/West"], // au:Perth
   [-27.46794, 153.02809, "Australia/Brisbane Australia/Lord_Howe Australia/LHI Australia/Queensland"], // au:Brisbane
   [-37.8676, 144.9808, "Antarctica/Macquarie Australia/Hobart Australia/Melbourne Australia/Currie Australia/Tasmania Australia/Victoria"], // au:Port Phillip
-  [-35.28346, 149.12807, "Australia/Sydney Australia/ACT Australia/Canberra Australia/NSW"], // au:Canberra
+  [-34.424, 150.89345, "Australia/Sydney Australia/ACT Australia/Canberra Australia/NSW"], // au:Wollongong
   [41.00824, 28.97836, "Europe/Istanbul Asia/Istanbul Turkey"], // tr:İstanbul
   [1.4582, 103.76491, "Asia/Singapore Singapore"], // my:Johor
   [3.143626, 101.690022, "Asia/Kuala_Lumpur"], // my:Kuala Lumpur

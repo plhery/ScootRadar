@@ -163,40 +163,6 @@
       ]
     },
     {
-      "id": "neuron",
-      "name": "Neuron",
-      "areas": [
-        {
-          "id": "neuron_au_adelaide",
-          "city": "Adelaide",
-          "country": "AU",
-          "bounds": {
-            "south": -34.94198,
-            "west": 138.57722,
-            "north": -34.89878,
-            "east": 138.62422
-          },
-          "source": "https://www.cityofadelaide.com.au/transport-parking/public-transport/e-scooters/",
-          "checked": "2026-12-14",
-          "note": "The City of Adelaide: Beam and Neuron operate shared e-scooters in the city; an expression of interest for the next operators is under way."
-        },
-        {
-          "id": "neuron_au_brisbane",
-          "city": "Brisbane",
-          "country": "AU",
-          "bounds": {
-            "south": -27.66022,
-            "west": 152.67969,
-            "north": -27.02154,
-            "east": 153.46823
-          },
-          "source": "https://www.brisbane.qld.gov.au/traffic-and-transport/transport-plan-for-brisbane/transport-plan-for-brisbane-implementation-plan/brisbanes-e-mobility-strategy",
-          "checked": "2026-12-14",
-          "note": "Brisbane City Council: its shared e-scooter and e-bike scheme is provided by Lime and Neuron Mobility."
-        }
-      ]
-    },
-    {
       "id": "sitycleta",
       "name": "Sitycleta",
       "areas": [

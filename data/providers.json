@@ -1233,5 +1233,14 @@
     "systemIds": { "prefixes": ["monabike"] },
     "app": { "link": "https://monabike.mc/", "appStoreId": 1542802881, "googlePlayId": "group.flowbird.monaco", "storeOn": ["ios", "android"] },
     "rental": { "schemes": [], "hosts": [], "note": "MonaBike is Monaco's docked e-bike share, run by its bus company, the CAM, on PBSC's system. Monapass, Monaco's own transport app, rents it, as PBSC's does. Its feed (GBFS 3.0, monaco.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its green is its logo's #94C23D, darkened for white text (4.7 to 1)." }
+  },
+  {
+    "key": "neuron",
+    "name": "Neuron",
+    "color": "#f16222",
+    "initial": "N",
+    "systemIds": { "prefixes": ["neuron_"] },
+    "app": { "link": "https://www.rideneuron.com/", "appStoreId": 1240649186, "googlePlayId": "com.hhyu.neuron", "storeOn": ["ios", "android"] },
+    "rental": { "schemes": [], "hosts": [], "note": "Neuron Mobility has been one company with Beam since September 2025, and Beam's rider map lists its scooters when asked for them (docs/beam-app-map.md, \"Neuron\"); it gives no link. Neuron's own app rents them and claims no web address (none found on 26 December 2026), so Open in opens its store page. Its orange is its app icon's and its site's." }
   }
 ]
