@@ -65,7 +65,7 @@ export const FIRST_SCOOTERS_SCRIPT = `(function () {
     first.response = fetch('/api/scooters?' + key, {
       headers: { 'X-Scooter-View': viewId + '.1' }, cache: 'no-store', priority: 'low', signal: controller.signal
     }).then(function (response) { first.answeredAt = Date.now(); return response; });
-    first.response.catch(function () {});
+    first.response.catch(function () { first.failed = true; });
     window.scooterFirst = first;
   } catch (error) {}
 })();`;

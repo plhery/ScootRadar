@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useState, type ComponentType } from 'react';
 import { preload } from 'react-dom';
+import { track } from '@/lib/analytics';
 import type { MapViewport } from '@/lib/geo';
 import type { BikeStation, ParkingLocation, ScooterCluster, Vehicle } from '@/lib/types';
 import type { CityGroup } from '@/lib/clustering';
@@ -15,6 +16,7 @@ import type { MapZone } from '@/lib/zones';
 import type { LastSeenStatus } from '@/lib/scooterDataState';
 import type { RuleZoneShape } from '@/lib/ruleZones';
 import type { VehicleMode } from '@/lib/vehicleMode';
+import { bringChunk } from './lostChunk';
 
 // The map's code, Leaflet's with it, is asked for as soon as the page's own has run, not once the page has
 // hydrated and first drawn it: on a slow phone that is a few hundred milliseconds sooner to the first scooters.
@@ -73,14 +75,15 @@ export default function MapWrapper(props: MapWrapperProps) {
   // showed, here nothing at all, and the map was held up by as much on every phone.
   const [map, setMap] = useState<{ Component: ComponentType<MapWrapperProps> } | { failure: unknown } | null>(null);
   useEffect(() => {
-    let here = true;
-    import('./MapComponent').then(
-      ({ default: Component }) => { if (here) setMap({ Component }); },
-      (failure: unknown) => { if (here) setMap({ failure }); },
-    );
-    return () => { here = false; };
+    return bringChunk(() => import('./MapComponent'), ({ default: Component }, lost) => {
+      setMap({ Component });
+      // Files of the map, or of the page (lostScripts.ts), that the line lost on the way: counted once they are here.
+      if (lost || window.scooterFilesLost) track('data_error', { result: 'page_files' });
+      window.scooterFilesLost = false;
+    }, failure => setMap({ failure }));
   }, []);
-  // A map whose code can't be had fails the page, and its report, as the page's own code would.
+  // A map whose code came and doesn't run fails the page, and its report, as the page's own code would. One whose code
+  // is lost on the way doesn't: the page says itself that it is offline.
   if (map && 'failure' in map) throw map.failure;
   // The address of the tiles' build (groundTileUrl in quietGround.ts), asked for with the page while the map's
   // code is on its way, not after it: the map then asks for its first tiles at once, on a connection already

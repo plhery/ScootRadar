@@ -33,15 +33,19 @@ export interface RefreshSchedule {
   expiresAt: number | null;
   /** The gap between requests; MIN_ATTEMPT_GAP_MS unless the data on screen asked for a quick follow-up. */
   attemptGapMs?: number;
+  /** The view on screen could not be loaded: what is on it is an earlier view's, whose own refresh says nothing of it. */
+  viewMissing?: boolean;
 }
 
 /**
  * When the data is due for a refresh, before the gap between requests is
  * applied: at the server's refresh interval or shortly before the data
- * expires, whichever comes first. Without a successful load it is always due.
+ * expires, whichever comes first. Without a successful load it is always due, and
+ * so is a view that could not be loaded: one moved to as the line dropped used to
+ * wait for the refresh of the view before, up to a minute with the line long back.
  */
 export function refreshDueAt(schedule: RefreshSchedule): number {
-  if (schedule.lastSuccessAt === null) return -Infinity;
+  if (schedule.lastSuccessAt === null || schedule.viewMissing) return -Infinity;
   return Math.min(
     schedule.lastSuccessAt + Math.max(schedule.attemptGapMs ?? MIN_ATTEMPT_GAP_MS, schedule.refreshAfterMs),
     (schedule.expiresAt ?? Infinity) - EXPIRY_LEAD_MS

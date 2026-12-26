@@ -98,6 +98,16 @@ describe('the scooters asked for before the app starts', () => {
     expect(recentRequests(Date.now())).toHaveLength(1);
   });
 
+  it('are asked for again by the app where the line dropped under them', async () => {
+    sent.mockImplementationOnce(() => Promise.reject(new TypeError('Failed to fetch')));
+    open('?origin=52.52,13.405');
+    const query = appQuery('?origin=52.52,13.405');
+    await vi.waitFor(() => expect(window.scooterFirst!.failed).toBe(true));
+    askFirstScooters(query);
+    expect(sent).toHaveBeenCalledTimes(2);
+    expect((await takeFirstScooters(scooterQueryKey(query))!.response).ok).toBe(true);
+  });
+
   it('are cancelled when the app asks for others, as after a turn of the phone', () => {
     open('?origin=52.52,13.405');
     const { controller } = window.scooterFirst!;

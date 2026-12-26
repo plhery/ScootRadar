@@ -256,6 +256,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
   const copy = GUIDE_COPY[locale];
   const landing = LANDING_COPY[locale];
   const city = guide.city ? guideCity(guide.city) : undefined;
+  const map = city ? mapAt(city.center) : MAP_PATH;
   const guides = guideLinks(locale);
   const updated = formatDay(guide.updated, locale);
   const languages = translationsOf(guide).map(translation => ({ locale: translation.locale, href: guidePath(translation) }));
@@ -268,6 +269,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
         home={landingPath(locale)}
         links={[{ href: guidesPath(locale), label: landing.footer.guides }]}
         languages={languages}
+        map={map}
       />
 
       <main className="guide">
@@ -306,7 +308,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
             <h2 id="find" className="heading">{copy.map.title}</h2>
             <p>{copy.map.text}</p>
             <div className="cta-row">
-              <AppLink className="btn btn--solid" href={city ? mapAt(city.center) : MAP_PATH}>{landing.openMap}</AppLink>
+              <AppLink className="btn btn--solid" href={map}>{landing.openMap}</AppLink>
             </div>
           </aside>
 

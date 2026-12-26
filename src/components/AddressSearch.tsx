@@ -10,6 +10,7 @@ import { placeForCity, toPlace, type Place, type PlaceResult } from '@/lib/place
 import Icon from './Icon';
 import { requestDeadline } from '@/lib/requestDeadline';
 import { deviceTimeZone } from '@/lib/startPlace';
+import { useBackOnline } from '@/lib/useBackOnline';
 import { loadCities } from '@/lib/useCatalogCoverage';
 
 /** What the map needs of a searched place. */
@@ -215,6 +216,13 @@ export default function AddressSearch({
       if (controllerRef.current === controller) controllerRef.current = null;
     }
   };
+
+  // A search that failed without a connection, for the same text, as the button does it.
+  useBackOnline(() => {
+    if (status.kind !== 'failed') return;
+    resetPendingSearch();
+    void search(query.trim());
+  });
 
   const handleChange = (value: string) => {
     setQuery(value);

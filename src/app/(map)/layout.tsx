@@ -6,6 +6,7 @@ import { FIRST_PAINT_THEME_SCRIPT } from "@/lib/firstPaintTheme";
 import { FIRST_SCOOTERS_SCRIPT } from "@/lib/firstScootersScript";
 import { formatLocale } from "@/lib/formatLocale";
 import { I18nProvider } from "@/lib/i18n";
+import { LOST_SCRIPTS_SCRIPT } from "@/components/lostScripts";
 import { MAP_CODE_SCRIPT } from "@/components/mapCode";
 import { ROTATE_PANES_STYLE, ROTATE_PANES_STYLE_ID } from "@/lib/mapRotation";
 import { MAP_SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -75,9 +76,11 @@ export default async function RootLayout({
         {process.env.WORKERS_CI_COMMIT_SHA && <meta name={RELEASE_META} content={process.env.WORKERS_CI_COMMIT_SHA} />}
       </head>
       <body className={`${geistSans.variable} ${display.variable} ${text.variable}`}>
-        {/* First of all, while the page's own code is on its way: they ask for the reader's language and, in its turn,
-            for the map's code. Not in the head, where Chrome holds back the page's scripts until such a one has run, which
-            waits for the styles: on a slow phone the app then starts a third of a second later. */}
+        {/* First of all, while the page's own code is on its way: they ask again for what of it is lost on the way, and
+            for the reader's language and, in its turn, for the map's code. Not in the head, where Chrome holds back the
+            page's scripts until such a one has run, which waits for the styles: on a slow phone the app then starts a
+            third of a second later. */}
+        <script dangerouslySetInnerHTML={{ __html: LOST_SCRIPTS_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: firstLanguageScript() }} />
         <script dangerouslySetInnerHTML={{ __html: MAP_CODE_SCRIPT }} />
         <I18nProvider>{children}</I18nProvider>

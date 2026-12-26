@@ -338,6 +338,21 @@ describe('when there is nothing to list', () => {
     expect(onSelect).not.toHaveBeenCalled();
   });
 
+  it('searches the same text again when the browser is back online, if the search had failed', async () => {
+    const lost = vi.fn(async () => { throw new TypeError('Failed to fetch'); });
+    vi.stubGlobal('fetch', lost);
+    const { input } = renderSearch();
+    window.dispatchEvent(new Event('online'));
+    await type(input, 'Paradeplatz');
+    expect(lost).toHaveBeenCalledTimes(1);
+    const fetched = answer(PARADEPLATZ);
+    vi.stubGlobal('fetch', fetched);
+    await act(async () => { window.dispatchEvent(new Event('online')); });
+    expect(screen.getAllByRole('option')).toHaveLength(3);
+    await act(async () => { window.dispatchEvent(new Event('online')); });
+    expect(fetched).toHaveBeenCalledTimes(1);
+  });
+
   it('says that the search is not available and searches again at once with Try again', async () => {
     const fetcher = vi.fn()
       .mockImplementationOnce(async () => new Response('{}', { status: 502 }))

@@ -495,6 +495,44 @@ describe('useScooterData', () => {
     expect(result.current).toMatchObject({ failure: null, hasData: true });
   });
 
+  it('asks again for a view that could not be loaded after ten seconds, not with the refresh of the view before', async () => {
+    fetcher.mockImplementationOnce(ok()).mockImplementation(networkError);
+    const { result, rerender } = mount();
+    await advance(180);
+    rerender({ query: BERN });
+    await advance(180);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(result.current).toMatchObject({ failure: 'failed', hasData: true, answersQuery: false });
+
+    fetcher.mockImplementation(ok());
+    await advance(9_999);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    await advance(1);
+    expect(fetcher).toHaveBeenCalledTimes(3);
+    expect(fetcher.mock.calls[2][0]).toContain('south=46.93000');
+    expect(result.current).toMatchObject({ failure: null, answersQuery: true });
+    // From there on, once a minute as before.
+    await advance(59_999);
+    expect(fetcher).toHaveBeenCalledTimes(3);
+  });
+
+  it('asks at once when the line is back, only for what failed without it', async () => {
+    fetcher.mockImplementationOnce(ok()).mockImplementation(networkError);
+    const { result, rerender } = mount();
+    await advance(180);
+    await act(async () => { window.dispatchEvent(new Event('online')); });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+
+    rerender({ query: BERN });
+    await advance(3_000);
+    expect(result.current.failure).toBe('failed');
+    fetcher.mockImplementation(ok());
+    await act(async () => { window.dispatchEvent(new Event('online')); });
+    await advance(0);
+    expect(fetcher).toHaveBeenCalledTimes(3);
+    expect(result.current).toMatchObject({ failure: null, answersQuery: true });
+  });
+
   it('says the server is down for maintenance from a kept answer and a 503, asks again when told, and forgets it once data is back', async () => {
     const back = '2026-10-03T12:20:00.000Z';
     const down = { 'X-Scooter-Origin': 'down', 'Retry-After': '30', 'X-Scooter-Back-Around': back };

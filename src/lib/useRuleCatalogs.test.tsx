@@ -56,7 +56,7 @@ it('loads the rules once the map has a view, and the dock then says renting is b
   expect(result.current).toBe(loaded);
 });
 
-it('asks again at the next view for rules that failed to load', async () => {
+it.each(['at the next view', 'when the browser is back online'])('asks again %s for rules that failed to load', async when => {
   vi.resetModules();
   let fail = true;
   vi.doMock('@/lib/ruleCatalogs', async importOriginal => {
@@ -69,7 +69,8 @@ it('asks again at the next view for rules that failed to load', async () => {
   expect(result.current).toBe(hooks.NO_RULES);
   fail = false;
   vi.resetModules();
-  rerender({ view: { ...OSLO_VIEW, zoom: 16 } });
+  if (when === 'at the next view') rerender({ view: { ...OSLO_VIEW, zoom: 16 } });
+  else window.dispatchEvent(new Event('online'));
   await waitFor(() => expect(result.current.curfews.length).toBeGreaterThan(0));
   hooks.resetRuleCatalogs();
 });

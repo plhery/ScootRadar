@@ -60,6 +60,11 @@ describe('nextRefreshAt', () => {
     expect(nextRefreshAt({ ...healthy, lastSuccessAt: null, expiresAt: null, lastAttemptAt: T0 })).toBe(T0 + MIN_ATTEMPT_GAP_MS);
   });
 
+  it('retries a view that could not be loaded after the gap, whatever the one before it is due', () => {
+    expect(nextRefreshAt({ ...healthy, lastAttemptAt: T0 + 20_000, viewMissing: true })).toBe(T0 + 30_000);
+    expect(refreshDueAt({ ...healthy, viewMissing: true })).toBe(-Infinity);
+  });
+
   it('has nothing to schedule before the first request has finished', () => {
     expect(nextRefreshAt({ ...healthy, lastSuccessAt: null, lastAttemptAt: null, expiresAt: null })).toBeNull();
   });

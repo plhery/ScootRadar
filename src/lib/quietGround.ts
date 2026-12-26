@@ -323,7 +323,18 @@ export type GroundLayer = L.GridLayer & {
   backgroundColor?: string;
   clearLayout(): void;
   rerenderTiles(): void;
+  /** Draws the tiles of that key, x:y:z, again. */
+  rerenderTile(key: string): void;
 };
+
+/** What createGroundLayer reads of the layer beside that: Leaflet's tiles, and which file each is drawn from. */
+interface GroundTiles {
+  _tiles: Record<string, { coords: L.Coords }>;
+  _tileZoom: number | undefined;
+  _wrapCoords(coords: L.Coords): L.Coords;
+  _tileCoordsToKey(coords: L.Coords): string;
+  views: Map<string, { dataTileForDisplayTile(coords: L.Coords): { dataTile: { z: number; x: number; y: number } } }>;
+}
 
 /** How long the other files of the first view wait for the first one's answer to begin. */
 const FIRST_FILE_MS = 1_500;
@@ -335,8 +346,14 @@ const FIRST_FILE_MS = 1_500;
  * begins. The others are then asked for while it comes, so the line is not idle and the last is there no later: over
  * the real server on a slow line (1.5 Mbps) the middle's file was whole after 1.5 s instead of 2.4, all four after
  * 3.2 s as before; on 9 Mbps after 0.34 s instead of 0.59, all after 0.64 instead of 0.61.
+ *
+ * `lost` is told of each that did not come, as "z/x/y", unless the layer itself gave it up; `came` of each that did.
  */
-export function groundFiles(url: string, fetcher: typeof fetch = (...asked) => fetch(...asked)) {
+export function groundFiles(
+  url: string,
+  fetcher: typeof fetch = (...asked) => fetch(...asked),
+  { lost, came }: { lost?: (file: string) => void; came?: () => void } = {},
+) {
   let begun: Promise<unknown> | null = null;
   return {
     async getZxy(z: number, x: number, y: number, signal?: AbortSignal): Promise<{ data: ArrayBuffer }> {
@@ -349,8 +366,65 @@ export function groundFiles(url: string, fetcher: typeof fetch = (...asked) => f
         answer = ask();
         begun = Promise.race([answer.catch(() => {}), new Promise(resolve => setTimeout(resolve, FIRST_FILE_MS))]);
       }
-      return { data: await (await answer).arrayBuffer() };
+      try {
+        const response = await answer;
+        // A busy or broken server has the file at another time, unlike one that has none there.
+        if (response.status === 429 || response.status >= 500) throw new Error(`Map tiles: ${response.status}`);
+        const data = await response.arrayBuffer();
+        came?.();
+        return { data };
+      } catch (error) {
+        if (!signal?.aborted) lost?.(`${z}/${x}/${y}`);
+        throw error;
+      }
     },
+  };
+}
+
+/** The waits before a file that did not come is asked for again; the last one holds from then on. */
+const LOST_FILE_WAITS_MS = [2_000, 5_000, 10_000, 30_000];
+
+/**
+ * Asks again for the files that did not come, once the browser is back online and after waits of their own, for as long
+ * as the map shows the tiles they are for. The layer itself never does: it draws such a tile without a street and keeps
+ * it, so that where the rider had moved without a connection the scooters stood on a blank ground until the map left it.
+ */
+export function askForLostFiles(layer: Pick<L.GridLayer, 'once'> & Pick<GroundLayer, 'rerenderTile'> & GroundTiles) {
+  const files = new Set<string>();
+  let tries = 0;
+  let timer = 0;
+  const ask = () => {
+    window.clearTimeout(timer);
+    timer = 0;
+    const asked = new Set(files);
+    files.clear();
+    const view = layer.views.values().next().value;
+    if (!view || asked.size === 0) return;
+    tries += 1;
+    const keys = new Set<string>();
+    for (const { coords } of Object.values(layer._tiles)) {
+      if (coords.z !== layer._tileZoom) continue;
+      const shown = layer._wrapCoords(coords);
+      const { z, x, y } = view.dataTileForDisplayTile(shown).dataTile;
+      if (asked.has(`${z}/${x}/${y}`)) keys.add(layer._tileCoordsToKey(shown));
+    }
+    for (const key of keys) layer.rerenderTile(key);
+  };
+  const online = () => {
+    tries = 0;
+    ask();
+  };
+  window.addEventListener('online', online);
+  layer.once('remove', () => {
+    window.clearTimeout(timer);
+    window.removeEventListener('online', online);
+  });
+  return {
+    lost(file: string) {
+      files.add(file);
+      timer ||= window.setTimeout(ask, LOST_FILE_WAITS_MS[Math.min(tries, LOST_FILE_WAITS_MS.length - 1)]);
+    },
+    came() { tries = 0; },
   };
 }
 
@@ -360,15 +434,19 @@ export function createGroundLayer(url: string, rules: GroundRules, options: L.Gr
   /** The language the canvases are marked with. */
   lang?: string;
 }): GroundLayer {
-  return leafletLayer({
+  // Set once the layer is there, which is before it asks for its first file.
+  const again: { files?: ReturnType<typeof askForLostFiles> } = {};
+  const layer = leafletLayer({
     ...options,
     // Read as an archive's, whose files the layer is handed rather than told the address of.
-    url: groundFiles(url),
+    url: groundFiles(url, undefined, { lost: file => again.files?.lost(file), came: () => again.files?.came() }),
     maxDataZoom: MAX_DATA_ZOOM,
     paintRules: rules.paint,
     labelRules: rules.labels,
     backgroundColor: rules.background,
   } as unknown as Parameters<typeof leafletLayer>[0]) as unknown as GroundLayer;
+  again.files = askForLostFiles(layer as GroundLayer & GroundTiles);
+  return layer;
 }
 
 /** Another appearance or level of detail: the tiles already loaded are drawn again, none is fetched. */

@@ -36,12 +36,14 @@ export interface PageLanguage {
  * The bar at the top: the name, which leads home, the links of the page, the
  * languages the page is in, and the map.
  */
-export function SiteBar({ locale, home, links, languages }: {
+export function SiteBar({ locale, home, links, languages, map = MAP_PATH }: {
   locale: LandingLocale;
   home: string;
   links: readonly { href: string; label: string }[];
   /** This page in each language it is written in. With one, there is nothing to choose. */
   languages: readonly PageLanguage[];
+  /** Where the map opens: a city's guide opens it on the city, or it would open on the one of the reader's time zone. */
+  map?: string;
 }) {
   const copy = LANDING_COPY[locale];
   return (
@@ -54,7 +56,7 @@ export function SiteBar({ locale, home, links, languages }: {
         </a>
         {links.map(link => <a key={link.href} className="pill-link" href={link.href}>{link.label}</a>)}
         {languages.length > 1 && <LanguageSeats locale={locale} languages={languages} />}
-        <AppLink className="pill-cta" href={MAP_PATH}>{copy.openMap}</AppLink>
+        <AppLink className="pill-cta" href={map}>{copy.openMap}</AppLink>
       </nav>
     </header>
   );

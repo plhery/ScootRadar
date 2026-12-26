@@ -73,6 +73,8 @@ interface FirstScooters {
   response: Promise<Response>;
   /** When its answer came, which a refusal's wait counts from (requestPace.ts): the map may take it later. */
   answeredAt: number | null;
+  /** It never had one, as when the line dropped before the app was there: the app then asks for itself. */
+  failed?: boolean;
 }
 
 declare global {
@@ -86,16 +88,16 @@ let first: FirstScooters | null = null;
 
 /**
  * Sends the first request for the query, once a page; the later calls are ignored. One the page's script sent for it
- * is taken up, and one it sent for another box cancelled. It is counted with the map's requests as it is sent, and not
- * sent while they are held (requestPace.ts), as on a reload within the minute a 429 asked for: the map's first load
- * waits for that and asks then. One sent anyway was refused, and the load that took its refusal at the end of the wait
- * waited as long again.
+ * is taken up unless it has failed, and one it sent for another box cancelled. It is counted with the map's requests as
+ * it is sent, and not sent while they are held (requestPace.ts), as on a reload within the minute a 429 asked for: the
+ * map's first load waits for that and asks then. One sent anyway was refused, and the load that took its refusal at the
+ * end of the wait waited as long again.
  */
 export function askFirstScooters(query: ScooterDataQuery): void {
   if (first || typeof fetch !== 'function') return;
   const early = window.scooterFirst;
   delete window.scooterFirst;
-  if (early?.key === scooterQueryKey(query)) {
+  if (early?.key === scooterQueryKey(query) && !early.failed) {
     first = early;
     return;
   }
@@ -115,7 +117,7 @@ export function askFirstScooters(query: ScooterDataQuery): void {
       return response;
     }) };
   // Failed or cancelled, it is the load that took it that reports it, or none.
-  sent.response.catch(() => {});
+  sent.response.catch(() => { sent.failed = true; });
   first = sent;
 }
 
@@ -123,14 +125,14 @@ export function askFirstScooters(query: ScooterDataQuery): void {
 export const firstScootersSent = (key: string): boolean => first?.key === key;
 
 /**
- * The first request, for the first load: when it was sent for this key; otherwise it is cancelled, so that it
- * does not share the connection with the load's own, and null. Either way only once.
+ * The first request, for the first load: when it was sent for this key and has not failed; otherwise it is cancelled, so
+ * that it does not share the connection with the load's own, and null. Either way only once.
  */
 export function takeFirstScooters(key: string): FirstScooters | null {
   const taken = first;
   if (!taken) return null;
   first = null;
-  if (taken.key === key) return taken;
+  if (taken.key === key && !taken.failed) return taken;
   taken.controller.abort();
   return null;
 }

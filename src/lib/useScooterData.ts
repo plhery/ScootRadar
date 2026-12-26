@@ -160,6 +160,7 @@ function createScooterDataController() {
       refreshAfterMs: state.refreshAfterMs,
       expiresAt: state.expiresAt,
       attemptGapMs: state.attemptGapMs,
+      viewMissing: state.failure !== null && state.dataKey !== wantedKey,
       now,
       visible: document.visibilityState === 'visible',
       returning: returning && state.maintenance === null,
@@ -309,6 +310,11 @@ function createScooterDataController() {
     schedule(document.visibilityState === 'visible');
   };
 
+  // The line is back: what failed without it is asked for at once, not at the end of the gap.
+  const onOnline = () => {
+    if (state.failure !== null) schedule(true);
+  };
+
   return {
     getState: () => state,
     getServerState: () => INITIAL_SCOOTER_DATA_STATE,
@@ -319,6 +325,7 @@ function createScooterDataController() {
     start() {
       active = true;
       document.addEventListener('visibilitychange', onVisibilityChange);
+      window.addEventListener('online', onOnline);
       for (const type of INTERACTIONS) window.addEventListener(type, onInteraction, { capture: true, passive: true });
       lastInteractionAt = Date.now();
       syncParkingTimer();
@@ -327,6 +334,7 @@ function createScooterDataController() {
     stop() {
       active = false;
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('online', onOnline);
       for (const type of INTERACTIONS) window.removeEventListener(type, onInteraction, { capture: true });
       // Whatever was cancelled here is requested again if the page starts over.
       if (request || debounceTimer !== null) wantedKey = null;

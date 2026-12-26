@@ -6,12 +6,14 @@ import { loadPolygonUnion } from '@/lib/polygonUnion';
 import type { RentalCurfew } from '@/lib/rentalCurfews';
 import type { RuleZone } from '@/lib/ruleZones';
 import { afterStreets } from '@/lib/streetsFirst';
+import { useBackOnline } from '@/lib/useBackOnline';
 
 // The cities' rules the map reads: their night bans on renting, the streets and areas they set rules for, and
 // the index of the cities whose zones it draws (ruleCatalogs.ts), 467 KB of the map page's code together. The
 // first paint needs none of them, so the page loads them once the map is up, has reported its view and has drawn
 // its first streets (streetsFirst.ts), and until then the dock and the cards say what they would with no rule known: no curfew
-// notice, no rule zone. They are loaded once, and asked for again at the next view if they failed.
+// notice, no rule zone. They are loaded once, and if they failed asked for again at the next view,
+// or when the browser is back online.
 
 export interface RuleCatalogs {
   curfews: readonly RentalCurfew[];
@@ -56,5 +58,6 @@ export function useRuleCatalogs(view: unknown): RuleCatalogs {
   useEffect(() => {
     if (view !== null) return afterStreets(() => void loadRuleCatalogs());
   }, [view]);
+  useBackOnline(() => { if (view !== null) afterStreets(() => void loadRuleCatalogs()); });
   return useSyncExternalStore(subscribe, get, getServer);
 }
