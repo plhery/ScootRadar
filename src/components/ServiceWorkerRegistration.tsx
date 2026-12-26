@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import {
   appUpdateHold,
-  createServiceWorkerReloader,
+  createPageReloader,
   isAppUpdateMessage,
 } from "@/lib/serviceWorkerUpdates";
 
@@ -22,17 +22,8 @@ export default function ServiceWorkerRegistration() {
     const hadController = Boolean(navigator.serviceWorker.controller);
     let registration: ServiceWorkerRegistration | null = null;
     let lastCheckAt = 0;
-    const reloadOnce = createServiceWorkerReloader({
-      // Read when used: where storage is denied, even reaching `sessionStorage`
-      // throws, and the reloader only catches what its own calls throw.
-      storage: {
-        getItem: (key) => window.sessionStorage.getItem(key),
-        setItem: (key, value) => window.sessionStorage.setItem(key, value),
-      },
-      reload: () => window.location.reload(),
-      // A walk, a card or the search open on the map keeps the old release until it is closed.
-      hold: appUpdateHold,
-    });
+    // A walk, a card or the search open on the map keeps the old release until it is closed.
+    const reloadOnce = createPageReloader(appUpdateHold);
 
     const handleControllerChange = () => {
       // Claiming the first-ever installation should not reload a page that is

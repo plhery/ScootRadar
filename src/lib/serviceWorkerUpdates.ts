@@ -90,3 +90,15 @@ export function createServiceWorkerReloader({
   };
   return reloadForUpdate;
 }
+
+/** The reloader of this page. */
+export const createPageReloader = (hold?: UpdateHold) => createServiceWorkerReloader({
+  // Read when used: where storage is denied, even reaching `sessionStorage`
+  // throws, and the reloader only catches what its own calls throw.
+  storage: {
+    getItem: (key) => window.sessionStorage.getItem(key),
+    setItem: (key, value) => window.sessionStorage.setItem(key, value),
+  },
+  reload: () => window.location.reload(),
+  hold,
+});

@@ -5,7 +5,16 @@ import { bringChunk } from './lostChunk';
 const lostFile = () => Promise.reject(Object.assign(new Error('Failed to load chunk /_next/static/chunks/map.js'), { name: 'ChunkLoadError' }));
 
 beforeEach(() => { vi.useFakeTimers(); });
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); sessionStorage.clear(); });
+
+/** The page's reload and the network, as stand-ins. */
+function page() {
+  const reload = vi.fn();
+  const fetcher = vi.fn<(file: string, init: RequestInit) => Promise<Response>>();
+  vi.stubGlobal('fetch', fetcher);
+  vi.stubGlobal('location', { ...window.location, reload });
+  return { reload, fetcher };
+}
 
 describe('a part of the app', () => {
   it('is asked for again after waits that grow while its files are lost on the way', async () => {
@@ -41,6 +50,31 @@ describe('a part of the app', () => {
     bringChunk(gone, here, vi.fn())();
     await vi.advanceTimersByTimeAsync(60_000);
     expect(gone).toHaveBeenCalledTimes(1);
+  });
+
+  it('that a new release has replaced is looked at after the third failure, and the page reloaded once', async () => {
+    const { reload, fetcher } = page();
+    fetcher.mockResolvedValue(new Response(null, { status: 404 }));
+    bringChunk(lostFile, vi.fn(), vi.fn());
+    await vi.advanceTimersByTimeAsync(2_999);
+    expect(fetcher).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(fetcher.mock.calls).toEqual([['/_next/static/chunks/map.js', { cache: 'no-store' }]]);
+    expect(reload).toHaveBeenCalledTimes(1);
+    // The page reloaded finds it gone too: it waits as for a lost line, and does not reload without end.
+    bringChunk(lostFile, vi.fn(), vi.fn());
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it('that is there, or that the line still loses, does not reload the page', async () => {
+    const { reload, fetcher } = page();
+    fetcher.mockResolvedValueOnce(new Response('', { status: 200 })).mockRejectedValue(new TypeError('Failed to fetch'));
+    bringChunk(lostFile, vi.fn(), vi.fn());
+    bringChunk(lostFile, vi.fn(), vi.fn());
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(reload).not.toHaveBeenCalled();
   });
 
   it('that came and does not run fails, and is not asked for again', async () => {

@@ -1,3 +1,5 @@
+import { SERVICE_WORKER_LAST_RELOAD_KEY, SERVICE_WORKER_RELOAD_GUARD_MS } from '@/lib/serviceWorkerUpdates';
+
 /**
  * Asks again for the page's own scripts and styles that did not come, once the line is back. The browser asks for each
  * once: where the connection broke in the page's first seconds, as when a phone leaves its Wi-Fi, one script of the
@@ -8,16 +10,27 @@
  * app, which waits for the last of them, starts. Those the app asks for itself carry a handler of its own (`onerror`)
  * and are left to it (MapWrapper.tsx asks again for the map's).
  *
+ * One that a new release has replaced since the page was sent never comes: at the third try it is looked at, and the
+ * page reloaded when it is gone, no sooner than 15 seconds after the last time (serviceWorkerUpdates.ts).
+ *
  * Runs at the start of the page's body, before any of them can have failed. Written as text because it is not part of
  * any bundle; the Worker gives it the nonce of the response like every other script of the page.
  */
 export const LOST_SCRIPTS_SCRIPT = `(function () {
   var nonce = document.currentScript && document.currentScript.nonce;
   var waits = [500, 1000, 2000, 4000, 8000, 15000, 30000], lost = [], tries = 0, timer = 0;
+  var look = function (file) {
+    fetch(file, { cache: 'no-store' }).then(function (answer) {
+      if (answer.status !== 404 || Date.now() - Number(sessionStorage.getItem('${SERVICE_WORKER_LAST_RELOAD_KEY}')) < ${SERVICE_WORKER_RELOAD_GUARD_MS}) return;
+      sessionStorage.setItem('${SERVICE_WORKER_LAST_RELOAD_KEY}', String(Date.now()));
+      location.reload();
+    }).catch(function () {});
+  };
   var ask = function () {
     clearTimeout(timer);
     timer = 0;
     tries++;
+    if (tries === 3 && navigator.onLine) look(lost[0].getAttribute('src') || lost[0].getAttribute('href'));
     lost.splice(0).forEach(function (tag) {
       var script = tag.tagName === 'SCRIPT', again = document.createElement(script ? 'script' : 'link');
       if (nonce) again.nonce = nonce;

@@ -27,7 +27,9 @@ afterEach(() => {
   for (const [type, listener, options] of listeners.splice(0)) window.removeEventListener(type, listener, options);
   document.head.innerHTML = '';
   delete window.scooterFilesLost;
+  sessionStorage.clear();
   vi.useRealTimers();
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
@@ -64,6 +66,23 @@ describe('a script of the page that did not come', () => {
     tag.remove();
     vi.advanceTimersByTime(500);
     expect(tags()).toEqual([STYLES, '/_next/static/chunks/map.js', APP]);
+  });
+
+  it('that a new release has replaced is looked at with the third try, and the page reloaded once', async () => {
+    const reload = vi.fn();
+    const fetcher = vi.fn(async () => new Response(null, { status: 404 }));
+    vi.stubGlobal('fetch', fetcher);
+    vi.stubGlobal('location', { ...window.location, reload });
+    const loseForAMinute = async () => { for (let i = 0; i < 60; i++) { lose('script'); await vi.advanceTimersByTimeAsync(1_000); } };
+    await loseForAMinute();
+    expect(fetcher.mock.calls).toEqual([[APP, { cache: 'no-store' }]]);
+    expect(reload).toHaveBeenCalledTimes(1);
+    // The page reloaded a moment ago finds it gone too, and goes on as for a lost line.
+    sessionStorage.setItem('scooters-pwa-last-reload', String(Date.now()));
+    window.dispatchEvent(new Event('online'));
+    await loseForAMinute();
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(reload).toHaveBeenCalledTimes(1);
   });
 
   it('is not one the app asks for itself, a preload or another site’s', () => {
