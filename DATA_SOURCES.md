@@ -231,7 +231,14 @@ and, from the city's page, Lime in Colorado Springs and Raleigh, Lime and Spin i
 Durham, Spin in Fort Collins, and Bird in Windsor. LUUP's rider map names no
 price either, and since 23 December 2026 its 19 towns take the one on
 [luup.sc](https://luup.sc/): ¥50 to start, then ¥25 a minute in Tokyo, ¥20 in
-Osaka and ¥15 elsewhere, though it says a few areas may differ. Bird publishes no prices on
+Osaka and ¥15 elsewhere, though it says a few areas may differ. Its e-bikes cost the
+same, as its [service page](https://luup.sc/service/) says (26 December 2026). In
+Tokyo's wards beyond the Arakawa (Edogawa, Katsushika and Adachi) a minute costs
+¥15: LUUP [opened there](https://luup.sc/news/2026-02-05-tokyo-east/) at that price in
+February 2026 and left it so when Tokyo's [rose](https://luup.sc/news/2026-07-31-tokyo/)
+on 1 September; five boxes along the river stand for them. Since February LUUP may also
+take up to its whole price more or less for a ride, late at night or where a port has too
+few or too many vehicles, and says so in its app before the ride: the map can't. Bird publishes no prices on
 its sites, and Lime only for New York and San Francisco, so most of their systems
 still show none. Read again on 23 December 2026, Raleigh's page no longer has a
 price for Spin, which has some ten scooters left there, and UC Davis's says Spin

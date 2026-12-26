@@ -17,8 +17,8 @@ export interface ListedPrice {
   systems: string[];
   /** The kind of bike this price is for; none for the scooters', which a bike never gets. */
   vehicle_type?: 'ebike' | 'bike';
-  /** Where a system's towns charge differently: the part of it this price is for. */
-  bounds?: MapBounds;
+  /** Where a system's towns charge differently: the part of it this price is for, in one box or several. */
+  bounds?: MapBounds | MapBounds[];
   /**
    * The days this price is for, where the operator charges differently on them and its feed gives
    * the same price every day: Beryl's Brighton feed gives its weekday 20p at weekends too. On those
@@ -84,7 +84,7 @@ export function listedPriceLookup(entries: ListedPrice[], staleAfterDays: number
   }
   return (systemId, lat, lng, now, feedPricing, kind = 'scooter') => {
     const here = bySystem.get(systemId)?.filter(({ entry }) => (entry.vehicle_type ?? 'scooter') === kind &&
-      (!entry.bounds || boundsContainPoint(entry.bounds, lat, lng))) ?? [];
+      (!entry.bounds || [entry.bounds].flat().some(box => boundsContainPoint(box, lat, lng)))) ?? [];
     const today = here.find(({ entry }) => entry.days?.includes(WEEKDAYS[localClock(now, entry.timeZone ?? 'UTC').weekday]));
     const match = today ?? (feedPricing ? undefined : here.find(({ entry }) => !entry.days));
     if (!match) return feedPricing;

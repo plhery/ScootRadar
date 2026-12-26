@@ -1,5 +1,5 @@
 {
-  "about": "Prices for the systems whose feeds publish none, copied by hand from the operator's public price list, or from the city's (on a campus, the university's) where the operator publishes none. An entry is for the system's scooters, or with `vehicle_type` (\"ebike\", \"bike\") for its bikes of that kind. An entry with `days` (\"sat\", \"sun\", told by the clock of `timeZone`) is the price on those days only, and goes before the feed's own price then, for an operator that charges differently on them while its feed gives one price all week. Where the operator gives a range a minute, `minute_fee_minor_units` is its lowest and `minute_fee_from` is true, and the card says \"from\". A system whose feed gives a price can have an entry too, as Bolt's, Voi's and Dott's Swiss ones, for when that feed is late or empty: the feed's own price goes first. A fee charged on every ride, such as San Francisco's permit fee, goes with the unlock fee. `checked` is the day the price was last read at `url`, and `quote` is what the page said. The map shows an entry's price until it is `staleAfterDays` old; the weekly catalog check fails from `recheckAfterDays`, so that someone reads the page again and updates the price and the day. `read_by_hand` marks a page that shows automated reads a security check, as Lime's and Durham's do, in a browser too: the check never opens it, and at its recheck someone reads it in their own browser.",
+  "about": "Prices for the systems whose feeds publish none, copied by hand from the operator's public price list, or from the city's (on a campus, the university's) where the operator publishes none. An entry is for the system's scooters, or with `vehicle_type` (\"ebike\", \"bike\") for its bikes of that kind. An entry with `bounds`, one box or several, is the price in that part of the system, and goes before the system's own there. An entry with `days` (\"sat\", \"sun\", told by the clock of `timeZone`) is the price on those days only, and goes before the feed's own price then, for an operator that charges differently on them while its feed gives one price all week. Where the operator gives a range a minute, `minute_fee_minor_units` is its lowest and `minute_fee_from` is true, and the card says \"from\". A system whose feed gives a price can have an entry too, as Bolt's, Voi's and Dott's Swiss ones, for when that feed is late or empty: the feed's own price goes first. A fee charged on every ride, such as San Francisco's permit fee, goes with the unlock fee. `checked` is the day the price was last read at `url`, and `quote` is what the page said. The map shows an entry's price until it is `staleAfterDays` old; the weekly catalog check fails from `recheckAfterDays`, so that someone reads the page again and updates the price and the day. `read_by_hand` marks a page that shows automated reads a security check, as Lime's and Durham's do, in a browser too: the check never opens it, and at its recheck someone reads it in their own browser.",
   "recheckAfterDays": 90,
   "staleAfterDays": 180,
   "prices": [
@@ -844,6 +844,155 @@
       "url": "https://luup.sc/",
       "quote": "料金はとってもシンプル※1 基本料金 50円 時間料金 (1分あたり) 東京 25円 大阪, 新大阪・江坂 20円 その他の地域 15円 … ※1 一部地域で価格が異なることがございます",
       "checked": "2026-12-23"
+    },
+    {
+      "systems": [
+        "luup_jp_shibuya"
+      ],
+      "vehicle_type": "ebike",
+      "currency": "JPY",
+      "unlock_fee_minor_units": 5000,
+      "minute_fee_minor_units": 2500,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://luup.sc/service/",
+      "quote": "ご利用料金 東京 基本料金 50円 (税込) 時間料金 (1分経過ごとに) 25円 (税込) 大阪, 新大阪・江坂 基本料金 50円 (税込) 時間料金 (1分経過ごとに) 20円 (税込) その他の主要な地域 京都、横浜、名古屋など 基本料金 50円 (税込) 時間料金 (1分経過ごとに) 15円 (税込) 現在は電動キックボード・電動アシスト自転車とも同金額になります。",
+      "checked": "2026-12-26"
+    },
+    {
+      "systems": [
+        "luup_jp_osaka"
+      ],
+      "vehicle_type": "ebike",
+      "currency": "JPY",
+      "unlock_fee_minor_units": 5000,
+      "minute_fee_minor_units": 2000,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://luup.sc/service/",
+      "quote": "ご利用料金 東京 基本料金 50円 (税込) 時間料金 (1分経過ごとに) 25円 (税込) 大阪, 新大阪・江坂 基本料金 50円 (税込) 時間料金 (1分経過ごとに) 20円 (税込) その他の主要な地域 京都、横浜、名古屋など 基本料金 50円 (税込) 時間料金 (1分経過ごとに) 15円 (税込) 現在は電動キックボード・電動アシスト自転車とも同金額になります。",
+      "checked": "2026-12-26"
+    },
+    {
+      "systems": [
+        "luup_jp_kyoto",
+        "luup_jp_nagoya",
+        "luup_jp_kawasaki",
+        "luup_jp_yokohama",
+        "luup_jp_sendai",
+        "luup_jp_fukuoka",
+        "luup_jp_hiroshima-city",
+        "luup_jp_kobe",
+        "luup_jp_utsunomiya",
+        "luup_jp_takamatsu-city",
+        "luup_jp_hamamatsu",
+        "luup_jp_sapporo",
+        "luup_jp_kitakyushu",
+        "luup_jp_tsushi",
+        "luup_jp_naha",
+        "luup_jp_onojo",
+        "luup_jp_okazaki"
+      ],
+      "vehicle_type": "ebike",
+      "currency": "JPY",
+      "unlock_fee_minor_units": 5000,
+      "minute_fee_minor_units": 1500,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://luup.sc/service/",
+      "quote": "ご利用料金 東京 基本料金 50円 (税込) 時間料金 (1分経過ごとに) 25円 (税込) 大阪, 新大阪・江坂 基本料金 50円 (税込) 時間料金 (1分経過ごとに) 20円 (税込) その他の主要な地域 京都、横浜、名古屋など 基本料金 50円 (税込) 時間料金 (1分経過ごとに) 15円 (税込) 現在は電動キックボード・電動アシスト自転車とも同金額になります。",
+      "checked": "2026-12-26"
+    },
+    {
+      "systems": [
+        "luup_jp_shibuya"
+      ],
+      "bounds": [
+        {
+          "south": 35.646,
+          "west": 139.855,
+          "north": 35.890346,
+          "east": 140.005906
+        },
+        {
+          "south": 35.722,
+          "west": 139.837,
+          "north": 35.890346,
+          "east": 140.005906
+        },
+        {
+          "south": 35.731,
+          "west": 139.831,
+          "north": 35.890346,
+          "east": 140.005906
+        },
+        {
+          "south": 35.736,
+          "west": 139.815,
+          "north": 35.890346,
+          "east": 140.005906
+        },
+        {
+          "south": 35.763,
+          "west": 139.763,
+          "north": 35.890346,
+          "east": 140.005906
+        }
+      ],
+      "currency": "JPY",
+      "unlock_fee_minor_units": 5000,
+      "minute_fee_minor_units": 1500,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://luup.sc/news/2026-02-05-tokyo-east/",
+      "quote": "今回LUUPのご利用が可能になる東京東部エリア（江戸川区・葛飾区・足立区） … ライド基本料金50円（税込）＋時間料金1分あたり15円（税込）",
+      "checked": "2026-12-26"
+    },
+    {
+      "systems": [
+        "luup_jp_shibuya"
+      ],
+      "vehicle_type": "ebike",
+      "bounds": [
+        {
+          "south": 35.646,
+          "west": 139.855,
+          "north": 35.890346,
+          "east": 140.005906
+        },
+        {
+          "south": 35.722,
+          "west": 139.837,
+          "north": 35.890346,
+          "east": 140.005906
+        },
+        {
+          "south": 35.731,
+          "west": 139.831,
+          "north": 35.890346,
+          "east": 140.005906
+        },
+        {
+          "south": 35.736,
+          "west": 139.815,
+          "north": 35.890346,
+          "east": 140.005906
+        },
+        {
+          "south": 35.763,
+          "west": 139.763,
+          "north": 35.890346,
+          "east": 140.005906
+        }
+      ],
+      "currency": "JPY",
+      "unlock_fee_minor_units": 5000,
+      "minute_fee_minor_units": 1500,
+      "plus_tax": false,
+      "source": "operator",
+      "url": "https://luup.sc/news/2026-02-05-tokyo-east/",
+      "quote": "今回LUUPのご利用が可能になる東京東部エリア（江戸川区・葛飾区・足立区） … ライド基本料金50円（税込）＋時間料金1分あたり15円（税込）",
+      "checked": "2026-12-26"
     }
   ]
 }

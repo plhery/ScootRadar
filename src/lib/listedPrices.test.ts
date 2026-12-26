@@ -236,19 +236,28 @@ describe('data/listed-prices.json', () => {
     }
   });
 
-  it("gives LUUP's scooters their town's price, in whole yen: 25 a minute in Tokyo, 20 in Osaka, 15 elsewhere", () => {
-    const luup = REGIONAL_SCOOTER_SYSTEMS.filter(system => system.provider === 'luup');
-    const minute = Object.fromEntries(luup.map(({ id, country, bounds }) => {
-      const port: Vehicle = { provider: 'luup', vehicle_id: `${id}:station:port:1`, lat: (bounds.south + bounds.north) / 2,
-        lng: (bounds.west + bounds.east) / 2, battery: null, range_m: null, deep_link: null, distance_m: null };
-      const [{ pricing }] = withListedPricing({ id }, [port], at('2026-12-24T00:00:00Z'));
-      expect(pricing, id).toMatchObject({ currency: 'JPY', unlock_fee_minor_units: 5000, listed_on: expect.any(String) });
-      expect(formatRidePrice(pricing!.unlock_fee_minor_units, 'JPY', 'en', 'US'), country).toBe('¥50');
-      return [id, formatRidePrice(pricing!.minute_fee_minor_units, 'JPY', 'en', 'US')];
-    }));
-    const { luup_jp_shibuya: tokyo, luup_jp_osaka: osaka, ...others } = minute;
+  const luup = (id: string, lat: number, lng: number, vehicle_type?: 'ebike') => {
+    const vehicle: Vehicle = { provider: 'luup', vehicle_id: `${id}:station:port:1`, lat, lng, battery: null, range_m: null,
+      deep_link: null, distance_m: null, ...vehicle_type && { vehicle_type } };
+    const [{ pricing }] = withListedPricing({ id }, [vehicle], at('2026-12-27T00:00:00Z'));
+    expect(pricing, id).toMatchObject({ currency: 'JPY', unlock_fee_minor_units: 5000, listed_on: expect.any(String) });
+    expect(formatRidePrice(pricing!.unlock_fee_minor_units, 'JPY', 'en', 'US')).toBe('¥50');
+    return formatRidePrice(pricing!.minute_fee_minor_units, 'JPY', 'en', 'US');
+  };
+
+  it.each([undefined, 'ebike'] as const)("gives LUUP's scooters and e-bikes their town's price, in whole yen: 25 a minute in Tokyo, 20 in Osaka, 15 elsewhere (%s)", kind => {
+    const { luup_jp_shibuya: tokyo, luup_jp_osaka: osaka, ...others } = Object.fromEntries(REGIONAL_SCOOTER_SYSTEMS
+      .filter(system => system.provider === 'luup').map(({ id, center: [lat, lng] }) => [id, luup(id, lat, lng, kind)]));
     expect([tokyo, osaka]).toEqual(['¥25', '¥20']);
+    expect(Object.keys(others)).toHaveLength(17);
     expect(new Set(Object.values(others))).toEqual(new Set(['¥15']));
+  });
+
+  it.each([undefined, 'ebike'] as const)("keeps LUUP's lower price for Tokyo's wards beyond the Arakawa (%s)", kind => {
+    const tokyo = (lat: number, lng: number) => luup('luup_jp_shibuya', lat, lng, kind);
+    // Kameari, Nishiarai, Kasai and Shin-Koiwa stations; then, on the near bank, Kita-Senju, Hirai, Akabane and Minami-Sunamachi.
+    expect([tokyo(35.7667, 139.8476), tokyo(35.7774, 139.7903), tokyo(35.6635, 139.8726), tokyo(35.717, 139.8577)]).toEqual(Array(4).fill('¥15'));
+    expect([tokyo(35.7497, 139.8049), tokyo(35.7063, 139.8424), tokyo(35.778, 139.7209), tokyo(35.6687, 139.8307)]).toEqual(Array(4).fill('¥25'));
   });
 
   it('gives each system at most one price for the whole of it, for each kind of vehicle', () => {
