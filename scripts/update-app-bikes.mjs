@@ -17,8 +17,8 @@ import { catalogSystems } from './country-catalog.mjs';
 /** Fewer bikes at once than this, or than one for a hundred of its scooters, are strays of a neighbouring town. */
 export const FEWEST_BIKES = 3;
 export const FEWEST_SHARE = 0.01;
-/** The keys of the feeds whose reader asks for scooters alone, or counts vehicles of no kind: BinBin's, Skyss's, LUUP's. */
-const READS_NO_BIKES = ['binbinAppArea', 'skyssAppZone', 'luupAppCities', 'jetAppMap'];
+/** The keys of the feeds whose reader asks for scooters alone, or counts vehicles of no kind: BinBin's, LUUP's, JET's. */
+const READS_NO_BIKES = ['binbinAppArea', 'luupAppCities', 'jetAppMap'];
 
 /**
  * The file's lists brought up to date with the catalogs' systems and each feed's most bikes and most scooters at once,

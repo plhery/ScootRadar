@@ -20,7 +20,7 @@ describe('the app maps nobody looks at', () => {
     // Those whose collector sets no interval: every operator's but Lime's, Bird's and Ryde's.
     const own = appMaps.filter(system => !system.limeAppMap && !system.birdAppArea && !system.rydeAppArea);
     expect(new Set(own.map(system => system.provider))).toEqual(new Set(['dott', 'bolt', 'voi', 'gcoo', 'swing', 'deer', 'jet', 'beam',
-      'xingxing', 'kickgoing', 'alpaca', 'whoosh', 'luup', 'binbin', 'qick', 'move', 'zippy', 'ridemovi', 'ryde', 'dart']));
+      'xingxing', 'kickgoing', 'alpaca', 'whoosh', 'luup', 'binbin', 'qick', 'move', 'zippy', 'ridemovi', 'dart']));
     const feeds = withDailySweeps(own.map(feedOf), REGIONAL_SCOOTER_SYSTEMS, NOON);
     for (const [index, feed] of feeds.entries()) {
       const timeZone = townTimeZone(own[index])!;

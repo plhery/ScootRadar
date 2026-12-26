@@ -4,7 +4,7 @@
     {
       "provider": "ryde",
       "since": "2026-12-14",
-      "why": "Ryde blocked the account and the address its rider map was read with through the Mac's bridge (docs/ryde-bridge.md). Its public feeds (Entur's in Norway) and Skyss's map in Bergen are still read.",
+      "why": "Ryde blocked the account and the address its rider map was read with through the Mac's bridge (docs/ryde-bridge.md). Its public feeds (Entur's in Norway) are still read.",
       "areas": [
         {"id": "ryde_app_no_drammen", "city": "Drammen", "country": "NO", "bounds": {"south": 59.70663, "west": 9.98786, "north": 59.7708, "east": 10.2671}},
         {"id": "ryde_app_no_kristiansand", "city": "Kristiansand", "country": "NO", "bounds": {"south": 58.10112, "west": 7.91642, "north": 58.19221, "east": 8.10791}},

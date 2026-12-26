@@ -2624,7 +2624,7 @@ Pony, Belgium's national access point
 [transportdata.be](https://transportdata.be/dataset/pony_charleroi), which
 lists its Charleroi and Liège feeds with the key each URL needs.
 
-Norway's 28 feeds across 22 towns (Voi, Ryde, Bolt and Dott) all come from
+Norway's 30 feeds across 24 towns (Voi, Ryde, Bolt and Dott) all come from
 [Entur's Mobility API](https://developer.entur.no/docs/open-services/mobility),
 Norway's national access point for shared mobility. Requests identify the app
 with `ET-Client-Name: scootradar-map`, as Entur requires. Entur's
@@ -2664,19 +2664,15 @@ which ScootRadar doesn't read. The terms say the licence applies from
 registration; the cache reads the API without registering, and registering for
 a key at TfL's API portal is the user's call.
 
-Since 28 October 2026, Ryde's scooters in Bergen, about 4,700, come from the
-map that Skyss, Vestland's public transport authority, shows in its travel
-app to riders who have not signed in. The user asked for it on 27 October.
-No account, key or cookie is used. A reply lists at most 500 scooters of a
-box, so the Node cache sweeps Bergen box by box, quartering each full one:
-about 27 requests a round, one a second, once a day while nobody looks.
-The map gives no battery, range or position time; 16 scooters of a round,
-read one by one, could all be rented. Each scooter's id is its IMEI, which is
-neither stored nor shown, only a hash of it keyed by the process. Skyss's
+Since 26 December 2026, Ryde's scooters in Bergen, about 3,750 to rent that
+evening, come from Entur's `rydebergen` feed, under the NLOD as Ryde's other
+Norwegian towns, with their range, prices, zones and parking places. The feed
+answered 404 on 27 October. From 28 October until then they came from the map
+Skyss, Vestland's public transport authority, shows in its travel app to riders
+who have not signed in, whose
 [terms of use](https://www.skyss.no/en/help-and-contact/terms-and-privacy/terms-of-use-for-services/)
-say that data it makes available must not be copied or distributed in any
-way; ScootRadar reads its map signed out and charges nothing. The map's
-credits name Skyss. See [Ryde's map readers](docs/ryde-app-map.md#the-production-reader).
+say that data it makes available must not be copied or distributed: ScootRadar
+no longer reads it. See the [comparison](docs/ryde-app-map.md#bergen-from-entur-since-26-december-2026).
 
 Night bans on renting, in `data/rental-curfews.json`, come from each town's
 rules: Lovdata for Norway, except Arendal, whose regulation and city page

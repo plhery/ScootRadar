@@ -533,7 +533,7 @@ deploy that adds hundreds of feeds does not hold Switzerland back. An app-map
 sweep whose client paces every request to its host (Alpaca, BinBin, Beam, GCOO,
 Kickgoing, Lime, Qick, Swing and Whoosh) takes one of its host's two slots but none of
 the six: it waits on that pace, not on the cache. Since 8 November 2026 each app
-map's client but Beam's, these and Bird's, Bolt's, Dott's, JET's, LUUP's, RideMovi's, Skyss's
+map's client but Beam's, these and Bird's, Bolt's, Dott's, JET's, LUUP's, RideMovi's
 and Voi's, lets a minute's worth of requests at its old spacing start at once, and
 no more in any 60 seconds (`Pacer` in `server/sweeps.ts`): twelve a minute for each
 Lime account, where they started five seconds apart and a town of eight views took
@@ -869,8 +869,6 @@ repository is public. Without it every Swing feed fails with "Swing one-time
 code secret is missing or invalid". GCOO's, Kickgoing's, Alpaca's and DART's
 maps need no credential: DART's sends the token "scootradar", which is no
 secret ([DART](docs/south-korean-scooter-feeds.md#dart)). See [the Korean catalog](docs/south-korean-scooter-feeds.md#swing).
-Skyss's map, which shows Ryde's Bergen scooters, needs none either
-([Ryde](docs/ryde-app-map.md#the-production-reader)).
 A GCOO town nobody looks at is collected once a day, as every operator's app map
 (`APP_MAP_IDLE_INTERVAL_MS`, `withDailySweeps`), and expires after a day and two hours
 without a collection (`APP_MAP_IDLE_GRACE_MS`): a

@@ -110,11 +110,6 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   dartAppMap?: true;
   /**
-   * The zone of Skyss's app map, BERGEN, which shows Ryde's scooters there signed out: the Node
-   * cache sweeps the system's bounds box by box.
-   */
-  skyssAppZone?: string;
-  /**
    * Bolt's rider-app market id, its operating areas' city_id: the Node cache reads the market whole
    * with its private Bolt session, in one request from the system's centre.
    */
@@ -286,7 +281,7 @@ export const REGIONAL_BIKE_SYSTEMS = CATALOG_ENTRIES.filter(system => system.bik
 export function isAppMapSystem(system: RegionalScooterSystem) {
   return Boolean(system.dottAppRegion || system.voiAppZone || system.limeAppMap || system.atomAppAccount || system.luupAppCities ||
     system.jetAppMap || system.jetRiderAppCity || system.whooshAppRegion || system.binbinAppArea || system.birdAppArea || system.beamAppCity || system.gcooAppMap || system.kickgoingAppMap ||
-    system.swingAppMap || system.alpacaAppMap || system.dartAppMap || system.skyssAppZone || system.boltAppCity || system.ridemoviAppArea || system.rydeAppArea);
+    system.swingAppMap || system.alpacaAppMap || system.dartAppMap || system.boltAppCity || system.ridemoviAppArea || system.rydeAppArea);
 }
 
 export function serviceAreas(system: RegionalScooterSystem): ScooterServiceArea[] {

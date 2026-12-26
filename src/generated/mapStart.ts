@@ -98,7 +98,6 @@ export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = 
   { label: "NO: Oslo Bysykkel · NLOD", href: "https://oslobysykkel.no/apne-data/sanntid" },
   { label: "NO: Trondheim Bysykkel · NLOD", href: "https://trondheimbysykkel.no/apne-data/sanntid" },
   { label: "NO: Kartverket boundaries · CC BY 4.0", href: "https://creativecommons.org/licenses/by/4.0/" },
-  { label: "NO: Skyss map", href: "https://www.skyss.no/" },
   { label: "UK: Beryl · CDLA-Permissive-2.0", href: "https://cdla.dev/permissive-2-0/" },
   { label: "UK: Santander Cycles · Powered by TfL Open Data", href: "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service" },
   { label: "UK: Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]", href: "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service" },

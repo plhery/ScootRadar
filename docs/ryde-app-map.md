@@ -6,12 +6,10 @@ operator waived a separate overnight gate and chose production for the ongoing
 uptime test. See the [production runbook](ryde-bridge.md) for cadence, limits
 and recovery; the investigation entries below record earlier states.
 
-**Ryde's scooters in Bergen are on the map since 28 October 2026**, from
-the map Skyss's travel app shows signed out. The scooter cache reads it with
-[`server/skyssApp.ts`](../server/skyssApp.ts), as the system
-`ryde_no_app_bergen`: a round of the whole city found 4,733 scooters in 30
-requests on 27 October, and 4,679 in 27 at midnight. See
-[the production reader](#the-production-reader).
+**Ryde's scooters in Bergen come from Entur's `rydebergen` feed since 26
+December 2026**, as the system `ryde_no_bergen`. From 28 October until then the
+scooter cache read them from the map Skyss's travel app shows signed out. See
+[the comparison](#bergen-from-entur-since-26-december-2026).
 
 A bounded Mac bridge test **decrypted 100 Ryde scooters in central Drammen on
 3 November 2026**, and a second fresh read reproduced it. The unmodified app
@@ -41,7 +39,7 @@ The official Mac-compatible iPhone app opens its map and has a successful
 authenticated map response in its local HTTP cache. The later bridge proved
 live decryption without exporting the app's keys; fully independent proof
 generation remains unverified. Skyss's guest route needs neither the session
-nor its keys, and the direct API is needed only for towns Skyss does not show.
+nor its keys, and the direct API is needed only for towns no public feed has.
 
 ## Current status and how to resume
 
@@ -54,8 +52,8 @@ official app on this Apple silicon Mac and completed Apple sign-in there;
 its signed-in map was observed through native UI automation.
 No additional SMS was requested during the 27 October recheck.
 
-Bergen is covered through Skyss since 28 October 2026, at the user's request
-of 27 October, and Larvik through Entur's `rydelarvik` since 31 October. The
+Bergen is covered since 28 October 2026, at the user's request of 27 October,
+through Skyss and since 26 December through Entur's `rydebergen`, and Larvik through Entur's `rydelarvik` since 31 October. The
 direct rider bridge has now returned Drammen, Kristiansand, Göteborg, Helsinki
 and Hannover scooters. Continuous collection,
 coverage completeness, controlled shutdown and longer-lived session behavior
@@ -130,7 +128,7 @@ private storage, and was neither displayed nor logged. No SMS was requested.
 Token issuance does not reveal Google's verdict or establish Ryde's server
 acceptance. A fresh authorized login, DPoP key registration, independent map
 read, live response decryption and renewal still need testing before a direct
-Ryde collector can be enabled. Existing public-feed and Skyss coverage
+Ryde collector can be enabled. Existing public-feed coverage
 continues independently.
 
 The user's existing Google login works in the official Android app. A normal
@@ -325,29 +323,16 @@ overview/detail identity relationship, rather than trusting HTTP 200 alone.
   and Göteborg returned empty arrays, with no GraphQL errors. Those markets
   remain gaps; nearby Entur data is not evidence of their coverage.
 
-### The production reader
+### The reader, 28 October to 26 December 2026
 
-Since 28 October 2026 the scooter cache reads Bergen with
-[`server/skyssApp.ts`](../server/skyssApp.ts). Each round asks for the
-service list, and fails if Skyss lists no Ryde scooter service in `BERGEN`;
-a service it calls `TEMPORARILY_UNAVAILABLE` has no scooter to rent, and is
-not swept. It then cuts the system's bounds, `60.275,5.165,60.495,5.405`,
-into six boxes, quarters each box of 500 down to about 250 m, and fails past
-120 requests or on a reply with an error, another vendor or type, or a
-broken row. Rows outside their box are left out, as a neighbouring box
-lists them. Requests go one a second, those nearest where people look first,
-once a day while nobody looks and every minute while someone does, as
-the other app maps' (`APP_MAP_IDLE_INTERVAL_MS`). A 429 holds the reader off
-for at least a minute.
-
-The map gives no battery, range or position time, so the scooters show no
-charge, and the observation time is the round's first request. The IMEI is
-neither stored nor shown: a scooter's id is a hash of it keyed by the process,
-`skyss:` and 16 characters, which changes when the cache restarts. Its card
-links to `new-web-platform.ryde.vip/app/ios.html` or `android.html`, Ryde's
-link without the IMEI, as its Entur feeds' are once their query is dropped
-([rentalLinks.ts](../src/lib/rentalLinks.ts)); both pages answer and open
-Ryde's app or its store. It replaces the research reader of 27 October.
+The scooter cache read Bergen from this map until Entur's feed took over
+([below](#bergen-from-entur-since-26-december-2026)). The reader,
+`server/skyssApp.ts` with the system `ryde_no_app_bergen`, is in Git's history:
+`git log --diff-filter=D -- server/skyssApp.ts` finds the commit that took it
+out. Each round asked for the service list, then swept the system's bounds,
+`60.275,5.165,60.495,5.405`, in six boxes, quartering each box of 500: 26 to 30
+requests, one a second. The map gave no battery, range or position time. The
+IMEI was neither stored nor shown, only a hash of it keyed by the process.
 
 Skyss's `RentalProductType` (no.skyss.planner 7.102.0) is `ESCOOTER`,
 `EBICYCLE`, `CITYBIKE` or `ECITYBIKE`. For the [bikes beta](bikes-beta.md), on
@@ -356,13 +341,38 @@ Skyss's `RentalProductType` (no.skyss.planner 7.102.0) is `ESCOOTER`,
 router took the list and gave 405 rows, every one a scooter. The service list
 asked straight after named Voi's and Ryde's scooter services in Bergen and no
 other; Bergen Bysykkel's docked `CITYBIKE`, listed on 27 October, was not
-listed. So the reader still asks for `ESCOOTER`: Ryde has no bike there to add.
+listed. Ryde has no bike there to add; Entur's feed listed none either on 26
+December.
 
 Skyss's [terms of use](https://www.skyss.no/en/help-and-contact/terms-and-privacy/terms-of-use-for-services/),
 updated 2 December 2024, say that tickets or data Skyss makes available must
 not be copied, transferred, traded or distributed in any way, and forbid
 reverse engineering its software. They name no scooter or vehicle position.
-The map's credits name Skyss.
+The map's credits named Skyss while its map was read.
+
+### Bergen from Entur since 26 December 2026
+
+Entur's `rydebergen`, which answered 404 on 27 October, is in its manifest, and
+was read beside Skyss's map on the evening of Saturday 26 December 2026, matching
+the scooters by the IMEI both give:
+
+| | Skyss's map | Entur's `rydebergen` |
+| --- | --- | --- |
+| Scooters to rent in Bergen, 18:08 UTC | 3,716 | 3,744, and 1,088 disabled |
+| Of the other's scooters | all but 29 of Entur's | every one |
+| Same scooter's place in both | | median 0 m, at most 15 m apart |
+| One read of the city | 26 map requests and the service list, 26 s | one request, 0.2 s |
+| Refresh | when read | about every 28 s, 17 s old when read (median), 31 s at most |
+| Range, prices, zones, parking places | none | all: 704 zones, 421 parking places |
+
+For 12 minutes from 18:09 UTC both were read every 8 seconds over three boxes of
+central Bergen, about 1,150 scooters. The ten scooters that left Skyss's map left
+Entur's too, 16 seconds later at the median and 24 at most; the ten that came
+to Skyss's map came to Entur's too, 8 seconds later at the median. All 90 reads of
+each answered. Entur's feed marks the scooters that can't be rented `is_disabled`:
+nearly all report a range of 3 km, so they are probably waiting for a battery, and
+Skyss's map leaves them out as ours does. Its opening hours close it on Friday and
+Saturday nights from 23:00 to 05:00, as the city's rule does.
 
 ## Apple sign-in and the Mac-compatible iPhone app
 
@@ -767,7 +777,7 @@ from an uncapped response alone. If reuse is rejected with the complete native
 context, isolate fresh direct transport from replay enforcement before naming
 the cause, and measure reliable app-generated request cadence. Then validate
 city-wide coverage, renewal, app/background/restart behavior and stale-data
-handling. The integration should preserve existing Entur/Skyss coverage and
+handling. The integration should preserve existing Entur coverage and
 send only normalized, pseudonymized observations from the Mac to the cache,
 with their actual observation ages. Account credentials and raw hardware IDs
 stay on the Mac. Decide rollout breadth from those checks rather than the
@@ -892,7 +902,7 @@ coverage, stopping and recovery checks pass.
 Expand the pilot to Kristiansand and Göteborg, then the positively sampled
 Finnish and German markets after their coverage checks. Survey the remaining
 officially listed candidates with the same city-ID and coordinate validation.
-Keep Entur and Skyss coverage in place; the bridge fills missing areas. The
+Keep Entur's coverage in place; the bridge fills missing areas. The
 reviewed list's 64 uncovered entries/areas remain candidates, not 64 promised
 new feeds. No production feed or continuous collector was enabled by these tests.
 
@@ -977,7 +987,10 @@ Entur's GBFS 3 manifest still listed the same sixteen Ryde systems then
 discovery URLs for `rydebergen`, `rydedrammen`, `rydelarvik` and
 `rydekristiansand` returned 404 on 27 October. A fresh manifest check on
 1 November listed seventeen Ryde systems, all already configured in
-ScootRadar; Bergen is the eighteenth configured system through Skyss.
+ScootRadar; Bergen was the eighteenth configured system, through Skyss until
+26 December, when the manifest listed `rydebergen` too, eighteen Ryde systems.
+`rydedrammen`, `rydekristiansand`, `rydemoss`, `rydesola` and `rydesandnes`
+still answered 404 that day.
 Entur GraphQL recognizes
 `YRY:Operator:Ryde`: a control in Oslo returned vehicles from `rydeoslo`,
 while a 15 km Bergen query returned none. Queries around Drammen and

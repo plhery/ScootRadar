@@ -23,7 +23,8 @@ nothing more. Since then:
 - Grafana's "Ryde bridge stopped" and "Ryde session expired" are deleted
   (docs/OBSERVABILITY.md).
 
-Ryde's public feeds (Entur's, in Norway) and Skyss's map in Bergen are read as before.
+Ryde's public feeds (Entur's, in Norway) are read as before, and Bergen's scooters, which came
+from Skyss's map, come from Entur too since 26 December 2026.
 The bridge's root certificate for `api.ryde.vip` is still trusted in the Mac's System
 keychain, for Ryde only; taking it out asks for an administrator's password.
 
@@ -651,7 +652,7 @@ capacity, not a measured upstream quota or a sustained two-hour guarantee.
 
 At the same cost as Drammen, 64 full sweeps would require 4,224 reads. Other cities
 may cost much less or more; do not extrapolate that example into a measured
-coverage promise. Existing Entur/Skyss areas remain on their existing feeds.
+coverage promise. Existing Entur areas remain on their existing feeds.
 
 The production plan is the existing app-map scheduling pattern: independently
 refreshed spatial groups, a two-hour idle target where measured costs fit, and

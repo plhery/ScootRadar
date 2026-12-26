@@ -9,7 +9,7 @@ import {
 
 const DRAMMEN = { south: 59.735, north: 59.75, west: 10.19, east: 10.23 };
 const JYVASKYLA = { south: 62.23, north: 62.25, west: 25.73, east: 25.76 };
-// Ryde's public feed (Entur) is read in Oslo, and Skyss's map in Bergen.
+// Ryde's public feeds (Entur) are read in Oslo and in Bergen.
 const OSLO = { south: 59.9, north: 59.93, west: 10.72, east: 10.78 };
 const BERGEN = { south: 60.38, north: 60.4, west: 5.31, east: 5.34 };
 const ZURICH = { south: 47.36, north: 47.39, west: 8.52, east: 8.57 };

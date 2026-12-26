@@ -652,7 +652,7 @@ export const SYSTEMS_WITHOUT_BIKES: readonly string[] = [
   "ridemovi_gr_thessaloniki",
   "ridemovi_gr_volos",
   "ridemovi_no_bergen",
-  "ryde_no_app_bergen",
+  "ryde_no_bergen",
   "ryde_no_bodo",
   "ryde_no_fredrikstad",
   "ryde_no_larvik",

@@ -791,8 +791,17 @@ scooter town, its box MOIN's.
     [Multimodale Datendrehscheibe](https://mdd.gorheinland.com/) carries GBFS
     for Bolt (Köln/Bonn, Düsseldorf, Essen, Dortmund, Münster,
     Bielefeld/Paderborn and Herford), Voi (eleven towns), Lime, Dott and Ryde.
-    Only transport bodies and municipalities may use it, and requests without
-    an account answer 401.
+    Requests without an account answer 401. Checked again on 26 December 2026:
+    Ryde's twelve zones are Aachen, Bochum, Bonn, Dortmund, Duisburg, Essen,
+    Herne, Köln, Oberhausen, Solingen, Witten and Wuppertal, in GBFS 2.3 at
+    `https://mdd.gorheinland.com/gbfs-output/{provider id}/{version}/{endpoint}.json`,
+    with an API key in the `x-api-key` header. Not only transport bodies and
+    municipalities may use it, as this page said until then: its terms count
+    private companies among the users too. An account is free, but go.Rheinland
+    reviews each request and ties it to the purpose given, the data must stay
+    free for riders, and two sentences must be shown: "Die Mobilitätsdaten sind
+    durch MDD NRW bereitgestellt" and "Die Bereitstellung der Mobilitätsdaten
+    erfolgt ohne Gewähr". The user is asking for one, for Ryde.
   - The state's data platform, [NRW.Mobidrom](https://www.mobilitaetsdaten.nrw),
     lists GBFS for Voi (twelve towns), Bolt (four areas) and Lime (Essen and
     Dortmund) under open licences. Private people and companies may use it,

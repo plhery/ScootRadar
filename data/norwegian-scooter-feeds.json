@@ -1,8 +1,6 @@
 {
   "verifiedOn": "2026-10-24",
   "catalogSource": "https://api.entur.io/mobility/v2/gbfs/v3/manifest.json",
-  "skyssVerifiedOn": "2026-10-27",
-  "skyssCatalogSource": "https://www.skyss.no/reise/nyttig-reiseinformasjon/",
   "systems": [
     {
       "id": "bolt_no_oslo",
@@ -984,11 +982,10 @@
       "voiAppZone": "415"
     },
     {
-      "id": "ryde_no_app_bergen",
+      "id": "ryde_no_bergen",
       "country": "NO",
       "provider": "ryde",
       "city": "Bergen",
-      "timeZone": "Europe/Oslo",
       "center": [
         60.39299,
         5.32415
@@ -999,8 +996,7 @@
         "west": 5.165,
         "east": 5.405
       },
-      "discoveryUrl": "https://cosmo-router.transhub.io/graphql",
-      "skyssAppZone": "BERGEN"
+      "discoveryUrl": "https://api.entur.io/mobility/v2/gbfs/v3/rydebergen/gbfs"
     },
     {
       "id": "ridemovi_no_bergen",

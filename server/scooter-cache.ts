@@ -59,7 +59,6 @@ import { swingMapRequests, withSwingAppCollectors } from './swingApp';
 import { boltMapRequests, withBoltAppCollectors } from './boltApp';
 import { alpacaMapRequests, withAlpacaAppCollectors } from './alpacaApp';
 import { dartMapRequests, withDartAppCollectors } from './dartApp';
-import { skyssMapRequests, withSkyssAppCollectors } from './skyssApp';
 import { ridemoviMapRequests, ridemoviRules, ridemoviUnknownTypes, withRidemoviAppCollectors } from './ridemoviApp';
 import { readsSwissAppMap, standingDown, withLimeStandby, withSwissAppMaps } from './swissAppMaps';
 import { nrwVoiFallback, withNrwVoiFallback } from './nrwVoiFallback';
@@ -99,7 +98,7 @@ const withAppCollectors = (feeds: CollectableScooterFeed[]) => [
   (current: CollectableScooterFeed[], systems: typeof REGIONAL_SCOOTER_SYSTEMS) =>
     withRidemoviAppCollectors(current, systems, id => records.get(id)?.vehicles),
   withGcooAppCollectors, withKickgoingAppCollectors, withSwingAppCollectors, withAlpacaAppCollectors, withDartAppCollectors,
-  withSkyssAppCollectors, withBoltAppCollectors,
+  withBoltAppCollectors,
   // Bolt's, Voi's and Dott's Swiss feeds keep the national attributes of their records through a restart.
   (current: CollectableScooterFeed[]) => withSwissAppMaps(current, id => records.get(id)),
   (current: CollectableScooterFeed[]) => withRydeAppCollectors(current,rydeBridge,rydeConfig?.areas,undefined,REGIONAL_SCOOTER_SYSTEMS,rydeConfig?.productionPilot,
@@ -277,7 +276,7 @@ const metrics = createSnapshotMetrics(process.env.SOURCE_COMMIT, { cadence, visi
   cadenceModes: now => scheduler.modes(now), upstreamRequests: () => ({
     status: upstreamJsonCache.requests.status + dottMapRequests.status + voiMapRequests.status + atomMapRequests.status + luupMapRequests.status + jetMapRequests.status + whooshMapRequests.status + limeMapRequests.status +
       binbinMapRequests.status + beamMapRequests.status + gcooMapRequests.status + kickgoingMapRequests.status + swingMapRequests.status +
-      alpacaMapRequests.status + dartMapRequests.status + skyssMapRequests.status + boltMapRequests.status + birdMapRequests.status + ridemoviMapRequests.status + jetRiderMapRequests.status,
+      alpacaMapRequests.status + dartMapRequests.status + boltMapRequests.status + birdMapRequests.status + ridemoviMapRequests.status + jetRiderMapRequests.status,
     metadata: upstreamJsonCache.requests.metadata + voiMapRequests.metadata + atomMapRequests.metadata + luupMapRequests.metadata + whooshMapRequests.metadata + limeMapRequests.metadata + beamMapRequests.metadata +
       boltMapRequests.metadata + birdMapRequests.metadata + jetRiderMapRequests.metadata,
   }),

@@ -772,18 +772,6 @@
       "observedAt", "returnedCount", "scooters[].id", "scooters[].lat", "scooters[].lng"
     ]
   },
-  "skyss/services": {
-    "read": [
-      "data.mobilityServices_v2[].services[].zone", "data.mobilityServices_v2[].services[].vendor", "data.mobilityServices_v2[].services[].type",
-      "data.mobilityServices_v2[].services[].status"
-    ]
-  },
-  "skyss/vehicles": {
-    "read": [
-      "data.nearbyVehicles_v4[].__typename", "data.nearbyVehicles_v4[].id", "data.nearbyVehicles_v4[].vendor", "data.nearbyVehicles_v4[].lat",
-      "data.nearbyVehicles_v4[].lon", "data.nearbyVehicles_v4[].type"
-    ]
-  },
   "swing/vehicles": {
     "read": [
       "__status", "vehicles[].imei", "vehicles[].lat", "vehicles[].lng", "vehicles[].type", "vehicles[].vendor", "meta.calcBounds.**", "meta.throttleMs"

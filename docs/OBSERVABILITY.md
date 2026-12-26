@@ -519,7 +519,7 @@ looks:
   (Dott's, Bolt's, Voi's, Swing's, Deer's, Jet's, Beam's, Xingxing's, Kickgoing's and
   LUUP's, 612 towns) as those read in slow paced sweeps (BinBin's
   ([guide](binbin-app-map.md#pace-and-failures)), GCOO's, Alpaca's, ATOM's, Whoosh's,
-  RideMovi's, Skyss's and DART's, 163). Until then the first were collected every 20
+  RideMovi's and DART's, and Skyss's until 26 December 2026, 163). Until then the first were collected every 20
   minutes and the second every two hours, some 46,000 of a day's 82,000 idle
   collections, for city totals a day's read serves: a town someone opens is collected at
   once. Lime's

@@ -27,9 +27,10 @@ of these markets whole; see
 Lime's scooters in Antwerpen, about 880, followed the same way that day;
 its Brussels market held no scooter. Its scooters in Bergen, about 2,100,
 followed on 27 October 2026: they are the first in Bergen on the map, as
-neither Ryde nor RideMovi publishes a feed there. Ryde's there, about 4,700,
+neither Ryde nor RideMovi published a feed there then. Ryde's there
 followed on 28 October 2026, from the map Skyss's travel app shows signed
-out; see [Ryde's map readers](ryde-app-map.md#the-production-reader).
+out, and come from Entur's new `rydebergen` feed since 26 December 2026, 3,744
+to rent that evening; see [the comparison](ryde-app-map.md#bergen-from-entur-since-26-december-2026).
 The table lists the public feeds.
 
 | Country | Operator | Enabled feeds | Coverage | Available scooters |
@@ -40,14 +41,14 @@ The table lists the public feeds.
 | Belgium | Voi | 1 | Antwerpen | 925 |
 | Belgium | Hoppy | 5 | Blankenberge, Kortrijk, Mechelen, Oostende (with Bredene), Sint-Niklaas | 1,225 |
 | Norway | Voi | 9 | Oslo, Bærum / Asker, Lillestrøm / Lørenskog, Trondheim, Stavanger / Sandnes, Kristiansand / Vennesla, Arendal, Moss, Fredrikstad / Sarpsborg | 13,850 |
-| Norway | Ryde | 17 | Oslo, Trondheim, Stavanger, Bærum, Lillestrøm, Tromsø, Lørenskog, Sandefjord, Bodø, Asker, Ålesund, Skien, Fredrikstad, Tønsberg, Porsgrunn, Sarpsborg, Larvik | 18,000 |
+| Norway | Ryde | 18 | Oslo, Bergen, Trondheim, Stavanger, Bærum, Lillestrøm, Tromsø, Lørenskog, Sandefjord, Bodø, Asker, Ålesund, Skien, Fredrikstad, Tønsberg, Porsgrunn, Sarpsborg, Larvik | 18,000, and 3,750 in Bergen |
 | Norway | Bolt | 1 | Oslo | 4,930 |
 | Norway | Dott | 2 | Trondheim, Stjørdal | 950 |
 | United Kingdom | Beryl | 6 | Bournemouth / Christchurch / Poole, Brighton, Cornwall (Falmouth, Newquay, Penzance, Truro), Leeds, Norwich (with Wymondham), Plymouth | 2,200 |
 | United Kingdom | Dott | 4 | Bath, Bristol (with Yate), Milton Keynes, Nottingham | 3,450 |
 | United Kingdom | Bolt | 1 | Liverpool | 1,830 |
 
-Belgium has 10 cities, Norway 22 and the United Kingdom 18, once multi-town
+Belgium has 10 cities, Norway 24 and the United Kingdom 18, once multi-town
 feeds are routed per town. The bounds, discovery URLs and aliases are in
 [`belgian-scooter-feeds.json`](../data/belgian-scooter-feeds.json),
 [`norwegian-scooter-feeds.json`](../data/norwegian-scooter-feeds.json) and
@@ -632,17 +633,16 @@ stays open at night.
   - RideMovi's Bergen scooters come from its [rider map](ridemovi-app-map.md#towns)
     since 22 November 2026.
   - Drammen (Ryde, Gogo) still has scooters without a working source. Skyss's
-    map, which shows Ryde's Bergen scooters, lists none in Drammen. Entur's GBFS manifest and checked GraphQL queries lack
-    them; guessed system ids answer 404. Ryde's Larvik feed reached Entur's
+    map, which shows Ryde's Bergen scooters, listed none in Drammen. Entur's GBFS manifest and checked GraphQL queries lack
+    them; guessed system ids answer 404, as they still did on 26 December 2026,
+    for Kristiansand, Moss, Sola and Sandnes too. Ryde's Larvik feed reached Entur's
     manifest by 31 October 2026. Ryde's fleet in
     Kristiansand is missing too: of Ryde's towns that Entur lacked until
     October 2026, only Asker, Bærum, Bodø, Lillestrøm and Lørenskog were in
     its manifest on 22 October 2026. Dott, Bodø's other permit holder in
     2025, publishes nothing for Bodø.
   - Lime's Bergen scooters, about 2,100, come from its rider map since 27
-    October 2026, and Ryde's, about 4,700, from
-    [Skyss's guest map](ryde-app-map.md#the-production-reader) since 28
-    October.
+    October 2026, and Ryde's from Entur's `rydebergen` feed since 26 December.
   - Dott Malvik, Melhus and Skaun hold fewer than twenty scooters each, and
     e-bikes, which the map leaves out. Malvik listed 15 to 17 available
     scooters in 27 polls on the evening of 13 October 2026 and 12 at midday
