@@ -22,11 +22,9 @@ object WalkTrailLook {
 
     /**
      * One dot every 11 points along the route, as the web draws it with a dash of no length between round
-     * caps. MapKit draws dashed lines two to three times too wide and too far apart, so each dot is a stroke
-     * of its own, this short, with round caps, laid out again when the map zooms.
+     * caps, laid out again when the map zooms.
      */
     const val dotSpacing: Double = 11.0
-    const val dotStroke: Double = 0.05
 
     /** A long route seen up close has its dots further apart rather than more of them. */
     const val maximumDots: Int = 3_000

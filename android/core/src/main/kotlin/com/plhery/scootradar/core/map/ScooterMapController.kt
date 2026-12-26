@@ -708,8 +708,11 @@ class ScooterMapController(
     /** When a change of the phone's network was last answered with a request ([takeNetworkAsk]). */
     private var networkAskedAt: Instant? = null
 
-    /** The network changed with the request under way: sent before it, it is asked for again if it fails. */
-    private var networkCameBackMeanwhile = false
+    /**
+     * The network changed, or the app came back to the front, with the request under way: it was sent before, and is
+     * asked for again at once if it fails.
+     */
+    private var asksAgainIfItFails = false
 
     /** The last response was refreshing, for this query; its follow-up was already granted. */
     private var followedUpQuery: ScooterFollowUpQuery? = null
@@ -1331,6 +1334,8 @@ class ScooterMapController(
     }
 
     fun becameActive() {
+        // Android may freeze an app that was left, and its connections run out meanwhile.
+        if (!isSceneActive && fetchTask != null) asksAgainIfItFails = true
         isSceneActive = true
         // Coming back to the app counts as a touch.
         lastInteractionAt = clock()
@@ -1449,7 +1454,7 @@ class ScooterMapController(
      */
     fun networkCameBack() {
         if (fetchTask != null) {
-            networkCameBackMeanwhile = true
+            asksAgainIfItFails = true
         } else if (isSceneActive && _loadIssue.value != null && takeNetworkAsk()) {
             refreshIfDue(respectingAttemptGap = false)
         }
@@ -2221,7 +2226,7 @@ class ScooterMapController(
                 if (wait > Duration.ZERO) delay(wait)
                 if (!isActive) return@launch
                 _isLoading.value = true
-                networkCameBackMeanwhile = false
+                asksAgainIfItFails = false
 
                 val response = try {
                     api.scooters(
@@ -2244,7 +2249,7 @@ class ScooterMapController(
                     val maintenance = (error as? ScooterAPIError)?.maintenance
                     _maintenance.value = maintenance
                     followUpGap = maintenance?.let(refreshPolicy::maintenanceGap)
-                        ?: if (networkCameBackMeanwhile && takeNetworkAsk()) refreshPolicy.minimumFollowUp else null
+                        ?: if (asksAgainIfItFails && takeNetworkAsk()) refreshPolicy.minimumFollowUp else null
                     handleLoadFailure(ScooterLoadFailure(error))
                     reviewAfterLoad()
                     return@launch
@@ -2668,7 +2673,6 @@ class ScooterMapController(
 
         /** Where the app's map opens: the covered city nearest the phone's time zone (ScooterStartPlace). */
         val start: ScooterMapStart by lazy { ScooterStartPlace.start(forTimeZone = TimeZone.getDefault().id) }
-        val initialRegion: MapRegion get() = start.region
 
         /** Locating shows about 350 m across, like zoom 17 on the web. */
         const val userFocusMeters: Double = 350.0

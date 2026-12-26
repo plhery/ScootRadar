@@ -119,12 +119,6 @@ class WalkRoute(points: List<GeoPoint>) {
     /** What is left of the path from a place along it. */
     fun remainingDistance(from: Double): Double = swiftMax(0.0, length - from)
 
-    /** The path still to walk: from the place on it, through the points after it. */
-    fun remainingPath(from: Position): List<GeoPoint> {
-        if (from.segment + 1 >= points.size) return listOf(from.point)
-        return listOf(from.point) + points.subList(from.segment + 1, points.size)
-    }
-
     /**
      * Where a location lies on the path, searched from the rider's progress on: never more than thirty
      * metres back from it, and, of two places about as near, the earlier one. Null for a path without

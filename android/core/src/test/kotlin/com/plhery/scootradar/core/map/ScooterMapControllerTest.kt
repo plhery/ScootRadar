@@ -2082,6 +2082,26 @@ class ScooterMapControllerTest {
     }
 
     @Test
+    fun aRequestSentBeforeTheAppWasLeftIsAskedForAgainAtOnceIfItFailsOnTheReturn() = runTest {
+        val api = HeldScooterAPI(timedResponse(generatedAt = TestClock().now, expiresIn = 300.0))
+        val model = makeController(api)
+        api.holdNextRequest()
+        model.refresh()
+        assertTrue(waitUntil { api.isHolding })
+        model.becameInactive()
+        advanceTimeBy(30_000)
+        runCurrent()
+        model.becameActive()
+        settle()
+        assertEquals("it may still be answered", 1, api.callCount())
+
+        api.holdNextRequest()
+        api.release(failing = ScooterAPIError.Offline())
+        assertTrue(waitUntil { api.isHolding })
+        assertEquals(2, api.callCount())
+    }
+
+    @Test
     fun anotherNetworkDoesNotCutShortTheWaitTheServerAskedFor() = runTest {
         for (failure in listOf(
             ScooterAPIError.Refused(retryAfter = 60.0),

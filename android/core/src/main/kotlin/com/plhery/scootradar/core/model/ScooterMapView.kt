@@ -246,8 +246,6 @@ object ScooterScreenshotCamera {
             heading = values[4],
         )
     }
-
-    fun drawsTerrain(defaults: ScooterDefaults): Boolean = defaults.string(forKey = "ScreenshotTerrain") == "realistic"
 }
 
 /** The map coordinator's rules for which touches and selections it keeps. */
