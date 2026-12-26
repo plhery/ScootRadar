@@ -236,7 +236,7 @@ export const COVERED_CITY_ROWS: readonly CoveredCityRow[] = [
   ["at:Wiener Neustadt","Wiener Neustadt","AT",47.8206,16.2406],
   ["at:Wien","Wien","AT",48.20835,16.3725],
   ["at:Feldkirchen bei Graz","Feldkirchen bei Graz","AT",47.01167,15.44313],
-  ["at:Klosterneuburg","Klosterneuburg","AT",48.30499,16.32376],
+  ["at:Klosterneuburg","Klosterneuburg","AT",48.309200000000004,16.289189999999998],
   ["at:Korneuburg","Korneuburg","AT",48.35,16.33333],
   ["it:Roma","Roma","IT",41.89332,12.48293],
   ["it:Catania","Catania","IT",37.5023,15.0873],
