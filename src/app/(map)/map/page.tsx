@@ -525,7 +525,6 @@ export default function Home() {
     () => storedRecent && coverage ? withCoverage(storedRecent, (lat, lng) => coverage.isPointCovered(lat, lng, modeKinds('both'))) : storedRecent,
     [coverage, storedRecent]
   );
-  const zoneData = useZoneData(mapQuery, zonesOn);
   // The cities' rules, loaded once the map has a view: their night bans, and the streets a city
   // forbids riding on and the zones a city sets, the law, so drawn whether or not the zones are on.
   const rules = useRuleCatalogs(mapQuery);
@@ -759,6 +758,7 @@ export default function Home() {
   // The same set from one move of the map to the next while it names the same ones: the zones are merged for each new one.
   const shownNames = [...providersOn(vehicleMode, ticks, providersOfTypeHere)].join(' ');
   const shownProviders = useMemo<ReadonlySet<string>>(() => new Set(shownNames.split(' ')), [shownNames]);
+  const zoneData = useZoneData(mapQuery, zonesOn, shownProviders.size === 1 ? shownNames : undefined);
   // Like the scooters: only the zones of the providers switched on.
   const mapZones = useMemo(
     () => zoneData.zones.filter(zone => shownProviders.has(zone.provider)),

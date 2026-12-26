@@ -757,6 +757,27 @@ Hopp's towns and the regional GBFS systems publish in `geofencing_zones`:
   the view in 23 of 100 towns drawn from a week's requests, over all of Hilden,
   as if nobody might ride there. Where one feed has all the scooters its edge
   stays. The apps get it so as well, as the server leaves it out.
+- Smaller edges, and the no-parking ones, are told by where the scooters stand
+  (`server/zoneEdges.ts`, since 26 December 2026), as the feeds name nothing that
+  tells them from a park. Each time a feed's zones are read, a no-riding or
+  no-parking area of 1 km² or more is its operator's own edge when at most 2 % of
+  its scooters stand in it, ten of the others' or more and ten times as many as its
+  own do, and those at least three quarters as close together as around it. In a
+  place kept clear of everyone's they are few: Zürich's airport has 0.6 a km² and
+  its surroundings 6, the Rhine in Köln 4 and its banks 68. An area of more than
+  45 km² is one when at most a fifth of its operator's scooters and three times as
+  many of the others' stand in it: where rides end at marked places alone in a whole
+  town, as Dott's in Milton Keynes, over nine in ten of its own do. That day 49 of
+  26,418 areas were edges, with 10,800 of the others' scooters in them: GCOO's
+  "No riding" over central Washington, Lime's over Bat Yam, and "No parking" over all
+  of Opfikon, Uster and Herzliya, Chicago's Loop and the west and east of Berlin.
+  They are left out as the larger ones are. A feed with fewer than 20 scooters, as at
+  night where they are out of use, tells nothing new; an edge found before stays one.
+- With one operator alone shown the website asks for its zones by name
+  (`provider=`), and gets its edges too; the apps ask for every operator's.
+- The zones of a feed nobody can ride with now are not read: one that lists nothing
+  in the town, as Bird's in Biel and Schaffhausen, is in its winter break, or whose
+  operator has left.
 - Each zone is drawn whole: a parking spot a feed lists before the no-parking
   zone around it is not cut out of that zone, and the operator's app has the
   final word.

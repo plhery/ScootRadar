@@ -46,6 +46,18 @@ it('asks for the area rounded out to its grid, and again while the answer is pen
   expect(fetcher).toHaveBeenCalledTimes(2);
 });
 
+it('names the one operator shown, whose own edge is left out of the answer for all of them', async () => {
+  const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => answer(false));
+  const { rerender } = renderHook(({ only }: { only?: string }) => useZoneData(view, true, only), { initialProps: { only: 'lime' as string | undefined } });
+  await act(() => vi.advanceTimersByTimeAsync(250));
+  rerender({ only: undefined });
+  await act(() => vi.advanceTimersByTimeAsync(250));
+  expect(fetcher.mock.calls.map(([url]) => String(url))).toEqual([
+    '/api/zones?south=47.36&west=8.52&north=47.38&east=8.56&zoom=14&provider=lime',
+    '/api/zones?south=47.36&west=8.52&north=47.38&east=8.56&zoom=14',
+  ]);
+});
+
 it('says the zones are unavailable where some are still on their way after the last try', async () => {
   const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => answer(true));
   const { result } = renderHook(() => useZoneData(view, true));

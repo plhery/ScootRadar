@@ -38,21 +38,26 @@ const BEYOND_SERVICE_KM2 = 45;
 export type ZoneKind = 'noRide' | 'noParking' | 'slow';
 const KIND_ORDER: Record<ZoneKind, number> = { noRide: 0, noParking: 1, slow: 2 };
 
+/** Its outer ring and then its holes, each ring of [lat, lng] points. */
+export type ZonePolygon = [number, number][][];
+
 export interface MapZone {
   id: string;
   provider: string;
   kind: ZoneKind;
   /** A slow zone's limit. */
   maxSpeedKph?: number;
-  /** Polygons, each its outer ring and then its holes, each ring of [lat, lng] points. */
-  polygons: [number, number][][][];
+  polygons: ZonePolygon[];
 }
 
 /** A zone as the cache keeps it, with what answering for an area needs. */
 export interface StoredZone extends MapZone {
   bounds: MapBounds;
   points: number;
-  /** The zone without what lies beyond its operator's service area (BEYOND_SERVICE_KM2), null where that is all of it; absent where none of it is. */
+  /**
+   * The zone without what lies beyond its operator's service area (BEYOND_SERVICE_KM2, and what the cache finds by where
+   * the scooters stand, server/zoneEdges.ts), null where that is all of it; absent where none of it is.
+   */
   within?: StoredZone | null;
 }
 
@@ -195,7 +200,7 @@ export function normalizeZones(feedId: string, provider: string, types: ZoneType
 }
 
 /** The area a ring holds, near enough for a town's size. */
-function ringKm2(ring: readonly [number, number][]): number {
+export function ringKm2(ring: readonly [number, number][]): number {
   const kmPerLng = 111.32 * Math.cos(ring[0][0] * Math.PI / 180);
   let doubled = 0;
   for (const [index, [lat, lng]] of ring.entries()) {
@@ -217,6 +222,15 @@ export function storedZone(zone: MapZone): StoredZone {
   const polygons = zone.kind === 'noRide' ? zone.polygons.filter(([outer]) => ringKm2(outer) <= BEYOND_SERVICE_KM2) : zone.polygons;
   return { ...zone, bounds, points,
     ...(polygons.length < zone.polygons.length ? { within: polygons.length ? storedZone({ ...zone, polygons }) : null } : {}) };
+}
+
+/** The zone with these of its polygons, too, as lying beyond its operator's service area (`within`). */
+export function withEdges(zone: StoredZone, isEdge: (polygon: ZonePolygon) => boolean): StoredZone {
+  const inner = zone.within === undefined ? zone : zone.within;
+  if (!inner) return zone;
+  const polygons = inner.polygons.filter(polygon => !isEdge(polygon));
+  if (polygons.length === inner.polygons.length) return zone;
+  return { ...zone, within: polygons.length ? storedZone({ ...inner, polygons }) : null };
 }
 
 /**

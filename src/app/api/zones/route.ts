@@ -23,9 +23,9 @@ export async function GET(request: NextRequest) {
   const { query } = parsed;
   if (query.outsideCoverage) return NextResponse.json(zoneResponse([], query.bounds, { pending: false }), { headers });
   try {
-    const inView = (await discoverCollectableFeeds()).filter(feed => !feedLeft(feed.id, Date.now()) &&
+    const inView = (await discoverCollectableFeeds()).filter(feed => !feedLeft(feed.id, Date.now()) && !feedPaused(feed.id, Date.now()) &&
       (!query.providers || query.providers.has(feed.provider)) && coverageIntersects(feed.coverage, query.bounds));
-    const alone = inView.filter(feed => !isBikesOnlyFeed(feed) && !feedPaused(feed.id, Date.now())).length <= 1;
+    const alone = inView.filter(feed => !isBikesOnlyFeed(feed)).length <= 1;
     const zones = await Promise.allSettled(inView.filter(feed => feed.zoneSource)
       .map(feed => fetchFeedZones(feed.id, feed.provider, feed.zoneSource!)));
     return NextResponse.json(zoneResponse(

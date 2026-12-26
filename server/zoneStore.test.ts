@@ -158,6 +158,24 @@ describe('zones answer', () => {
     expect(await drawn([voi, feed(`${regionalSource(bikes)}:${bikes.id}`, bikes.provider, null)])).toEqual(['voi:0', 'voi:1']);
   });
 
+  it('reads no zones of a feed that lists nothing, or in its winter break', async () => {
+    const load = vi.fn(async (id: string, provider: string) => [zone(`${id}:0`, provider)]);
+    const answer = await answerZones(createZoneStore(), [feed('national:bird-biel', 'bird'), feed('voi', 'voi')], query, 1000, load,
+      id => id === 'national:bird-biel');
+    expect(load.mock.calls.map(([id]) => id)).toEqual(['voi']);
+    expect(answer).toMatchObject({ zones: [{ id: 'voi:0' }], meta: { pending: false, unavailable: false } });
+  });
+
+  it('tells a feed\'s edge at each read of its zones', async () => {
+    const edges = vi.fn((_id: string, zones: StoredZone[]) => zones.map(item => ({ ...item, within: null })));
+    const load = async (id: string, provider: string) => [zone(`${id}:0`, provider)];
+    const [voi, lime] = [feed('voi', 'voi'), feed('lime', 'lime', null)];
+    const store = createZoneStore({ edges });
+    expect((await answerZones(store, [voi, lime], query, 1000, load)).zones).toEqual([]);
+    expect((await answerZones(store, [voi, lime], { ...query, providers: new Set(['voi']) }, 1000, load)).zones).toMatchObject([{ id: 'voi:0' }]);
+    expect(edges.mock.calls.map(([id]) => id)).toEqual(['voi']);
+  });
+
   it('reads no zones of an operator that has left the town', async () => {
     const load = vi.fn(async (id: string, provider: string) => [zone(`${id}:0`, provider)]);
     const answer = await answerZones(createZoneStore(), [feed('us:spin_us_san_francisco', 'spin'), feed('us:lime_us_san_francisco', 'lime')],

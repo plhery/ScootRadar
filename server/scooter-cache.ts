@@ -36,6 +36,7 @@ import { discoverOnceMore, registerFeedDefinitions } from './feedDefinitions';
 import { initErrorReporting, reportDiscoveryFailing, reportedWorkerSilence, reportError, reportFeedExpired, reportWorkerSilent,
   restoreWorkerSilence } from './errorReporting';
 import { cadenceFromEnv, ownIdleExpiries, RETENTION_CAPS_MS, retained, retentionCaps, withRetentionCaps } from './cadence';
+import { createZoneEdges } from './zoneEdges';
 import { answerZones, createZoneStore } from './zoneStore';
 import { createStrayHold } from './strayHold';
 import { runInSlices } from './inSlices';
@@ -206,14 +207,14 @@ const workerSilent = (feedId: string, now: number) => workerOf.get(feedId)?.sile
  */
 const pausedNow = (feed: { id: string; seasonOver?: boolean }, now: number) => snapshotPaused(feed, now) || workerSilent(feed.id, now);
 /**
- * Whether the feed's zones may be gone with its scooters: its operator lists nothing there (skipped), as Dott in
+ * Whether nobody can ride with the feed now, so that its zones bind nobody and may be gone too: its operator lists nothing there (skipped), as Dott in
  * Düsseldorf, or has put them away for the season; not where it rents bikes on (bikesRunInPause).
  */
 const zonesPaused = (feedId: string) => {
   const feed = records.get(feedId);
   return feed?.skipped || (snapshotPaused(feed ?? { id: feedId }, Date.now()) && !(feed && bikesRunInPause(feed)));
 };
-const zoneStore = createZoneStore({ onError: (feed, error) => console.warn(JSON.stringify({ event: 'zones_feed_failed', feed,
+const zoneStore = createZoneStore({ edges: createZoneEdges(() => records.values()), onError: (feed, error) => console.warn(JSON.stringify({ event: 'zones_feed_failed', feed,
   error: (error instanceof Error ? error.message : String(error)).slice(0, 300) })) });
 const stalls = watchStalls(console.warn);
 

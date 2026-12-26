@@ -25,14 +25,19 @@ const UNAVAILABLE_RETRY_MS = 60_000;
 const GRID = 50;
 const gridded = (value: number, round: (value: number) => number) => String(round(value * GRID) / GRID);
 
-/** The area the operators' zones are asked for, as the address it is asked at: the view rounded out to the grid, from zoom 14 in. */
-export function zoneAreaKey(query: { bounds: MapBounds; zoom: number } | null): string | null {
+/**
+ * The area the operators' zones are asked for, as the address it is asked at: the view rounded out to the grid, from zoom
+ * 14 in. With one operator alone shown it is named: its own edge is then a rule for all that is on the map, and the
+ * answer for every operator leaves it out (server/zoneEdges.ts).
+ */
+export function zoneAreaKey(query: { bounds: MapBounds; zoom: number } | null, only?: string): string | null {
   if (!query || query.zoom < ZONES_MIN_ZOOM) return null;
   return new URLSearchParams({
     south: gridded(query.bounds.south, Math.floor), west: gridded(query.bounds.west, Math.floor),
     north: gridded(query.bounds.north, Math.ceil), east: gridded(query.bounds.east, Math.ceil),
     // The answer is the same at every zoom it is given at.
     zoom: String(ZONES_MIN_ZOOM),
+    ...(only ? { provider: only } : {}),
   }).toString();
 }
 
@@ -60,10 +65,10 @@ const NO_ZONES: MapZone[] = [];
 /**
  * The operators' zones of the map's area while they are turned on, from this
  * zoom in: the area the scooters were asked for, so that panning within it
- * asks for nothing more.
+ * asks for nothing more. `only`: the one operator shown, if one alone is.
  */
-export function useZoneData(query: { bounds: MapBounds; zoom: number } | null, enabled: boolean): ZoneData {
-  const key = enabled ? zoneAreaKey(query) : null;
+export function useZoneData(query: { bounds: MapBounds; zoom: number } | null, enabled: boolean, only?: string): ZoneData {
+  const key = enabled ? zoneAreaKey(query, only) : null;
   const wanted = key !== null;
   const [answer, setAnswer] = useState<{ key: string; zones: MapZone[]; state: 'loading' | 'shown' | 'partial' | 'failed' } | null>(null);
 
