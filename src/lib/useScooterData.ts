@@ -125,6 +125,8 @@ function createScooterDataController() {
   let wantedKey: string | null = null;
   let active = false;
   let request: { controller: AbortController } | null = null;
+  // The line, or the reader, came back with a request under way: sent before, it is asked for again at once if it fails.
+  let cameBackMeanwhile = false;
   let debounceTimer: number | null = null;
   let refreshTimer: number | null = null;
   let parkingTimer: number | null = null;
@@ -186,6 +188,7 @@ function createScooterDataController() {
     wantedKey = key;
     const current = { controller: new AbortController() };
     request = current;
+    cameBackMeanwhile = false;
     let deadline = requestDeadline(current.controller.signal, REQUEST_TIMEOUT_MS);
     apply({ type: 'started', key });
 
@@ -196,8 +199,8 @@ function createScooterDataController() {
     // How the count names it: the status of the answer, as zones_error does, or why there was none.
     let reason = 'request_failed';
     let cause: unknown;
-    // When the answer came. The page's first request may have been answered before the map took it: a refusal
-    // (its Retry-After, which noteRefusal and the next attempt count) is waited out from then.
+    // When the answer came. The page's first request may have been answered before the map took it, minutes before in a
+    // tab opened behind another: its age, its next refresh and a refusal's wait (Retry-After) count from then.
     let answeredAt: number | null = null;
     try {
       // The page's first request (useFirstScooters.ts), when it was sent for this view: the same request, on its way,
@@ -232,7 +235,7 @@ function createScooterDataController() {
         if (res.status === 428) noteMapPassUnheld();
       }
       // The server's times are compared with this device's clock, which may be wrong.
-      clockOffsetMs = clockOffset(res.headers.get('Date'), Date.now());
+      clockOffsetMs = clockOffset(res.headers.get('Date'), answeredAt);
       origin = originState(res.headers, clockOffsetMs);
       // Without a pass, Turnstile is asked for one in the background, once this answer is shown (mapPassClient.ts).
       if (res.headers.get(MAP_PASS_HEADER) === 'none') askForMapPass();
@@ -262,7 +265,7 @@ function createScooterDataController() {
 
     if (response) {
       failureTimer = clearTimer(failureTimer);
-      apply({ type: 'succeeded', key, response, now: Date.now(), clockOffsetMs, ...origin });
+      apply({ type: 'succeeded', key, response, now: answeredAt ?? Date.now(), clockOffsetMs, ...origin });
     } else {
       const previous = state;
       const failedAt = answeredAt ?? Date.now();
@@ -285,7 +288,7 @@ function createScooterDataController() {
       }
     }
     syncParkingTimer();
-    schedule();
+    schedule(response === null && cameBackMeanwhile);
     return response !== null;
   };
 
@@ -306,13 +309,15 @@ function createScooterDataController() {
     apply({ type: 'parkingChecked', now: Date.now() });
     syncParkingTimer();
     // Back in the foreground: refresh at once when due, and keep what is on
-    // screen until that request has an outcome.
+    // screen until that request has an outcome. A phone cuts the connections of a page that was away for a while.
+    if (request && document.visibilityState === 'visible') cameBackMeanwhile = true;
     schedule(document.visibilityState === 'visible');
   };
 
   // The line is back: what failed without it is asked for at once, not at the end of the gap.
   const onOnline = () => {
-    if (state.failure !== null) schedule(true);
+    if (request) cameBackMeanwhile = true;
+    else if (state.failure !== null) schedule(true);
   };
 
   return {

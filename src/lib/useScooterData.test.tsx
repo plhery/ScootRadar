@@ -189,6 +189,27 @@ describe('the first scooters, asked for as the page hydrates', () => {
     expect(result.current).toMatchObject({ failure: null, hasData: true });
   });
 
+  it('taken minutes after it was answered, as in a tab opened behind another, shows its age and is refreshed at once', async () => {
+    fetcher.mockImplementation(async () => Response.json(body(), { headers: { Date: new Date().toUTCString() } }));
+    askFirstScooters(ZURICH);
+    await advance(10 * 60_000);
+    const { history } = mount(ZURICH);
+    await advance(0);
+    expect(history.find(data => data.hasData)).toMatchObject({ lastUpdated: T0 - 20_000, clockOffsetMs: 0 });
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(history.at(-1)).toMatchObject({ lastUpdated: T0 + 10 * 60_000 - 20_000, clockOffsetMs: 0 });
+  });
+
+  it('taken a few seconds after it was answered, is not asked for again', async () => {
+    fetcher.mockImplementation(async () => Response.json(body(), { headers: { Date: new Date().toUTCString() } }));
+    askFirstScooters(ZURICH);
+    await advance(5_000);
+    const { result } = mount(ZURICH);
+    await advance(1_000);
+    expect(result.current).toMatchObject({ lastUpdated: T0 - 20_000, clockOffsetMs: 0, loading: null });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
   it('is taken once: a later view of the same key asks again', async () => {
     fetcher.mockImplementation(answer('fresh'));
     askFirstScooters(ZURICH);
@@ -532,6 +553,24 @@ describe('useScooterData', () => {
     expect(fetcher).toHaveBeenCalledTimes(3);
     expect(result.current).toMatchObject({ failure: null, answersQuery: true });
   });
+
+  it.each([['the line is back', () => { window.dispatchEvent(new Event('online')); }],
+    ['the page is back in front', () => { setVisibility('hidden'); setVisibility('visible'); }]])(
+    'asks again at once when a request sent before %s fails, once', async (_case, comeBack) => {
+      fetcher.mockImplementation(stalled);
+      const { result } = mount();
+      await advance(2_000);
+      await act(async () => { comeBack(); });
+      expect(fetcher).toHaveBeenCalledTimes(1);
+      // It times out twenty seconds after it was sent; the next, sent on the new line, is asked for again after the gap.
+      await advance(18_500);
+      expect(fetcher).toHaveBeenCalledTimes(2);
+      await advance(20_000);
+      expect(result.current.failure).not.toBeNull();
+      expect(fetcher).toHaveBeenCalledTimes(2);
+      await advance(10_000);
+      expect(fetcher).toHaveBeenCalledTimes(3);
+    });
 
   it('says the server is down for maintenance from a kept answer and a 503, asks again when told, and forgets it once data is back', async () => {
     const back = '2026-10-03T12:20:00.000Z';
