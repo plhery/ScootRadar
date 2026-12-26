@@ -221,6 +221,19 @@ describe('the reader\'s language', () => {
     expect(says()).toBe('Réglages fr fr -');
   });
 
+  it('chosen after another that came goes back to that one when it can\'t be had, not to the first', async () => {
+    openPage(['en']);
+    start();
+    await settle();
+    choose('de');
+    await settle();
+    answers.fr = () => Promise.reject(new TypeError('Failed to fetch'));
+    choose('fr');
+    await settle();
+    expect(says()).toBe('Einstellungen de de fr');
+    expect(localStorage.getItem('scooters-locale')).toBe('de');
+  });
+
   it('chosen by its name after it did not come as the page opened is asked for at once', async () => {
     answers.de = () => Promise.reject(new TypeError('Failed to fetch'));
     openPage(['de']);

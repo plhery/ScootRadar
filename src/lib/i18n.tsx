@@ -621,7 +621,10 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       window.clearTimeout(retryId);
       try {
         await bringSentences(wantedLocale);
-        if (!over) setShownLocale(wantedLocale);
+        if (over) return;
+        // Here, it is the one to go back to when a later choice can't be had.
+        change.current = null;
+        setShownLocale(wantedLocale);
       } catch (failure) {
         if (over) return;
         const chosen = change.current;
