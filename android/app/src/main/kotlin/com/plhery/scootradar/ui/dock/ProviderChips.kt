@@ -37,8 +37,10 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -59,6 +61,7 @@ import com.plhery.scootradar.core.map.allProviderCount
 import com.plhery.scootradar.core.map.allProvidersSelected
 import com.plhery.scootradar.core.model.ScooterFadedCount
 import com.plhery.scootradar.core.model.ScooterLanguage
+import com.plhery.scootradar.core.model.ScooterMapLook
 import com.plhery.scootradar.core.model.ScooterNotYetBrand
 import com.plhery.scootradar.core.model.ScooterNumberFormat
 import com.plhery.scootradar.core.model.ScooterProviderAway
@@ -363,8 +366,14 @@ internal fun QuickProviderFilterChip(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (color != null) {
+            // The dot is the colour of the chosen chip under it, as Check's by day and by night: a ring keeps it.
+            val isLost = isSelected && !isDown && ScooterMapLook.isLost(color.argb, on = background.argb)
             androidx.compose.foundation.layout.Box(
-                Modifier.size(8.dp).clip(CircleShape).background(if (isDown) colors.dockQuiet else color),
+                Modifier
+                    .size(8.dp)
+                    .then(if (isLost) Modifier.drawBehind { ring(foreground.copy(alpha = 0.55f)) } else Modifier)
+                    .clip(CircleShape)
+                    .background(if (isDown) colors.dockQuiet else color),
             )
         }
         Text(title, style = designFont(13f, FontWeight.SemiBold), color = foreground, maxLines = 1)
@@ -383,6 +392,14 @@ internal fun QuickProviderFilterChip(
         }
     }
 }
+
+/** A ring of 1.5 points around a dot. */
+private fun DrawScope.ring(color: Color) {
+    val width = 1.5.dp.toPx()
+    drawCircle(color, radius = (size.minDimension + width) / 2, style = Stroke(width))
+}
+
+private val Color.argb: Long get() = toArgb().toLong() and 0xFFFFFFFF
 
 /**
  * A provider's count, or with none counted but some faded where they were last seen, how many of those, greyed

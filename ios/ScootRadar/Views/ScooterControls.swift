@@ -1271,6 +1271,7 @@ struct QuickProviderFilterChip: View {
     var kinds: ScooterVehicleChoice = .scooters
     let accessibilityIsShown: Bool
     let action: () -> Void
+    @Environment(\.colorScheme) private var colorScheme
 
     private static let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
 
@@ -1281,6 +1282,13 @@ struct QuickProviderFilterChip: View {
                     Circle()
                         .fill(isDown ? ScooterPalette.dockQuiet : color)
                         .frame(width: 8, height: 8)
+                        .overlay {
+                            if isDotLost(color) {
+                                Circle()
+                                    .stroke(foreground.opacity(0.55), lineWidth: 1.5)
+                                    .padding(-0.75)
+                            }
+                        }
                         .accessibilityHidden(true)
                 }
 
@@ -1326,6 +1334,13 @@ struct QuickProviderFilterChip: View {
         .accessibilityValue(
             accessibilityIsShown ? String(localized: "Shown") : String(localized: "Hidden")
         )
+    }
+
+    /// The dot is the colour of the chosen chip under it, as Check's by day and by night: a ring is drawn around it.
+    private func isDotLost(_ dot: Color) -> Bool {
+        guard isSelected, !isDown else { return false }
+        let traits = UITraitCollection(userInterfaceStyle: colorScheme == .dark ? .dark : .light)
+        return ScooterMapLook.isLost(UIColor(dot), on: UIColor(background).resolvedColor(with: traits))
     }
 
     /// A chosen chip is filled with the text colour and written in the ground's.

@@ -1,5 +1,6 @@
 import CoreLocation
 import MapKit
+import SwiftUI
 import UIKit
 import XCTest
 @testable import ScootRadar
@@ -603,6 +604,56 @@ final class ScooterMapLookTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(
                 ScooterMapLook.contrastRatio(between: dot, and: ScooterMapLook.darkGround), 1.5, provider.name
             )
+        }
+    }
+
+    func testOnlyADotOfItsChosenChipsOwnColourIsLostOnIt() {
+        // A chosen chip is filled with the dock's text colour, near black by day and almost white by night.
+        let chip = UIColor(ScooterPalette.dockText)
+        func lost(_ style: UIUserInterfaceStyle) -> Set<ScooterProvider> {
+            let ground = chip.resolvedColor(with: UITraitCollection(userInterfaceStyle: style))
+            return Set(ScooterProvider.allCases.filter {
+                ScooterMapLook.isLost(ScooterMapLook.dotColor($0, isDark: style == .dark), on: ground)
+            })
+        }
+        let nearBlack: Set<ScooterProvider> = [.bird, .swing, .jolt, .check, .bcycle, .whitebikes, .velo_star]
+        XCTAssertEqual(lost(.dark), nearBlack)
+        // Villo's navy is 1.5 to 1 by day.
+        XCTAssertEqual(lost(.light), nearBlack.union([.villo]))
+    }
+
+    /// Check's dot was the colour of its own chosen chip and could not be seen, by day or by night.
+    @MainActor
+    func testARingKeepsChecksDotOnItsChosenChip() throws {
+        /// How many of the pixels in a column through the middle of the dot, and of the ring's reach beside it, are
+        /// neither the chip's colour nor near it.
+        func seen(_ provider: ScooterProvider, chosen: Bool, _ scheme: ColorScheme) throws -> Int {
+            let renderer = ImageRenderer(content: QuickProviderFilterChip(
+                title: provider.name, accessibilityTitle: provider.name, count: 12,
+                color: Color(uiColor: ScooterMapLook.dotColor(provider, isDark: scheme == .dark)),
+                isSelected: chosen, accessibilityIsShown: chosen, action: {}
+            ).environment(\.colorScheme, scheme))
+            renderer.scale = 2
+            let image = try XCTUnwrap(renderer.cgImage)
+            // sRGB, whatever the renderer drew in: the column 16 points in, where the dot's middle is.
+            var pixels = [UInt8](repeating: 0, count: image.height * 4)
+            let context = try XCTUnwrap(CGContext(
+                data: &pixels, width: 1, height: image.height, bitsPerComponent: 8, bytesPerRow: 4,
+                space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            ))
+            context.draw(image, in: CGRect(x: -32, y: 0, width: image.width, height: image.height))
+            let column = (0..<image.height).map { Array(pixels[($0 * 4)..<($0 * 4 + 3)]).map(Int.init) }
+            // Eight points above the dot's middle there is only the chip.
+            let ground = column[image.height / 2 - 16]
+            return column[(image.height / 2 - 14)..<(image.height / 2 + 14)]
+                .count { zip($0, ground).contains { abs($0 - $1) > 60 } }
+        }
+        for scheme in [ColorScheme.light, .dark] {
+            // Two lines of 1.5 points, above and below the dot, less their soft edges.
+            XCTAssertGreaterThanOrEqual(try seen(.check, chosen: true, scheme), 4, "\(scheme)")
+            // The dot alone, 8 points: no ring where it can be seen without one.
+            XCTAssertEqual(Double(try seen(.voi, chosen: true, scheme)), 16, accuracy: 1, "\(scheme)")
+            XCTAssertEqual(Double(try seen(.check, chosen: false, scheme)), 16, accuracy: 1, "\(scheme)")
         }
     }
 

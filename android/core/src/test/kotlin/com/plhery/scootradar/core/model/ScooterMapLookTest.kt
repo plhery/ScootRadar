@@ -689,6 +689,20 @@ class ScooterMapLookTest {
         }
     }
 
+    /** A chosen chip is filled with the dock's text colour (ScootColors): near black by day, almost white by night. */
+    @Test
+    fun onlyADotOfItsChosenChipsOwnColourIsLostOnIt() {
+        fun lost(isDark: Boolean, chip: Long) =
+            ScooterProvider.entries.filter { ScooterMapLook.isLost(ScooterMapLook.dotColor(it, isDark), on = chip) }.toSet()
+        val nearBlack = setOf(
+            ScooterProvider.Bird, ScooterProvider.Swing, ScooterProvider.Jolt, ScooterProvider.Check,
+            ScooterProvider.Bcycle, ScooterProvider.Whitebikes, ScooterProvider.VeloStar,
+        )
+        assertEquals(nearBlack, lost(isDark = true, chip = 0xFFF4F5F7))
+        // Villo's navy is 1.5 to 1 by day.
+        assertEquals(nearBlack + ScooterProvider.Villo, lost(isDark = false, chip = 0xFF10131A))
+    }
+
     @Test
     fun aNameOnAPillIsShortEnoughForIt() {
         assertEquals("PubliBike", ScooterProvider.Publibike.briefName)

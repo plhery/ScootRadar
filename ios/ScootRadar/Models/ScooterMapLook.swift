@@ -541,6 +541,13 @@ enum ScooterMapLook {
         return provider.isNearBlack && isDark ? nearBlackOnDark : provider.uiColor
     }
 
+    /// Whether a dot can't be told from the ground it is drawn on. On its own chosen chip in the dock, near black
+    /// by day and almost white by night, that is the dot of Bird, Swing, JOLT, Check and the other near-black
+    /// brands, 1.0 to 1.3 to 1 in both: a thin ring keeps it there, as on the website.
+    static func isLost(_ dot: UIColor, on ground: UIColor) -> Bool {
+        contrastRatio(between: dot, and: ground) < 1.5
+    }
+
     /// How much of its glow the provider's marker keeps on a dark map. The almost white of the near-black
     /// brands is twice as bright as the brightest of the others' colours: at full strength the glows of Check's
     /// groups in Rotterdam ran into one white haze over the map.
