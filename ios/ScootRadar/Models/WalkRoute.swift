@@ -102,12 +102,6 @@ struct WalkRoute: Equatable, Sendable {
         max(0, length - along)
     }
 
-    /// The path still to walk: from the place on it, through the points after it.
-    func remainingPath(from position: Position) -> [GeoPoint] {
-        guard position.segment + 1 < points.count else { return [position.point] }
-        return [position.point] + points[(position.segment + 1)...]
-    }
-
     /// Where a location lies on the path, searched from the rider's progress
     /// on: never more than thirty metres back from it, and, of two places
     /// about as near, the earlier one. Nil for a path without points.

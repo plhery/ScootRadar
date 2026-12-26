@@ -1170,16 +1170,6 @@ private extension View {
     func dockActionStyle(prominent: Bool) -> some View {
         buttonStyle(DockActionStyle(prominent: prominent))
     }
-
-    func dockPill(_ foreground: Color = .primary, background: Color = Color(uiColor: .tertiarySystemFill)) -> some View {
-        font(.caption.weight(.semibold))
-            .monospacedDigit()
-            .foregroundStyle(foreground)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .frame(minHeight: 32)
-            .background(background, in: Capsule())
-    }
 }
 
 private struct DockCloseButton: View {
@@ -4565,15 +4555,5 @@ private extension View {
     @ViewBuilder
     func removed(_ isRemoved: Bool) -> some View {
         if !isRemoved { self }
-    }
-}
-
-private func batterySymbol(for battery: Int) -> String {
-    switch battery {
-    case 75 ... 100: "battery.100percent"
-    case 50 ..< 75: "battery.75percent"
-    case 25 ..< 50: "battery.50percent"
-    case 10 ..< 25: "battery.25percent"
-    default: "battery.0percent"
     }
 }
