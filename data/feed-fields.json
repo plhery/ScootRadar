@@ -746,6 +746,8 @@
       "data.nearbyParking[].cityId": "the operator's city number",
       "data.nearbyParking[].fence.**": "outline of the place; the map marks its middle",
       "data.nearbyParking[].radius": "size of the place, given for some",
+      "data.nearbyParking[].minCapacity": "how many vehicles the place is for, given for a few; a town's places are read once a sweep, too seldom to say which is full",
+      "data.nearbyParking[].maxCapacity": "how many vehicles the place is for, given for a few; a town's places are read once a sweep, too seldom to say which is full",
       "data.nearbyParking[].nearbyBikeCount": "vehicles at the place; the map draws each",
       "data.nearbyParking[].createTime": "when the record was made",
       "data.nearbyParking[].updateTime": "when the record was edited",
