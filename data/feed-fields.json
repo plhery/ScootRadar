@@ -501,6 +501,7 @@
     "left": {
       "entries.parkings[].isEmpty": "the counts say it",
       "entries.parkings[].radius": "size of the parking place",
+      "entries.parkings[].polygon.**": "outline of the parking place, given for a few",
       "entries.transports[].displayedIdentifier": "the same number as written on the vehicle",
       "useZoneId": "number of the riding zone; no outline with it",
       "useZoneIds[]": "numbers of the riding zones; no outline with them"
@@ -744,6 +745,7 @@
       "data.nearbyNoParkingAreas[].tmpLockForbidden": "whether a short stop is forbidden too; the map shows where a ride may end",
       "data.nearbyParking[].cityId": "the operator's city number",
       "data.nearbyParking[].fence.**": "outline of the place; the map marks its middle",
+      "data.nearbyParking[].radius": "size of the place, given for some",
       "data.nearbyParking[].nearbyBikeCount": "vehicles at the place; the map draws each",
       "data.nearbyParking[].createTime": "when the record was made",
       "data.nearbyParking[].updateTime": "when the record was edited",
