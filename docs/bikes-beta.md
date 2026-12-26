@@ -63,7 +63,7 @@ Dott's and Voi's in Paris, then 16 more from Voi, Dott, Pony and Veo, from Nante
 (and since 1 December 2026 its zone in Dresden, read for its e-bikes alone, `bikesOnly`, in a town of Bolt's and RideMovi's
 scooters: docs/voi-app-map.md, "Dresden", and from 13 December 2026 its zone in København, 3,192 e-bikes, the same
 way: "Torino and København"),
-Bird, Beam, JET (free-floating; Go Jet's since 23 December 2026), Whoosh, Swing, GCOO, Alpaca, Kickgoing and Atom, and Lime's, whose views ask for
+Bird, Beam, JET (free-floating; Go Jet's since 23 December 2026), Whoosh, Swing, GCOO, Alpaca, Kickgoing, Atom and LUUP (the e-bikes at its ports), and Lime's, whose views ask for
 its e-bikes beside its scooters in the same call since 30 November 2026, inside its scooter zones, since the evening of that
 day only for a group someone views with Bikes or Both, for three minutes after; and since the same day in Dresden, a region
 of its e-bikes alone, `bikesOnly` too, always swept for them, in a town of Bolt's and RideMovi's scooters, and in 13
@@ -225,8 +225,8 @@ bikes are all away for an hour, or whose feed is empty, stays:
   for a hundred of its scooters. Fewer are strays: Ryde's 12 in Oslo beside 4,680 scooters were Bærum's, over the border.
   An app once in `with` stays in it: all of Ryde's 326 in Bærum on 7 December were put away for the winter by the 15th.
 - `without`: those with scooters and no bikes in all that time. Only these are left out.
-- A feed in neither is not known, and its app is listed: one that listed nothing at all, one added since, LUUP's and
-  BinBin's, whose readers see no kind.
+- A feed in neither is not known, and its app is listed: one that listed nothing at all, one added since, and
+  BinBin's, whose reader sees no kind.
 - `swissWithout`: for each Swiss town, whose feeds are the operators' for the whole country, those of its operators
   without bikes in it.
 

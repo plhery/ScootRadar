@@ -20,8 +20,8 @@ describe('updatedAppBikes', () => {
   });
 
   it('forgets the feeds gone from the catalogs, and never finds a feed read for scooters alone without bikes', () => {
-    const next = updatedAppBikes(file, [system('luup_jp_tokyo', { luupAppCities: ['tokyo'] }), system('lime_no_app_oslo', { limeMapGrid: {} })],
-      { luup_jp_tokyo: [0, 5000], lime_no_app_oslo_000: [0, 200] });
+    const next = updatedAppBikes(file, [system('binbin_tr_izmir', { binbinAppArea: {} }), system('lime_no_app_oslo', { limeMapGrid: {} })],
+      { binbin_tr_izmir: [0, 5000], lime_no_app_oslo_000: [0, 200] });
     expect(next).toMatchObject({ with: [], without: [] });
   });
 

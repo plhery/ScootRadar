@@ -628,7 +628,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   NZ: "New Zealand: Flamingo GBFS (CC BY 4.0), JOLT GBFS; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   CR: "Costa Rica: Hopp GBFS",
   BQ: "Caribbean Netherlands: Hopp GBFS",
-  JP: "Japan: LUUP authenticated rider map, standing scooters counted at their ports; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
+  JP: "Japan: LUUP authenticated rider map, standing scooters and e-bikes counted at their ports; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   BR: "Brazil: JET signed-out Go Jet app map; Whoosh authenticated rider map",
   CL: "Chile: JET signed-out Go Jet app map; Whoosh authenticated rider map; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",
   MX: "Mexico: JET signed-out Go Jet app map; Whoosh authenticated rider map; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",

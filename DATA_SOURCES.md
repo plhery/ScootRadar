@@ -456,14 +456,14 @@ Since 24 October 2026, LUUP's authenticated rider map supplies standing-scooter
 counts at ports in 19 Japanese cities. The user signed in with the official
 app; the cache's runtime-only Coolify secrets hold the refresh token and Firebase
 API key. Neither credentials nor profile data enter the public catalog or API.
-E-bikes and seated scooters are excluded. Each standing scooter is represented
-at its port with a stable ordinal id and unknown charge and range, as with
+Its e-bikes are given with Bikes or Both chosen; seated scooters are excluded.
+Each vehicle is represented at its port with a stable ordinal id and unknown charge and range, as with
 PubliBike's station counts. Closed ports are excluded, including local opening
 hours, with conservative handling of holiday schedules. Complete city reads
 are filtered by reviewed LUUP region ids and bounds. See [coverage, credential
 renewal and live verification](docs/luup-app-map.md). Zone completeness is not
-established, so no LUUP zones are published. Its open ports that take scooters,
-with a free place and no scooter now, are parking spots on the map
+established, so no LUUP zones are published. Its open ports with a free place
+and no vehicle of the kind chosen now are parking spots on the map
 (24 December 2026).
 
 ## ATOM rider app

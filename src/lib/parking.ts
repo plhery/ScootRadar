@@ -2,11 +2,22 @@ import { serviceAreas, type RegionalScooterSystem } from './regionalScooterSyste
 import type { MapBounds, ParkingLocation } from './types';
 import { boundsCenter, boundsContainPoint, haversineM } from './geo';
 import { isElectricScooter, type GbfsVehicleType } from './scooterTypes';
+import { SCOOTERS_ONLY, type VehicleKind } from './vehicleKinds';
 
 export const PARKING_MIN_ZOOM = 16;
 export { PARKING_MAX_AGE_MS } from './dataFreshness';
+/**
+ * A spot as the cache keeps it. One whose vehicles stand at its very point, as at LUUP's ports, says which kinds it holds,
+ * as its sign would hide them, and which it takes where that isn't both.
+ */
+export interface KeptSpot extends ParkingLocation { takes?: readonly VehicleKind[]; holds?: readonly VehicleKind[] }
+/** Whether a map of these kinds shows the spot's sign: a ride of one of them may end there, and none of them stands under it. */
+export const spotShownTo = (kinds: ReadonlySet<VehicleKind> | undefined, { takes, holds }: KeptSpot): boolean => {
+  const drawn = (kind: VehicleKind) => (kinds ?? SCOOTERS_ONLY).has(kind);
+  return (!takes || takes.some(drawn)) && !holds?.some(drawn);
+};
 export interface ParkingSnapshot {
-  locations: ParkingLocation[]; observedAt: number; stale: boolean;
+  locations: KeptSpot[]; observedAt: number; stale: boolean;
   /** Until when a list read less often than the vehicles stands: RideMovi's, once a day (ridemoviRules.ts). */
   until?: number;
 }

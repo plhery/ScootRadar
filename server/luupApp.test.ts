@@ -3,7 +3,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { independentCollectableFeeds } from '../src/lib/scooterFeeds';
+import { spotShownTo, type KeptSpot } from '../src/lib/parking';
 import { REGIONAL_SCOOTER_SYSTEMS } from '../src/lib/regionalScooterSystems';
+import type { VehicleKind } from '../src/lib/vehicleKinds';
 import { haversineM } from '../src/lib/geo';
 import { idPhase } from './feedScheduler';
 import { collectLuupRegion, countLuupPorts, LuupClient, luupMapQuery, parseLuupPorts, sharedPortRead, withLuupAppCollectors } from './luupApp';
@@ -16,7 +18,7 @@ const token = (expiry: number, audience = 'luup-prod', suffix = 'test') =>
   `e30.${Buffer.from(JSON.stringify({ exp: expiry / 1000, aud: audience })).toString('base64url')}.${suffix}`;
 const port = (id = '1', changes: Record<string, unknown> = {}) => ({ portId: id, cityId: 'shibuya',
   location: { latitude: 35.6595, longitude: 139.7005 }, isAvailable: true, availableKickboardCount: 2,
-  availableCycleCount: 5, availableSeatboardCount: 3, openAt: null, closeAt: null, ...changes });
+  availableCycleCount: 0, availableSeatboardCount: 3, openAt: null, closeAt: null, ...changes });
 
 async function fixture() {
   const directory = await mkdtemp(join(tmpdir(), 'luup-client-'));
@@ -59,6 +61,20 @@ describe('LUUP station counts', () => {
     expect(vehicles.every(v => v.provider === 'luup' && v.battery === null && v.range_m === null && v.deep_link === null)).toBe(true);
   });
 
+  it('gives a port\'s e-bikes as bikes, at its point and with ids of their own', () => {
+    const vehicles = parseLuupPorts([port('1', { availableCycleCount: 2 }), port('2', { availableKickboardCount: 0, availableCycleCount: 1 }),
+      port('3', { availableCycleCount: 4, isAvailable: false })], region, now);
+    expect(vehicles.map(({ vehicle_id, vehicle_type }) => [vehicle_id, vehicle_type])).toEqual([
+      ['luup_jp_shibuya:station:1:1', undefined], ['luup_jp_shibuya:station:1:2', undefined],
+      ['luup_jp_shibuya:station:1:ebike:1', 'ebike'], ['luup_jp_shibuya:station:1:ebike:2', 'ebike'],
+      ['luup_jp_shibuya:station:2:ebike:1', 'ebike'],
+    ]);
+    // What the reply says of its e-bikes never takes the scooters off the map.
+    for (const count of [undefined, null, -1, 1.5, 501, '3']) {
+      expect(parseLuupPorts([port('1', { availableCycleCount: count })], region, now)).toHaveLength(2);
+    }
+  });
+
   it('deduplicates ports, keeps stable ordinal ids when counts fall, and supports large real ports', () => {
     expect(parseLuupPorts([port(), port()], region, now)).toHaveLength(2);
     const smaller = parseLuupPorts([port('1', { availableKickboardCount: 1 })], region, now);
@@ -85,6 +101,22 @@ describe('LUUP station counts', () => {
     expect(parseLuupPorts([], region, now)).toEqual([]);
   });
 
+  const spotsFor = (kinds: VehicleKind[], locations: KeptSpot[]) =>
+    locations.filter(spot => spotShownTo(new Set(kinds), spot)).map(location => location.id.split(':')[1]);
+
+  it('gives a sign to the ports a ride may end at, on each map that draws no vehicle there', async () => {
+    const free = { availableKickboardCount: 0, locatableDeviceCategories: ['cycle', 'kickboard', 'seatboard'], returnableDeviceCount: 3 };
+    const scooter = { availableKickboardCount: 1 }, ebike = { availableCycleCount: 1 };
+    const payload = [port('empty', free), port('scooter', { ...free, ...scooter }), port('ebike', { ...free, ...ebike }), port('both', { ...free, ...scooter, ...ebike }),
+      port('takes-bikes', { ...free, locatableDeviceCategories: ['cycle'] }), port('takes-bikes-has-one', { ...free, ...ebike, locatableDeviceCategories: ['cycle'] }),
+      port('takes-scooters', { ...free, locatableDeviceCategories: ['kickboard'] }), port('takes-scooters-by-note', { ...free, detail: '建物右側 キックボード専用ポート' }),
+      port('full', { ...free, returnableDeviceCount: 0 })];
+    const { parking } = await collectLuupRegion(region, async () => ({ observedAt: now, payload }));
+    expect(spotsFor(['scooter'], parking!.locations)).toEqual(['empty', 'ebike', 'takes-scooters', 'takes-scooters-by-note']);
+    expect(spotsFor(['bike'], parking!.locations)).toEqual(['empty', 'scooter', 'takes-bikes']);
+    expect(spotsFor(['scooter', 'bike'], parking!.locations)).toEqual(['empty', 'takes-bikes', 'takes-scooters', 'takes-scooters-by-note']);
+  });
+
   it('shows as parking spots the open ports that take scooters, have a free place and no scooter', async () => {
     const free = { availableKickboardCount: 0, locatableDeviceCategories: ['cycle', 'kickboard', 'seatboard'], returnableDeviceCount: 3 };
     const label = (text: string) => ({ labels: [{ label: text }] }), hours = '利用可能時間：7:00 - 27:00';
@@ -101,7 +133,8 @@ describe('LUUP station counts', () => {
     const { vehicles, parking } = await collectLuupRegion(region, async () => ({ observedAt: now, payload }));
     expect(parking).toMatchObject({ observedAt: now, stale: false });
     expect(parking!.locations[0]).toEqual({ id: 'luup_jp_shibuya:1', provider: 'luup', name: '渋谷駅前', lat: 35.6595, lng: 139.7005, mandatory: true });
-    expect(parking!.locations.map(location => location.id.split(':')[1])).toEqual(['1', 'unsaid', 'open', 'discount', 'students', 'beside']);
+    expect(spotsFor(['scooter'], parking!.locations)).toEqual(['1', 'unsaid', 'open', 'discount', 'students', 'beside']);
+    expect(spotsFor(['bike'], parking!.locations)).toEqual(['1', 'unsaid', 'scooters', 'bikes', 'open', 'discount', 'students', 'bikes-by-note', 'beside']);
     expect(vehicles.map(vehicle => vehicle.vehicle_id?.split(':')[2])).toEqual(['scooters', 'scooters']);
   });
 
@@ -128,7 +161,7 @@ describe('LUUP station counts', () => {
     const said = log.mock.calls.map(([line]) => JSON.parse(line as string)).filter(({ event }) => event === 'luup_ports');
     expect(said).toHaveLength(2);
     expect(said[0]).toEqual({ event: 'luup_ports', system: region.id,
-      ports: 4, spots: 7, off: 1, closed: 1, hoursInWords: 1, full: 2, unsaid: 1, scooters: 2, bikes: 8,
+      ports: 4, spots: 7, off: 1, closed: 1, hoursInWords: 1, full: 2, unsaid: 1, scooters: 2, bikes: 3,
       takes: { 'cycle+kickboard': { ports: 2, scooter: 1 }, unsaid: { ports: 1, scooter: 1 }, cycle: { ports: 1, scooter: 1 } },
       labels: { 工事中: 1 }, notes: { 会員専用ポート: 1 } });
     log.mockRestore();

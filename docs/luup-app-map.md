@@ -14,10 +14,11 @@ The radius is limited to 100,000 metres. No App Check header or request signing
 was needed on this reader, including from Netcup's Node cache runtime.
 
 The app returns ports with separate `availableKickboardCount`,
-`availableCycleCount` and `availableSeatboardCount`. Only standing scooters
-become vehicles. Each count produces that many markers at its port, with
-stable `system:station:port:ordinal` ids, unknown charge and range, and no
-per-vehicle rental link: since 23 December 2026 Open in opens LUUP's app on
+`availableCycleCount` and `availableSeatboardCount`. The standing scooters and
+the e-bikes become vehicles; the seated scooters don't. Each count produces that
+many markers at its port, with stable ids, `system:station:port:ordinal` for a
+scooter and `system:station:port:ebike:ordinal` for an e-bike, unknown charge
+and range, and no per-vehicle rental link: since 23 December 2026 Open in opens LUUP's app on
 `luup.onelink.me/Myjb/`, which the app claims and which sends a phone without
 it to its store. These are station counts, as with PubliBike, rather
 than observed individual vehicle identities.
@@ -64,15 +65,21 @@ A LUUP ride ends at a port, which the rider
 [picks before setting off and may change on the way](https://luup-user-app-web-prod.web.app/beginners-guide/ja/how-to-use-luup/).
 Since 24 December 2026 the map shows, from zoom 16, the ports that are open,
 have a free place, take scooters and have none now, with the port's name and the
-words of the other operators' spots. Until then this page left "zones and parking
+words of the other operators' spots. With Bikes chosen it shows those that take
+bikes and have none now, and with Both those that take either and have neither. Until then this page left "zones and parking
 guidance" out in one sentence. Its reason, in October, was about the zones alone:
 the port list was read whole from the start.
 
-- A port with a scooter gets no sign. LUUP gives its scooters their port's own
+- A port with a scooter gets no sign on a map that shows scooters, nor one with an
+  e-bike on a map that shows bikes. LUUP gives its vehicles their port's own
   coordinates, so the sign, drawn over the point, would hide them. Other
-  operators' scooters stand around their spot, beside its sign.
+  operators' vehicles stand around their spot, beside its sign. The cache keeps on
+  each spot the kinds it holds, and takes where that isn't both (`KeptSpot`), and
+  leaves out of an answer the signs that would cover something in it
+  (`spotShownTo`, src/lib/parking.ts).
 - `locatableDeviceCategories` says which vehicles a port takes: `cycle`,
-  `kickboard`, `seatboard`. Only a port that names `kickboard` gets a sign. On
+  `kickboard`, `seatboard`. Only a port that names `kickboard` gets a sign with
+  Scooters chosen, and only one that names `cycle` with Bikes. On
   24 December 2026, 161 of Tokyo's 9,057 ports took bikes alone, 66 of Osaka's
   2,628, 46 of Kyoto's 1,491, 40 of Nagoya's 1,105 and 5 of Fukuoka's 485, and
   3 of those 318 had a scooter.

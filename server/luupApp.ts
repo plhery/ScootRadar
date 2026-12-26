@@ -3,10 +3,11 @@ import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint, haversineM } from '../src/lib/geo';
-import { stationName } from '../src/lib/parking';
+import { spotShownTo, stationName, type KeptSpot } from '../src/lib/parking';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
-import type { MapBounds, ParkingLocation, Vehicle } from '../src/lib/types';
+import type { MapBounds, Vehicle } from '../src/lib/types';
+import { SCOOTERS_ONLY, VEHICLE_KINDS, type VehicleKind } from '../src/lib/vehicleKinds';
 import { idPhase } from './feedScheduler';
 import { Pacer } from './sweeps';
 
@@ -208,7 +209,7 @@ function portOpen(port: Record<string, unknown>, now: number): boolean {
   return allowed(day) && (opens.Hol == null && closes.Hol == null || allowed('Hol'));
 }
 
-interface Port { id: string; lat: number; lng: number; name: unknown; scooters: number; spot: boolean }
+interface Port { id: string; lat: number; lng: number; name: unknown; scooters: number; ebikes: number; takes: readonly VehicleKind[] }
 
 const list = (value: unknown): unknown[] => Array.isArray(value) ? value : [];
 const labelsOf = (port: Record<string, unknown>) => list(port.labels).map(label => String(object(label)?.label ?? ''));
@@ -217,8 +218,11 @@ const noteOf = (port: Record<string, unknown>) => typeof port.detail === 'string
 const PRIVATE_LABEL = /(?:居住者|入居者|関係者|会員|社員|従業員|職員|学生|宿泊者).{0,6}(?:のみ|限定|専用)/;
 /** The same in the note on where a port is ("…居住者専用ポート駐輪場スペース"), which more often names what is beside it ("住民専用ゴミ置き場横"). */
 const PRIVATE_NOTE = /(?:居住者|入居者|関係者|住民|契約者|会員|社員).{0,3}(?:のみ|限定|専用).{0,3}ポート/;
-/** A port for bikes alone, by its note, or one that closes on days its hours don't give ("毎年年始1/1-2はポート営業停止となります"). */
-const NO_SPOT_NOTE = /自転車専用の?ポート|営業停止|休業|閉鎖/;
+/** A port that closes on days its hours don't give, by its note ("毎年年始1/1-2はポート営業停止となります"), and one for the other kind of vehicle alone. */
+const CLOSING_NOTE = /営業停止|休業|閉鎖/;
+const OTHER_KIND_NOTE: Record<VehicleKind, RegExp> = { scooter: /自転車専用の?ポート/, bike: /キックボード専用の?ポート/ };
+/** What the reply calls the vehicles a port takes. */
+const DEVICE_CATEGORY: Record<VehicleKind, string> = { scooter: 'kickboard', bike: 'cycle' };
 /** A label on a price says nothing of who may use a port, though its words may ("学生限定！50%OFF"). */
 const PRICE_LABEL = /OFF|無料|割引|キャンペーン/i;
 /**
@@ -230,10 +234,23 @@ const LIMITING_LABEL = /のみ|専用|不可|できません|停止|閉鎖|休�
 const HOURS_LABEL = /利用可能時間/;
 const hoursInWordsAlone = (port: Record<string, unknown>) => port.openAt == null && port.closeAt == null && labelsOf(port).some(label => HOURS_LABEL.test(label));
 
-/** Whether a rider may end a scooter ride at an open port: it takes scooters by its own word, isn't full, and nothing it says speaks against it. */
-const endsScooterRides = (port: Record<string, unknown>) => list(port.locatableDeviceCategories).includes('kickboard') &&
-  port.returnableDeviceCount !== 0 && !hoursInWordsAlone(port) && !NO_SPOT_NOTE.test(noteOf(port)) &&
-  !labelsOf(port).some(label => LIMITING_LABEL.test(label) && !PRICE_LABEL.test(label));
+/**
+ * The kinds of vehicle a ride may end with at an open port: those it takes by its own word, where it isn't full and nothing
+ * it says speaks against them.
+ */
+const ridesEndingAt = (port: Record<string, unknown>): VehicleKind[] => {
+  const note = noteOf(port);
+  if (port.returnableDeviceCount === 0 || hoursInWordsAlone(port) || CLOSING_NOTE.test(note) ||
+    labelsOf(port).some(label => LIMITING_LABEL.test(label) && !PRICE_LABEL.test(label))) return [];
+  const categories = list(port.locatableDeviceCategories);
+  return VEHICLE_KINDS.filter(kind => categories.includes(DEVICE_CATEGORY[kind]) && !OTHER_KIND_NOTE[kind].test(note));
+};
+
+/** The e-bikes a port holds. The scooters are on the map whatever it says of them. */
+const ebikesAt = (port: Record<string, unknown>) => {
+  const count = port.availableCycleCount;
+  return typeof count === 'number' && Number.isSafeInteger(count) && count > 0 && count <= 500 ? count : 0;
+};
 
 /** The ports of a city that are open now. Throws at a reply that is not a list of ports, so that it isn't taken for a city without any. */
 function openPorts(payload: unknown, system: RegionalScooterSystem, now: number): Port[] {
@@ -254,20 +271,34 @@ function openPorts(payload: unknown, system: RegionalScooterSystem, now: number)
     const open = port.isAvailable && portOpen(port, now) && boundsContainPoint(system.bounds, location.latitude, location.longitude) &&
       !PRIVATE_NOTE.test(noteOf(port)) && !labelsOf(port).some(label => PRIVATE_LABEL.test(label) && !PRICE_LABEL.test(label));
     ports.set(port.portId, open ? { id: port.portId, lat: location.latitude, lng: location.longitude, name: port.name,
-      // A port's scooters stand at the very point it does, where its sign would hide them: only a port without one gets a sign.
-      scooters: count as number, spot: !count && endsScooterRides(port) } : undefined);
+      scooters: count as number, ebikes: ebikesAt(port), takes: ridesEndingAt(port) } : undefined);
   }
   return [...ports.values()].filter(port => port !== undefined);
 }
 
-const scootersAt = (ports: readonly Port[], system: RegionalScooterSystem): Vehicle[] =>
-  ports.flatMap(port => Array.from({ length: port.scooters }, (_, index) => ({
-    provider: 'luup' as const, vehicle_id: `${system.id}:station:${port.id}:${index + 1}`,
+/** The scooters and e-bikes of a port, each at its very point. A scooter's id is what it was before the e-bikes were read. */
+const vehiclesAt = (ports: readonly Port[], system: RegionalScooterSystem): Vehicle[] => ports.flatMap(port => {
+  const each = (count: number, id: string, kind?: Pick<Vehicle, 'vehicle_type'>) => Array.from({ length: count }, (_, index): Vehicle => ({
+    provider: 'luup', vehicle_id: `${id}:${index + 1}`, ...kind,
     lat: port.lat, lng: port.lng, battery: null, range_m: null, deep_link: null, distance_m: null,
-  })));
+  }));
+  const id = `${system.id}:station:${port.id}`;
+  return [...each(port.scooters, id), ...each(port.ebikes, `${id}:ebike`, { vehicle_type: 'ebike' })];
+});
+
+/**
+ * The ports as parking spots. A port's vehicles stand at its very point, where its sign would hide them, so each says which
+ * it holds, and a map that draws those leaves the sign out (spotShownTo); one that holds both kinds has no sign on any.
+ */
+const spotsAt = (ports: readonly Port[], system: RegionalScooterSystem): KeptSpot[] => ports.flatMap((port): KeptSpot[] => {
+  const holds = VEHICLE_KINDS.filter(kind => (kind === 'bike' ? port.ebikes : port.scooters) > 0);
+  if (port.takes.every(kind => holds.includes(kind))) return [];
+  return [{ id: `${system.id}:${port.id}`, provider: 'luup', name: stationName(port.name, system.city, 'ja'), lat: port.lat, lng: port.lng, mandatory: true,
+    ...port.takes.length < VEHICLE_KINDS.length && { takes: port.takes }, ...holds.length && { holds } }];
+});
 
 export const parseLuupPorts = (payload: unknown, system: RegionalScooterSystem, now = Date.now()): Vehicle[] =>
-  scootersAt(openPorts(payload, system, now), system);
+  vehiclesAt(openPorts(payload, system, now), system);
 
 // Tokyo's, Kawasaki's and Yokohama's circles overlap, and each of their reads took over 20 seconds, of largely
 // the same ports (29 October 2026). They are read as one circle around the three, come due together, and share
@@ -340,10 +371,9 @@ export async function collectLuupRegion(system: RegionalScooterSystem, read = sh
   const ports = openPorts(payload, system, observedAt);
   // The spots come with the scooters and stand as long: a city nobody watches, read once a day, shows neither until the read
   // a rider starts.
-  const locations = ports.filter(port => port.spot).map((port): ParkingLocation => ({
-    id: `${system.id}:${port.id}`, provider: 'luup', name: stationName(port.name, system.city, 'ja'), lat: port.lat, lng: port.lng, mandatory: true }));
-  countLuupPorts(payload, system, observedAt, locations.length);
-  return { observedAt, stale: false, vehicles: scootersAt(ports, system), parking: { locations, observedAt, stale: false } };
+  const locations = spotsAt(ports, system);
+  countLuupPorts(payload, system, observedAt, locations.filter(spot => spotShownTo(SCOOTERS_ONLY, spot)).length);
+  return { observedAt, stale: false, vehicles: vehiclesAt(ports, system), parking: { locations, observedAt, stale: false } };
 }
 
 export function withLuupAppCollectors(feeds: CollectableScooterFeed[], systems: readonly RegionalScooterSystem[]) {

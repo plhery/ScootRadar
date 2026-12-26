@@ -643,12 +643,11 @@
   "luup/ports": {
     "read": [
       "[].portId", "[].cityId", "[].location.latitude", "[].location.longitude", "[].isAvailable", "[].availableKickboardCount", "[].openAt.**",
-      "[].closeAt.**", "[].name", "[].returnableDeviceCount", "[].locatableDeviceCategories[]", "[].labels[].label", "[].detail"
+      "[].closeAt.**", "[].name", "[].availableCycleCount", "[].returnableDeviceCount", "[].locatableDeviceCategories[]", "[].labels[].label", "[].detail"
     ],
     "left": {
-      "[].availableCycleCount": "e-bikes at the port, not shown yet",
       "[].availableSeatboardCount": "seated scooters at the port, a kind not shown",
-      "[].availableDeviceCount": "all vehicles at the port; the scooters alone are shown",
+      "[].availableDeviceCount": "all vehicles at the port; the scooters and e-bikes are counted apart",
       "[].maximumDeviceCount": "places at the port in all, not shown yet",
       "[].requiredParkingLotCount": "places the port asks for, for LUUP's own planning",
       "[].unableCycleCount": "bikes at the port that can't be rented now; not among those shown",

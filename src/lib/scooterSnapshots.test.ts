@@ -8,6 +8,7 @@ import { ScooterFeedsUnavailableError } from './scooterFeeds';
 import { providersForViewport } from './catalogCoverage';
 import { mapRepresentationsMatch } from './mapCoverage';
 import type { Vehicle } from './types';
+import type { VehicleKind } from './vehicleKinds';
 import { providerHealth, providersDownNotice } from './dataHealth';
 import { PARKING_MAX_AGE_MS } from './dataFreshness';
 import { REGIONAL_SCOOTER_SYSTEMS, regionalSource, serviceAreas } from './regionalScooterSystems';
@@ -395,6 +396,19 @@ it('shows the bays of a feed nobody looked at for as long as its scooters', () =
   // Bays the feed's last reads came without go after 5 minutes, as before.
   expect(read(1, 5)).toEqual([2, 1, 'fresh', 10]);
   expect(read(1, 7)).toEqual([2, 0, 'failed', 5]);
+});
+
+it('gives a spot whose vehicles stand at its very point only to a map that draws none of them, and without what the cache keeps on it', () => {
+  const location = { id: 'bay', name: 'Bay', provider: 'dott', lat: 45.75, lng: 4.85, mandatory: true };
+  const spots = [{ ...location, id: 'both' }, { ...location, id: 'holds-scooter', holds: ['scooter' as const] },
+    { ...location, id: 'holds-bike', holds: ['bike' as const] }, { ...location, id: 'takes-bikes', takes: ['bike' as const] }];
+  const cached = snapshot([feed({ vehicles: [vehicle('one'), { ...vehicle('two'), vehicle_type: 'ebike' }],
+    parking: { locations: spots, observedAt: now, stale: false } })]);
+  const shown = (...kinds: VehicleKind[]) => querySnapshot(cached, { ...query, vehicleKinds: new Set(kinds) }, 16, now).parking!;
+  expect(shown('scooter').map(({ id }) => id)).toEqual(['both', 'holds-bike']);
+  expect(shown('bike').map(({ id }) => id)).toEqual(['both', 'holds-scooter', 'takes-bikes']);
+  expect(shown('scooter', 'bike').map(({ id }) => id)).toEqual(['both', 'takes-bikes']);
+  expect(querySnapshot(cached, query, 16, now).parking).toEqual([{ ...location, id: 'both' }, { ...location, id: 'holds-bike' }]);
 });
 
 it('expects no parking from an app map, which collects none', () => {

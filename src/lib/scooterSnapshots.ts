@@ -7,7 +7,7 @@ import {
 import { boundsCenter, boundsContainPoint, crossesDateLine, haversineM } from '@/lib/geo';
 import { bikesAlone, feedRentsBikes, providersForViewport } from '@/lib/catalogCoverage';
 import { CITY_OVERVIEW_MAX_ZOOM } from '@/lib/mapCoverage';
-import { PARKING_MAX_AGE_MS, PARKING_MIN_ZOOM, type ParkingSnapshot } from '@/lib/parking';
+import { PARKING_MAX_AGE_MS, PARKING_MIN_ZOOM, spotShownTo, type ParkingSnapshot } from '@/lib/parking';
 import { answerStations, type StationPlace } from '@/lib/bikeStations';
 import { scooterResponse } from '@/lib/scooterResponse';
 import { feedPaused, providersOnBreak, snapshotPaused, springPaused, type ProviderBreak } from '@/lib/seasonalPauses';
@@ -1278,7 +1278,8 @@ function answerSnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: numb
     const available = systems.filter(shown);
     response.meta.parkingExpiresAt = new Date(Math.min(available.length ? Infinity : now + PARKING_MAX_AGE_MS, ...available.map(baysUntil))).toISOString();
     response.parking = available.flatMap(feed => feed.parking!.locations)
-      .filter(location => boundsContainPoint(query.bounds, location.lat, location.lng));
+      .filter(location => boundsContainPoint(query.bounds, location.lat, location.lng) && spotShownTo(query.vehicleKinds, location))
+      .map(({ id, provider, name, lat, lng, mandatory }) => ({ id, provider, name, lat, lng, mandatory }));
     response.meta.parkingStatus = !systems.length ? 'skipped' : available.length === 0 ? 'failed'
       : available.length < systems.length ? 'partial' : available.some(feed => feed.parking!.stale) ? 'stale' : 'fresh';
   }
