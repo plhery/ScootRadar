@@ -754,7 +754,10 @@ leaves about 200 MiB of the 3072 with the kernel's share. With the operators' do
 and the buffers counted in its limit (server/Dockerfile, tried on a copy of the cache on 27 December 2026), the
 heap was 670 MiB after a full collection rather than 1,092, and grew to 1,130; the process held up to 342 MiB
 beside it and 1,415 in all, against 1,671. The live cache, whose heap was 15% larger that day, should stay
-under about 1,750 MiB, against 1,932 at its highest of the day. With 1536 MiB
+under about 1,750 MiB, against 1,932 at its highest of the day. To take those last three flags back alone, give
+the cache's Coolify application the variable `CACHE_GC_FLAGS` with the value `--v8-pool-size=1` (a flag it already
+has: an empty value counts as none), not available at build time, and redeploy: Coolify finds the image of the same
+commit and starts it again without building. Deleting the variable and redeploying brings the three back. With 1536 MiB
 and 594 feeds, the heap peaked at 704 MB in the day before Beam and South
 Korea's three signed-out app maps were added, on 24 October 2026. GCOO's,
 Kickgoing's and Swing's Korean feeds hold about 187,000 scooters at night,

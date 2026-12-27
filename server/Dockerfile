@@ -27,5 +27,5 @@ HEALTHCHECK --interval=2s --timeout=5s --start-period=60s --retries=10 CMD node 
 # the cache, and the turn that made the buffers marked the whole heap before it let the loop go, 0.5 to 1 second. Now
 # they count in the heap's own limit and the heap grows by half before the next: 32 an hour, a third of the time held
 # (docs/OBSERVABILITY.md, event_loop_held). No extra collection is made only to hand memory back.
-CMD ["node", "--v8-pool-size=1", "--max-old-space-size=2304", "--external-memory-accounted-in-global-limit", \
-  "--heap-growing-percent=50", "--no-memory-reducer", "cache.mjs"]
+# CACHE_GC_FLAGS, set in Coolify, takes the place of those three, without a build (DEPLOY.md).
+CMD ["sh", "-c", "exec node --v8-pool-size=1 --max-old-space-size=2304 ${CACHE_GC_FLAGS:---external-memory-accounted-in-global-limit --heap-growing-percent=50 --no-memory-reducer} cache.mjs"]
