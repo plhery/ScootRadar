@@ -2147,19 +2147,22 @@ hold none but paused feeds, and can end the same way.
   `src/lib/useCityZones.test.tsx`. Guides: compare the price tables and every
   "isn't on the map" with what the cache holds. On 24 December Wien, Aachen
   and Hamburg did not answer and kept their last zones.
-- **27 December 2026, and again on 2 January:** Campo Grande. Agetran's
+- **2 January 2027:** Campo Grande. Agetran's
   Portaria 15 of 22 December replaced the trial's first rules, and a firm must
   file a new request to go on
   ([A Crítica](https://acritica.net/cidades/agetran-nova-fase-testes-patinetes-bicicletas-eletricas-campo-grande-portaria-15/)).
-  JET's authorisation runs to 26 December and Whoosh's to the end of the
-  month, and no new one was found on the 24th, when JET listed 563 scooters
-  (`jet_br_campo-grande`) and Whoosh 556 (`whoosh_br_cgr`). If either is
+  JET's authorisation ran to 26 December and Whoosh's runs to the end of the
+  month. No new one was found on the 24th or the 27th, and both are still
+  there: on the 24th JET listed 563 scooters (`jet_br_campo-grande`) and
+  Whoosh 556 (`whoosh_br_cgr`), on the 27th 554 and 548. If either is
   authorised again, put its dates in the guide (`e-scooters-campo-grande`); if
   both go, nobody rents there.
-- **27 December 2026 to mid-February:** Veo in Columbus had no scooter out from
+- **3 January 2027 to mid-February:** Veo in Columbus had no scooter out from
   27 December to 16 February last winter
   ([WOSU, 19 February 2026](https://www.wosu.org/politics-government/2026-02-19/columbus-dept-of-public-service-releases-report-on-shared-mobility-services)).
-  Nothing was announced for this one; 865 scooters and e-bikes on 24 December.
+  Nothing was announced for this one. Its scooters go down by steps, from 374 on
+  23 December to 185 on the 27th, its e-bikes hardly, from 628 to 543. If the
+  scooters are gone for three days, pause it from the first of them.
 - **2 January 2027, and again on the 10th:** three towns whose only operator's
   permit is for 2026, with no word found on 24 December of what follows. The
   end of any is a departure, the owner's call.
@@ -2752,6 +2755,19 @@ hold none but paused feeds, and can end the same way.
   each year. Read them from March: the day a feed is back gives its `until`,
   one still empty in May is retired if its operator has left, and in autumn
   2027 `from` moves if the feed empties on another day.
+- **1 April 2027:** Lime in Minneapolis and St. Paul (`lime_us_app_minneapolis`,
+  `lime_us_app_st_paul`), paused from 23 December 2026 until the streets are
+  clear: 396 and 77 scooters on 22 December, none in any of their 41 groups of
+  local views read since 18:48 UTC on the 23rd, the day of the snowstorm for
+  which both cities declared a snow emergency
+  ([Fox 9](https://fox9.com/news/minneapolis-snow-emergency-parking-rules-dec-23-2026)).
+  Neither Lime nor the cities say that they are away: last winter Lime kept
+  1,000 to 1,500 scooters out in Minneapolis ([Better Bike Share
+  Partnership](https://betterbikeshare.org/2025/12/11/a-look-at-shared-micromobility-in-the-winter/)),
+  so they may be back in weeks, and the map shows them by itself when they are.
+  In St. Paul the season cannot run past 31 December, and starts again about
+  15 April. Milwaukee, all year round, went from 1,211 scooters on 22 December
+  to 664 on the 27th and is not paused.
 - **1 April 2027:** two more towns paused since 23 December 2026, whose closing
   is written down, so they did not wait for three empty days:
   - Voi Helsinki (`voi_fi_app_49`), taken in by steps from 2,906 scooters on 8

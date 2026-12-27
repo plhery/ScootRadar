@@ -905,6 +905,23 @@ describe('German and Italian scooter coverage', () => {
     expect(activeSeasonalPause(town('Ostrava').center, winter)).toBeNull();
   });
 
+  it('takes Lime off in Minneapolis and St. Paul from 23 December 2026, when a snowstorm emptied both, until the streets are clear, but not in Milwaukee', () => {
+    const start = Date.UTC(2026, 11, 23, 6);
+    const winter = Date.UTC(2027, 0, 15, 12);
+    for (const [market, groups, city] of [['minneapolis', 20, 'Minneapolis, MN'], ['st_paul', 21, 'St. Paul, MN']] as const) {
+      const feeds = Array.from({ length: groups }, (_, i) => `us:lime_us_app_${market}_${String(i).padStart(3, '0')}`);
+      // Every group of the market, and no group after the last.
+      expect(feedPaused(`us:lime_us_app_${market}_0${groups}`, winter)).toBe(false);
+      for (const feed of feeds) {
+        expect(feedPaused(feed, start - 1_800_000), feed).toBe(false);
+        expect(feedPaused(feed, start + 1_800_000), feed).toBe(true);
+        expect(feedPaused(feed, Date.UTC(2027, 4, 2, 12)), feed).toBe(false);
+      }
+      expect(activeSeasonalPause(town(city).center, winter)).toEqual({ city, from: '12-23' });
+    }
+    expect(feedPaused('us:lime_us_app_milwaukee_029', winter)).toBe(false);
+  });
+
   it('takes Tromsø\'s scooters off from 2 November to 1 May, and Trondheim\'s from 2 December to 15 March, as their rules set the season', () => {
     const tromso: [number, number] = [69.6492, 18.9553];
     const trondheim: [number, number] = [63.4305, 10.3951];
