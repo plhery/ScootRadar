@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Long Beach: Lime, the rules, the beach path and where to park',
   lede: 'You can rent e-scooters in Long Beach from Lime, the only company left since Bird ended its service in November 2026: find one in the Lime app, scan its QR code to unlock it, and end the ride in a marked drop zone where there is one. The app shows the price before you unlock, and riders on low incomes can get reduced fares. California law asks for a driving licence or instruction permit and caps scooters at 15 mph; the City adds a minimum age of 18, bans riding on every sidewalk and keeps shared scooters out of parks, the Port and the airport.',
   published: '2026-10-29',
-  updated: '2026-12-22',
+  updated: '2026-12-30',
   city: 'us:ca:Long Beach',
   sections: [
     {
@@ -27,7 +27,7 @@ const guide: Guide = {
       blocks: [
         'Each company sets its own price, usually a fee to start plus a charge per minute, the City says.',
         '**Riders on low incomes** can ride for less: the City makes every company run a reduced-rate plan; Lime’s is Lime Access. Companies must also reward riders who park in a marked drop zone.',
-        '**Prefer a bike?** Long Beach Bike Share rents bikes from hubs across the city; in October 2026 the City Council was choosing its next operator.',
+        '**Prefer a bike?** Long Beach Bike Share rents pedal bikes from hubs across the city. In October 2026 the City Council chose Drop Mobility to run it next, and 700 e-bikes are due in the first half of 2027.',
       ],
     },
     {
@@ -143,6 +143,7 @@ const guide: Guide = {
     { title: 'City of Long Beach: Update on E-Scooter Beach Bike Path Pilot, memo of 5 March 2026 (PDF)', url: 'https://www.longbeach.gov/globalassets/city-manager/media-library/documents/memos-to-the-mayor-tabbed-file-list-folders/2026/march-5--2026---update-on-e-scooter-beach-bike-path-pilot' },
     { title: 'City of Long Beach: E-Scooter Pilot on Shoreline Bike Path, press release of 22 May 2025', url: 'https://longbeach.gov/press-releases/city-of-long-beach-to-launch-e-scooter-pilot-on-shoreline-bike-path' },
     { title: 'City of Long Beach: BikeShare Program, memo of 2 October 2026 (PDF)', url: 'https://www.longbeach.gov/globalassets/city-manager/media-library/documents/memos-to-the-mayor-tabbed-file-list-folders/2026/october-2--2026---response-to-questions-from-the-september-22--2026--city-council-meeting-on-the-bikeshare-program' },
+    { title: 'The LA Local: Thousands of e-bikes are coming to Long Beach’s bicycle share program, October 2026', url: 'https://thelalocal.org/neighborhoods/long-beach/long-beach-ebikes-bike-share-olympics/' },
     { title: 'CSULB Parking and Transportation Services: Electric Scooters', url: 'https://www.csulb.edu/parking-and-transportation-services/electric-scooters' },
     { title: 'LA Metro: Customer Code of Conduct (PDF)', url: 'https://media.metro.net/about_us/ethics/images/codeofconduct_customer.pdf' },
     { title: 'Long Beach Transit: How to Ride', url: 'https://ridelbt.com/basics/' },

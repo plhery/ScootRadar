@@ -1235,6 +1235,16 @@
     "rental": { "schemes": [], "hosts": [], "note": "MonaBike is Monaco's docked e-bike share, run by its bus company, the CAM, on PBSC's system. Monapass, Monaco's own transport app, rents it, as PBSC's does. Its feed (GBFS 3.0, monaco.publicbikesystem.net) lists no bike and links no station: Open in opens the app's store page. Its green is its logo's #94C23D, darkened for white text (4.7 to 1)." }
   },
   {
+    "key": "long_beach_bike_share",
+    "name": "Long Beach Bike Share",
+    "color": "#1a6496",
+    "initial": "LB",
+    "bikesOnly": true,
+    "systemIds": { "prefixes": ["long_beach_bike_share"] },
+    "app": { "link": "https://www.longbeachbikeshare.com/", "appStoreId": 641497286, "googlePlayId": "com.socialbicycles.app", "storeOn": ["ios", "android"] },
+    "rental": { "schemes": [], "hosts": [], "note": "Long Beach Bike Share is the City of Long Beach's, on Social Bicycles's system as Hamilton's, and its site sends riders to Social Bicycles's app, which rents both. Its feed (GBFS 1.0, www.longbeachbikeshare.com/opendata) counts the bikes of each station and lists those locked elsewhere, which rent too (untypedFreeBikes), and links neither: Open in opens the app's store page. Its blue is its logo's own (6.4 to 1)." }
+  },
+  {
     "key": "neuron",
     "name": "Neuron",
     "color": "#f16222",

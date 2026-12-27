@@ -4025,10 +4025,10 @@
         -105.27055
       ],
       "bounds": {
-        "south": 39.9252,
+        "south": 39.8538,
         "north": 40.1767,
         "west": -105.3008,
-        "east": -105.0918
+        "east": -105.0428
       },
       "areas": [
         {
@@ -4072,12 +4072,48 @@
             "west": -105.1787,
             "east": -105.1454
           }
+        },
+        {
+          "city": "Westminster",
+          "region": "CO",
+          "center": [
+            39.8602,
+            -105.0567
+          ],
+          "bounds": {
+            "south": 39.8538,
+            "north": 39.8667,
+            "west": -105.067,
+            "east": -105.0428
+          }
         }
       ],
       "discoveryUrl": "https://gbfs.bcycle.com/bcycle_boulder/gbfs.json",
       "bikesOnly": true,
       "feedBaseUrl": "https://gbfs.bcycle.com/1/bcycle_boulder/",
       "dockedBikes": true
+    },
+    {
+      "id": "long_beach_bike_share_us_long_beach",
+      "country": "US",
+      "provider": "long_beach_bike_share",
+      "city": "Long Beach",
+      "region": "CA",
+      "timeZone": "America/Los_Angeles",
+      "center": [
+        33.76696,
+        -118.18923
+      ],
+      "bounds": {
+        "south": 33.7414,
+        "north": 33.8795,
+        "west": -118.221,
+        "east": -118.0924
+      },
+      "discoveryUrl": "https://www.longbeachbikeshare.com/opendata/gbfs.json",
+      "bikesOnly": true,
+      "dockedBikes": true,
+      "untypedFreeBikes": true
     },
     {
       "id": "lime_us_app_cincinnati",

@@ -140,6 +140,7 @@ const PROVIDER_DEFINITIONS = {
   mbajk: { name: "MBajk", color: "#dc2f33", initial: "Mj", app: { link: "https://www.mbajk.si/", appStoreId: 1589937555 }, bikesOnly: true },
   pogoh: { name: "POGOH", color: "#00416b", initial: "Pg", app: { link: "https://pogoh.com/", appStoreId: 557237724, googlePlayId: "pbsc.bikes", storeOn: ["ios","android"] }, bikesOnly: true },
   monabike: { name: "MonaBike", color: "#607e28", initial: "Mk", app: { link: "https://monabike.mc/", appStoreId: 1542802881, googlePlayId: "group.flowbird.monaco", storeOn: ["ios","android"] }, bikesOnly: true },
+  long_beach_bike_share: { name: "Long Beach Bike Share", color: "#1a6496", initial: "LB", app: { link: "https://www.longbeachbikeshare.com/", appStoreId: 641497286, googlePlayId: "com.socialbicycles.app", storeOn: ["ios","android"] }, bikesOnly: true },
   neuron: { name: "Neuron", color: "#f16222", initial: "N", app: { link: "https://www.rideneuron.com/", appStoreId: 1240649186, googlePlayId: "com.hhyu.neuron", storeOn: ["ios","android"] } },
 } as const;
 
@@ -153,6 +154,7 @@ export const PROVIDER_KEYS = Object.keys(PROVIDER_DEFINITIONS) as ProviderKey[];
 export const SWISS_PROVIDER_KEYS: readonly ProviderKey[] = ["bolt","bird","dott","hopp","lime","voi","publibike"];
 
 const SYSTEM_ID_MATCHERS: Record<ProviderKey, { exact?: string[]; prefixes?: string[] }> = {
+  long_beach_bike_share: {"prefixes":["long_beach_bike_share"]},
   bike_share_toronto: {"prefixes":["bike_share_toronto"]},
   trondheim_bysykkel: {"prefixes":["trondheim_bysykkel"]},
   cyclocity_vilnius: {"prefixes":["cyclocity_vilnius"]},
@@ -736,6 +738,11 @@ export const RENTAL_LINK_POLICIES: Record<string, RentalLinkPolicy> = {
   // no station: Open in opens the app's store page. Its green is its logo's #94C23D, darkened for white text (4.7 to
   // 1).
   monabike: { schemes: [], httpsHosts: [] },
+  // Long Beach Bike Share is the City of Long Beach's, on Social Bicycles's system as Hamilton's, and its site sends
+  // riders to Social Bicycles's app, which rents both. Its feed (GBFS 1.0, www.longbeachbikeshare.com/opendata) counts
+  // the bikes of each station and lists those locked elsewhere, which rent too (untypedFreeBikes), and links neither:
+  // Open in opens the app's store page. Its blue is its logo's own (6.4 to 1).
+  long_beach_bike_share: { schemes: [], httpsHosts: [] },
   // Neuron Mobility has been one company with Beam since September 2025, and Beam's rider map lists its scooters when
   // asked for them (docs/beam-app-map.md, "Neuron"); it gives no link. Neuron's own app rents them and claims no web
   // address (none found on 26 December 2026), so Open in opens its store page. Its orange is its app icon's and its

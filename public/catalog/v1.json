@@ -1,5 +1,5 @@
 {
-"revision": "ce6a156e39c7389a",
+"revision": "f85d073f80211194",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -122,9 +122,10 @@
 {"key":"mbajk","name":"MBajk","initials":"Mj","color":"#dc2f33","app":{"link":"https://www.mbajk.si/","appStoreId":1589937555,"googlePlayId":"com.jcdecaux.vls.maribor"},"systemIds":{"exact":[],"prefixes":["mbajk"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"pogoh","name":"POGOH","initials":"Pg","color":"#00416b","app":{"link":"https://pogoh.com/","appStoreId":557237724,"googlePlayId":"pbsc.bikes"},"systemIds":{"exact":[],"prefixes":["pogoh"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"monabike","name":"MonaBike","initials":"Mk","color":"#607e28","app":{"link":"https://monabike.mc/","appStoreId":1542802881,"googlePlayId":"group.flowbird.monaco"},"systemIds":{"exact":[],"prefixes":["monabike"]},"rental":{"schemes":[],"hosts":[]}},
+{"key":"long_beach_bike_share","name":"Long Beach Bike Share","initials":"LB","color":"#1a6496","app":{"link":"https://www.longbeachbikeshare.com/","appStoreId":641497286,"googlePlayId":"com.socialbicycles.app"},"systemIds":{"exact":[],"prefixes":["long_beach_bike_share"]},"rental":{"schemes":[],"hosts":[]}},
 {"key":"neuron","name":"Neuron","initials":"N","color":"#f16222","app":{"link":"https://www.rideneuron.com/","appStoreId":1240649186,"googlePlayId":"com.hhyu.neuron"},"systemIds":{"exact":[],"prefixes":["neuron_"]},"rental":{"schemes":[],"hosts":[]}}
 ],
-"matcherOrder": ["bike_share_toronto","trondheim_bysykkel","cyclocity_vilnius","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","sobi_hamilton","hellocycling","velotoulouse","mibicitubici","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","pick_e_bike","kickgoing","ecobici","ba_ecobici","lastenvelo","whitebikes","bilbaobizi","bicicoruna","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","velo_star","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","aar_bike","kolumbus","bicikelj","velivert","velonecy","monabike","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","carvelo","bleeper","esel","bizi","biki","vilvolt","neuron","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","bcycle","levelo","avelo","c_velo","tanlib","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","dbizi","mbajk","pogoh","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","moby","voi","veo"],
+"matcherOrder": ["long_beach_bike_share","bike_share_toronto","trondheim_bysykkel","cyclocity_vilnius","metro_bike_share","santander_cycles","velo_antwerpen","hsl_city_bikes","ride_mobility","oslo_bysykkel","malmo_by_bike","sobi_hamilton","hellocycling","velotoulouse","mibicitubici","ovfiets","dublinbikes","verona_bike","careem_bike","le_velo_tbm","pick_e_bike","kickgoing","ecobici","ba_ecobici","lastenvelo","whitebikes","bilbaobizi","bicicoruna","publibike","bolt_hopp","xingxing","nextbike","callabike","bike_itau","valenbisi","bluebike","velo_star","zelectra","flamingo","ridemovi","stadtrad_hamburg","cooltra","lundahoj","aar_bike","kolumbus","bicikelj","velivert","velonecy","monabike","elerent","whoosh","alpaca","donkey","bicimad","tembici","molbubi","carvelo","bleeper","esel","bizi","biki","vilvolt","neuron","naolib","zippy","binbin","swing","swabi","velib","bicing","docomo","bikemi","mibici","sevici","vlille","indego","felyx","check","lovelo","bcycle","levelo","avelo","c_velo","tanlib","beryl","hoppy","saham","move","beam","gcoo","deer","dart","mevo","villo","velov","mobi","veloh","bublr","dbizi","mbajk","pogoh","bolt","bird","dott","hopp","lime","pony","zeus","ryde","yoio","spin","lyft","jolt","qick","luup","jet","bixi","tugo","moin","moby","voi","veo"],
 "swissAreas": [
 {"center":[47.547,9.2959],"bounds":[47.513,9.234,47.5773,9.3262],"providers":["dott"],"bikes":[]},
 {"center":[47.5596,7.5886],"bounds":[47.42,7.38,47.7,7.82],"providers":["bolt","bird","dott","hopp","lime","voi"],"bikes":["voi"]},
@@ -4459,6 +4460,8 @@
 ["bcycle",39.9847,-105.3008,40.0409,-105.2129],
 ["bcycle",40.1417,-105.1356,40.1767,-105.0918],
 ["bcycle",39.9252,-105.1787,39.9594,-105.1454],
+["bcycle",39.8538,-105.067,39.8667,-105.0428],
+["long_beach_bike_share",33.7414,-118.221,33.8795,-118.0924],
 ["lime",27.69826,-82.69273699,27.71173467,-82.63186259],
 ["lime",27.71173467,-82.70795559,27.72520934,-82.61664398],
 ["lime",27.72520934,-82.70795559,27.738684,-82.61664398],
@@ -6298,6 +6301,7 @@
 {"id":"us:pa:Pittsburgh","name":"Pittsburgh, PA","countryCode":"US","center":[40.4406,-79.9959],"bounds":[40.409,-80.0239,40.4848,-79.8827]},
 {"id":"us:co:Longmont","name":"Longmont, CO","countryCode":"US","center":[40.1672,-105.1019],"bounds":[40.1417,-105.1356,40.1767,-105.0918]},
 {"id":"us:co:Superior","name":"Superior, CO","countryCode":"US","center":[39.9528,-105.1686],"bounds":[39.9252,-105.1787,39.9594,-105.1454]},
+{"id":"us:co:Westminster","name":"Westminster, CO","countryCode":"US","center":[39.8602,-105.0567],"bounds":[39.8538,-105.067,39.8667,-105.0428]},
 {"id":"mc:Monaco","name":"Monaco","countryCode":"MC","center":[43.7374,7.4224],"bounds":[43.721,7.4064,43.7565,7.4497]},
 {"id":"ca:on:Toronto","name":"Toronto, ON","countryCode":"CA","center":[43.65333,-79.38389],"bounds":[43.5836,-79.6097,43.8171,-79.117]},
 {"id":"ca:qc:Québec","name":"Québec, QC","countryCode":"CA","center":[46.81374,-71.20841],"bounds":[46.743,-71.3751,46.8966,-71.1378]},

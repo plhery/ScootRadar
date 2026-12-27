@@ -320,6 +320,28 @@ describe('a docked bike share', () => {
       ['bike', undefined], ['bike', 'sobi_hamilton_ca_hamilton:hub_435'], ['bike', 'sobi_hamilton_ca_hamilton:hub_435']]);
   });
 
+  it('reads Long Beach\'s the same way, its server\'s clock being as slow, and gives its bikes the price its site lists', async () => {
+    const share = REGIONAL_BIKE_SYSTEMS.find(system => system.id === 'long_beach_bike_share_us_long_beach')!;
+    expect(share).toMatchObject({ country: 'US', city: 'Long Beach', bikesOnly: true, dockedBikes: true, untypedFreeBikes: true });
+    const slow = seconds() - 33 * 60;
+    const documents: Record<string, unknown> = {
+      // The feed names its files by http, which are read by https.
+      gbfs: { en: { feeds: ['station_information', 'station_status', 'free_bike_status']
+        .map(name => ({ name, url: `http://www.longbeachbikeshare.com/opendata/${name}.json` })) } },
+      station_information: { stations: [{ station_id: 'hub_1229', name: 'Aquarium of the Pacific', lat: 33.763152, lon: -118.196256 }] },
+      station_status: { stations: [{ station_id: 'hub_1229', num_bikes_available: 1, num_docks_available: 11, is_installed: 1, is_renting: 1, is_returning: 1 }] },
+      free_bike_status: { bikes: [{ bike_id: 'bike_38221', name: '4057', lat: 33.78699, lon: -118.138068, is_reserved: 0, is_disabled: 0 }] },
+    };
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      expect(url).toMatch(/^https:\/\/www\.longbeachbikeshare\.com\/opendata\//);
+      return new Response(JSON.stringify({ last_updated: slow - 60, ttl: 180, data: documents[url.replace(/^.*\/|\.json$/g, '')] }),
+        { headers: { date: new Date(slow * 1000).toUTCString() } });
+    }));
+    const collected = await independentCollectableFeeds().find(definition => definition.id === `${regionalSource(share)}:${share.id}`)!.collect();
+    expect(collected.vehicles.map(vehicle => [vehicle.vehicle_type, vehicle.station_id, vehicle.pricing?.minute_fee_minor_units])).toEqual([
+      ['bike', undefined, 12], ['bike', 'long_beach_bike_share_us_long_beach:hub_1229', 12]]);
+  });
+
   it('keeps its stations in a town inside its areas that has an outline and only other operators\' scooters', () => {
     const share = (id: string) => REGIONAL_BIKE_SYSTEMS.find(system => system.id === id)!;
     // V'lille's in Villeneuve-d'Ascq, Tourcoing, Croix, Wasquehal and Hem; Metro Bike Share's in Santa Monica.

@@ -3390,5 +3390,6 @@ named as the source, and its feed is taken out if it asks. See
 | Hamilton Bike Share, Hamilton (Ontario) | `hamilton.socialbicycles.com` (Social Bicycles), GBFS 1.0 | None stated; the city's open data portal refused our read. The share is named. Its server's clock was 34 minutes slow on 23 December 2026, its Date header as its documents: their times are read by ours (`HOSTS_WITH_A_WRONG_CLOCK`, src/lib/scooterFeeds.ts) |
 | MBajk, Maribor | `api.cyclocity.fr` (JCDecaux), GBFS 3.0 | Licence Ouverte 1.0, as BicikeLJ's; credited and linked |
 | POGOH, Pittsburgh | `pittsburgh.publicbikesystem.net` (PBSC), GBFS 3.0 | None stated for the feed. Bike Share Pittsburgh is named |
-| BCycle, in Salt Lake City and Ogden (GREENbike) and in Boulder, Longmont and Superior (Boulder BCycle) | `gbfs.bcycle.com`, GBFS 1.1 | None stated, as Indianapolis's |
+| Long Beach Bike Share, Long Beach (California) | `www.longbeachbikeshare.com/opendata` (Social Bicycles), GBFS 1.0 | None stated, on the feed or the site that links it. The share is named. Its server's clock was 33 minutes slow on 27 December 2026 and is read as Hamilton's |
+| BCycle, in Salt Lake City and Ogden (GREENbike) and in Boulder, Longmont, Superior and Westminster (Boulder BCycle) | `gbfs.bcycle.com`, GBFS 1.1 | None stated, as Indianapolis's |
 | MonaBike, Monaco | `monaco.publicbikesystem.net` (PBSC), GBFS 3.0 | None stated by the feed. Monaco's data portal keeps its own tables of the stations restricted: they are not used. The Compagnie des Autobus de Monaco, which runs it, is named |

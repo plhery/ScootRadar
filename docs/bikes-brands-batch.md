@@ -23,6 +23,10 @@ Requests are map requests of the week to 23 December.
   C.vélo, BiciCoruña, Dbizi, Vélo Tanlib, LE vélo STAR, Vélonecy,
   Hamilton Bike Share, MBajk, POGOH, MonaBike and BCycle in Salt Lake City and Boulder. Vel'in (Calais) stays out: its
   feed counts no bikes. That is wave 2 but YouBike.
+- The user's yes of 27 December 2026 (Desk [863]): Long Beach Bike Share, on the map with the release of 30 December,
+  and Boulder BCycle's three stations in Westminster (docs/bikes-catalog-plan.md, "Then: Long Beach and Westminster").
+  Austin and the shares under the rule wait for April 2027 (docs/coverage-gaps.md, "When a town or a share goes on the
+  map").
 - To do for each at its switch-on: the note of its row, its stations' links (does one open the app?), a live read
   through our reader, its line in DATA_SOURCES.md, a credit where the licence asks for one, its row in the panel "Rental
   taps by new brand". The colours are the icons' or logos', darkened where white initials would not read (4.6 to 1).

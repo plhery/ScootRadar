@@ -514,9 +514,10 @@ export const HOST_TIMEOUTS_MS: Record<string, number> = {
   'data.lime.bike': 40_000,
 };
 
-// Social Bicycles's server for Hamilton Bike Share had a clock 34 minutes slow on 23 December 2026: its Date header was
-// late by as much as its documents' last_updated, while its counts, renewed every 2 to 4 minutes, were of the moment.
-export const HOSTS_WITH_A_WRONG_CLOCK: ReadonlySet<string> = new Set(['hamilton.socialbicycles.com']);
+// Social Bicycles's server for Hamilton Bike Share had a clock 34 minutes slow on 23 December 2026, and Long Beach's 33 on
+// the 27th: its Date header was late by as much as its documents' last_updated, while its counts, renewed every 2 to 4
+// minutes, were of the moment.
+export const HOSTS_WITH_A_WRONG_CLOCK: ReadonlySet<string> = new Set(['hamilton.socialbicycles.com', 'www.longbeachbikeshare.com']);
 
 export async function fetchJson<T>(
   url: string,

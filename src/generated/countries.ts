@@ -619,7 +619,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   FI: "Finland: Hopp, HSL city bikes GBFS (HSL's by Fifteen, ODbL); Dott anonymous app map; Voi authenticated rider map; Ryde rider map",
   HR: "Croatia: Hoppy GBFS",
   UA: "Ukraine: 3electra GBFS; Bolt authenticated rider map; city centres from GeoNames",
-  US: "United States: Bird, Bolt, Lime, Veo, Spin, Lyft GBFS; GCOO anonymous app map and its zones; Lime authenticated rider map; Bird authenticated rider map; Arlington National Cemetery's outline from OpenStreetMap, ODbL; Chicago's no-ride trails and Tampa's no-ride streets traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0; BCycle GBFS; POGOH GBFS (Bike Share Pittsburgh)",
+  US: "United States: Bird, Bolt, Lime, Veo, Spin, Lyft GBFS; GCOO anonymous app map and its zones; Lime authenticated rider map; Bird authenticated rider map; Arlington National Cemetery's outline from OpenStreetMap, ODbL; Chicago's no-ride trails and Tampa's no-ride streets traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0; BCycle GBFS; POGOH GBFS (Bike Share Pittsburgh); Long Beach Bike Share GBFS",
   MC: "Monaco: MonaBike GBFS (Compagnie des Autobus de Monaco)",
   CA: "Canada: Bird, Lime GBFS; MoVe app; Lime authenticated rider map; Bird authenticated rider map; Pickering's and Parc Jean-Drapeau's night-ban outlines from OpenStreetMap, ODbL; Edmonton's no-ride stretch of Whyte Avenue and Calgary's slow streets and 7 Avenue transit corridor traced on OpenStreetMap, ODbL; GeoNames city coordinates, CC BY 4.0; aVelo GBFS (Reseau de transport de la Capitale); Hamilton Bike Share GBFS",
   AE: "United Arab Emirates: Dott GBFS; Lime authenticated rider map; GeoNames city coordinates, CC BY 4.0",

@@ -1321,7 +1321,7 @@ with 10 requests or more a week:
   no request more, as they are in the answers it reads for the scooters.
 
 Recife (761 bikes at 116 stations) and Porto Alegre (601 at 90), in the same app and on the same system, had one request
-each that week, and waited, as towns under 10 requests do until 27 December 2026; they are on the map since the 23rd
+each that week, and waited, as towns under 10 requests do; they are on the map since the 23rd
 (below, "Then: the large shares of Desk [812]").
 
 ### Then: StadtRAD Hamburg and the first wave of brands
@@ -1387,7 +1387,7 @@ taps by new brand" (Feature use, panel 4).
   be looked at (docs/coverage-gaps.md, 1 April 2027). Urban Sharing's feed under NLOD
   and JCDecaux's under its Licence Ouverte, both credited; Oslo Bysykkel's credit, under NLOD too, was missing and is
   added.
-- Not added, of the 16: CapMetro in Austin, Long Beach and MoGo in Detroit, whose feeds come with no terms anywhere,
+- Not added, of the 16: CapMetro in Austin, Long Beach (added a week later, below) and MoGo in Detroit, whose feeds come with no terms anywhere,
   Inter Bike in Miami, whose terms refuse it, and GoAbout in Utrecht, half of whose bikes stand at companies.
 
 ### Then: the large shares of Desk [812]
@@ -1475,7 +1475,7 @@ groups. YouBike and the 121 smaller shares stay out. Only public feeds that need
   its Date header is late (`byOurClock`, src/lib/upstreamJsonCache.ts), which does nothing once the clock is right. Its
   55 bikes locked away from the stations have no type in GBFS 1.0 and are shown as pedal bikes (`untypedFreeBikes`).
 - **BCycle's two** are GREENbike in Salt Lake City, with an area for Ogden 60 km north, and Boulder BCycle, with areas for
-  Longmont and Superior; its 3 stations with 10 bikes in Westminster are left out. BCycle's other towns stay out.
+  Longmont and Superior; its 3 stations in Westminster came a week later (below). BCycle's other towns stay out.
 - **Monaco** comes into data/countries.json as a country of bikes alone, as Argentina. Three of MonaBike's stations don't
   rent, one of them a test (PBSC-TEST), and hold no bike.
 - **Vel'in, Calais, was looked at and left out.** Its feed counts no bikes: every station's count is a multiple of three,
@@ -1563,6 +1563,25 @@ Paris's. Read on 27 December 2026: 1,191, 354 and 359 bikes, seconds old. What c
 
 The eleven other regions of e-bikes alone stay on the rider map: Lime's public feeds of Antony and Sceaux hold only part of
 Vallée Sud Grand Paris, and no public feed of the other ten is known.
+
+### Then: Long Beach and Westminster
+
+With the release of 30 December 2026, by the user's yes of the 27th (Desk [863]):
+
+- **Long Beach Bike Share** (`long_beach_bike_share_us_long_beach`, 136 requests in Long Beach in the week to 26 December,
+  on three days): the City's pedal bikes, 263 on 27 December at 17:33 UTC, 192 of them at 106 stations and 71 locked
+  elsewhere, which rent too. `https://www.longbeachbikeshare.com/opendata/gbfs.json` (GBFS 1.0, Social Bicycles's system,
+  no licence stated), read as Hamilton's: untyped bikes are pedal bikes (`untypedFreeBikes`), and its server's clock was
+  33 minutes slow (`HOSTS_WITH_A_WRONG_CLOCK`). All its stations are in the city, up to Artesia Boulevard, so one box
+  holds them, their spread plus about 500 m. The brand's app is Social Bicycles's, as its site says, and the price the
+  site's: $7 an hour by the minute, 12¢ a minute, tax not included (`data/listed-prices.json`).
+- **Its operator changes.** The City Council chose Drop Mobility on 6 October 2026. Pedal Movement's contract ends on 31
+  December, Drop takes over the bikes there are, and 700 e-bikes on Drop's own system are due in the first half of 2027,
+  with 450 of today's bikes kept (the City's memo of 11 December). When Drop's app takes over, the feed's address, the
+  app's links and the price may all change: docs/coverage-gaps.md, "Dates to check again".
+- **Westminster** (Colorado): three stations of Boulder BCycle's with 11 e-bikes, in the feed read already, have an area
+  of their own, a new town of bikes alone. Its middle is the stations', by Westminster's new downtown, as GeoNames's is
+  3 km away from any.
 
 ## Decisions for the user
 
