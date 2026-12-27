@@ -750,7 +750,11 @@ the cache sets it to 2304 MiB (`--max-old-space-size`, server/Dockerfile): with 
 was 1.2 to 1.35 GB after each full collection, and V8, which puts the next one halfway to its limit at most,
 marked the whole heap every 70 seconds, holding the loop (docs/OBSERVABILITY.md, event_loop_held). The process
 used up to 352 MiB beside its heap that day, so a heap at its limit, 2400 MiB with its young generation,
-leaves about 200 MiB of the 3072 with the kernel's share. With 1536 MiB
+leaves about 200 MiB of the 3072 with the kernel's share. With the operators' documents packed outside the heap
+and the buffers counted in its limit (server/Dockerfile, tried on a copy of the cache on 27 December 2026), the
+heap was 670 MiB after a full collection rather than 1,092, and grew to 1,130; the process held up to 342 MiB
+beside it and 1,415 in all, against 1,671. The live cache, whose heap was 15% larger that day, should stay
+under about 1,750 MiB, against 1,932 at its highest of the day. With 1536 MiB
 and 594 feeds, the heap peaked at 704 MB in the day before Beam and South
 Korea's three signed-out app maps were added, on 24 October 2026. GCOO's,
 Kickgoing's and Swing's Korean feeds hold about 187,000 scooters at night,

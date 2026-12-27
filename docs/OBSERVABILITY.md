@@ -497,6 +497,27 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   grow over a container's life as before: the one started at 09:14 UTC on the 14th held it 22
   times in 10.6 hours. The afternoon of the 15th had more, 47 from 09:00 UTC: Hello Cycling's
   collection ended in three of the four longest, and docomo's in two.
+  On 26 and 27 December 2026 a copy of the cache, with the live one's vehicles and stand-ins for
+  the operators, was run with one change at a time, an hour or so each. Nearly every hold of half
+  a second in it was a full collection, and what started them was not the heap: V8 begins one
+  whenever the buffers outside it have grown by 64 MB since the last (`HandleExternalMemoryInterrupt`
+  in V8's heap.cc, "external memory pressure" in `--trace-gc-verbose`): operators' replies,
+  `/metrics`, above all the save, some 340 MB of text through buffers each minute. So the heap was
+  collected 88 times an hour with 390 to 650 MB of room left in it. The turn that made the buffers
+  then did the marking: every 64 KB that running code allocates adds up to 5 ms of it, until V8 is
+  ahead of its schedule of half a second for the whole, so a turn that allocates 6 MB or more lasts
+  until the marking is over. Which feed's collection ended in a hold tells little, therefore.
+  With `--external-memory-accounted-in-global-limit` (server/Dockerfile) the buffers count in the
+  heap's own limit: 32 collections an hour, the loop held 250 ms or more for 10.5 seconds an hour
+  rather than 30, for 500 ms or more 6 times rather than 28. The other things tried did little:
+  half the memory alive was collected twice as often and held the loop as long; `/metrics` kept as
+  text, or read once a minute, changed nothing; a third processor took an eighth off. The heap
+  grows by half before the next collection, not by all of it: with double, one marking held the
+  loop 1.9 seconds with 0.4 of processor time, most likely waiting for pages of the copy that the
+  server had moved to its swap between two collections.
+  The operators' larger documents, zones, stations, price lists and the statuses kept for an
+  error, are held packed since the same change (`server/documentPacker.ts`), outside the heap
+  that is marked: 667 MiB alive in the copy rather than 1,092, for the memory's sake.
   Each start holds the loop once, 1.0 to 1.7 seconds, from the volume's claim until the
   server listens, so no request waits behind it; `event_loop_held` says so two seconds
   later, as it always waits that long. `startup_steps` splits it: at 22:08 UTC on 1
