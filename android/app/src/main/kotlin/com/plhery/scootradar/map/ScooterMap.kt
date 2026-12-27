@@ -215,12 +215,14 @@ fun ScooterMap(
         var watching: MapCameraWatch? = null
         var touring: Job? = null
         view.getMapAsync { map ->
-            drawn = MapGround(map, currentLook, tiles, imagery, scope).also { ground = it }
+            // Where the map opens first, so that no ground is loaded for the start's city when it opens elsewhere.
             val moving = MapCamera(map, view, controller, memory, scope).also {
                 made = it
                 camera = it
                 view.camera = it
+                it.open()
             }
+            drawn = MapGround(map, currentLook, tiles, imagery, scope).also { ground = it }
             // On the ground, under the markers' layers, whichever comes first.
             val zoning = ScooterZoneLayer(map, view, controller, scope).also { zoned = it; zones = it }
             val walking = WalkTrailLayer(map, view, controller, memory, scope, fit = { moving.show(it) }).also { trailed = it; trail = it }

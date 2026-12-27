@@ -852,9 +852,10 @@ class MapInTheWindowTest {
         assertTrue("tilted from $tilt to $tilted", tilted > tilt + 5)
         assertTrue("tilted $tilted, MapKit's most $most", tilted <= most + 0.5)
 
-        // Locating, then a hand on the map before the move lands: the map stays where the hand leaves it. The move
-        // has to be under way when the hand comes: the camera at rest before locating, moving between 100 and 150 ms
-        // after, and short of the zoom a place located takes.
+        // Near me, then a hand on the map before the move lands: the map stays where the hand leaves it. The rider is
+        // found after the fingers above, which by itself leaves the map where they took it (mapMovedByHand). The move
+        // has to be under way when the hand comes: the camera at rest before it is asked for, moving between 100 and
+        // 150 ms after, and short of the zoom a place located takes.
         val bounds = onMain { projection.bounds }
         val scale = max(1.0, min(bounds.width, bounds.height) / 440)
         val frame = frame(bounds)
@@ -863,6 +864,7 @@ class MapInTheWindowTest {
         Thread.sleep(50)
         val atRest = onMain { map.cameraPosition }
         locate(rider)
+        onMain { controller.focusOnUser() }
         Thread.sleep(100)
         val earlier = onMain { map.cameraPosition }
         Thread.sleep(50)

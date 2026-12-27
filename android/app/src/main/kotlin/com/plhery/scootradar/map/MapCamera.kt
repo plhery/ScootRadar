@@ -31,6 +31,7 @@ import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.maps.MapLibreMap
+import org.maplibre.android.maps.MapView
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -127,6 +128,19 @@ class MapCamera(
      */
     private var lastViewport: Triple<MapRegion, Int, Double>? = null
 
+    /**
+     * The map is opening: it has drawn neither the ground nor a scooter yet, and a move to a place goes at once, as
+     * there is nothing to fly from. Where the rider is known at the start, the map's first picture is the one around
+     * them, and a link's is its own place, rather than two seconds from the start's city down to it.
+     */
+    private var opening = false
+
+    /** Told of each frame MapLibre has drawn, while the map opens. */
+    private val openingFrame = MapView.OnDidFinishRenderingFrameListener { fully, _, _ ->
+        // Without its tiles the ground is a plain colour, whose first frame shows nowhere in particular.
+        if (view.markers?.markersShown == true || (fully && map.style?.getSource(GroundStyle.SOURCE) != null)) opened()
+    }
+
     private val idle = MapLibreMap.OnCameraIdleListener { if (!moving) regionDidChange(animated = false) }
 
     /**
@@ -148,6 +162,7 @@ class MapCamera(
         if (reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) {
             stopMotion()
             focusUnderWay = null
+            opened()
             controller.mapMovedByHand()
         }
     }
@@ -181,6 +196,24 @@ class MapCamera(
     }
 
     /**
+     * The map opens: on the place already asked for, the rider's or a link's, before a frame of the start's city is
+     * drawn, or on that city where none is. A place asked for before the map shows anything is gone to at once too,
+     * and so is a move made again meanwhile, as beside a panel that has its place only now.
+     */
+    fun open() {
+        opening = true
+        view.addOnDidFinishRenderingFrameListener(openingFrame)
+        applyFocus(controller.focusRequest.value)
+    }
+
+    /** The map shows something: from now on it flies to the places asked for. */
+    private fun opened() {
+        if (!opening) return
+        opening = false
+        view.removeOnDidFinishRenderingFrameListener(openingFrame)
+    }
+
+    /**
      * The map goes, as the activity is made again for a new density or display size. The iPhone's screen is never
      * made again, so what was under way goes on there: a move of the camera lands where it was going, and a move to
      * a place is made again for the new size, still landing in the middle of the part in view. Here the memory keeps
@@ -190,6 +223,7 @@ class MapCamera(
         landing = null
         if (focusUnderWay != null) memory.focusToken = null
         stopMotion()
+        opened()
         moveForNewSizeWaiting?.cancel()
         map.removeOnCameraIdleListener(idle)
         map.removeOnCameraMoveStartedListener(moveStarted)
@@ -365,7 +399,7 @@ class MapCamera(
                 visible = visible,
                 marginsMoved = movedMargins != null,
             )
-            animate(CameraPosition.Builder(current).target(LatLng(centre.latitude, centre.longitude)).build())
+            animate(CameraPosition.Builder(current).target(LatLng(centre.latitude, centre.longitude)).build(), animated = !opening)
             return
         }
         // A span fits the map's shorter side; the region keeps to the middle of the map's margins, tilted and
@@ -381,7 +415,7 @@ class MapCamera(
             .target(LatLng(request.point.latitude, request.point.longitude))
             .zoom(MapZoom.fitting(region, frame.width, frame.height))
             .build()
-        animate(beside(target, showing = request.point, visible = visible))
+        animate(beside(target, showing = request.point, visible = visible), animated = !opening)
     }
 
     /**

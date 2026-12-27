@@ -2,11 +2,15 @@ package com.plhery.scootradar.map
 
 import androidx.compose.ui.platform.AndroidUiDispatcher
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.plhery.scootradar.core.map.ScooterLocationFix
+import com.plhery.scootradar.core.map.ScooterMapController
 import com.plhery.scootradar.core.model.GeoPoint
 import com.plhery.scootradar.core.model.MapFocusRequest
 import com.plhery.scootradar.core.model.MapRegion
 import com.plhery.scootradar.core.model.MapZoomRequest
 import com.plhery.scootradar.core.model.ScreenPoint
+import com.plhery.scootradar.core.model.ScreenRect
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -18,6 +22,8 @@ import org.junit.runner.RunWith
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.maps.MapLibreMap
+import org.maplibre.android.style.sources.GeoJsonSource
+import java.time.Instant
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
@@ -210,6 +216,103 @@ class MapCameraTest {
         }
         settle()
         phone.onMain { assertEquals(35.0, phone.map.cameraPosition.tilt, 1e-6) }
+    }
+
+    /**
+     * A start where the rider is known: the map opens on them, without the two seconds from the start's city down to
+     * them, and beside a panel that has its place only then. Once the map shows something it flies, as Near me does.
+     */
+    @Test
+    fun aMapOpensAtOnceOnThePlaceAlreadyAskedForAndFliesOnceItIsDrawn() = opening(asked = true) { phone, camera, controller ->
+        phone.onMain {
+            assertAtOnce(phone, bern, across = 390.0)
+            camera.chromeDidChange(MapChrome(panel = ScreenRect(16.0, 40.0, 150.0, 700.0)))
+            // In the middle of what the panel leaves in view.
+            assertEquals(278.0, phone.projection.point(bern).x, 1.0)
+            camera.chromeDidChange(MapChrome())
+        }
+        settle()
+        drawGround(phone)
+        assertFlies(phone, camera, controller)
+    }
+
+    /** The rider found before the map shows anything: there is no city to fly from yet. */
+    @Test
+    fun aPlaceAskedForBeforeTheMapIsDrawnIsGoneToAtOnce() = opening(asked = false) { phone, camera, _ ->
+        phone.onMain {
+            assertEquals(zurich.latitude, phone.map.cameraPosition.target!!.latitude, 1e-3)
+            camera.applyFocus(MapFocusRequest(bern, token = 1, latitudinalMeters = 350.0, longitudinalMeters = 350.0))
+            assertAtOnce(phone, bern, across = 390.0)
+        }
+    }
+
+    /** The rider found once the city is drawn, as after an old position or a first yes to the question: the map flies. */
+    @Test
+    fun aMapThatShowsTheCityFliesToThePlaceAskedFor() = opening(asked = false) { phone, camera, controller ->
+        drawGround(phone)
+        assertFlies(phone, camera, controller)
+    }
+
+    /** A hand on the map while nothing is drawn yet: what it asks for afterwards is flown to. */
+    @Test
+    fun aHandOnTheMapEndsTheOpening() = opening(asked = false) { phone, camera, controller ->
+        phone.onMain { phone.drag(points = 200) }
+        settle()
+        assertFlies(phone, camera, controller)
+    }
+
+    /** The camera of a map that opens on Zürich, as ScooterMap has it open, with Bern `asked` for before it is made or nothing. */
+    private fun opening(asked: Boolean, test: (PhoneMap, MapCamera, ScooterMapController) -> Unit) = withPhoneMap { phone ->
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+        val frames = CoroutineScope(SupervisorJob() + AndroidUiDispatcher.Main)
+        val controller = phone.onMain { testController(scope) }
+        val camera = phone.onMain {
+            if (asked) controller.locationsUpdated(listOf(ScooterLocationFix(bern, horizontalAccuracy = 5.0, timestamp = Instant.now())))
+            phone.map.moveCamera(CameraUpdateFactory.newCameraPosition(MapCamera.opening(zurichStart)))
+            MapCamera(phone.map, phone.view, controller, MapCameraMemory(), frames).also { it.open() }
+        }
+        try {
+            test(phone, camera, controller)
+        } finally {
+            phone.onMain { camera.close() }
+            frames.cancel()
+            scope.cancel()
+        }
+    }
+
+    /** The map is there now, at a rider's span, and tilted as it opens. On the main thread, before another frame. */
+    private fun assertAtOnce(phone: PhoneMap, place: GeoPoint, across: Double) {
+        val position = phone.map.cameraPosition
+        assertEquals(place.latitude, position.target!!.latitude, 1e-6)
+        assertEquals(place.longitude, position.target!!.longitude, 1e-6)
+        assertEquals(MapZoom.fitting(MapRegion.around(place, 350.0, 350.0), across, 844.0), position.zoom, 1e-6)
+        assertEquals(20.0, position.tilt, 1e-6)
+    }
+
+    /** Near me with the rider in Geneva: the map is still where it was, and lands there in MapKit's time. */
+    private fun assertFlies(phone: PhoneMap, camera: MapCamera, controller: ScooterMapController) {
+        val geneva = GeoPoint(46.2044, 6.1432)
+        phone.onMain {
+            val before = phone.map.cameraPosition.target!!.latitude
+            controller.locationsUpdated(listOf(ScooterLocationFix(geneva, horizontalAccuracy = 5.0, timestamp = Instant.now())))
+            controller.focusOnUser()
+            camera.applyFocus(controller.focusRequest.value)
+            assertEquals(before, phone.map.cameraPosition.target!!.latitude, 1e-6)
+        }
+        settle()
+        phone.onMain { assertEquals(geneva.latitude, phone.map.cameraPosition.target!!.latitude, 1e-6) }
+    }
+
+    /** The ground's tiles come, here without any, and the map is drawn with them. */
+    private fun drawGround(phone: PhoneMap) {
+        val drawn = CountDownLatch(1)
+        phone.onMain {
+            phone.map.style!!.addSource(GeoJsonSource(GroundStyle.SOURCE))
+            phone.view.addOnDidFinishRenderingFrameListener { fully, _, _ -> if (fully) drawn.countDown() }
+            phone.map.triggerRepaint()
+        }
+        assertTrue("the map drew its ground", drawn.await(10, TimeUnit.SECONDS))
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
     }
 
     @Test
