@@ -1,4 +1,5 @@
 import type { Polygon } from 'polygon-clipping';
+import { daysNow, localDay } from './datedCities';
 import { boundsIntersect } from './geo';
 import { canUnite, polygonUnion } from './polygonUnion';
 import { localClock } from './rentalCurfews';
@@ -40,6 +41,8 @@ interface RuleZoneCommon {
   maxSpeedKph?: number;
   /** The local day it starts, "YYYY-MM-DD"; since always when left out. */
   from?: string;
+  /** The days a city sets it for alone, as San Francisco on its highest tides: on any other it is not drawn at all. */
+  days?: { from: string; until: string };
   timeZone: string;
   /** Every day; all day when left out. */
   hours?: RuleHours[];
@@ -82,18 +85,9 @@ function minutesOfDay(time: string): number {
   return hours * 60 + minutes;
 }
 
-const dates = new Map<string, Intl.DateTimeFormat>();
-
 /** Whether the zone's rule holds at that instant: from its first day, if it has one, within its hours. */
 export function ruleInForce(zone: Pick<RuleZone, 'from' | 'timeZone' | 'hours'>, now: number): boolean {
-  if (zone.from) {
-    let date = dates.get(zone.timeZone);
-    if (!date) {
-      date = new Intl.DateTimeFormat('en-CA', { timeZone: zone.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
-      dates.set(zone.timeZone, date);
-    }
-    if (date.format(now) < zone.from) return false;
-  }
+  if (zone.from && localDay(now, zone.timeZone) < zone.from) return false;
   if (!zone.hours) return true;
   const { minutes } = localClock(now, zone.timeZone);
   return zone.hours.some(({ from, until }) => {
@@ -101,6 +95,18 @@ export function ruleInForce(zone: Pick<RuleZone, 'from' | 'timeZone' | 'hours'>,
     const end = minutesOfDay(until);
     return start <= end ? minutes >= start && minutes < end : minutes >= start || minutes < end;
   });
+}
+
+/** The ids, a space between, of the zones a city sets for other days than this one. */
+export function zonesOffToday(zones: readonly RuleZone[], now: number): string {
+  return zones.filter(zone => zone.days && !daysNow([zone.days], zone.timeZone, now)).map(zone => zone.id).join(' ');
+}
+
+/** The zones but those off today (zonesOffToday): the same list when none is. */
+export function zonesLeft(zones: RuleZone[], off: string): RuleZone[] {
+  if (!off) return zones;
+  const ids = new Set(off.split(' '));
+  return zones.filter(zone => !ids.has(zone.id));
 }
 
 /**

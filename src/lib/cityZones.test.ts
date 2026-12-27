@@ -1,9 +1,9 @@
 import { readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import index from '../../data/city-zones.json';
-import { cityRuleZones } from './cityZones';
+import { cityRuleZones, zoneCitiesInView as citiesIn } from './cityZones';
 import { boundsContainPoint } from './geo';
-import { ruleInForce, ruleZonesInView } from './ruleZones';
+import { ruleInForce, ruleZonesInView, zonesLeft, zonesOffToday } from './ruleZones';
 
 // Around Bergen's Torget and Bryggen, at zoom 14 on a phone.
 const BERGEN_CENTRE = { south: 60.388, west: 5.305, north: 60.405, east: 5.345 };
@@ -213,7 +213,7 @@ describe('the cities\' zones', () => {
 
   it('draws every city, Berlin and Hamburg too, none held back for an iPhone release', async () => {
     const { ZONE_CITIES } = await fresh();
-    expect(ZONE_CITIES.map(city => city.id).sort()).toEqual(['aachen', 'alexandria', 'antwerpen', 'arlington', 'arlingtoncemetery', 'atlanta', 'augsburg', 'austin', 'baltimore', 'basel', 'bergen', 'berlin', 'boise', 'bordeaux', 'boulder', 'braunschweig', 'budapest', 'cityoflondon', 'cleveland', 'columbus', 'dallas', 'denver', 'dusseldorf', 'halmstad', 'hamburg', 'helsingborg', 'helsinki', 'jarvenpaa', 'kassel', 'krakow', 'lambeth', 'lechesnayrocquencourt', 'leeds', 'lisboa', 'longbeach', 'milwaukee', 'minneapolis', 'mulheim', 'munchen', 'munster', 'nagoya', 'namur', 'nashville', 'newyork', 'norfolk', 'norrkoping', 'nurnberg', 'omaha', 'orlando', 'oslo', 'ottawa', 'oygarden', 'phoenix', 'plymouth', 'porto', 'poznan', 'raleigh', 'reykjavik', 'riga', 'roma', 'rostock', 'sacramento', 'saltlakecity', 'sanantonio', 'sanfrancisco', 'santamonica', 'seattle', 'stalbert', 'stavanger', 'stockholm', 'stuttgart', 'tampa', 'taupo', 'trondheim', 'turku', 'universityofflorida', 'vaasa', 'vancouver', 'vantaa', 'vasteras', 'vilnius', 'washington', 'wien', 'zurich']);
+    expect(ZONE_CITIES.map(city => city.id).sort()).toEqual(['aachen', 'alexandria', 'antwerpen', 'arlington', 'arlingtoncemetery', 'atlanta', 'augsburg', 'austin', 'baltimore', 'basel', 'bergen', 'berlin', 'boise', 'bordeaux', 'boulder', 'braunschweig', 'budapest', 'cityoflondon', 'cleveland', 'columbus', 'dallas', 'denver', 'dusseldorf', 'halmstad', 'hamburg', 'helsingborg', 'helsinki', 'jarvenpaa', 'kassel', 'krakow', 'lambeth', 'lechesnayrocquencourt', 'leeds', 'lisboa', 'longbeach', 'milwaukee', 'minneapolis', 'mulheim', 'munchen', 'munster', 'nagoya', 'namur', 'nashville', 'newyork', 'norfolk', 'norrkoping', 'nurnberg', 'omaha', 'orlando', 'oslo', 'ottawa', 'oygarden', 'phoenix', 'plymouth', 'porto', 'poznan', 'raleigh', 'reykjavik', 'riga', 'roma', 'rostock', 'sacramento', 'saltlakecity', 'sanantonio', 'sanfrancisco', 'sanfranciscotides', 'santamonica', 'seattle', 'stalbert', 'stavanger', 'stockholm', 'stuttgart', 'tampa', 'taupo', 'trondheim', 'turku', 'universityofflorida', 'vaasa', 'vancouver', 'vantaa', 'vasteras', 'vilnius', 'washington', 'wien', 'zurich']);
   });
 
   it('holds in each file the zones the index counts, of the kinds drawn, within the bounds that load them', async () => {
@@ -1174,6 +1174,31 @@ describe('the cities\' zones', () => {
     await loadCityZones(sanfrancisco);
     const shown = ruleZonesInView({ bounds: SAN_FRANCISCO_EMBARCADERO, zoom: 15 }, Date.now(), cityZones.get());
     expect(shown.filter(zone => zone.rule === 'noParking')).toHaveLength(2);
+  });
+
+  it("draws San Francisco's high-tide areas on the days SFMTA sets them for alone, by themselves, each time with its days in the legend", async () => {
+    const { CITY_ZONE_FILES, ZONE_CITIES, cityZones, loadCityZones } = await fresh();
+    const tides = ZONE_CITIES.find(city => city.id === 'sanfranciscotides')!;
+    const { default: file } = await CITY_ZONE_FILES.sanfranciscotides();
+    expect(file.zones.every(zone => zone.kind === 'noRide')).toBe(true);
+    // San Francisco is UTC−8 in January and February: each stretch from its midnight to its midnight.
+    const inView = (when: string) => citiesIn({ bounds: SAN_FRANCISCO_EMBARCADERO, zoom: 15 }, ZONE_CITIES, Date.parse(when)).map(city => city.id);
+    const legend = (when: string) => {
+      const now = Date.parse(when);
+      const zones = zonesLeft(cityZones.get(), zonesOffToday(cityZones.get(), now));
+      return [...new Set(ruleZonesInView({ bounds: SAN_FRANCISCO_EMBARCADERO, zoom: 15 }, now, zones).map(zone => `${zone.rule} ${zone.authority}`))];
+    };
+    await loadCityZones(tides);
+    for (const [when, authority] of [
+      ['2026-12-28T20:00:00Z', null],
+      ['2027-01-18T07:59:59Z', null], ['2027-01-18T08:00:00Z', 'SFMTA, Jan 18–24'], ['2027-01-25T07:59:59Z', 'SFMTA, Jan 18–24'], ['2027-01-25T08:00:00Z', null],
+      ['2027-02-17T07:59:59Z', null], ['2027-02-17T08:00:00Z', 'SFMTA, Feb 17–21'], ['2027-02-22T07:59:59Z', 'SFMTA, Feb 17–21'], ['2027-02-22T08:00:00Z', null],
+    ] as const) {
+      expect(inView(when), when).toEqual(authority ? ['sanfrancisco', 'sanfranciscotides'] : ['sanfrancisco']);
+      expect(legend(when), when).toEqual(authority ? [`noRide ${authority}`] : []);
+    }
+    // Its zones are held once for each stretch, none under an id another has.
+    expect(new Set(cityZones.get().map(zone => zone.id)).size).toBe(2 * file.zones.length);
   });
 
   it("draws the City of Seattle's bike and scooter corrals, from its layer of bike racks", async () => {

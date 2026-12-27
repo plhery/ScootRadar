@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { swiftZoneDownloads, ZONE_DOWNLOAD_DIRECTORY, ZONE_DOWNLOAD_FORMAT, zoneDownloadFile, zoneDownloadFiles } from './zone-downloads.mjs';
+import { DATED_ZONE_CITIES } from '../src/generated/datedZoneCities.ts';
+import { swiftZoneDownloads, typescriptDatedZones, ZONE_DOWNLOAD_DIRECTORY, ZONE_DOWNLOAD_FORMAT, zoneDownloadFile, zoneDownloadFiles } from './zone-downloads.mjs';
 
 const source = { title: 'Berlin, "E-Tretroller"', url: 'https://www.berlin.de/sen/uvk/mobilitaet-und-verkehr/' };
 const berlin = {
@@ -48,13 +49,23 @@ describe('the zones the apps download', () => {
     expect(swiftZoneDownloads([])).toContain('static let builtIn: [CityZoneDownload] = []\n');
   });
 
+  it('publishes the file of a city of certain days, but leaves it out of the index, which the website adds it to on those days', () => {
+    const days = [{ from: '2027-01-18', until: '2027-01-24', authority: 'Hamburg, Jan 18–24' }];
+    const files = zoneDownloadFiles([berlin, { ...hamburg, days }]);
+    expect(Object.keys(files)).toEqual(['berlin.json', 'hamburg.json', 'index.json']);
+    expect(files['index.json']).toBe(zoneDownloadFiles([berlin])['index.json']);
+    const dated = JSON.parse(`[${/= \[\n(.*),\n\];/s.exec(typescriptDatedZones([berlin, { ...hamburg, days }]))[1]}]`);
+    expect(dated).toEqual([{ ...JSON.parse(zoneDownloadFiles([hamburg])['index.json']).cities[0], days }]);
+  });
+
   it('publishes the cities data/city-zones.json marks download, and no other file', () => {
     const cities = JSON.parse(readFileSync('data/city-zones.json', 'utf8')).cities;
     const downloads = cities.filter(city => city.download).map(city => city.id);
     const index = JSON.parse(readFileSync(`${ZONE_DOWNLOAD_DIRECTORY}/index.json`, 'utf8'));
-    expect(index.cities.map(city => city.id)).toEqual(downloads);
+    expect(index.cities.map(city => city.id)).toEqual(cities.filter(city => city.download && !city.days).map(city => city.id));
     expect(readdirSync(ZONE_DOWNLOAD_DIRECTORY).sort()).toEqual([...downloads.map(id => `${id}.json`), 'index.json'].sort());
-    for (const city of index.cities) {
+    expect(DATED_ZONE_CITIES.map(city => city.id)).toEqual(cities.filter(city => city.days).map(city => city.id));
+    for (const city of [...index.cities, ...DATED_ZONE_CITIES]) {
       const file = readFileSync(`${ZONE_DOWNLOAD_DIRECTORY}/${city.id}.json`);
       expect(createHash('sha256').update(file).digest('hex'), city.id).toBe(city.sha256);
       expect(file.length, city.id).toBe(city.bytes);

@@ -7,7 +7,7 @@ import {
   typescriptCatalogs, typescriptCountries, typescriptMapStart, typescriptStartCities, validateCountries,
 } from './country-catalog.mjs';
 import { rentalProblem, siteProblem } from './rental-links.mjs';
-import { swiftZoneDownloads, ZONE_DOWNLOAD_DIRECTORY, zoneDownloadFiles } from './zone-downloads.mjs';
+import { swiftZoneDownloads, typescriptDatedZones, ZONE_DOWNLOAD_DIRECTORY, zoneDownloadFiles } from './zone-downloads.mjs';
 
 const root = process.cwd();
 const sourcePath = resolve(root, 'data/providers.json');
@@ -54,6 +54,7 @@ const coveredCitiesPath = resolve(root, 'src/generated/coveredCities.ts');
 const mapStartPath = resolve(root, 'src/generated/mapStart.ts');
 const startCitiesPath = resolve(root, 'src/generated/startCities.ts');
 const appBikesPath = resolve(root, 'src/generated/appBikes.ts');
+const datedZonesPath = resolve(root, 'src/generated/datedZoneCities.ts');
 const { landingFirst, countries } = readJson('data/countries.json');
 // Every catalog's systems, in the order of data/countries.json, each with its country. Those of bikes alone
 // (bikesOnly) are in none of the scooter lists: the apps from release 1.5.5 have their areas and their towns apart
@@ -82,6 +83,8 @@ const zoneCities = readJson('data/city-zones.json').cities
   .filter(city => city.zones.length);
 const cityZones = zoneCities.filter(city => !city.download);
 const downloadCityZones = zoneCities.filter(city => city.download);
+// But those of certain days alone, which an app learns of from the index on those days (src/lib/zoneIndex.ts).
+const builtInDownloads = downloadCityZones.filter(city => !city.days);
 
 function validateCatalog() {
   if (!Array.isArray(providers) || providers.length === 0) {
@@ -853,6 +856,12 @@ function validateCityZones() {
       throw new Error(`City zones to download without a place, time zone or bounds: ${city.id}`);
     }
     if (city.zones.length === 0) throw new Error(`City without zones: ${city.id}`);
+    // Zones of certain days are downloaded: an app has what is built into it for good. The days in order, none twice.
+    const day = value => /^\d{4}-\d\d-\d\d$/.test(value) && !Number.isNaN(Date.parse(value));
+    if (city.days !== undefined && !(city.download && city.days.length && city.days.every(({ from, until, authority }, index) =>
+      day(from) && day(until) && from <= until && authority && (index === 0 || city.days[index - 1].until < from)))) {
+      throw new Error(`Invalid days of city zones: ${city.id}`);
+    }
     for (const zone of city.zones) {
       if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(zone.id) || !zone.id.startsWith(`${city.id}-`) || ids.has(zone.id)) {
         throw new Error(`Invalid city zone id: ${zone.id}`);
@@ -1185,7 +1194,7 @@ function kotlinCatalogData() {
     }))),
     // The cities whose zones the app downloads, as the iPhone's CityZoneDownloads.builtIn has them, and the
     // cities whose zones are built in (builtInCities): docs/city-zone-downloads.md.
-    zoneDownloads: list(downloadCityZones.map(city => ({
+    zoneDownloads: list(builtInDownloads.map(city => ({
       id: city.id,
       place: city.place,
       authority: city.authority,
@@ -1256,7 +1265,7 @@ validateCityZones();
 const cityZonesData = swiftCityZonesData();
 // Written in every case: writing it checks the curfews and rule zones.
 const swift = swiftCatalog() + swiftRentalLinks() + swiftCoverage() + swiftCities() + swiftCurfews() + swiftRuleZones() +
-  swiftCityZones(cityZonesData) + swiftZoneDownloads(downloadCityZones) + swiftCountries(countries);
+  swiftCityZones(cityZonesData) + swiftZoneDownloads(builtInDownloads) + swiftCountries(countries);
 if (androidDirectory) {
   // The Android app's build never writes the website's files, but tells when the JavaScript kept for
   // a run without esbuild is out of date, as --check does.
@@ -1286,6 +1295,7 @@ if (androidDirectory) {
   writeOrCheck(mapStartPath, typescriptMapStart(countries, scooterCities(swissAreas, regionalSystems, countries)));
   writeOrCheck(startCitiesPath, typescriptStartCities(scooterCities(swissAreas, regionalSystems, countries)));
   writeOrCheck(appBikesPath, typescriptAppBikes());
+  writeOrCheck(datedZonesPath, typescriptDatedZones(downloadCityZones));
   writeOrCheck(swiftPath, swift);
   writeOrCheck(swiftCityZonesPath, cityZonesData.data.toString());
   writeOrCheck(limeGridPath, limeGrid);

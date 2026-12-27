@@ -529,7 +529,7 @@ export default function Home() {
   // The cities' rules, loaded once the map has a view: their night bans, and the streets a city
   // forbids riding on and the zones a city sets, the law, so drawn whether or not the zones are on.
   const rules = useRuleCatalogs(mapQuery);
-  const cityZones = useCityZones(mapQuery, rules.zoneCities);
+  const cityZones = useCityZones(mapQuery, rules.zoneCities, now);
   const ruleZones = useMemo(
     () => ruleZonesInView(mapQuery, now, [...rules.ruleZones, ...cityZones]),
     [cityZones, mapQuery, now, rules.ruleZones]

@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { polygonContainsPoint } from './geo';
 import { loadPolygonUnion } from './polygonUnion';
 import { RULE_ZONES } from './ruleZoneCatalog';
-import { bandPolygons, ruleInForce, ruleZonesInView as rulesIn, type RuleArea, type RuleZone } from './ruleZones';
+import { bandPolygons, ruleInForce, ruleZonesInView as rulesIn, zonesLeft, zonesOffToday, type RuleArea, type RuleZone } from './ruleZones';
 
 beforeAll(loadPolygonUnion);
 
@@ -42,6 +42,20 @@ describe('ruleInForce', () => {
     expect(ruleInForce(night, Date.parse('2026-10-26T14:00:00Z'))).toBe(true);
     expect(ruleInForce(night, Date.parse('2026-10-26T20:00:00Z'))).toBe(true);
     expect(ruleInForce(night, SEOUL_NOON)).toBe(false);
+  });
+});
+
+describe('zonesLeft', () => {
+  const always = { id: 'always', timeZone: 'America/Los_Angeles' } as RuleZone;
+  const tide = { id: 'tide', timeZone: 'America/Los_Angeles', days: { from: '2027-01-18', until: '2027-01-24' } } as RuleZone;
+
+  it('leaves out a zone set for other days, by the clock of its place, and gives the same list when none is', () => {
+    const zones = [always, tide];
+    const left = (when: string) => zonesLeft(zones, zonesOffToday(zones, Date.parse(when)));
+    expect(left('2027-01-18T07:59:00Z')).toEqual([always]);
+    expect(left('2027-01-18T08:00:00Z')).toBe(zones);
+    expect(left('2027-01-25T07:59:00Z')).toBe(zones);
+    expect(left('2027-01-25T08:00:00Z')).toEqual([always]);
   });
 });
 

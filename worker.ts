@@ -22,6 +22,7 @@ import { pageStyles } from './src/lib/pageStyles';
 import { proxyScooterSnapshot } from './src/lib/scooterProxy';
 import { bannedAnswer } from './src/lib/scooterBans';
 import { SITE_URL } from './src/lib/site';
+import { ZONE_INDEX_PATH, zoneIndexAnswer } from './src/lib/zoneIndex';
 
 function secureDocumentResponse(request: Request, response: Response, assets: CloudflareEnv['ASSETS']): Response {
   if (!response.headers.get('Content-Type')?.toLowerCase().startsWith('text/html')) {
@@ -165,6 +166,9 @@ const scootRadarWorker = {
     // Our audit token on a request from none of our places raises an alert, whatever is asked for and answered. Of a
     // request without it, nothing is looked at.
     reportAuditPlace(request, env as CloudflareEnv & AuditPlacesEnvironment, promise => ctx.waitUntil(promise));
+    // The cities whose zones the apps download, with those of today alone (src/lib/zoneIndex.ts): at every address of
+    // ours, as the other files beside it.
+    if (new URL(request.url).pathname === ZONE_INDEX_PATH && env.ASSETS) return zoneIndexAnswer(request, env.ASSETS);
     const redirect = legacyHostRedirect(request) ?? movedMapRedirect(request) ?? landingLanguageRedirect(request);
     if (redirect) {
       return redirect;

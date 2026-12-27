@@ -1064,7 +1064,7 @@ says so. The web loads a city's zones, `data/city-zones/<id>.json`, only once a
 view reaches it; the iOS app has them as built (CityZones.generated.json, in the
 app), all but Nagoya's pavements,
 which `scripts/generate-provider-catalog.mjs` leaves out of both apps'
-catalogs, and Berlin's, Hamburg's and Dallas's, too many to build in: the iOS app
+catalogs, and Berlin's, Hamburg's and Dallas's, too many to build in, and San Francisco's of a few days: the iOS app
 downloads those from the website's `/zones/v1/` once a view reaches the city
 ([city zone downloads](docs/city-zone-downloads.md)); the website draws them
 as it does the others. `scripts/update-city-zones.mjs` reads
@@ -2214,6 +2214,18 @@ three did not answer, Aachen's, Hamburg's and Wien's.
   the zones set for APEC's week (November 2023) and for events (February
   2025), ended. The legend credits SFMTA, as the dataset does, and links the
   memo.
+- **San Francisco on its highest tides** (read 27 December 2026): the two areas
+  by the Port where shared scooters are neither ridden nor parked from 18 to 24
+  January and from 17 to 21 February 2027, from SFMTA's
+  [emergency memorandum on geofencing](https://www.sfmta.com/media/50535/download?inline)
+  of 20 November 2026, under the City's El Niño flood emergency. They are
+  "Super El Nino 2026 Port Geofence - 1" and "- 2" of the same DataSF dataset,
+  under the same licence, and are drawn on those days alone, the days in the
+  legend ([how](docs/city-zone-downloads.md#zones-of-certain-days)). Not drawn:
+  the memo's first two stretches (22 to 28 November and 20 to 26 December 2026),
+  over, and the areas it lets the City close at three days' notice, or behind
+  its flood barriers through April 2027, which no data gives. The memo is to be
+  read again on 11 January and 10 February 2027 for other dates.
 - **Santa Monica** (read 30 October 2026): the City of Santa Monica's 184
   [Shared Mobility Drop Zones](https://www.arcgis.com/home/item.html?id=2c4ef954b4504cc4853246ddf2bcb90c),
   points each drawn as a disc of 5 m, and its 28

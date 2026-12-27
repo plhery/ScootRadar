@@ -2933,6 +2933,56 @@
       "zones": 5
     },
     {
+      "id": "sanfranciscotides",
+      "download": true,
+      "place": "San Francisco",
+      "country": "US",
+      "authority": "SFMTA",
+      "days": [
+        {
+          "from": "2027-01-18",
+          "until": "2027-01-24",
+          "authority": "SFMTA, Jan 18–24"
+        },
+        {
+          "from": "2027-02-17",
+          "until": "2027-02-21",
+          "authority": "SFMTA, Feb 17–21"
+        }
+      ],
+      "timeZone": "America/Los_Angeles",
+      "source": {
+        "title": "SFMTA, emergency memorandum on geofencing for shared micromobility (20 November 2026), under the City's El Niño flood emergency: no riding or parking in the Port's exclusion zones on the highest tides, 20 to 26 December 2026, 18 to 24 January and 17 to 21 February 2027",
+        "url": "https://www.sfmta.com/media/50535/download?inline"
+      },
+      "map": {
+        "title": "DataSF, \"SFMTA - Mobility Data Specification\": the geographies of SFMTA's MDS Geography API",
+        "url": "https://data.sf.gov/d/h5q5-vfti"
+      },
+      "layers": [
+        {
+          "kind": "noRide",
+          "format": "geojson",
+          "url": "https://data.sf.gov/resource/h5q5-vfti.geojson?$limit=5000",
+          "match": {
+            "name": [
+              "Super El Nino 2026 Port Geofence - 1",
+              "Super El Nino 2026 Port Geofence - 2"
+            ]
+          },
+          "nameField": "description",
+          "idField": "geography_id"
+        }
+      ],
+      "bounds": {
+        "south": 37.764239,
+        "west": -122.401966,
+        "north": 37.804961,
+        "east": -122.380963
+      },
+      "zones": 2
+    },
+    {
       "id": "santamonica",
       "place": "Santa Monica",
       "country": "US",

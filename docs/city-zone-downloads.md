@@ -33,7 +33,8 @@ reads, and `npm run check:providers` checks them as it checks the catalogs:
   longitude… as in the apps' own. Only the kinds the apps draw
   (no riding, no parking, slow, parking) are there, as in the catalogs: the
   pavements and racks-only areas only the website draws are left out.
-- `public/zones/v1/index.json`, the cities to download: for each its id,
+- `public/zones/v1/index.json`, the cities to download, but for
+  [those of certain days](#zones-of-certain-days): for each its id,
   place, authority, time zone, source, bounds, number of zones, size in bytes
   and the SHA-256 of its file. The index has `"format": 1`.
 
@@ -136,6 +137,31 @@ built-in cities, 11.5 MB.
 The app downloads the other cities as the iPhone app does, from the same files
 and by the same rules (`CityZoneDownloads`), and keeps them in its caches
 directory (`CityZones/v1`).
+
+## Zones of certain days
+
+A city can set zones for some days alone, as San Francisco bars riding and
+parking by the Port on its highest tides (Desk [863]). Its entry in
+`data/city-zones.json` is a download city with `days`: each stretch's first
+and last day there, and who the legend says sets them then, with those days, as
+"SFMTA, Jan 18–24". They come at midnight there and go at midnight there, with
+no deploy:
+
+- **The website** loads the city and draws its zones on those days alone
+  (`zoneCitiesInView`, `zonesLeft`).
+- **The apps** draw what the index lists, whatever their version, and drop what
+  it no longer lists. The city's file is published all along, but the
+  `index.json` in `public/zones/v1/` leaves the city out; the Worker answers
+  that one address itself (`run_worker_first` in `wrangler.jsonc`) and adds the
+  city on its days (`src/lib/zoneIndex.ts`, from
+  `src/generated/datedZoneCities.ts`). On every other day it passes the file on
+  as it is.
+- An app asks for the index again when it is 6 hours old, so there the zones can
+  come and go up to 6 hours late: the days in the legend say which are meant.
+- Neither app has such a city built in (`CityZoneDownloads.builtIn`): until an
+  index lists it, it says nothing of it.
+
+Once its last day is over, take the entry, its two files and its loader out.
 
 ## Adding a city
 

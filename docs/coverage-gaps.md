@@ -2394,6 +2394,14 @@ hold none but paused feeds, and can end the same way.
   `src/guides/en/e-scooters-lisbon.ts`) and the Portuguese guide. If a feed
   still lists scooters just outside the municipality, narrow its bounds
   instead.
+- **11 January 2027, and again on 10 February:** San Francisco's high-tide areas
+  (`sanfranciscotides` in `data/city-zones.json`, drawn from 18 to 24 January
+  and from 17 to 21 February by themselves). Read SFMTA's
+  [memorandum](https://www.sfmta.com/media/50535/download?inline) and DataSF's
+  two "Super El Nino 2026 Port Geofence" again: other dates or areas are a
+  change of `days` or a run of `scripts/update-city-zones.mjs sanfranciscotides`.
+  Look at the map and at `/zones/v1/index.json` on 18 and 25 January and on 17
+  and 22 February, and take the entry out after that.
 - **15 January 2027:** Bristol (`dott_gb_bristol`, 2,101 scooters and 855
   e-bikes on 23 December). The combined authority's new contract starts that
   day, with the award planned for 21 December; no result was found by the

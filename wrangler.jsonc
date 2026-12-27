@@ -51,7 +51,9 @@
   },
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // The Worker adds the zones a city sets for certain days alone, on those days: src/lib/zoneIndex.ts.
+    "run_worker_first": ["/zones/v1/index.json"]
   },
   "ratelimits": [
     {

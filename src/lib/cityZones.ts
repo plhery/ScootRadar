@@ -1,3 +1,4 @@
+import { daysNow, type ZoneDays } from './datedCities';
 import { boundsIntersect } from './geo';
 import type { RuleKind, RuleZone } from './ruleZones';
 import type { MapBounds } from './types';
@@ -16,6 +17,8 @@ export interface ZoneCity {
   /** Who sets the zones, as the legend names them: "Bergen kommune". */
   authority: string;
   timeZone: string;
+  /** Zones the city sets for certain days alone, as San Francisco on its highest tides: they are on the map on those days, by themselves. */
+  days?: ZoneDays[];
   source: { title: string; url: string };
   /** Around all its zones. */
   bounds: MapBounds;
@@ -29,21 +32,26 @@ export interface ZoneFile {
     & ({ ring: number[][]; lines?: undefined } | { lines: number[][][]; ring?: undefined }))[];
 }
 
-/** The city's zones as rule zones: in force always, set by the city, linked to where it says so. */
+/**
+ * The city's zones as rule zones: in force always, set by the city, linked to where it says so. Those it sets for
+ * certain days are there once for each stretch of days, under the name the legend gives them then.
+ */
 export function cityRuleZones(city: ZoneCity, file: ZoneFile): RuleZone[] {
-  return file.zones.map(zone => {
+  const stretches = city.days?.map(({ from, until, authority }) => ({ suffix: `-${from}`, authority, days: { from, until } }))
+    ?? [{ suffix: '', authority: city.authority }];
+  return stretches.flatMap(({ suffix, ...stretch }) => file.zones.map(zone => {
     const common = {
-      id: zone.id, place: zone.name, authority: city.authority, rule: zone.kind as RuleKind,
+      id: `${zone.id}${suffix}`, place: zone.name, ...stretch, rule: zone.kind as RuleKind,
       maxSpeedKph: zone.maxSpeedKph, timeZone: city.timeZone, source: city.source,
     };
     return zone.lines ? { ...common, lines: zone.lines as [number, number][][] } : { ...common, ring: zone.ring as [number, number][] };
-  });
+  }));
 }
 
-/** The cities of those whose zones the view reaches, from zoom 14 in. */
-export function zoneCitiesInView(view: { bounds: MapBounds; zoom: number } | null, cities: readonly ZoneCity[]): ZoneCity[] {
+/** The cities of those whose zones the view reaches, from zoom 14 in, but one that sets them for other days. */
+export function zoneCitiesInView(view: { bounds: MapBounds; zoom: number } | null, cities: readonly ZoneCity[], now = Date.now()): ZoneCity[] {
   if (!view || view.zoom < ZONES_MIN_ZOOM) return [];
-  return cities.filter(city => boundsIntersect(view.bounds, city.bounds));
+  return cities.filter(city => boundsIntersect(view.bounds, city.bounds) && (!city.days || daysNow(city.days, city.timeZone, now)));
 }
 
 const NONE: RuleZone[] = [];

@@ -74,6 +74,7 @@ export const CITY_ZONE_FILES: Record<string, () => Promise<{ default: ZoneFile }
   saltlakecity: () => import('../../data/city-zones/saltlakecity.json'),
   sanantonio: () => import('../../data/city-zones/sanantonio.json'),
   sanfrancisco: () => import('../../data/city-zones/sanfrancisco.json'),
+  sanfranciscotides: () => import('../../data/city-zones/sanfranciscotides.json'),
   santamonica: () => import('../../data/city-zones/santamonica.json'),
   seattle: () => import('../../data/city-zones/seattle.json'),
   stalbert: () => import('../../data/city-zones/stalbert.json'),
