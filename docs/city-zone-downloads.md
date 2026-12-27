@@ -66,7 +66,8 @@ The index and each city's file are kept in the app's caches directory
 (`Library/Caches/CityZones/v1`), which iOS does not back up and may empty when
 space runs short; they are then downloaded again. A city's file is kept only
 while the index lists it at that version; files of cities no longer listed
-are deleted when a new index arrives. The privacy notice says so.
+are deleted when a new index arrives. The privacy notice names zones among the
+copies kept on the device.
 
 ## What the rider sees
 

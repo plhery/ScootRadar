@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated: 26 December 2026
+Last updated: 28 December 2026
 
 ScootRadar has no accounts or advertising. It does not intentionally retain precise user locations or address
 searches, except the last place chosen in the search, which stays on the device (see below).
@@ -8,7 +8,8 @@ searches, except the last place chosen in the search, which stays on the device 
 - With permission, the app uses location coordinates on the device to focus the
   map and calculate distance. Its API receives the visible map bounds needed to
   find vehicles, not a separate user-location coordinate, except for a walking
-  route (below).
+  route (below). Each request also carries a random number for the map that is
+  open (`X-Scooter-View`), made anew each time and never saved.
 - Walking routes on the web and in the Android app: when Directions is pressed, the start (the user's
   location, or the searched place) and the scooter or bay are proxied in a
   non-cacheable request body to the Valhalla routing service run by FOSSGIS e.V.
@@ -34,24 +35,11 @@ searches, except the last place chosen in the search, which stays on the device 
   ScootRadar catalogue are found without contacting either; their names still
   go to Geoapify, to find other towns of the same name.
 - OpenFreeMap receives normal map tile requests from the user's device: from the website, with its origin as the referrer (no page path or query string), and from the Android app. The iOS app's map comes from Apple Maps. The tiles hold OpenStreetMap data and are drawn on the device.
-- Language, units, filters, appearance, map style, whether the map shows ride and
-  parking zones, the ride length chosen for price
-  estimates, the ride passes entered in the iOS and Android apps and, in the iOS app, how large an area the
-  map last showed around the user (its size, never the place; `focused-view`) are stored locally, as is the fact that the device has found its
-  location before (a yes or no, never the position) and, in the Android app, the fact that the user refused it
-  location, until it is allowed (`android-location-refused`). The website also keeps what was done with its
-  invitation to test the Android app (`scooters-android-test`): until when it is hidden, whether it is never to
-  be shown again, the last of its steps followed and whether it gave thanks. For its rating prompt each of the
-  iOS and Android apps also keeps the number of days it was used and when it last asked (up to
-  version 1.4.0 of the iOS app and 1.3.0 of the Android app, also the time "Open in" was last
-  tapped, which later versions delete). Precise map origins are not persisted, except the
-  last place chosen in the search: it is kept on the device (in the iOS and Android
-  apps, outside their backups) so that the search can offer it again, until another
-  place is chosen or it is removed with its ×.
-  The iOS and Android apps keep on the device the ride and parking zones of the cities
-  they download them for, such as Berlin, fetched from ScootRadar's website the first
-  time the map shows the city close up: the request names the city, not a
-  position, and the zones are kept until the app or the system clears its cache.
+- The website and the apps keep on the device what they need to work: settings and choices, such as the
+  last place chosen in the search, until another is chosen or it is removed; a few dates and counts about
+  their use, such as those that decide when an app asks for a rating; copies of maps, zones and their own
+  files, so that they open faster; and the pass and the random ID described here. They do not save the
+  user's position. All of it can be removed through the browser or by deleting the app.
 - Cloudflare hosts and protects the service. Persisted Worker invocation logs
   are disabled so full coordinate-bearing request URLs are not retained in the
   application's log stream.

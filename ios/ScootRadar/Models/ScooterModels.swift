@@ -2284,8 +2284,8 @@ struct MapDestination: Equatable, Identifiable, Sendable {
 
 /// The last place chosen in the search, kept in a small file of the app's Application Support until
 /// another place is chosen or the rider forgets it, so that the search can offer it again after a
-/// launch. The file is left out of the device's backups, as the privacy notice says: the place stays
-/// on this device. UserDefaults would go into iCloud and computer backups.
+/// launch. The file is left out of the device's backups: the place stays on this device, as the
+/// privacy notice says. UserDefaults would go into iCloud and computer backups.
 struct RecentPlaceStore: Sendable {
     let directory: URL
     /// The build of the app that keeps the place, written beside it: the build that kept it reads whether it had data

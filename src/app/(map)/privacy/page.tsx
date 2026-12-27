@@ -44,12 +44,13 @@ export default function PrivacyPage() {
       <article className="legal-content">
         <Link className="legal-back" href="/map">← Back to {SITE_NAME}</Link>
         <h1>Privacy</h1>
-        <p>Last updated: 26 December 2026</p>
+        <p>Last updated: 28 December 2026</p>
 
         <h2>Overview</h2>
         <p>
           {SITE_NAME} has no user accounts or advertising. It does not intentionally retain your precise location or address
-          searches, except the last place you chose in the search, which stays on your device (see Local storage below).
+          searches, except the last place you chose in the search, which stays on your device (see Kept on your device
+          below).
         </p>
 
         <h2>Location and map requests</h2>
@@ -58,7 +59,8 @@ export default function PrivacyPage() {
           app. Your position is used on the device to focus the map and calculate distances, and in
           the iOS and Android apps to tell day from night for their Automatic appearance. The
           {' '}{SITE_NAME} API receives the visible map bounds needed to find vehicles, but no
-          separate user-location coordinate, except for a walking route (see below). The map
+          separate user-location coordinate, except for a walking route (see below). Each request also
+          carries a random number for the map you have open, made anew each time and never saved. The map
           bounds stay for a few weeks in our server&apos;s request log, without your IP address (see
           Infrastructure logs below), and in an error report when a request fails.
         </p>
@@ -158,32 +160,13 @@ export default function PrivacyPage() {
         </p>
         <p><AnalyticsPreference /></p>
 
-        <h2>Local storage and service worker</h2>
+        <h2>Kept on your device</h2>
         <p>
-          Appearance, map style, language, units, filters, whether the map shows ride and parking zones,
-          the ride length you choose for price
-          estimates, the ride passes you enter in the iOS and Android apps and, in the iOS app, how large an
-          area the map last showed around you (its size, never the place) are stored locally on your
-          device, as is the fact that this device has found
-          your location before (a yes or no, never the position) and, in the Android app, the fact that you refused
-          it your location, until you allow it. The website also keeps what you did with its invitation to install the
-          Android app: until when it is hidden, whether you asked not to see it again, and whether you followed its
-          link to Google Play (while the app was in a test, until 25 November 2026, the steps of the test you
-          followed and whether it thanked you, which it replaces the next time it saves). For its rating prompt each of the iOS
-          and Android apps also keeps the number of days you used it and when it last asked (up to
-          version 1.4.0 of the iOS app and 1.3.0 of the Android app, also the time you last tapped
-          &ldquo;Open in&rdquo;, which later versions delete). Precise map origins are not persisted, except
-          the last place you chose in the search: it stays on your device (in the iOS and Android apps,
-          outside their backups) so that the search can offer it again, until you choose another place
-          or remove it with its &times;.
-          The iOS and Android apps keep on your device the ride and parking zones of the cities they download
-          them for, such as Berlin, fetched from {SITE_NAME}&apos;s website the first time the map
-          shows the city close up: the request names the city, not a position, and the zones are
-          kept until the app or the system clears its cache. A
-          service worker caches the application shell and static assets for faster and offline
-          launches. While usage analytics is on, the website and, from the versions after 1.5.7, the iOS and
-          Android apps also keep the random ID described under Usage analytics. You can remove this data
-          through your browser or by deleting the app.
+          The website and the apps keep on your device what they need to work: your settings and choices, such as the
+          last place you chose in the search, until you choose another or remove it; a few dates and counts about your
+          use of them, such as those that decide when an app asks for a rating; copies of maps, zones and their own
+          files, so that they open faster; and the pass and the random ID described on this page. They do not save
+          your position. You can remove all of it through your browser or by deleting the app.
         </p>
 
         <h2>Infrastructure logs</h2>

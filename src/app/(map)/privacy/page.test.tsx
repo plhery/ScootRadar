@@ -25,19 +25,18 @@ it('is read as English, the language it is written in, whatever language the map
 /** The page's text, without its markup. */
 const text = () => renderToStaticMarkup(<PrivacyPage />).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
-it('lists the units among the settings stored on the device, as PRIVACY.md does', () => {
-  expect(text().match(/Local storage and service worker (.*?) are stored locally/)?.[1]).toMatch(/\bunits\b/);
+it('says what is kept on the device by its kinds, the rating prompt\'s dates and the copies of the map among them, as PRIVACY.md does', () => {
+  const kept = text().match(/ Kept on your device (The website .*?) Infrastructure logs /)?.[1];
+  // Kinds, not a list of settings: a new setting needs no change here, a new kind does.
+  expect(kept).toMatch(/your settings and choices, such as the last place you chose in the search, until you choose another or remove it;/);
+  expect(kept).toMatch(/a few dates and counts .* when an app asks for a rating; copies of maps, zones and their own files/);
+  expect(kept).toMatch(/the pass and the random ID described on this page\. They do not save your position\./);
+  expect(kept).toMatch(/through your browser or by deleting the app\.$/);
 });
 
-it('lists the zones shown or not among the settings stored on the device, as PRIVACY.md does', () => {
-  expect(text().match(/Local storage and service worker (.*?) are stored locally/)?.[1])
-    .toMatch(/whether the map shows ride and parking zones/);
-});
-
-it('lists the size of the view the iPhone app keeps among what is stored on the device, as PRIVACY.md does', () => {
-  // focused-view (ScooterMapModel.swift).
-  expect(text().match(/Local storage and service worker (.*?) are stored locally/)?.[1])
-    .toMatch(/in the iOS app, how large an area the map last showed around you \(its size, never the place\)$/);
+it('says that a request carries a random number of the open map (X-Scooter-View), as PRIVACY.md does', () => {
+  const requests = text().match(/ Location and map requests (.*?) Walking routes /)?.[1];
+  expect(requests).toMatch(/Each request also carries a random number for the map you have open, made anew each time and never saved\./);
 });
 
 it('is shared as the privacy notice, not as the map', () => {
@@ -54,11 +53,12 @@ it('says, where it says address searches are not kept, that the last place chose
   expect(overview).toMatch(/last place you chose in the search.* on your device/);
 });
 
-it('lists what the Android app keeps of a refused location, and the site of its invitation to install that app', () => {
-  const stored = text().match(/ Local storage and service worker (.*?) Infrastructure logs /)?.[1];
-  // android-location-refused (AndroidLocationManager.kt) and scooters-android-test (playTest.ts).
-  expect(stored).toMatch(/in the Android app, the fact that you refused it your location/);
-  expect(stored).toMatch(/invitation to install the Android app: .* whether you followed its link to Google Play/);
+it('points only to headings it has: "see ... below" names one, or the walking routes that follow', () => {
+  const page = renderToStaticMarkup(<PrivacyPage />);
+  const headings = [...page.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map(match => match[1]);
+  const named = [...text().matchAll(/\(see ([A-Z][^()]*?) below\)/g)].map(match => match[1]);
+  expect(named).toContain('Kept on your device');
+  expect(named.filter(name => !headings.includes(name))).toEqual([]);
 });
 
 it('says what the website\'s error reports hold and lose, and that they go to Umami only while analytics is on', () => {
