@@ -22,4 +22,6 @@ HEALTHCHECK --interval=2s --timeout=5s --start-period=60s --retries=10 CMD node 
 # A heap of 2304 MiB rather than the 1632 MiB Node gives it of the container's 3072: with 1.2 to 1.35 GB alive after
 # each full collection, V8, which puts the next one halfway to its limit at most, marked the whole heap every 70
 # seconds on 13 December 2026, the main thread 2 seconds of each time, and the holds came then (DEPLOY.md).
-CMD ["node", "--v8-pool-size=1", "--max-old-space-size=2304", "cache.mjs"]
+# The heap may double before the next full collection, where V8 let it grow by a tenth, and V8 makes no extra ones only
+# to hand memory back: the fewer and larger the collections, the less the main thread spends on them (DEPLOY.md).
+CMD ["node", "--v8-pool-size=1", "--max-old-space-size=2304", "--heap-growing-percent=100", "--no-memory-reducer", "cache.mjs"]
