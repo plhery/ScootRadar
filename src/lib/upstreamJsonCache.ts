@@ -95,7 +95,7 @@ interface CacheEntry {
   hasValue: boolean;
   value?: unknown;
   /**
-   * A status document is held as the text it came in, and parsed again for each answer (valueOf): a status document
+   * A status document is held as the text it came in, and parsed again for each reader (`answer`): a status document
    * is fresh for half a minute and served stale for 15 more on an error, and so, parsed, it held the vehicles of every
    * feed collected in the last quarter of an hour twice, as the operator sent them and as the map shows them. A
    * sampling heap profile of the cache on 13 December 2026 found 218 MB of the 445 MB that the 22 minutes from 15:16
@@ -106,6 +106,8 @@ interface CacheEntry {
   text?: string;
   /** A large document once packed (packWith), its value or its text then let go. */
   packed?: Uint8Array;
+  /** When this packed document was last unpacked, -Infinity before; undefined for a status document, never kept parsed. */
+  unpackedAt?: number;
   /** Why the held value is being served: the error of the last request, until one succeeds. */
   failure?: unknown;
   pending?: Promise<CachedJson<unknown>>;
@@ -142,6 +144,9 @@ export interface UpstreamJsonOptions {
 
 /** A status document, kept a minute or less, holds the vehicles or the parking; metadata is kept longer. */
 const documentKind = (options: UpstreamJsonOptions) => options.freshSeconds <= 60 ? 'status' : 'metadata';
+
+/** A packed document unpacked again so soon is one that is read all the time (packWith): 16,000 stations take 50 to 80 ms. */
+const REREAD_MS = 5 * 60_000;
 
 /** How large documents are held between their reads (packWith). */
 export interface DocumentPacker {
@@ -243,8 +248,10 @@ export class UpstreamJsonCache {
   /**
    * Holds documents of `minChars` or more packed, outside the garbage collector's reach, and unpacks one for a reader
    * that asks for its `data`: of an operator's zones, 3 MB of text for some, the map keeps what it draws, and the
-   * document is read again only when the next one comes, an hour later, or when one of its rules starts or ends. A status
-   * document is held a quarter of an hour for an error that seldom comes.
+   * document is read again only when the next one comes, an hour later, or when one of its rules starts or ends. A list
+   * of docks is read at each of its feed's collections: every 20 minutes for nearly all, each minute where a rider
+   * looks, so one unpacked again within REREAD_MS stays parsed until the next one comes. A status document is held a
+   * quarter of an hour for an error that seldom comes.
    */
   packWith(packer: DocumentPacker): void {
     this.packer = packer;
@@ -256,8 +263,17 @@ export class UpstreamJsonCache {
     const said = { stale, fetchedAt, ...(failure !== undefined ? { failure } : {}) };
     if (!packed) return { data: (text !== undefined ? JSON.parse(text) : entry.value) as T, ...said };
     const unpack = this.packer!.unpack;
+    const read = () => {
+      const data = JSON.parse(unpack(packed)) as T;
+      if (entry.packed === packed && entry.unpackedAt !== undefined) {
+        const now = this.now(), again = now - entry.unpackedAt < REREAD_MS;
+        entry.unpackedAt = now;
+        if (again) { entry.value = data; entry.packed = undefined; }
+      }
+      return data;
+    };
     let data: T | undefined;
-    return { get data() { return data ??= JSON.parse(unpack(packed)) as T; }, ...said };
+    return { get data() { return data ??= read(); }, ...said };
   }
 
   /** Packs the document just held, unless it is small or another has come meanwhile. */
@@ -400,6 +416,7 @@ export class UpstreamJsonCache {
       entry.value = status ? undefined : data;
       entry.text = status ? text : undefined;
       entry.packed = undefined;
+      entry.unpackedAt = status ? undefined : -Infinity;
       entry.hasValue = true;
       const cap = status ? this.hostCaps.get(new URL(url).hostname) : undefined;
       entry.keepUntil = cap === undefined ? Infinity : Math.min(completedAt, lastUpdated(data) ?? completedAt) + cap;

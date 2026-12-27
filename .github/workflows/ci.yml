@@ -40,6 +40,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: docker build -f server/Dockerfile -t scooter-cache:ci .
+      # Its command with an empty cache.mjs: Node refuses to start on a flag it doesn't know, and node:26-alpine moves on.
+      - run: touch /tmp/empty.mjs && docker run --rm --network none -v /tmp/empty.mjs:/app/cache.mjs:ro scooter-cache:ci
       - run: npm run cf-typegen
       - run: npx opennextjs-cloudflare build
 

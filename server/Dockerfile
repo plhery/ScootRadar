@@ -22,10 +22,10 @@ HEALTHCHECK --interval=2s --timeout=5s --start-period=60s --retries=10 CMD node 
 # A heap of 2304 MiB rather than the 1632 MiB Node gives it of the container's 3072: with 1.2 to 1.35 GB alive after
 # each full collection, V8, which puts the next one halfway to its limit at most, marked the whole heap every 70
 # seconds on 13 December 2026, the main thread 2 seconds of each time, and the holds came then (DEPLOY.md).
-# With the last three flags the heap alone starts a full collection. V8 also began one whenever the buffers outside it
-# had grown by 64 MB since the last (operators' replies, the metrics, each minute's save), 88 times an hour in a copy of
-# the cache, and the turn that made the buffers marked the whole heap before it let the loop go, 0.5 to 1 second. Now
-# they count in the heap's own limit and the heap grows by half before the next: 32 an hour, a third of the time held
-# (docs/OBSERVABILITY.md, event_loop_held). No extra collection is made only to hand memory back.
+# With the last three flags only the limit of the heap and its buffers together starts a full collection. V8 also began
+# one whenever the buffers outside the heap had grown by 64 MB since the last (operators' replies, the metrics, each
+# minute's save), and the turn that made the buffers marked the whole heap before it let the loop go, 0.5 to 1 second:
+# in a copy of the cache, 88 full collections an hour. Now the heap grows by half before the next: 32 an hour, a third
+# of the time held (docs/OBSERVABILITY.md, event_loop_held). None is made only to hand memory back.
 # CACHE_GC_FLAGS, set in Coolify, takes the place of those three, without a build (DEPLOY.md).
 CMD ["sh", "-c", "exec node --v8-pool-size=1 --max-old-space-size=2304 ${CACHE_GC_FLAGS:---external-memory-accounted-in-global-limit --heap-growing-percent=50 --no-memory-reducer} cache.mjs"]

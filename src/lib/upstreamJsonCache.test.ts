@@ -58,7 +58,11 @@ describe('UpstreamJsonCache', () => {
     await cache.fetch(types, hourly);
     await cache.fetch(few, options);
     await vi.waitFor(() => { for (const url of [zones, status]) expect(held(url).packed!.byteLength).toBeLessThan(1_000); });
-    for (const url of [zones, status]) expect(held(url)).toMatchObject({ value: undefined, text: undefined });
+    for (const url of [zones, status]) {
+      expect(held(url)).toMatchObject({ value: undefined, text: undefined });
+      // Of its own size, not a slice that keeps the 64 KB of Node's pool it was cut from.
+      expect(held(url).packed!.buffer.byteLength).toBe(held(url).packed!.byteLength);
+    }
     expect(held(few)).toMatchObject({ text: expect.any(String), packed: undefined });
     expect(held(types)).toMatchObject({ value: { zone: 'small' }, packed: undefined });
 
@@ -80,6 +84,116 @@ describe('UpstreamJsonCache', () => {
     up = true; now += 20_000; zone = 'next';
     expect((await cache.fetch<{ zone: string }>(zones, hourly)).data.zone).toBe('next');
     expect(held(zones)).toMatchObject({ value: { zone: 'next' }, packed: undefined });
+  });
+
+  /** A cache whose packing ends when `packed[n]` is called, and what it holds of a URL. */
+  function packedByHand(cache: UpstreamJsonCache) {
+    const packed: (() => void)[] = [];
+    const unpack = vi.fn((bytes: Uint8Array) => new TextDecoder().decode(bytes));
+    cache.packWith({ minChars: 0, unpack, pack: text => new Promise(resolve => { packed.push(() => resolve(new TextEncoder().encode(text))); }) });
+    const held = (url: string) => (cache as unknown as { entries: Map<string, { packed?: Uint8Array; value?: unknown; text?: string }> }).entries.get(url)!;
+    return { packed, unpack, held };
+  }
+
+  it('keeps a document parsed until the next one comes once it is asked for again within minutes, not every 20', async () => {
+    let now = 0, version = 1;
+    const cache = new UpstreamJsonCache({ now: () => now, fetcher: async () => jsonResponse({ version }) });
+    const { packed, unpack, held } = packedByHand(cache);
+    const docks = 'https://example.com/docks', status = 'https://example.com/status', hourly = { ...options, freshSeconds: 3_600 };
+    const read = async (url: string, how: UpstreamJsonOptions) => (await cache.fetch<{ version: number }>(url, how)).data.version;
+    await read(docks, hourly);
+    packed.shift()!();
+    await vi.waitFor(() => expect(held(docks).packed).toBeDefined());
+    for (now of [20 * 60_000, 40 * 60_000]) {
+      expect(await read(docks, hourly)).toBe(1);
+      expect(held(docks)).toMatchObject({ value: undefined, packed: expect.any(Uint8Array) });
+    }
+    expect(unpack).toHaveBeenCalledTimes(2);
+    for (now of [41 * 60_000, 42 * 60_000, 59 * 60_000]) expect(await read(docks, hourly)).toBe(1);
+    expect(unpack).toHaveBeenCalledTimes(3);
+    expect(held(docks)).toMatchObject({ value: { version: 1 }, packed: undefined });
+
+    now = 3_600_001; version = 2;
+    expect(await read(docks, hourly)).toBe(2);
+    packed.shift()!();
+    await vi.waitFor(() => expect(held(docks).packed).toBeDefined());
+    expect(await read(docks, hourly)).toBe(2);
+    expect(held(docks)).toMatchObject({ value: undefined, packed: expect.any(Uint8Array) });
+
+    // A status document is never kept parsed: it holds every vehicle of its feed.
+    await read(status, options);
+    packed.shift()!();
+    await vi.waitFor(() => expect(held(status).packed).toBeDefined());
+    for (let pass = 0; pass < 3; pass++) expect(await read(status, options)).toBe(2);
+    expect(held(status)).toMatchObject({ value: undefined, packed: expect.any(Uint8Array) });
+  });
+
+  it('does not put a document packed late in the place of the next one', async () => {
+    let now = 0, version = 1;
+    const cache = new UpstreamJsonCache({ now: () => now, fetcher: async () => jsonResponse({ version }) });
+    const { packed, held } = packedByHand(cache);
+    const url = 'https://example.com/zones', hourly = { ...options, freshSeconds: 3_600 };
+    await cache.fetch(url, hourly);
+    now = 3_600_001; version = 2;
+    await cache.fetch(url, hourly);
+    packed[0]();
+    await new Promise(resolve => setImmediate(resolve));
+    expect(held(url)).toMatchObject({ value: { version: 2 }, packed: undefined });
+    packed[1]();
+    await vi.waitFor(() => expect(held(url).packed).toBeDefined());
+    expect((await cache.fetch<{ version: number }>(url, hourly)).data.version).toBe(2);
+  });
+
+  it('does not put a document read late in the place of the next one', async () => {
+    let now = 0, version = 1;
+    const cache = new UpstreamJsonCache({ now: () => now, fetcher: async () => jsonResponse({ version }) });
+    const { packed, held } = packedByHand(cache);
+    const url = 'https://example.com/docks', hourly = { ...options, freshSeconds: 3_600 };
+    await cache.fetch(url, hourly);
+    packed[0]();
+    await vi.waitFor(() => expect(held(url).packed).toBeDefined());
+    const early = [await cache.fetch<{ version: number }>(url, hourly), await cache.fetch<{ version: number }>(url, hourly)];
+    now = 3_600_001; version = 2;
+    await cache.fetch(url, hourly);
+    expect(early.map(answer => answer.data.version)).toEqual([1, 1]);
+    expect(held(url)).toMatchObject({ value: { version: 2 }, packed: undefined });
+  });
+
+  it('lets a packed document go with its licence while the next one is asked for', async () => {
+    let now = 0, answer: ((response: Response) => void) | undefined;
+    const fetcher = vi.fn(async () => jsonResponse({ version: 1 }));
+    const cache = new UpstreamJsonCache({ now: () => now, fetcher });
+    const { packed, held } = packedByHand(cache);
+    const url = 'https://example.com/status';
+    cache.capHost('example.com', 60_000);
+    await cache.fetch(url, options);
+    packed[0]();
+    await vi.waitFor(() => expect(held(url).packed).toBeDefined());
+    now = 40_000;
+    fetcher.mockImplementationOnce(() => new Promise(resolve => { answer = resolve; }));
+    const next = cache.fetch(url, options);
+    await vi.waitFor(() => expect(answer).toBeDefined());
+    now = 60_001;
+    cache.evictExpired();
+    expect(held(url)).toMatchObject({ hasValue: false, packed: undefined, value: undefined, text: undefined });
+    answer!(jsonResponse({}, 500));
+    await expect(next).rejects.toBeInstanceOf(UpstreamHttpError);
+
+    // Nor does one come back that was still being packed when its licence ended.
+    now = 100_000;
+    await cache.fetch(url, options);
+    now = 140_000;
+    fetcher.mockImplementationOnce(() => new Promise(resolve => { answer = resolve; }));
+    answer = undefined;
+    const after = cache.fetch(url, options);
+    await vi.waitFor(() => expect(answer).toBeDefined());
+    now = 160_001;
+    cache.evictExpired();
+    packed[1]();
+    await new Promise(resolve => setImmediate(resolve));
+    expect(held(url)).toMatchObject({ hasValue: false, packed: undefined });
+    answer!(jsonResponse({}, 500));
+    await expect(after).rejects.toBeInstanceOf(UpstreamHttpError);
   });
 
   it('drops the least recently used document when full, keeping metadata read every pass', async () => {

@@ -752,9 +752,12 @@ marked the whole heap every 70 seconds, holding the loop (docs/OBSERVABILITY.md,
 used up to 352 MiB beside its heap that day, so a heap at its limit, 2400 MiB with its young generation,
 leaves about 200 MiB of the 3072 with the kernel's share. With the operators' documents packed outside the heap
 and the buffers counted in its limit (server/Dockerfile, tried on a copy of the cache on 27 December 2026), the
-heap was 670 MiB after a full collection rather than 1,092, and grew to 1,130; the process held up to 342 MiB
-beside it and 1,415 in all, against 1,671. The live cache, whose heap was 15% larger that day, should stay
-under about 1,750 MiB, against 1,932 at its highest of the day. To take those last three flags back alone, give
+heap was 670 MiB after a full collection rather than 1,092, and grew to 1,130; from its twentieth minute on the
+process held up to 342 MiB beside it and 1,415 in all, against 1,671. The live cache, whose heap was 15% larger that
+day, should stay under about 1,750 MiB, against 1,932 at its highest of the day. The margin above was reckoned with
+the buffers collected each time they had grown by 64 MB; counted in the heap's limit, they grow with it. There is
+room enough at today's size, but once 1,600 MiB or so are alive after a full collection, the container would be
+near its 3072: give it more before then. To take those last three flags back alone, give
 the cache's Coolify application the variable `CACHE_GC_FLAGS` with the value `--v8-pool-size=1` (a flag it already
 has: an empty value counts as none), not available at build time, and redeploy: Coolify finds the image of the same
 commit and starts it again without building. Deleting the variable and redeploying brings the three back. With 1536 MiB

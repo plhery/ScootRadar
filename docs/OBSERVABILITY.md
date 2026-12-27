@@ -502,22 +502,30 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
   a second in it was a full collection, and what started them was not the heap: V8 begins one
   whenever the buffers outside it have grown by 64 MB since the last (`HandleExternalMemoryInterrupt`
   in V8's heap.cc, "external memory pressure" in `--trace-gc-verbose`): operators' replies,
-  `/metrics`, above all the save, some 340 MB of text through buffers each minute. So the heap was
-  collected 88 times an hour with 390 to 650 MB of room left in it. The turn that made the buffers
+  `/metrics`, above all the save, some 340 MB of text through buffers each minute. In a run traced for
+  it, with the documents packed (below), every collection after the start said so, with 390 to 650 MB of
+  room left in the heap; the code before this change made 88 an hour. The turn that made the buffers
   then did the marking: every 64 KB that running code allocates adds up to 5 ms of it, until V8 is
   ahead of its schedule of half a second for the whole, so a turn that allocates 6 MB or more lasts
   until the marking is over. Which feed's collection ended in a hold tells little, therefore.
   With `--external-memory-accounted-in-global-limit` (server/Dockerfile) the buffers count in the
   heap's own limit: 32 collections an hour, the loop held 250 ms or more for 10.5 seconds an hour
-  rather than 30, for 500 ms or more 6 times rather than 28. The other things tried did little:
-  half the memory alive was collected twice as often and held the loop as long; `/metrics` kept as
-  text, or read once a minute, changed nothing; a third processor took an eighth off. The heap
-  grows by half before the next collection, not by all of it: with double, one marking held the
-  loop 1.9 seconds with 0.4 of processor time, most likely waiting for pages of the copy that the
-  server had moved to its swap between two collections.
+  rather than 30, for 500 ms or more 6 times rather than 28. Of the other things tried, only one came
+  near: without that flag, the heap growing by half and none collected only to hand memory back made
+  55 an hour and 13.9 seconds held, in one run of 33 minutes. Growth by half alone made 42 and changed
+  nothing, 27 seconds; half the memory alive was collected twice as often and held the loop as long;
+  `/metrics` kept as text, or read once a minute, changed nothing; a third processor took an eighth
+  off, and a third off with half the memory alive. The heap grows by half before the next collection,
+  not by all of it: with double, one marking held the loop 1.9 seconds with 0.4 of processor time,
+  most likely waiting for pages of the copy that the server had moved to its swap between two
+  collections.
   The operators' larger documents, zones, stations, price lists and the statuses kept for an
   error, are held packed since the same change (`server/documentPacker.ts`), outside the heap
-  that is marked: 667 MiB alive in the copy rather than 1,092, for the memory's sake.
+  that is marked: 667 MiB alive in the copy rather than 1,092, for the memory's sake. A list of
+  docks is unpacked at each of its feed's collections, 5.8 seconds of the main thread an hour in one
+  run of the copy. On 27 December 167 of the 175 feeds with 60 docks or more were read every 20
+  minutes, so their lists stay packed; one asked for again within 5 minutes, where a rider looks,
+  stays parsed until the next one comes.
   Each start holds the loop once, 1.0 to 1.7 seconds, from the volume's claim until the
   server listens, so no request waits behind it; `event_loop_held` says so two seconds
   later, as it always waits that long. `startup_steps` splits it: at 22:08 UTC on 1
