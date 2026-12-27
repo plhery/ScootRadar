@@ -3139,6 +3139,8 @@ extension ScooterModelsTests {
         // from 15 to 20 December until the streets are clear, and Hopp's Egilsstaðir from 15 December until 1 May (Desk [778]).
         // The towns whose feeds emptied from 29 October to 19 December 2026 pause from that day until the streets are
         // clear, where no other operator runs on (docs/coverage-gaps.md, "Winter breaks of 2026").
+        // Veo's Rochester and Toledo from 25 December until 15 March, Cedar Rapids until 1 April, New Brunswick, Piscataway
+        // and Highland Park until the streets are clear.
         // Międzyzdroje and Rewal from 18 November, Kos from the 3rd and Zakynthos from 27 October pause until spring, as
         // do Panevėžys, Lviv, Ivano-Frankivsk, Knarvik, Askøy and Turku, emptied in December with no snow on the ground.
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
@@ -3151,7 +3153,7 @@ extension ScooterModelsTests {
                         "fi:Järvenpää", "fi:Pietarsaari", "fi:Espoo", "fi:Kerava", "fi:Kirkkonummi", "fi:Kokkola", "fi:Kouvola", "fi:Lahti",
                         "fi:Lappeenranta", "fi:Nokia", "fi:Nurmijärvi", "fi:Porvoo", "fi:Rauma", "fi:Riihimäki", "fi:Salo", "fi:Tampere", "fi:Vaasa",
                         "fi:Vantaa", "fi:Turku", "fi:Jyväskylä", "ua:Lviv", "ua:Zaporizhzhia", "ua:Vinnytsia", "ua:Ivano-Frankivsk", "ua:Bila Tserkva", "ua:Zhytomyr", "ua:Rivne", "ua:Cherkasy", "ua:Uzhhorod",
-                        "us:in:Bloomington", "us:mn:Mankato", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn", "us:in:West Lafayette", "us:mi:Lansing",
+                        "us:in:Bloomington", "us:mn:Mankato", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn", "us:ia:Cedar Rapids", "us:in:West Lafayette", "us:ny:Rochester", "us:oh:Toledo", "us:nj:New Brunswick", "us:nj:Piscataway", "us:nj:Highland Park", "us:mi:Lansing",
                         "us:ca:South Lake Tahoe", "us:mn:St. Louis Park", "us:mn:Rochester",
                         "ca:ab:Edmonton", "ca:on:Hamilton", "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton",
                         "ca:ab:Cochrane", "ca:bc:Cranbrook", "ca:bc:Kamloops", "ca:ab:Lethbridge", "ca:ab:Medicine Hat", "ca:on:Mississauga",

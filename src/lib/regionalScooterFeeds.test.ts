@@ -818,6 +818,25 @@ describe('German and Italian scooter coverage', () => {
     expect(activeSeasonalPause(town('West Lafayette, IN').center, Date.UTC(2026, 11, 23, 12))).toEqual({ city: 'West Lafayette, IN', from: '12-16' });
   });
 
+  it('takes four of Veo\'s towns off from 25 December 2026, their fleets in one yard each: three to a day in March or April, New Brunswick until the streets are clear', () => {
+    const winter = Date.UTC(2027, 0, 15, 12);
+    for (const [feed, city, start, back] of [
+      ['us:veo_us_cedar_rapids', 'Cedar Rapids, IA', Date.UTC(2026, 11, 25, 6), '2027-04-01'],
+      ['us:veo_us_rochester', 'Rochester, NY', Date.UTC(2026, 11, 25, 5), '2027-03-15'],
+      ['us:veo_us_toledo', 'Toledo, OH', Date.UTC(2026, 11, 25, 5), '2027-03-15'],
+    ] as const) {
+      expect(feedPaused(feed, start - 1_800_000), feed).toBe(false);
+      expect(feedPaused(feed, start + 1_800_000), feed).toBe(true);
+      expect(feedPaused(feed, Date.parse(`${back}T12:00:00Z`)), feed).toBe(false);
+      expect(activeSeasonalPause(town(city).center, winter)).toEqual({ city, month: Number(back.slice(5, 7)) });
+      expect(providersOnBreak(town(city), winter)).toEqual([{ provider: 'veo', city, back }]);
+    }
+    expect(feedPaused('us:veo_us_new_brunswick', Date.UTC(2026, 11, 25, 6))).toBe(true);
+    for (const city of ['New Brunswick, NJ', 'Piscataway, NJ', 'Highland Park, NJ']) {
+      expect(activeSeasonalPause(town(city).center, winter)).toEqual({ city, from: '12-25' });
+    }
+  });
+
   it('takes three more towns off from their first day with no more than a scooter or two forgotten in the street', () => {
     const winter = Date.UTC(2026, 11, 23, 12);
     for (const [feed, city, from, start] of [

@@ -2867,7 +2867,12 @@
         "west": -91.7281,
         "east": -91.5999
       },
-      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/cid/gbfs"
+      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/cid/gbfs",
+      "seasonal": {
+        "from": "12-25",
+        "until": "04-01",
+        "timeZone": "America/Chicago"
+      }
     },
     {
       "id": "veo_us_cleveland",
@@ -3297,7 +3302,12 @@
         "west": -77.6881,
         "east": -77.5337
       },
-      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/roc/gbfs"
+      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/roc/gbfs",
+      "seasonal": {
+        "from": "12-25",
+        "until": "03-15",
+        "timeZone": "America/New_York"
+      }
     },
     {
       "id": "veo_us_carbondale",
@@ -3427,7 +3437,12 @@
         "west": -83.6966,
         "east": -83.4676
       },
-      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/tol/gbfs"
+      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/tol/gbfs",
+      "seasonal": {
+        "from": "12-25",
+        "until": "03-15",
+        "timeZone": "America/New_York"
+      }
     },
     {
       "id": "veo_us_wichita",
@@ -3601,6 +3616,11 @@
         "east": -74.4006
       },
       "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/rut/gbfs",
+      "seasonal": {
+        "from": "12-25",
+        "until": "clear",
+        "timeZone": "America/New_York"
+      },
       "areas": [
         {
           "city": "New Brunswick",

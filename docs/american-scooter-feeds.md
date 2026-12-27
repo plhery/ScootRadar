@@ -838,8 +838,20 @@ November, depending on weather conditions" (KWWL, 12 March 2026). Rochester's
 Veo fleet goes into storage "in mid-December" and comes back about mid-March
 (city release, November 2025), the University of Toledo's from mid-November,
 and Manhattan's agreement allows a winter pause "for a mutually agreed to
-period". None of these is a fixed date, so the catalog pauses none of them;
-a fleet put away leaves its feed, and the map, empty.
+period". None of these is a fixed date. A fleet put away leaves its feed, and
+the map, empty, but Veo's may still list its scooters, as free to ride, in the
+yard they are kept in: all 331 in Rochester, 93 of 94 in New Brunswick, all 64
+in Toledo and all 13 in Cedar Rapids on 27 December 2026, unmoved for two days.
+Those four pause from 25 December: Rochester and Toledo until 15 March, about
+when Veo came back in 2026
+([Rochester](https://www.wxxinews.org/text/local-news/2026-03-10/veo-bikes-and-scooters-are-back),
+10 March;
+[Toledo](https://toledo.oh.gov/news/2026/03/09/city-and-university-of-toledo-launch-2026-veo-e-scooter-season),
+9 March), Cedar Rapids until 1 April, its season's first day, and New Brunswick
+until the streets are clear, as no season of its was found. In a pause the map
+leaves out a fleet that stands in one spot, and shows it again as soon as some of
+it stands elsewhere (`inStorehouse`, `server/mapChecks.ts`). Syracuse,
+Cleveland, Carbondale and Urbana keep some scooters in the street, and run on.
 
 ## GCOO
 

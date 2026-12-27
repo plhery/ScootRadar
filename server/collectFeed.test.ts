@@ -92,6 +92,26 @@ it('reads no parking of a feed on its seasonal break until it lists vehicles aga
   warning.mockRestore();
 });
 
+it('lists nothing in a break while the whole fleet stands in one yard, and all of it once some are out', async () => {
+  const now = Date.now();
+  const bounds = { south: 43.1, west: -77.7, north: 43.3, east: -77.5 };
+  const scooter = (index: number, lat: number) => ({ provider: 'veo', vehicle_id: `v${index}`, lat, lng: -77.624, battery: 80, range_m: null,
+    distance_m: null, deep_link: null });
+  const yard = Array.from({ length: 40 }, (_, index) => scooter(index, 43.1476 + index % 4 * 0.0001));
+  const out = Array.from({ length: 5 }, (_, index) => scooter(40 + index, 43.16 + index * 0.005));
+  const definition = { id: 'us:veo_us_rochester', provider: 'veo' as const, source: 'us' as const, host: 'test', coverage: [bounds] };
+  const listed = async (vehicles: typeof yard, paused: boolean) => {
+    let record!: FeedSnapshot;
+    await collectSnapshotFeed({ ...definition, collect: async () => ({ vehicles, observedAt: now, stale: false }) }, undefined,
+      published => { record = published; }, undefined, paused);
+    return record.vehicles.length;
+  };
+  expect(await listed(yard, true)).toBe(0);
+  expect(await listed([...yard, ...out], true)).toBe(45);
+  // Out of a break one spot says too little.
+  expect(await listed(yard, false)).toBe(40);
+});
+
 it('keeps a region closed for the season closed through a failed collection', async () => {
   const now = Date.now();
   const bounds = { south: 51.0, west: 71.2, north: 51.3, east: 71.7 };

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { Vehicle } from '../src/lib/types';
-import { checkMap, fullestSpot, type CheckedTown } from './mapChecks';
+import { checkMap, fullestSpot, inStorehouse, type CheckedTown } from './mapChecks';
 
 const at = (lat: number, lng: number, more: Partial<Vehicle> = {}) => ({ lat, lng, ...more }) as Vehicle;
 const many = (count: number, make: (index: number) => Vehicle) => Array.from({ length: count }, (_, index) => make(index));
@@ -12,6 +12,16 @@ it('counts how many vehicles stand in the fullest spot of 180 m, not those at a 
   expect(fullestSpot([...spread(20), ...heap(40)])).toEqual({ free: 60, heap: 40 });
   expect(fullestSpot([...spread(40), ...heap(40, { station_id: 'depot' })]).heap).toBe(1);
   expect(fullestSpot(heap(29))).toEqual({ free: 29, heap: 0 });
+});
+
+it('tells a whole fleet in its storehouse from one with some still out, bikes at stations or a handful', () => {
+  expect(inStorehouse(heap(13))).toBe(true);
+  expect(inStorehouse([...spread(1), ...heap(93)])).toBe(true);
+  // Syracuse's, with 17 scooters out; Zenica's, with 14 bikes at stations; ten scooters are too few to tell from nine.
+  expect(inStorehouse([...spread(8), ...heap(64)])).toBe(false);
+  expect(inStorehouse([...heap(35), ...many(14, index => at(43.21 + index * 0.003, -77.6, { station_id: `s${index}` }))])).toBe(false);
+  expect(inStorehouse(heap(9))).toBe(false);
+  expect(inStorehouse([])).toBe(false);
 });
 
 it('names the feeds with half their vehicles or more in one spot', async () => {

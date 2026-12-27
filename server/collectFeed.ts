@@ -3,6 +3,7 @@ import type { FeedSnapshot } from '../src/lib/scooterSnapshots';
 import type { ParkingSnapshot } from '../src/lib/parking';
 import { statusAge } from '../src/lib/feedValidation';
 import { limeAccount } from './limeApp';
+import { inStorehouse } from './mapChecks';
 import { isBike, VEHICLE_KINDS, type VehicleKind } from '../src/lib/vehicleKinds';
 
 /**
@@ -43,7 +44,9 @@ export const smoothedCollectionMs = (previous: number | undefined, took: number)
 /**
  * Collects the feed and publishes its record. A feed in its seasonal pause (`paused`, snapshotPaused) is expected to
  * fail: nextbike's small towns answer 404 all winter, Frýdek-Místek's from 7 December 2026 to its season in March, and
- * its retries logged 144 failures a day. In a pause only the first failure of a run is logged, marked paused.
+ * its retries logged 144 failures a day. In a pause only the first failure of a run is logged, marked paused. And a feed
+ * that still lists its fleet in the storehouse as free lists nothing then, until scooters stand elsewhere again: all 331
+ * of Veo's in Rochester stood in one yard on 27 December 2026.
  */
 export async function collectSnapshotFeed(
   definition: CollectableScooterFeed,
@@ -58,17 +61,18 @@ export async function collectSnapshotFeed(
   const started = performance.now();
   try {
     const result = await definition.collect();
+    const vehicles = paused && inStorehouse(result.vehicles) ? [] : result.vehicles;
     const kinds = askedKinds(result.kinds);
     // A collection of scooters alone keeps the bikes the last one that asked for them read, to stand faded.
     const kept = kinds && !kinds.includes('bike') && !result.skipped ? keptBikes(old) : undefined;
-    record = { ...base, ...(result.reads ? { reads: result.reads } : {}), vehicles: result.vehicles, observedAt: result.observedAt ?? Date.now(),
+    record = { ...base, ...(result.reads ? { reads: result.reads } : {}), vehicles, observedAt: result.observedAt ?? Date.now(),
       attemptedAt: Date.now(), collectedAt: Date.now(), stale: result.stale, failed: false, skipped: result.skipped ?? false,
       collectionMs: smoothedCollectionMs(old?.collectionMs, performance.now() - started),
       ...(result.seasonOver ? { seasonOver: true, ...seasonOverSince(old) } : {}), ...(kinds ? { kinds } : {}), ...(kept ? { keptBikes: kept } : {}),
       // Stations that could not be read are none until the next read, which shows their bikes as free ones (fetchBikeStations):
       // the last read's, kept, said "0 bikes" at every one, over the bikes themselves. A paused feed's are none.
       ...(!result.skipped && result.stations ? { stations: result.stations } : {}),
-      parking: result.skipped || (paused && !result.vehicles.length) ? undefined : result.parking ?? old?.parking };
+      parking: result.skipped || (paused && !vehicles.length) ? undefined : result.parking ?? old?.parking };
   } catch (error) {
     record = { ...base, vehicles: old?.vehicles ?? [], observedAt: old?.observedAt ?? 0,
       attemptedAt: Date.now(), collectedAt: old?.collectedAt, stale: true, failed: true, skipped: false,

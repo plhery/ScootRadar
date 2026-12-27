@@ -12,6 +12,9 @@ const CELL_DEG = 1 / 1_855;
 /** Half of a feed's vehicles in one spot, and no fewer than this, are in a storehouse rather than in the street. */
 const HEAP_MIN = 30;
 const HEAP_SHARE = 0.5;
+/** Nine in ten of a feed's vehicles in one spot, and no fewer than this, are its whole fleet, taken in (inStorehouse). */
+const TAKEN_IN_MIN = 10;
+const TAKEN_IN_SHARE = 0.9;
 /** What a phone shows of a town as it opens, at zoom 16: 1 km up and down, half a km to each side. */
 const VIEW_LAT = 1 / 111.2;
 const VIEW_KM_LNG = 0.5;
@@ -34,9 +37,9 @@ export interface MapChecks {
 }
 
 /** How many of the vehicles stand in the fullest spot; not those at a station, which stand together anywhere. */
-export function fullestSpot(vehicles: CheckedFeed['vehicles']): { free: number; heap: number } {
+export function fullestSpot(vehicles: CheckedFeed['vehicles'], atLeast = HEAP_MIN): { free: number; heap: number } {
   const free = vehicles.filter(vehicle => !vehicle.station_id);
-  if (free.length < HEAP_MIN) return { free: free.length, heap: 0 };
+  if (free.length < atLeast) return { free: free.length, heap: 0 };
   const cells = new Map<number, number>();
   // One row's cells are as wide as the feed's first vehicle's: a feed is a town or a region.
   const lngCells = Math.cos(free[0].lat * Math.PI / 180) / CELL_DEG;
@@ -53,6 +56,14 @@ export function fullestSpot(vehicles: CheckedFeed['vehicles']): { free: number; 
   }
   return { free: free.length, heap };
 }
+
+/**
+ * Whether a feed's vehicles are its fleet in the storehouse: next to all of them in one spot. In a season's break they are
+ * not to rent, whatever the feed says (collectFeed.ts): Veo's lists its fleet in store as free all winter. Out of a break
+ * it says too little to hide them, as ten scooters may well wait at one railway station.
+ */
+export const inStorehouse = (vehicles: CheckedFeed['vehicles']): boolean => vehicles.length >= TAKEN_IN_MIN
+  && fullestSpot(vehicles, TAKEN_IN_MIN).heap >= vehicles.length * TAKEN_IN_SHARE;
 
 /** Looks through the vehicles of all the feeds, in slices between which others are answered. */
 export async function checkMap(feeds: readonly CheckedFeed[], towns: readonly CheckedTown[], now = Date.now()): Promise<MapChecks> {
