@@ -117,7 +117,9 @@ The full sweeps of 26 December 2026, from Netcup at 17:47 UTC:
 - **The rider's place counts.** The answer depends on the `latitude` and
   `longitude` headers. At 04:46, 04:53 and 04:58 in Wollongong, a rider said to
   stand there was given no scooter, one in Brisbane 224 and one in Sydney 220; at
-  05:00:09 the first was given the 224 too. Hire is closed there at night
+  05:00:09 the first was given the 224 too. The next midnight, that rider was
+  given 200 at 23:59:20 and none at 00:00:10, one in Brisbane 200 and 201. Hire
+  is closed there at night
   ([Australia's guide](australian-scooter-feeds.md#night-bans)). The collector
   sends the region's own centre, so a closed town empties on the map as it does
   for its riders.

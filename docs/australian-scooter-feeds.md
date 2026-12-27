@@ -68,10 +68,10 @@ Wollongong is New South Wales's trial, which ends on 22 January 2027
 Renting stops at night in two covered Australian towns, Geraldton and Wollongong.
 
 **Wollongong**, from 00:00 to 05:00, Sydney time, inside the council's area
-(OpenStreetMap relation 6303077). The end is measured: Neuron gave a rider there
-no scooter at 04:58 on 27 December 2026 and 224 at 05:00. The start is the
-council's rule, e-scooters from 5am until 12am in most areas, as a search engine
-quotes [its page](https://wollongong.nsw.gov.au/places/parking-transport/e-scooters),
+(OpenStreetMap relation 6303077). Both ends are measured: Neuron gave a rider
+there no scooter at 04:58 on 27 December 2026 and 224 at 05:00, then 200 at
+23:59:20 the next night and none at 00:00:10. It is the council's rule too,
+e-scooters from 5am until 12am in most areas, as a search engine quotes [its page](https://wollongong.nsw.gov.au/places/parking-transport/e-scooters),
 which refuses automated reading.
 
 **Geraldton** is an
