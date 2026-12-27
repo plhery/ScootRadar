@@ -87,6 +87,11 @@ lists none, or five or fewer (`RIDEMOVI_SHORT`): for a reply that short to be
 cut, 25 of the 30 nearest would have to be scooters a rider cannot rent. Both
 keep a 1% plus 5 m margin (1,975 m at most).
 
+Each vehicle says whether it is `reserved`. That was false for all until the evening of
+26 December 2026, when the cache's count of filled fields first met a true one; it is
+rare. The map leaves such a vehicle out, as one that a GBFS feed says is reserved, and
+it still counts towards how far the reply reaches.
+
 From 5 to 22 November 2026 any reply of fewer than 30 vouched for the whole
 2 km. That day's audit on a 3 km grid over Dresden found every short reply
 ending between 1,915 and 1,997 m, which no longer held on 22 November.

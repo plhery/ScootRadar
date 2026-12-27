@@ -69,6 +69,13 @@ describe('RideMovi response coverage', () => {
     expect(parseRidemoviReply(value, lat, lng).completeM).toBeCloseTo(haversineM(lat, lng, lat + length * 0.0001, lng) * 0.99 - 5);
   });
 
+  it('leaves out a scooter another rider has reserved, which still tells how far the reply reaches', () => {
+    const near = Array.from({ length: 8 }, (_, i) => ({ ...bike(i + 1, (i + 1) * 0.001), reserved: i === 2 || i === 7 }));
+    const result = parseRidemoviReply(reply(near), lat, lng);
+    expect(result.scooters.map(({ id }) => id)).toEqual(['1', '2', '4', '5', '6', '7']);
+    expect(result.completeM).toBeCloseTo(haversineM(lat, lng, lat + 0.008, lng) * 0.99 - 5);
+  });
+
   it('reads a hidden, empty list as no scooter within the radius (SCOOTRADAR-CACHE-69)', () => {
     expect(parseRidemoviReply({ code: 1000, data: { showNearbyBikes: false, nearbyBikes: [] } }, lat, lng))
       .toEqual({ scooters: [], completeM: 1_975 });

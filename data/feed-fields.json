@@ -709,7 +709,7 @@
   "ridemovi/vehicles": {
     "read": [
       "code", "data.showNearbyBikes", "data.nearbyBikes[].id", "data.nearbyBikes[].lat", "data.nearbyBikes[].lon", "data.nearbyBikes[].distance",
-      "data.nearbyBikes[].bikeType", "data.nearbyBikes[].cityId", "data.nearbyBikes[].bikePowerBatteryStatus.soc",
+      "data.nearbyBikes[].bikeType", "data.nearbyBikes[].reserved", "data.nearbyBikes[].cityId", "data.nearbyBikes[].bikePowerBatteryStatus.soc",
       "data.nearbyBikes[].estimatedTravelDistanceInKM", "data.showNearbyParking", "data.showNearbyNoParkingArea", "data.showNearbyNoRidingArea",
       "data.nearbyNoParkingAreas[].id", "data.nearbyNoParkingAreas[].vehicleType", "data.nearbyNoParkingAreas[].disabled",
       "data.nearbyNoParkingAreas[].fence.**", "data.nearbyNoRidingAreas[].id", "data.nearbyNoRidingAreas[].vehicleType", "data.nearbyNoRidingAreas[].disabled",

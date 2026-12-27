@@ -115,6 +115,8 @@ export function parseRidemoviReply(payload: unknown, lat: number, lng: number) {
     if (Math.abs(measured - bike.distance) > 2 + bike.distance * 0.006) throw new Error('RideMovi distances disagree with its positions');
     if (bike.distance + 0.5 < farthest) throw new Error('RideMovi map is not nearest first');
     farthest = Math.max(farthest, bike.distance);
+    // Another rider's: since 26 December 2026 the list has had some, seldom. It still tells how far the reply reaches.
+    if (bike.reserved === true) continue;
     if (!VEHICLE_TYPES.has(String(bike.bikeType))) { countUnknownType(String(bike.bikeType)); continue; }
     // A pedal bike's charge is its lock's, and its range 0: it has neither. An e-bike's are its own, as a scooter's.
     const type = VEHICLE_TYPES.get(String(bike.bikeType)), pedal = type === 'bike';
