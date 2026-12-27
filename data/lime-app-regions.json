@@ -539,26 +539,6 @@
       ]
     },
     {
-      "country": "DE",
-      "city": "Dresden",
-      "center": [
-        51.05089,
-        13.73832
-      ],
-      "timeZone": "Europe/Berlin",
-      "regionToken": "N42A5JSIW6CJR",
-      "bikesOnly": true,
-      "serviceAreas": [
-        {
-          "name": "[Dresden][SZ][Service Zone][service_zone_MIGRATED_FROM_V2]",
-          "polygon": "ustvH}xnrAjHdIsDtMsCnEj@`BhHfLnEvUlOkFmDw_@xIyLjEkFhBc_@f[~I\\rZ~KjFbMrvBdPj^xa@l^tFof@eCqh@jBqVdMsS|UeLnEoU_Dw}@nd@kMhP_NyMupA`I_WvI_@zG_BzSru@vIyd@pIqvA`Qih@mm@wkC]}G}@yFgCeDzJwq@cEw}@lEeIlUeRvF{IrDuUxGqTvU{]fL{LjHaPtNsQjUkf@yE}FgSgUqJyMmIsI}FsHoEcC}AaBty@u|A`BxEjJiRnu@oiBmZgj@mz@bz@yKjFea@lx@_AlDcQnm@gIwJ_IgKgBqGaB_HuFaG_@_C`H_SFoD_KgJlBoQeAmFkLlGqBxBiEnCsMpK}D~@{SnVuIlMnDdF~CmGr^zu@jBcBlD|A`F`ZbD`UbC`NcLfCoFrMkCqDiIaF_FxIa@JcCvD_@q@c@oJw@mHc@uBs@yApFaN`DqR{RgSv@yCmIaIi@dAgFeMeCXmYddBuXsYcCoEeFpCyDRwD~EIlAy@p@_AGaD`CaJxKmHrCwDrEoDhFgI_ZrBi@rA_CmCkELmApHiJbJoIcEgPyObP_EjEoD|OjR|j@CjAInAk@tAmCd_@oAv[m@fu@q^KkAbFrBpt@}q@rAzAcUo@cMLmQwI{DmCsCgAg@Y|B[fVi@jKy@tHyImFiIyO_\\`XkY`aA_D`JsD{D}Dy@sFHqIhr@nFzF|BkFx^|YoQlXdHvWuZvWn@bCh`@k[fEzFuMvJ_LnKxB`IvB{A`Cw@~A[xC@d@cJhDJnHyHr_@x`@_u@F_a@~J?fAxA`@mCzIsAfHmO|PoMzKcIbLgFh]{AjSg@lTn@dGDtAfC~K`N`A`E\\[~I_KjAHlNnDhMtKiIxCvB\\~DiQrIpBzG}NzCzMhQzP}YxHzH|@rQ{EhSdAp@|H{TjDp`@rLwBj@`GrLmE`EcAfFbAxJnMlKv@Pd\\|Xa@dCqBdHxS|@}@uGiTcCsMPoCdRdAxUby@"
-        }
-      ],
-      "sourceDocuments": [
-        "https://assets.lime.bike/zones_attributes/Dresden_351_exclude_new_type.json"
-      ]
-    },
-    {
       "country": "DK",
       "city": "Aalborg",
       "center": [
@@ -617,30 +597,6 @@
       ],
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Burnaby,_BC_61_exclude_new_type.json"
-      ]
-    },
-    {
-      "country": "FR",
-      "city": "Sophia Antipolis",
-      "center": [
-        43.6163,
-        7.0552
-      ],
-      "timeZone": "Europe/Paris",
-      "regionToken": "6GQEMMLRWPQQM",
-      "aliases": [
-        "CASA",
-        "Valbonne"
-      ],
-      "bikesOnly": true,
-      "serviceAreas": [
-        {
-          "name": "[CASA][SZ][service_zone_MIGRATED_FROM_V2]",
-          "polygon": "eyjiGasrj@eFfKmB`EyD`FwErGgHtKcJdNuB|CVjG@vAId@eBMaB_CqAnBiDtOuEpDwCZoDeDcE_G{DwDaE}DMqAq@q@qA`E]bKiF|IiB|C_DtDuKtMwCrDuF~EaZfMo@HYFQFHf[[nKq@fCO|AE`An@Hf@EvAWtG`@x`@sAtClBDnImBnFDnEn@zGEdUkAnk@bKr{@vk@xgAhPkXig@orB~Qep@aBggAraAgGrj@jIpq@~v@cPns@eZvfAgSnqBw[`x@sYxEbBba@lNhQ{RnVqR~U_OnA}e@jyDsJ`pBq`Azr@bWzcAzYwG`H}c@~\\y^rjAyy@x\\oQbnAxx@`Xwh@`iA{`CrEulBhHe[zs@mqApFOb\\pTzArS~CtS~k@hJ~LvR|{B}r@nhB_rAcw@i}@gQcLsG{VeEuSmE_FkCoIuCf@aIePgFs@cEwI`FelCjTgQbGbO`Ri`@ff@qNv]p\\d}@_k@_[c^uAqpAiy@{_Aid@vn@tH`Vmn@y`@qLvIgZ}ZaPdu@dEpd@s_@~EaoAsl@oUnk@ykB_NgmB_k@slAgd@"
-        }
-      ],
-      "sourceDocuments": [
-        "https://assets.lime.bike/zones_attributes/CASA_29_exclude_new_type.json"
       ]
     },
     {
@@ -772,31 +728,6 @@
       ],
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Naples_258_exclude_new_type.json"
-      ]
-    },
-    {
-      "country": "FR",
-      "city": "Paris-Saclay",
-      "center": [
-        48.7109,
-        2.171
-      ],
-      "timeZone": "Europe/Paris",
-      "regionToken": "Y2IHPCPKFXDZN",
-      "aliases": [
-        "Orsay",
-        "Palaiseau",
-        "Gif-sur-Yvette"
-      ],
-      "bikesOnly": true,
-      "serviceAreas": [
-        {
-          "name": "SZ - Paris Saclay[service_zone_MIGRATED_FROM_V2]",
-          "polygon": "oxchHsktLsC{FlBiCwA_CwDoBs@mD`AoK~@uBsBcI~@wA{K{PaJeAiPeUiCoP{J^{HiVzE_U_ZmY{YjIsBxJm@vP{DfJGjHkhA_n@}BbGBUfByFbDqKnEyQx@mMN_MIItB_JhBqQ|Eg]~EuQpBiPv@sKhDdBzAyNpSzG~NtAlDfDnMlDb@qBlPrFcBvJdDtBeDrZxTdI|@mKjGaI~IsAjWtDnM@zJ}ObQ{e@zNm[zEix@tFlNzV{Uj\\~c@xKoFxI`CbHyPzDyCdK~JvLsMgDwGwHiScZaJmCkAoDyR_OsJwDmYzK_x@iGm^aLbLqH`EmLrByJsJwWjb@gB`BmI|EyYdSyCeImHhNkH~MsJxl@kMm\\_UwNaGnRkZcYiNsNGIa\\tKpAgo@|Eo[oYaSql@en@mJ}CkHmFqBfOoMzDo]~C{OzKQgQxBwSgZuUcO~a@v@nJnAhG`ApO_Kt^eEuCiB~BiM~SyB|DsIzMcHhHwCrE{CzJ_FdM`PjB~Hz@}@fEaArEjHrF`AgFvJvKrIfXvMuO|OdXvFaHmEgU`E_CbHvGzIfDdBzEjQxDxEfh@WfYkj@bNuYaE|Nn]zOdq@hJlq@nD|GyMlPgTlJiFKeFkDqEkBoV}k@cCD_GkFaMxPoRhP{HhUyCjEiGyD{ElZJfLqPoFe@~JkGe@w@zHxNl_@oHjj@hEfWcBrZiJxIgFb\\eOpJzAta@|h@pt@`W~Al_@aPtGrX|BnD`ErFvFfJzF`Vh@~DnC|LzAbGjD_IdFjDbUz^zAfFv@^DwHMoFk@uEKoE_BgGcAsIoAeEy@gE~Aw@nAeJn@Uj@x@tEoDTl@fBg@\\tDhCpA\\vChBrAnCo@xDShB^dF~It@TxBq@xCpCj@n@XZ?\\R~@Dz@hD~KhFpJpCxEt@jAbLfIzKzHZDrOpz@xEbhAzD|u@vBvFcBfUbChJgBvb@mKhc@ra@bYcX|s@cX`QkVkGeItQiCdd@f@dOiJhCoAfFuDjVsBtWbC~PpLjPfKmPjF}ZjBu@bFpEvLYpN~MfMnQbFv[d{@|q@|M~GfAzDu@pPxLbDtByMzMbHrPmB@wGgAeUzTeTfLwJpm@rc@h@iI`JzBzC}BtStK?}S|Hqi@uFeD_TwUpDsQaRkC~CePpBeOf^WpAgJpN__@mK}XhCqMfMcRWod@mF}EgEwMkB{GsAuFoBwJo@qCo@oI_@{UZ}IyFyI}BgIcBuCvBsXrNfAHeD\\qOrB}YrE}LvEeEpEgK~BqCzBeQx@uIbBuF|Ho@x]rYdR`d@hJnEtQrl@bEwIlPlb@lNa@ha@kOnRgdBj}@wuAgKuXdFg|AjFy_@~d@hKw{@a{AfDuXqTaEqMd@j@}McMwh@_K~HoJbNmMrCmE`}@s@~VgBoDaGQwKbm@yBbG}KjD}EtN{LpKsYeDuR`k@kNfs@cBtQ_Bz]uMdE_AfFgNmKiDuk@qb@ie@aFpK|@tCcCzR_AlHuDZw@bIoRH~BuJvC}L}@uXgGqR@sSC}RpFcV_LiS}^wc@~G_L^{EtCwDnFuCbJ}@lE_E"
-        }
-      ],
-      "sourceDocuments": [
-        "https://assets.lime.bike/zones_attributes/Paris_Saclay_54_exclude_new_type.json"
       ]
     },
     {

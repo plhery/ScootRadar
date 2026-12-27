@@ -1170,6 +1170,53 @@
       "bikeStations": true
     },
     {
+      "id": "lime_fr_sophia_antipolis",
+      "provider": "lime",
+      "city": "Sophia Antipolis",
+      "center": [
+        43.6163,
+        7.0552
+      ],
+      "aliases": [
+        "CASA",
+        "Valbonne"
+      ],
+      "timeZone": "Europe/Paris",
+      "bounds": {
+        "south": 43.5435,
+        "north": 43.6729,
+        "west": 6.9788,
+        "east": 7.1492
+      },
+      "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/casa/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
+      "id": "lime_fr_paris_saclay",
+      "provider": "lime",
+      "city": "Paris-Saclay",
+      "center": [
+        48.7109,
+        2.171
+      ],
+      "aliases": [
+        "Orsay",
+        "Palaiseau",
+        "Gif-sur-Yvette"
+      ],
+      "timeZone": "Europe/Paris",
+      "bounds": {
+        "south": 48.6334,
+        "north": 48.7566,
+        "west": 2.0927,
+        "east": 2.3417
+      },
+      "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/paris_saclay/gbfs.json",
+      "bikesOnly": true,
+      "bikeStations": true
+    },
+    {
       "id": "pony_fr_pays_basque",
       "provider": "pony",
       "city": "Pays Basque",
@@ -1839,33 +1886,6 @@
       "stationedBikesOnly": true
     },
     {
-      "id": "lime_fr_app_sophia_antipolis",
-      "provider": "lime",
-      "city": "Sophia Antipolis",
-      "center": [
-        43.6163,
-        7.0552
-      ],
-      "aliases": [
-        "CASA",
-        "Valbonne"
-      ],
-      "timeZone": "Europe/Paris",
-      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
-      "limeAppMap": true,
-      "limeAppRegion": "6GQEMMLRWPQQM",
-      "limeMapGrid": {
-        "south": 43.53833,
-        "west": 6.97613,
-        "north": 43.67213,
-        "east": 7.149,
-        "latStep": 0.013474667624865252,
-        "lngStep": 0.018587960798759153,
-        "cells": "4,7-9,13-15,17-19,23-29,33-38,43-48,51-58,60-68,71-88,90-92,95-98"
-      },
-      "bikesOnly": true
-    },
-    {
       "id": "lime_fr_app_esterel_cote_d_azur",
       "provider": "lime",
       "city": "Estérel Côte d'Azur",
@@ -1889,34 +1909,6 @@
         "latStep": 0.013474667624865252,
         "lngStep": 0.01853660765670333,
         "cells": "3-4,18-20,34-37,39-40,42-43,49-60,64-77,80-106,108-120,126-137,147-153,165-171,184-187,200-203"
-      },
-      "bikesOnly": true
-    },
-    {
-      "id": "lime_fr_app_paris_saclay",
-      "provider": "lime",
-      "city": "Paris-Saclay",
-      "center": [
-        48.7109,
-        2.171
-      ],
-      "aliases": [
-        "Orsay",
-        "Palaiseau",
-        "Gif-sur-Yvette"
-      ],
-      "timeZone": "Europe/Paris",
-      "discoveryUrl": "https://web-production.lime.bike/api/rider/v2/map/bike_pins",
-      "limeAppMap": true,
-      "limeAppRegion": "Y2IHPCPKFXDZN",
-      "limeMapGrid": {
-        "south": 48.62265,
-        "west": 2.09641,
-        "north": 48.76625,
-        "east": 2.35345,
-        "latStep": 0.013474667624865252,
-        "lngStep": 0.020384805000645306,
-        "cells": "4-7,16-20,29-32,36,39-44,49-50,52-59,61-63,65-76,78-103,105,109-116,122-128,136-138"
       },
       "bikesOnly": true
     },
@@ -1975,9 +1967,7 @@
   ],
   "limeVerifiedOn": "2026-10-24",
   "limeServiceAreaSources": [
-    "https://assets.lime.bike/zones_attributes/CASA_29_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Esterel_20_exclude_new_type.json",
-    "https://assets.lime.bike/zones_attributes/Paris_Saclay_54_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Vallee_Sud_Grand_Paris_16_exclude_new_type.json",
     "https://assets.lime.bike/zones_attributes/Cassis_124_exclude_new_type.json"
   ]

@@ -1,0 +1,19 @@
+{
+  "last_updated": "2026-12-27T13:49:00Z",
+  "ttl": 30,
+  "data": {
+    "vehicles": [
+      {"system_id": "lime", "vehicle_id": "lime:f17eda449f48", "lat": 52.06296, "lon": 5.12776, "is_reserved": false, "is_disabled": false, "form_factor": "bicycle", "propulsion_type": "electric_assist"},
+      {"system_id": "lime", "vehicle_id": "lime:d989c8f956fd", "lat": 52.09094, "lon": 5.04436, "is_reserved": false, "is_disabled": false, "form_factor": "bicycle", "propulsion_type": "electric_assist"},
+      {"system_id": "lime", "vehicle_id": "lime:fb15f698a43e", "lat": 51.95549, "lon": 4.4744, "is_reserved": false, "is_disabled": true, "form_factor": "bicycle", "propulsion_type": "electric_assist"},
+      {"system_id": "lime", "vehicle_id": "lime:13fcc843c4da", "lat": 52.06686, "lon": 4.245, "is_reserved": true, "is_disabled": false, "form_factor": "bicycle", "propulsion_type": "electric_assist"},
+      {"system_id": "lime", "vehicle_id": "lime:64de6a285d9c", "lat": 51.97826, "lon": 4.43918, "is_reserved": false, "is_disabled": false, "form_factor": "bicycle", "propulsion_type": "electric_assist"},
+      {"system_id": "dott", "vehicle_id": "dott:55a1e6f7ef2e", "lat": 51.4140405, "lon": 5.4463405, "is_reserved": false, "is_disabled": false, "form_factor": "bicycle", "propulsion_type": null},
+      {"system_id": "dott", "vehicle_id": "dott:bdd35e777e6b", "lat": 53.205065, "lon": 6.50383, "is_reserved": false, "is_disabled": false, "form_factor": "bicycle", "propulsion_type": "electric_assist"},
+      {"system_id": "voi", "vehicle_id": "voi:808e53572b8e", "lat": 52.201347, "lon": 5.140884, "is_reserved": false, "is_disabled": false, "form_factor": "bicycle", "propulsion_type": "electric_assist"},
+      {"system_id": "bolt", "vehicle_id": "bolt:9ebc300af82c", "lat": 52.216452, "lon": 6.951884, "is_reserved": false, "is_disabled": false, "form_factor": "bicycle", "propulsion_type": "electric_assist"},
+      {"system_id": "check", "vehicle_id": "check:64d85f8bc8d1", "lat": 51.554943, "lon": 5.102241, "is_reserved": false, "is_disabled": false, "form_factor": "bicycle", "propulsion_type": "electric_assist"},
+      {"system_id": "check", "vehicle_id": "check:74ce9df6d839", "lat": 52.09421, "lon": 4.26507, "is_reserved": false, "is_disabled": false, "form_factor": "moped", "propulsion_type": "electric"}
+    ]
+  }
+}

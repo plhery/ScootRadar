@@ -156,7 +156,16 @@ them would take towns the apps' coverage catalogs do not have: since 30
 November 2026, 14 of the 26 are read, Dresden and 13 towns of bikes alone,
 and the six regions' zones beyond their scooters, on the website only (below).
 
-Dresden's is read since 30 November 2026, after a rider there missed Lime: the
+Since 28 December 2026 Dresden, Sophia Antipolis and Paris-Saclay are read from
+Lime's public feeds instead (`lime_de_dresden`, `lime_fr_sophia_antipolis` and
+`lime_fr_paris_saclay`, on `data.lime.bike`), which list the same e-bikes with
+no account: 216 views a sweep fewer, 432 of the idle budget, 19,107 of 25,920
+in all. Eleven regions of e-bikes alone stay on the rider map. Should a public
+feed close, its market is in this repository's history
+(`data/lime-app-regions.json`, before that change), to be put back with its zone
+document read again. What follows is how the regions were added.
+
+Dresden's was read from 30 November 2026, after a rider there missed Lime: the
 town is in the catalogs for Bolt's and RideMovi's scooters, so its e-bikes add
 no town. That day the research account asked `static_elements` at its centre
 (region `N42A5JSIW6CJR`, zone document 351, whose one service zone,
@@ -231,7 +240,9 @@ these bikes, on the website only, is in docs/bikes-catalog-plan.md, "Bike
 areas past a scooter town's box".
 
 Left out: Lausanne, in Switzerland, by the user's choice; Rotterdam, The
-Hague, Tilburg, Utrecht and Zwolle, for want of a Dutch catalog; Lime's Paris
+Hague, Tilburg, Utrecht and Zwolle, for want of a Dutch catalog, whose e-bikes
+come from CROW's open list since 28 December 2026 (docs/bikes-catalog-plan.md,
+"Then: Lime, Dott, Voi and Bolt in the Netherlands"); Lime's Paris
 and Nice, whose e-bikes are mostly docked at its stations; Getafe, Geelong and
 Oslo, whose middle views were empty and which Lime's live list of regions of 8
 November 2026 no longer names.

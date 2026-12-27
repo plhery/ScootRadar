@@ -350,16 +350,19 @@ those not from sharedmobility.ch (see [Empty feeds](#empty-feeds)):
 - `scootradar_feed_field_unread{reader,field}`: how many hosts fill a field that no reader
   of ours has decided on ("Fields nobody reads" below).
 - `scootradar_source_shape_errors_total{reader}`: answers of a docked share's own station
-  list, where it has no GBFS feed we read or is read ahead of it, whose shape its reader
-  does not know: its list gone, or a field renamed so that no station reads
+  list, where it has no GBFS feed we read or is read ahead of it, or of a list of bikes
+  that is no GBFS feed, whose shape its reader does not know: its list gone, or a field
+  renamed so that no station or bike reads
   (`src/lib/sourceShape.ts`). Readers, each at 0 from the start:
   `urbansharing-dock-groups` (Malmö by bike, Urban Sharing's rider API) and
   `bordeaux-vcub` (Le Vélo par TBM, Bordeaux Métropole's dataset `ci_vcub_p`), both held
   until both apps carry their brands (Desk [716]; docs/bikes-catalog-plan.md), so at 0
   until then; since 16 December 2026 `ns-ovfiets` (OV-fiets, NS's Places API, read ahead
   of openOV's GBFS copy while the cache has `NS_API_KEY`), where an empty list is NS
-  having no data and is not counted; and `stadtrad-stations` (StadtRAD Hamburg, the city's
-  SensorThings API). Since 13 December 2026.
+  having no data and is not counted; `stadtrad-stations` (StadtRAD Hamburg, the city's
+  SensorThings API); and, since 28 December 2026, `crow-vehicles` (Lime's, Dott's, Voi's
+  and Bolt's bikes in the Netherlands, CROW's list of shared vehicles, one answer for the
+  four). Since 13 December 2026.
 - `scootradar_whoosh_ride_area_overshoot_meters{feed}`: how far a Whoosh region's ride
   area reached past its reviewed coverage (its catalog bounds) at its last sweep, in
   metres, 0 within it; a gauge, in the scrape by name only, each feed from its first
@@ -703,7 +706,7 @@ The alert rules:
 | ScootRadar town halved | a feed, or a town read in groups, that listed 200 scooters or more at this hour yesterday lists at most half of them, for 2 hours, while its feed answers; one alert per town, grouped by provider, a warning in Grafana only (see [Towns that lose half their scooters](#towns-that-lose-half-their-scooters)) |
 | ScootRadar storehouse on the map | half of a feed's free vehicles, and 30 or more, have stood within 180 m of each other for a day, and did not a week before; one alert per feed, grouped by provider, until the seventh day, a warning in Grafana only (see [What a rider would see wrong](#what-a-rider-would-see-wrong)) |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
-| ScootRadar source changed shape | a reader of a docked share's own station list that is not a GBFS feed (Malmö by bike's, Le Vélo par TBM's, StadtRAD Hamburg's, NS's list of OV-fiets' locations) did not know the shape of its answer twice or more in an hour, for 10 minutes (`scootradar_source_shape_errors_total`); one alert per reader, a warning in Grafana only. The source changed without a word: read it by hand, mend the reader and its saved sample, deploy the cache |
+| ScootRadar source changed shape | a reader of a docked share's own station list that is not a GBFS feed (Malmö by bike's, Le Vélo par TBM's, StadtRAD Hamburg's, NS's list of OV-fiets' locations), or of CROW's list of the Netherlands' shared vehicles, did not know the shape of its answer twice or more in an hour, for 10 minutes (`scootradar_source_shape_errors_total`); one alert per reader, a warning in Grafana only. The source changed without a word: read it by hand, mend the reader and its saved sample, deploy the cache |
 | ScootRadar field nobody reads | a kind of reply has had, in the last 6 hours, a filled field that neither its reader nor `data/feed-fields.json` knows (`scootradar_feed_field_unread`), for an hour; one alert per kind of reply, with the number of fields in its label `fields`, a warning in Grafana only (see [Fields nobody reads](#fields-nobody-reads)) |
 | ScootRadar Whoosh ride area past its bounds | a Whoosh region's ride area reaches past its reviewed bounds, for 10 minutes (the last `scootradar_whoosh_ride_area_overshoot_meters` within 36 hours over 0, so that a restart, which clears the gauge until the region's next daily sweep, does not end it); one alert per feed, a warning in Grafana only. It ends at the first sweep within the bounds, up to a day after the fix. Up to 1 km the feed still serves, without the strip beyond; further, the sweep fails and "feed stopped" follows. Read the envelope from `whoosh_area_crosses_coverage`, move the bound in the feed's catalog, deploy the cache ([Whoosh](whoosh-app-map.md)) |
 | ScootRadar cache restarting | one build has restarted more than three times in an hour (a deploy is not counted) |

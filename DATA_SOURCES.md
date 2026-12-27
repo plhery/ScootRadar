@@ -3235,10 +3235,11 @@ Curitiba and Brasília since the same day. None states a licence. See
 
 ## Netherlands
 
-The reviewed catalog lives in `data/dutch-scooter-feeds.json`: 11 feeds of
+The reviewed catalog lives in `data/dutch-scooter-feeds.json`: 15 feeds of
 bikes alone, with no scooter: NS's OV-fiets (`ns_ov_fiets`), from
-6 December 2026 four of Donkey Republic's and, from 8 December, felyx's two
-and Check's four (below). OV-fiets' is openOV's copy of
+6 December 2026 four of Donkey Republic's, from 8 December felyx's two
+and Check's four and, from 28 December, Lime's, Dott's, Voi's and Bolt's
+from CROW's list (below). OV-fiets' is openOV's copy of
 OV-fiets' station counts, GBFS 1.0, in
 [MobilityData's GBFS registry](https://github.com/MobilityData/gbfs/blob/master/systems.csv)
 as `ovfiets`, listed there over http; it is read over https from the same
@@ -3287,6 +3288,24 @@ its own at `api.ridecheck.app`, read at most once every 1.2 seconds as the
 host asks. Both list mopeds too, which the map leaves out. See
 [the bikes plan](docs/bikes-catalog-plan.md), "Then: the seven brands of
 1.5.8".
+
+Lime's, Dott's, Voi's and Bolt's e-bikes (`lime_nl_crow`, `dott_nl_crow`,
+`voi_nl_crow`, `bolt_nl_crow`), for which none of the four has a public feed
+in the Netherlands, come from the
+[Available Vehicles API](https://docs.dashboarddeelmobiliteit.nl/) of
+Dashboard Deelmobiliteit, the municipalities' dashboard at CROW, the
+knowledge centre of the Dutch road authorities: one list of every shared
+vehicle standing in the country (`https://api.datadeelmobiliteit.nl/vehicles`,
+26,106 of them and 4.7 MB on 27 December 2026), made from what the operators
+send the municipalities, renewed every 30 seconds. Its page calls it an open
+API that needs no key, and names no licence; the credits name CROW, "NL:
+Dashboard Deelmobiliteit · CROW". One request serves the four systems, each
+keeping its operator's bikes (`crowVehicles` in the catalog,
+`src/lib/crowVehicles.ts`). The list gives no battery and no range, and a
+bike a new id after each ride. It has no standing scooter: its mopeds, cars
+and cargo bikes, and the brands read from their own feeds above, are left
+out. See [the bikes plan](docs/bikes-catalog-plan.md), "Then: Lime, Dott, Voi
+and Bolt in the Netherlands".
 
 ## Luxembourg
 

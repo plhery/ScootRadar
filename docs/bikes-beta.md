@@ -67,12 +67,15 @@ Bird, Beam, JET (free-floating; Go Jet's since 23 December 2026), Whoosh, Swing,
 its e-bikes beside its scooters in the same call since 30 November 2026, inside its scooter zones, since the evening of that
 day only for a group someone views with Bikes or Both, for three minutes after; and since the same day in Dresden, a region
 of its e-bikes alone, `bikesOnly` too, always swept for them, in a town of Bolt's and RideMovi's scooters, and in 13
-towns of its e-bikes alone, from Aalborg to Kyoto, and its e-bike zones beyond the scooter zones of London, the West Midlands, St. Petersburg, Melbourne, Canberra and Bari, and Cassis by Marseille, on the website only (docs/lime-app-map.md, "E-bikes"), and since the same day Dott's, whose request names its e-bikes (type 2) beside
+towns of its e-bikes alone, from Aalborg to Kyoto (Dresden, Sophia Antipolis and Paris-Saclay from Lime's public feeds since
+28 December 2026), and its e-bike zones beyond the scooter zones of London, the West Midlands, St. Petersburg, Melbourne, Canberra and Bari, and Cassis by Marseille, on the website only (docs/lime-app-map.md, "E-bikes"), and since the same day Dott's, whose request names its e-bikes (type 2) beside
 its scooters (docs/dott-app-map.md, "E-bikes"), and RideMovi's, whose request names its e-bikes and pedal bikes
-beside its scooters since then too (docs/ridemovi-app-map.md, "Bikes"). Not yet: BinBin's, which names
+beside its scooters since then too (docs/ridemovi-app-map.md, "Bikes"); and, since 28 December 2026, CROW's open list of
+the Netherlands' shared vehicles, for Lime's, Dott's, Voi's and Bolt's e-bikes there (docs/bikes-catalog-plan.md, "Then:
+Lime, Dott, Voi and Bolt in the Netherlands"). Not yet: BinBin's, which names
 scooters too and has no bikes to add: on 30 November 2026 its map, asked for its other types, listed none within
 15 km of İstanbul's centre (docs/binbin-app-map.md); Ryde's bridge; the docked shares of OV-fiets and Blue-bike, held for the user's answer, and BA
-Ecobici's, in Argentina, which has no catalog ("Stations", below); Lime's Dutch, Swiss and docked regions; and the towns of bikes alone in the live apps (1.5.4), whose coverage catalogs (compiled into them) leave them out until 1.5.5 (docs/bikes-catalog-plan.md). Dott's bikes come from its public feeds
+Ecobici's, in Argentina, which has no catalog ("Stations", below); Lime's Swiss and docked regions; and the towns of bikes alone in the live apps (1.5.4), whose coverage catalogs (compiled into them) leave them out until 1.5.5 (docs/bikes-catalog-plan.md). Dott's bikes come from its public feeds
 (Brussels, Bristol, Bordeaux, Munich, København) and from its app map in the towns that read it.
 
 **Stations.** Since 1 December 2026 (Desk [535], answer A), the bike apps' own stations: Pony's virtual bays in

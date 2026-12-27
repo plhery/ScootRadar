@@ -178,43 +178,83 @@ describe('Lime\'s e-bikes past a scooter town\'s bounds: St. Petersburg\'s, beyo
   });
 });
 
-describe('Lime\'s e-bikes in Dresden, a region of its rider map with no scooter zone', () => {
-  const groups = REGIONAL_BIKE_SYSTEMS.filter(system => system.id.startsWith('lime_de_app_dresden_'));
-  const dresden = REGIONAL_SCOOTER_CITIES.find(city => city.id === 'de:Dresden')!;
+describe('Lime\'s e-bikes in Barcelona, a region of its rider map with no scooter zone', () => {
+  const groups = REGIONAL_BIKE_SYSTEMS.filter(system => system.id.startsWith('lime_es_app_barcelona_'));
+  const barcelona = REGIONAL_BIKE_CITIES.find(city => city.id === 'es:Barcelona')!;
   const ids = groups.map(system => `${regionalSource(system)}:${system.id}`);
   const group = (id: string, values: Partial<FeedSnapshot> = {}): FeedSnapshot => ({
-    id, source: 'germany', provider: 'lime', coverage: serviceAreas(groups[ids.indexOf(id)]).map(area => area.bounds),
+    id, source: 'spain', provider: 'lime', coverage: serviceAreas(groups[ids.indexOf(id)]).map(area => area.bounds),
     observedAt: now, attemptedAt: now, stale: false, failed: false, skipped: false,
-    vehicles: [{ ...at('lime', id, 'ebike'), lat: 51.05, lng: 13.74 }], ...values,
+    vehicles: [{ ...at('lime', id, 'ebike'), lat: 41.39, lng: 2.17 }], ...values,
   });
 
-  it('is in the town of RideMovi\'s and Bolt\'s scooters, in groups of Lime\'s grid read as its scooter towns\' are', () => {
-    expect(groups).toHaveLength(14);
-    expect(REGIONAL_SCOOTER_SYSTEMS.some(system => system.id.startsWith('lime_de_app_dresden'))).toBe(false);
+  it('is a town of bikes alone, in groups of Lime\'s grid read as its scooter towns\' are', () => {
+    expect(groups.length).toBeGreaterThan(LIME_GROUPS_PER_REQUEST);
+    expect(REGIONAL_SCOOTER_SYSTEMS.some(system => system.id.startsWith('lime_es_app_barcelona'))).toBe(false);
     for (const [index, system] of groups.entries()) {
-      expect(system).toMatchObject({ provider: 'lime', limeAppMap: true, limeAppRegion: 'N42A5JSIW6CJR', bikesOnly: true, timeZone: 'Europe/Berlin' });
-      expect(serviceAreas(system).every(area => regionalCityId(system, area) === 'de:Dresden')).toBe(true);
+      expect(system).toMatchObject({ provider: 'lime', limeAppMap: true, bikesOnly: true, timeZone: 'Europe/Madrid' });
+      expect(serviceAreas(system).every(area => regionalCityId(system, area) === 'es:Barcelona')).toBe(true);
       expect(isBikesOnlyFeed({ id: ids[index] }) && isLimeGroupFeed({ id: ids[index] }) && isAppMapFeed({ id: ids[index] })).toBe(true);
-      expect(collectsParking({ id: ids[index], source: 'germany' })).toBe(false);
+      expect(collectsParking({ id: ids[index], source: 'spain' })).toBe(false);
     }
-    expect(providersForViewport(dresden.bounds)).not.toContain('lime');
+    expect(providersForViewport(barcelona.bounds)).not.toContain('lime');
     const definitions = independentCollectableFeeds().filter(definition => ids.includes(definition.id));
-    expect(definitions).toHaveLength(14);
+    expect(definitions).toHaveLength(groups.length);
     expect(definitions.every(definition => definition.host === 'web-production.lime.bike' && !definition.zoneSource)).toBe(true);
   });
 
   it('answers a rider asking for bikes, and wakes only the nearest groups, never a rider asking for scooters', () => {
     const cached = snapshot(ids.map(id => group(id)));
-    const town = { bounds: dresden.bounds, minBattery: 0 };
+    const town = { bounds: barcelona.bounds, minBattery: 0 };
     expect(feedsForQuery(cached, town, 16)).toEqual([]);
     expect(querySnapshot(cached, town, 16, now).vehicles).toEqual([]);
     const asked = { ...town, vehicleKinds: new Set(['bike'] as const) };
     expect(feedsForQuery(cached, asked, 16).map(feed => feed.id).sort()).toEqual([...ids].sort());
-    expect(demandedFeeds(feedsForQuery(cached, asked, 16), dresden.bounds, now)).toHaveLength(LIME_GROUPS_PER_REQUEST);
+    expect(demandedFeeds(feedsForQuery(cached, asked, 16), barcelona.bounds, now)).toHaveLength(LIME_GROUPS_PER_REQUEST);
     expect(querySnapshot(cached, asked, 16, now).vehicles.every(vehicle => vehicle.provider === 'lime' && vehicle.vehicle_type === 'ebike')).toBe(true);
     // Its bikes count in the town, and a failing group in none of its scooters' health.
     const failing = snapshot([group(ids[0], { failed: true, stale: true, vehicles: [], observedAt: 0 }), group(ids[1])]);
-    expect(failing.overview.cities.find(city => city.id === dresden.id)).toMatchObject({ bikes: { lime: 1 }, failedSources: [] });
+    expect(failing.overview.cities.find(city => city.id === barcelona.id)).toMatchObject({ bikes: { lime: 1 }, failedSources: [] });
+  });
+});
+
+describe('Lime\'s e-bikes in Dresden, Sophia Antipolis and Paris-Saclay, from its public feeds', () => {
+  const systems = ['lime_de_dresden', 'lime_fr_sophia_antipolis', 'lime_fr_paris_saclay']
+    .map(id => REGIONAL_BIKE_SYSTEMS.find(system => system.id === id)!);
+
+  it('are no longer read from its rider map, Dresden\'s in the town of RideMovi\'s and Bolt\'s scooters', () => {
+    expect(systems.map(system => [regionalCityId(system, serviceAreas(system)[0]), new URL(system.discoveryUrl).hostname, system.bikeStations])).toEqual([
+      ['de:Dresden', 'data.lime.bike', true], ['fr:Sophia Antipolis', 'data.lime.bike', true], ['fr:Paris-Saclay', 'data.lime.bike', true]]);
+    expect(REGIONAL_BIKE_SYSTEMS.filter(system => system.limeAppMap && ['Dresden', 'Sophia Antipolis', 'Paris-Saclay'].includes(system.city))).toEqual([]);
+    expect(REGIONAL_SCOOTER_CITIES.some(city => city.id === 'de:Dresden')).toBe(true);
+    expect(REGIONAL_BIKE_CITIES.filter(city => ['fr:Sophia Antipolis', 'fr:Paris-Saclay'].includes(city.id))).toHaveLength(2);
+    expect(systems.every(system => !isAppMapFeed({ id: `${regionalSource(system)}:${system.id}` }))).toBe(true);
+  });
+
+  it('give the range the rider map doesn\'t, and count a docked bike at its station', async () => {
+    const base = 'https://data.lime.bike/api/partners/v2/gbfs/dresden';
+    const time = Math.floor(Date.now() / 1000);
+    // As Dresden's feed gave them on 27 December 2026: a free e-bike and one at Salzgasse, a virtual station.
+    const documents: Record<string, unknown> = {
+      [`${base}/gbfs.json`]: { version: '2.2', data: { en: { feeds: ['station_information', 'station_status', 'free_bike_status', 'vehicle_types']
+        .map(name => ({ name, url: `${base}/${name}` })) } } },
+      [`${base}/vehicle_types`]: { data: { vehicle_types: [{ vehicle_type_id: '1', form_factor: 'scooter', propulsion_type: 'electric', max_range_meters: 24140 },
+        { vehicle_type_id: '3', form_factor: 'bicycle', propulsion_type: 'electric_assist', max_range_meters: 85000 }] } },
+      [`${base}/free_bike_status`]: { last_updated: time, data: { bikes: [
+        { bike_id: 'a1effa03', lat: 51.079909, lon: 13.713751, is_reserved: false, is_disabled: false, current_range_meters: 8481, vehicle_type_id: '3' },
+        { bike_id: 'b2', lat: 51.0513, lon: 13.7445, is_reserved: false, is_disabled: false, current_range_meters: 42149, vehicle_type_id: '3', station_id: '0c0d6fd1' }] } },
+      [`${base}/station_information`]: { data: { stations: [{ station_id: '0c0d6fd1', name: '6 Salzgasse', lat: 51.0513, lon: 13.7445, is_virtual_station: true, capacity: 20 }] } },
+      [`${base}/station_status`]: { last_updated: time, data: { stations: [{ station_id: '0c0d6fd1', num_bikes_available: 1,
+        vehicle_types_available: [{ vehicle_type_id: '3', count: 1 }], num_docks_available: 19, is_installed: true, is_renting: true, is_returning: true }] } },
+    };
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url in documents) return response(documents[url]);
+      throw new Error(`Unexpected upstream ${url}`);
+    }));
+    const { vehicles, stations } = await bikeCollectableFeed(systems[0]).collect();
+    expect(vehicles.map(vehicle => [vehicle.vehicle_type, vehicle.range_m, vehicle.station_id])).toEqual([
+      ['ebike', 8481, undefined], ['ebike', 42149, 'lime_de_dresden:0c0d6fd1']]);
+    expect(stations?.map(station => [station.id, station.renting])).toEqual([['lime_de_dresden:0c0d6fd1', true]]);
   });
 });
 

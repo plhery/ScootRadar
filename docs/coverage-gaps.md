@@ -603,7 +603,8 @@ banned shared scooters, and feeds that were empty when checked.
   - Bird Bastia and Bird Gap, on the access point since November 2025, were
     fresh but listed no vehicle on 16 and 18 October 2026, while Bird
     Ajaccio listed about 200 scooters.
-  - Lime Paris-Saclay, Nogent-sur-Marne and Les Lilas list e-bikes only, and
+  - Lime Paris-Saclay (on the map with Bikes chosen, as Sophia Antipolis),
+    Nogent-sur-Marne and Les Lilas list e-bikes only, and
     YEGO's Paris, Bordeaux, Toulouse and Nice feeds list e-mopeds.
   - Dott Bourgoin-Jallieu is back in the catalog since 8 December 2026. Its
     feed was offline (403 `ERR_REGION_OFFLINE`) from early October 2026,
@@ -638,7 +639,9 @@ banned shared scooters, and feeds that were empty when checked.
     Lime and Voi for e-bikes only. Checked again on 28 October 2026, after an
     app user missed the other three:
     - Lime's public Dresden feed lists 1,288 e-bikes and no scooter, and its
-      rider map's Dresden region has no scooter zone (25 October).
+      rider map's Dresden region has no scooter zone (25 October). The map
+      shows its e-bikes since 30 November 2026, from the public feed since
+      28 December.
     - RideMovi publishes no feed: it is in neither MobilityData's list nor
       Transitous's, and the operators send their MDS data to the city only.
       Its authenticated rider map was verified on 1 November 2026: a companion
@@ -1590,6 +1593,9 @@ banned shared scooters, and feeds that were empty when checked.
     Duivendrecht and Eindhoven Centraal noordzijde, held no bikes on
     14 December. The map's credits name NS as the source and openOV as the
     fallback.
+  - Lime's, Dott's, Voi's and Bolt's e-bikes, on the map since 28 December
+    2026 from CROW's list, have neither battery nor range, which the list
+    leaves out ([bikes plan](bikes-catalog-plan.md#then-lime-dott-voi-and-bolt-in-the-netherlands)).
 
 ## Countries not covered yet
 
@@ -1674,7 +1680,7 @@ a licence. Neither is published by its operator:
 
 | Country | Why |
 | --- | --- |
-| Netherlands | No shared standing scooters: the national data hub (CROW) lists 27,000 shared vehicles and no scooter. They need type approval and, since July 2025, a plate. Check and Felyx run mopeds, and 7 Felyx feeds answer 410 |
+| Netherlands | No shared standing scooters: the national data hub (CROW), from which the map reads Lime's, Dott's, Voi's and Bolt's e-bikes since 28 December 2026, lists 27,000 shared vehicles and no scooter. They need type approval and, since July 2025, a plate. Check and Felyx run mopeds, and 7 Felyx feeds answer 410 |
 | Serbia | Belgrade suspended its call for 2,000 scooters on 15 July 2026, a day after opening it; check again in January 2027 |
 | Malta | Rental scooters banned since March 2024 |
 | Luxembourg, Monaco, Liechtenstein | Bikes and e-bikes only; MonaBike lists a scooter type with no scooters |

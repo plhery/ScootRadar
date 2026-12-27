@@ -279,12 +279,13 @@ describe('independent Lime production accounts', () => {
     expect(feeds[0].nightEnds?.(Date.UTC(2026, 9, 27, 1))).toBe(Date.UTC(2026, 9, 27, 7));
   });
 
-  it('reads Lime\'s regions of e-bikes alone, Dresden\'s groups, through its accounts as its scooter towns, given the bike systems', () => {
+  it('reads Lime\'s regions of e-bikes alone, Barcelona\'s groups, through its accounts as its scooter towns, given the bike systems', () => {
     const pool = new LimeAccountPool([{ id: 'a', sessionPath: '/private/a.json' }]);
-    const dresden = REGIONAL_BIKE_SYSTEMS.filter(s => s.id.startsWith('lime_de_app_dresden_'));
-    const ids = new Set(dresden.map(s => `${regionalSource(s)}:${s.id}`));
+    const barcelona = REGIONAL_BIKE_SYSTEMS.filter(s => s.id.startsWith('lime_es_app_barcelona_'));
+    expect(barcelona.length).toBeGreaterThan(1);
+    const ids = new Set(barcelona.map(s => `${regionalSource(s)}:${s.id}`));
     const definitions = independentCollectableFeeds().filter(feed => ids.has(feed.id));
-    expect(definitions).toHaveLength(dresden.length);
+    expect(definitions).toHaveLength(barcelona.length);
     // As the cache wraps them (scooter-cache.ts): with the scooter systems alone, they would be read as a public feed.
     expect(withLimeAppCollectors(definitions, REGIONAL_SCOOTER_SYSTEMS, pool).every(feed => feed.paced === undefined)).toBe(true);
     const feeds = withLimeAppCollectors(definitions, [...REGIONAL_SCOOTER_SYSTEMS, ...REGIONAL_BIKE_SYSTEMS], pool);
@@ -1039,8 +1040,8 @@ describe('complete Lime scooter maps', () => {
     expect(api.pins).toHaveBeenCalledTimes(10);
     expect(second.vehicles).toHaveLength(208);
   });
-  it('keeps the e-bikes alone of a region of e-bikes alone, as Dresden\'s, and splits its views by the pins of both kinds', async () => {
-    const bikesOnly = { ...system, id: 'lime_de_app_dresden_000', bikesOnly: true as const };
+  it('keeps the e-bikes alone of a region of e-bikes alone, as Barcelona\'s, and splits its views by the pins of both kinds', async () => {
+    const bikesOnly = { ...system, id: 'lime_es_app_barcelona_000', bikesOnly: true as const };
     const api = { pins: vi.fn(async (b: typeof system.bounds) => {
       const lat = (b.south + b.north) / 2, lng = (b.west + b.east) / 2;
       // The view is capped by its 199 e-bikes and one scooter, which Lime would not show there: the quarters are read.

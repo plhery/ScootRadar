@@ -780,7 +780,8 @@ scooter town, its box MOIN's.
   Its Italian feeds were
   stale or empty: Anzio, Augusta and Mazara listed no available scooter, and
   Teramo, Modena and Reggio Emilia none at all.
-- German Lime Dresden and Oberhausen contained no available standing scooters;
+- German Lime Dresden and Oberhausen contained no available standing scooters
+  (Dresden's is read for its e-bikes alone since 28 December 2026);
   the Hamburg and older Stuttgart discovery URLs returned 404. Lime's rider
   map supplies Hamburg and Oberhausen since 25 October 2026.
 - Voi's reviewed German proxy covers eight cities in Baden-Württemberg; it is

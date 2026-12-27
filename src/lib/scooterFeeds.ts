@@ -32,6 +32,7 @@ import {
 import { bikePointStations, bikePointTime, validateBikePoints } from '@/lib/tflBikePoint';
 import { dockGroupStations, validateDockGroups } from '@/lib/urbanSharingDockGroups';
 import { validateVcubStations, vcubStations, vcubTime } from '@/lib/bordeauxVcub';
+import { CROW_IDLE_PHASE, CROW_TYPES, crowBikes, validateCrowVehicles } from '@/lib/crowVehicles';
 import { STADTRAD_TYPES, stadtradStations, stadtradTime, validateStadtradStations } from '@/lib/stadtradStations';
 import { VELOSPOT_BIKE_TYPES, validateVelospotStations, velospotStations } from '@/lib/velospotStations';
 import { NsOvFietsClient, NsOvFietsEmptyError, withOvEbikes, type NsOvFietsReading } from '@/lib/nsOvFiets';
@@ -436,6 +437,7 @@ export function bikeCollectableFeed(system: RegionalScooterSystem): CollectableS
     coverage: serviceAreas(system).map(area => area.bounds),
     collect: () => fetchRegionalSystemVehicles(system, { bounds: system.bounds, minBattery: 0 }),
     ...(system.standsStill ? { standsStill: true, lastSeenMaxAgeMs: STANDS_STILL_MAX_AGE_MS } : {}),
+    ...(system.crowVehicles ? { idlePhase: CROW_IDLE_PHASE } : {}),
   };
 }
 
@@ -1542,6 +1544,7 @@ async function fetchRegionalSystemFeeds(
   if (system.urbanSharingDockGroups) return fetchDockGroupBikes(system, query, bounds);
   if (system.bordeauxVcub) return fetchVcubBikes(system, query, bounds);
   if (system.stadtradStations) return fetchStadtradBikes(system, query, bounds);
+  if (system.crowVehicles) return fetchCrowBikes(system, query, bounds);
   const baseUrl = feedBase(system);
   const discovery = await fetchJson<DiscoveryFeed>(system.discoveryUrl, {
     validate: validateDiscovery,
@@ -1894,6 +1897,31 @@ async function fetchVcubBikes(
       .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
     stale: result.stale,
     stations: [...places.values()],
+  };
+}
+
+const CROW_TYPES_BY_ID = new Map<string, VehicleType>(CROW_TYPES.map(type => [type.vehicle_type_id, type]));
+
+/**
+ * An operator's bikes in the Netherlands, read from CROW's list of the country's shared vehicles (crowVehicles): one
+ * request, its discoveryUrl, lists every operator's, and each of the systems read from it takes its own provider's
+ * (src/lib/crowVehicles.ts). They are as of the list's time, and the feed fails, rather than show old bikes, when that is
+ * too old.
+ */
+async function fetchCrowBikes(
+  system: RegionalScooterSystem,
+  query: FeedQuery,
+  bounds: MapBounds
+): Promise<SourceVehicles> {
+  const result = await fetchJson<unknown>(system.discoveryUrl, {
+    validate: value => { validateCrowVehicles(value); statusObservedAt(value); },
+    revalidate: STATUS_REVALIDATE_SECONDS,
+  });
+  return {
+    observedAt: fetchedStatusObservedAt(result),
+    vehicles: filterVehicles(system.id, crowBikes(result.data, system.provider), CROW_TYPES_BY_ID, { ...query, bounds })
+      .filter(vehicle => systemServesPoint(system, vehicle.lat, vehicle.lng) && isBike(vehicle)),
+    stale: result.stale,
   };
 }
 

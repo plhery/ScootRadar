@@ -569,12 +569,17 @@ export function swissCatalogProblem(systems, swissAreas) {
   return null;
 }
 
+// The operators whose bikes in the Netherlands are read from CROW's list, by their name there, which is their provider's
+// key: they have no feed of their own for the country. felyx, Check and Donkey, in it too, have one (src/lib/crowVehicles.ts).
+const CROW_OPERATORS = new Set(['lime', 'dott', 'voi', 'bolt']);
+
 /**
  * Why a system of bikes alone (bikesOnly in src/lib/regionalScooterSystems.ts) is not where it may be,
  * or null. It reads a public feed, as nextbike's and Donkey's in Switzerland too, Lime's rider map (a market of
- * data/lime-app-regions.json whose zones are its e-bikes', as Dresden's) or Voi's (a zone of its map, `voiAppZone`,
+ * data/lime-app-regions.json whose zones are its e-bikes', as Barcelona's) or Voi's (a zone of its map, `voiAppZone`,
  * read for its e-bikes alone, as Dresden's), outside Switzerland, whose open data gives the bikes of the rider
- * maps' operators, or PubliBike's station bikes, read from its app's station list (velospotStations). A Swiss
+ * maps' operators, PubliBike's station bikes, read from its app's station list (velospotStations), or an operator's
+ * bikes in CROW's list of the Netherlands' shared vehicles (crowVehicles). A Swiss
  * system's towns are Switzerland's areas, by their names, or towns of bikes alone. Each of its
  * service areas is either a town the catalogs have for their scooters, `cities`, by its id, where its bikes
  * count, or a town of bikes alone, as Paris, which no scooter system names: a bike town (REGIONAL_BIKE_CITIES),
@@ -597,6 +602,8 @@ export function bikesOnlyProblem(systems, cities) {
     if (system.bikesOnly !== true) return `${system.id}: bikesOnly is true or left out`;
     if (system.velospotStations !== undefined && (system.velospotStations !== true || system.country !== 'CH' ||
       system.dockedBikes !== true)) return `${system.id}: velospotStations is true, in Switzerland, on a docked share`;
+    if (system.crowVehicles !== undefined && (system.crowVehicles !== true || system.country !== 'NL' ||
+      !CROW_OPERATORS.has(system.provider))) return `${system.id}: crowVehicles is true, in the Netherlands, for ${[...CROW_OPERATORS].join(', ')}`;
     if (system.country === 'CH' && (system.limeAppMap !== undefined || system.voiAppZone !== undefined)) {
       return `${system.id}: Switzerland's open data gives its rider maps' bikes; its other bikes come from a public feed or PubliBike's own station list (velospotStations)`;
     }

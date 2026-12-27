@@ -513,6 +513,16 @@
       "transports[].is_ride_active", "transport_clusters[].**", "code", "error.**"
     ]
   },
+  "json/api.datadeelmobiliteit.nl": {
+    "read": [
+      "last_updated", "data.vehicles[].system_id", "data.vehicles[].vehicle_id", "data.vehicles[].lat", "data.vehicles[].lon",
+      "data.vehicles[].is_reserved", "data.vehicles[].is_disabled", "data.vehicles[].form_factor"
+    ],
+    "left": {
+      "ttl": "we keep our own times for asking again",
+      "data.vehicles[].propulsion_type": "electric_assist for every bike of the four operators read, or empty for a few of Dott's"
+    }
+  },
   "json/api.sharedmobility.ch": {
     "read": [
       "[].properties.provider.id", "geoJsonSearchInformations[].properties.provider.id"

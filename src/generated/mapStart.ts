@@ -138,6 +138,7 @@ export const COUNTRY_CREDIT_LINKS: readonly { label: string; href: string }[] = 
   { label: "CH/DE/AT/IT/BE/NO/UK/PT/DK/LV/PL/HU/GR/CY/UA/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/EE/LT/SK/BG/MD/SI/IE/MK/BA/XK: GeoNames · CC BY 4.0", href: "https://www.geonames.org/about.html" },
   { label: "NL: OV-fiets · NS", href: "https://apiportal.ns.nl/" },
   { label: "NL: OV-fiets fallback · openOV · CC BY-SA 3.0", href: "https://creativecommons.org/licenses/by-sa/3.0/nl/" },
+  { label: "NL: Dashboard Deelmobiliteit · CROW", href: "https://docs.dashboarddeelmobiliteit.nl/" },
   { label: "AR: BA Ecobici, Gobierno de la Ciudad de Buenos Aires, Secretaría de Transporte", href: "https://data.buenosaires.gob.ar/dataset/api-transporte-publico" },
   { label: "AR: BA Ecobici · CC BY 2.5 AR, modified", href: "https://creativecommons.org/licenses/by/2.5/ar/" },
 ];

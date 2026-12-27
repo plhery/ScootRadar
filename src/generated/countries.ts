@@ -658,7 +658,7 @@ export const COUNTRY_ATTRIBUTIONS: Record<CountryCode, string> = {
   XK: "Kosovo: BinBin anonymous app map; city centres from GeoNames",
   BH: "Bahrain: Hopp GBFS",
   DO: "Dominican Republic: Hopp GBFS",
-  NL: "Netherlands: OV-fiets from NS (NS API portal), with openOV's GBFS copy as the fallback, CC BY-SA 3.0 NL; Donkey Republic GBFS; felyx GBFS (Cooltra); Check GBFS",
+  NL: "Netherlands: OV-fiets from NS (NS API portal), with openOV's GBFS copy as the fallback, CC BY-SA 3.0 NL; Donkey Republic GBFS; felyx GBFS (Cooltra); Check GBFS; Lime's, Dott's, Voi's and Bolt's bikes from CROW's Dashboard Deelmobiliteit (Available Vehicles API)",
   LU: "Luxembourg: vel'OH! GBFS (JCDecaux)",
   AR: "Argentina: BA Ecobici GBFS (Gobierno de la Ciudad de Buenos Aires, Secretaria de Transporte), CC BY 2.5 AR, modified; Mi bici tu bici GBFS (Ente de la Movilidad de Rosario)",
 };

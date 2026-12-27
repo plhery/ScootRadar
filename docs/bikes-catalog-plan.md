@@ -33,7 +33,7 @@ Free-floating bikes in public feeds, in towns no catalog has (Lime's from its ri
 | Paris | Lime | 357 | plus 7,095 docked at its stations |
 | Nantes | Voi (zone 421) | 1,683 | our Nantes is only the Chantrerie and Saint-Herblain boxes |
 | Region Hovedstaden | Dott | 1,334 | around København |
-| Dresden | Lime | 1,230 | an e-bike-only region of Lime's rider map in a scooter town of other operators: on the map since 30 November 2026, `bikesOnly` (docs/lime-app-map.md, "E-bikes") |
+| Dresden | Lime | 1,230 | an e-bike-only region of Lime's rider map in a scooter town of other operators: on the map since 30 November 2026, `bikesOnly` (docs/lime-app-map.md, "E-bikes"), from its public feed since 28 December ("Then: Lime's Dresden, Sophia Antipolis and Paris-Saclay from its public feeds") |
 | Urbana–Champaign | Veo (iuc) | 1,093 | |
 | College Station | Veo (tam) | 892 | |
 | Dresden | Voi (zone 384) | 689 | an e-bike-only zone of Voi's rider map in a scooter town of other operators: on the map since 1 December 2026, `bikesOnly` (docs/voi-app-map.md, "Dresden") |
@@ -76,12 +76,13 @@ the rest of the table, with the free e-bikes each feed listed then:
 
 Then Lime's regions of e-bikes alone, from its rider map through the Lime session, as Dresden's (docs/lime-app-map.md,
 "E-bikes"): Aalborg, Barcelona, Burnaby, Sophia Antipolis, Castlebar, Estérel Côte d'Azur, Genova, Hobart, Kyoto,
-Napoli, Paris-Saclay, Santa Margherita Ligure and Vallée Sud Grand Paris, whose boxes are their service zones'.
+Napoli, Paris-Saclay, Santa Margherita Ligure and Vallée Sud Grand Paris, whose boxes are their service zones'. Dresden,
+Sophia Antipolis and Paris-Saclay are read from Lime's public feeds since 28 December 2026 (below).
 
 Not added: Beryl's Greater Manchester, 62 free bikes beside about 1,040 at its stations, whose middle is on the edge
 of Salford's box, until 2 December, when it came as a bike area of Salford with its stations ("Beryl's bike schemes",
-below); Lime's Paris and Nice, mostly docked, until 1 December, when they came with stations (docs/bikes-beta.md, "Stations"); its Dutch regions and Lausanne; Getafe, Geelong and Oslo,
-empty. Cassis, a Lime region of its own past Marseille's box, is a bike area of Marseille's (below). Each town's box is its bikes' spread that evening, the farthest hundredth on each side left out where it
+below); Lime's Paris and Nice, mostly docked, until 1 December, when they came with stations (docs/bikes-beta.md, "Stations"); its Dutch regions, until 28 December, when they came from CROW's list ("Then: Lime, Dott,
+Voi and Bolt in the Netherlands"), and Lausanne; Getafe, Geelong and Oslo, empty. Cassis, a Lime region of its own past Marseille's box, is a bike area of Marseille's (below). Each town's box is its bikes' spread that evening, the farthest hundredth on each side left out where it
 lay far off (College Station and Tuscaloosa had a bike in another state), plus about 500 m. How it works:
 
 - **Catalog.** `bikesOnlyProblem` accepts an area in a town of the scooters, within its bounds, as before, or in a
@@ -1513,6 +1514,55 @@ nextbike's.
   as for Donkey's other towns billed by the hour or quarter of an hour. Five guides that name the bike share give it.
 - **The apps** know Donkey since 1.5.5: name, colour, chip and the Open in button, on `dnky.bike`. The new towns come
   with the live catalog from 1.5.12 on.
+
+### Then: Lime, Dott, Voi and Bolt in the Netherlands
+
+Four operators the apps know already, whose e-bikes in the Netherlands the map left out for want of a feed: none of the four publishes one there. On 27 December 2026 a search for brands that ask for no key and no account
+found them all in one open list, CROW's (DATA_SOURCES.md, "Netherlands"), and the user said yes to it that day. On the
+map from 28 December 2026. Read at 13:55 UTC on the 27th through the cache's reader: 7,125 bikes in 28 towns.
+
+- **Entries.** `lime_nl_crow` (4,059 bikes), `dott_nl_crow` (1,611), `voi_nl_crow` (1,007) and `bolt_nl_crow` (448) in
+  data/dutch-scooter-feeds.json, `bikesOnly` and `crowVehicles`: the entry's provider says whose rows of the list are its
+  own (src/lib/crowVehicles.ts). The list is one request of 4.7 MB for the four: they come due together, every 20 minutes
+  while nobody looks and every minute while someone does, and share it. From netcup it took a quarter of a second.
+- **Towns.** A municipality with 20 bikes of an operator is a town, and one with 10 to 19 joins its neighbour: Veldhoven
+  and Son en Breugel in Eindhoven, Blaricum in Huizen, Laren in Eemnes. A box is the spread of the operator's bikes there
+  in three readings of the 27th, with the service area it publishes in that municipality, plus 500 m. The places are the
+  Dutch address register's (woonplaatsen, from PDOK) and Statistics Netherlands' municipalities. Twenty have OV-fiets'
+  bikes or others' already; eight are new towns of bikes alone: Zeist, Nieuwegein, Vianen, Capelle aan den IJssel,
+  Loosdrecht, Soest, Huizen and Eemnes.
+- **By town,** as the totals count them: Eindhoven 1,293 (Dott), Utrecht 1,015 (Lime), Rotterdam 854 (Lime), Groningen 621
+  (Dott 318, Voi 303), Den Haag 440 (Lime), Zwolle 303 (Lime), Amersfoort 288 (Voi), Nijmegen 282 (Bolt), Tilburg 271
+  (Lime), Nieuwegein 194, Zeist 188, Maarssen 154, Bilthoven 145 and Schiedam 137 (Lime), Enschede 141 (Bolt), Loosdrecht
+  88 (Voi), Capelle aan den IJssel 85, Woerden 77, Delft 76, Bunnik 67 and Vianen 53 (Lime), Huizen 73, Soest 64, Bussum
+  63, Baarn 44, Eemnes 43 and Hilversum 41 (Voi), and Hengelo 25 (Bolt).
+- **Left out by the boxes:** 7 bikes of 7,130, in Berkel en Rodenrijs, Montfoort, IJsselstein, Waalre, Geldrop, Best and
+  Losser.
+- **What a rider sees.** The bikes with Bikes chosen, with no battery and no range on their cards: the list gives neither.
+  Open in opens the operator's app. A bike's id is a new one after each ride, so a link shared to a bike ends with its next
+  ride.
+- **The apps** know the four brands: the bikes come from the API wherever the map is, and the new towns with the live
+  catalog from 1.5.12 on.
+- **Left in the list,** which has no standing scooter: mopeds, cars and cargo bikes, and felyx, Check and Donkey, each read
+  from a feed of its own.
+
+### Then: Lime's Dresden, Sophia Antipolis and Paris-Saclay from its public feeds
+
+Three regions of Lime's e-bikes read from its rider map since 30 November 2026 (docs/lime-app-map.md, "E-bikes") have a
+public feed with no key, which lists the same bikes: from 28 December 2026 they are read from it, `lime_de_dresden`,
+`lime_fr_sophia_antipolis` (Lime's "casa") and `lime_fr_paris_saclay`, `bikesOnly` with `bikeStations`, as Nice's and
+Paris's. Read on 27 December 2026: 1,191, 354 and 359 bikes, seconds old. What changes:
+
+- The bikes are as fresh as the feed at every look, where a sweep of the rider map took minutes and came every three days
+  while nobody looked, and the rider map's accounts keep 55, 71 and 90 views a sweep for the towns that have no other
+  source: 19,107 of the idle budget's 25,920.
+- A bike's card gives its range in kilometres, not its battery in percent: the public feed gives the one, the rider map the
+  other.
+- A bike parked at one of Lime's spots counts on that spot's sign, as in Nice: 59 at 16 in Dresden, 349 at 179 in Sophia
+  Antipolis, 349 at 299 in Paris-Saclay.
+
+The eleven other regions of e-bikes alone stay on the rider map: Lime's public feeds of Antony and Sceaux hold only part of
+Vallée Sud Grand Paris, and no public feed of the other ten is known.
 
 ## Decisions for the user
 

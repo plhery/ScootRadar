@@ -882,6 +882,7 @@ describe('ControlSheet settings', () => {
       'CH/DE/AT/IT/BE/NO/UK/PT/DK/LV/PL/HU/GR/CY/UA/US/CA/AE/IL/NZ/JP/CL/MX/RO/CZ/QA/AU/EE/LT/SK/BG/MD/SI/IE/MK/BA/XK: GeoNames · CC BY 4.0',
       'NL: OV-fiets · NS',
       'NL: OV-fiets fallback · openOV · CC BY-SA 3.0',
+      'NL: Dashboard Deelmobiliteit · CROW',
       'AR: BA Ecobici, Gobierno de la Ciudad de Buenos Aires, Secretaría de Transporte',
       'AR: BA Ecobici · CC BY 2.5 AR, modified',
       'Search · Geoapify',

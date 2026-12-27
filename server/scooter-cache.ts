@@ -85,7 +85,7 @@ const withAppCollectors = (feeds: CollectableScooterFeed[]) => [
     withVoiAppCollectors(current, [...systems, ...REGIONAL_BIKE_SYSTEMS]),
   withAtomAppCollectors, withLuupAppCollectors,
   withJetAppCollectors, withJetRiderAppCollectors, withWhooshAppCollectors,
-  // Lime's regions of e-bikes alone too, as Dresden's (bikesOnly): their groups are read as its scooter towns' are.
+  // Lime's regions of e-bikes alone too, as Barcelona's (bikesOnly): their groups are read as its scooter towns' are.
   (current: CollectableScooterFeed[], systems: typeof REGIONAL_SCOOTER_SYSTEMS) =>
     withLimeAppCollectors(current, [...systems, ...REGIONAL_BIKE_SYSTEMS]),
   withBeamAppCollectors,

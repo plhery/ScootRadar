@@ -247,6 +247,13 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
    */
   stadtradStations?: true;
   /**
+   * The bikes are read from CROW's open list of every shared vehicle in the Netherlands, the discoveryUrl
+   * (https://api.datadeelmobiliteit.nl/vehicles), and not from a GBFS discovery: Lime's, Dott's, Voi's and Bolt's e-bikes
+   * there, for which none of them has a public feed (src/lib/crowVehicles.ts). The entry's provider says whose rows are
+   * its own. One request lists every operator's, so the four entries are collected together.
+   */
+  crowVehicles?: true;
+  /**
    * The docked share is read first from NS's own list of OV-fiets' locations, with the cache's key (NS_API_KEY;
    * src/lib/nsOvFiets.ts), and from its discoveryUrl, openOV's GBFS copy of NS's data, while NS lists none, can't be read,
    * or there is no key, as on the website. One request a minute at most lists every location with its bikes.
@@ -259,9 +266,9 @@ export interface RegionalScooterSystem extends ScooterServiceArea {
   feedBaseUrl?: string;
   /**
    * The feed lists bikes alone, as Lyft's Bay Wheels in San Francisco, or Lime's or Voi's rider map in a region of
-   * their e-bikes alone, Dresden's, in towns the catalog has for their scooters (bikesOnlyProblem in
-   * scripts/country-catalog.mjs): the Node cache keeps its bikes and
-   * no scooter, which the map shows only to a rider asking for bikes (docs/bikes-beta.md). It is in
+   * their e-bikes alone, Barcelona's and Dresden's, in towns the catalog has for their scooters or towns of bikes alone
+   * (bikesOnlyProblem in scripts/country-catalog.mjs): the Node cache keeps its bikes and no scooter, which the map shows
+   * only to a rider asking for bikes (docs/bikes-beta.md). It is in
    * none of the scooter lists: the towns, their coverage, providers and health, the apps' catalogs,
    * parking and zones, curfews and pauses, and the alert on an empty feed.
    */
@@ -295,7 +302,7 @@ export function isRegionalSource(source: string): source is RegionalSource {
   return REGIONAL_SOURCES.has(source);
 }
 
-// Lime's and Voi's e-bikes in Dresden are app maps' too, of bikes alone (bikesOnly).
+// Lime's e-bikes in Barcelona and Voi's in Dresden are app maps' too, of bikes alone (bikesOnly).
 const APP_MAP_FEEDS = new Set(CATALOG_ENTRIES.filter(isAppMapSystem).map(system => `${regionalSource(system)}:${system.id}`));
 /** Whether the feed is an operator's app map, read in views as its app does (DATA_SOURCES.md). */
 export const isAppMapFeed = (feed: { id: string }) => APP_MAP_FEEDS.has(feed.id) ||

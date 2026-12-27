@@ -133,6 +133,7 @@ describe('the countries of data/countries.json', () => {
       'CH/DE/AT/IT/BE/NO/UK/PT/DK/LV/PL/HU/GR/CY/UA/RO/CZ/EE/LT/SK/BG/MD/SI/IE/MK/BA/XK: GeoNames · CC BY 4.0',
       'NL: OV-fiets · NS',
       'NL: OV-fiets fallback · openOV · CC BY-SA 3.0',
+      'NL: Dashboard Deelmobiliteit · CROW',
       'CA: City of Toronto · OGL Toronto',
     ]);
   });
@@ -483,7 +484,7 @@ describe('the countries of data/countries.json', () => {
       .toBe('us:ca:San Francisco\'s bikes reach 156 km across with the town');
     expect(bikesOnlyProblem([{ ...system, limeAppMap: true }], cities))
       .toBe('lyft_us_san_francisco: a feed of bikes alone is a public feed or Lime\'s or Voi\'s rider map, and has no limeAppMap');
-    // Lime's rider map, in a region of its e-bikes alone, as Dresden's: a refresh group of its grid, and no other app's key.
+    // Lime's rider map, in a region of its e-bikes alone, as Barcelona's: a refresh group of its grid, and no other app's key.
     const limeGroup = { ...system, id: 'lime_us_app_san_francisco_000', provider: 'lime', discoveryUrl: 'https://web-production.lime.bike/api/rider/v2/map/bike_pins',
       limeAppMap: true, limeAppRegion: 'REGION', limeMapTiles: [town] };
     expect(bikesOnlyProblem([limeGroup], cities)).toBeNull();
@@ -498,6 +499,15 @@ describe('the countries of data/countries.json', () => {
       .toBe('voi_us_app_384: a feed of bikes alone is a public feed or Lime\'s or Voi\'s rider map, and has no limeAppRegion');
     expect(bikesOnlyProblem([{ ...voiZone, provider: 'dott' }], cities))
       .toBe('voi_us_app_384: a feed of bikes alone is a public feed or Lime\'s or Voi\'s rider map, and has no voiAppZone');
+    // CROW's list of the Netherlands' shared vehicles, for the four operators read from it, there alone.
+    const crow = { id: 'lime_nl_crow', provider: 'lime', country: 'NL', city: 'Utrecht', center: [52.09, 5.12],
+      bounds: { south: 52.03, north: 52.14, west: 5.02, east: 5.2 }, discoveryUrl: 'https://api.datadeelmobiliteit.nl/vehicles',
+      bikesOnly: true, crowVehicles: true };
+    expect(bikesOnlyProblem([crow], cities)).toBeNull();
+    for (const wrong of [{ provider: 'felyx' }, { country: 'BE' }, { crowVehicles: 'lime' }]) {
+      expect(bikesOnlyProblem([{ ...crow, ...wrong }], cities))
+        .toBe('lime_nl_crow: crowVehicles is true, in the Netherlands, for lime, dott, voi, bolt');
+    }
     // In Switzerland, whose open data gives the rider maps' operators' bikes, a public feed, as nextbike's and Donkey's.
     expect(bikesOnlyProblem([{ ...limeGroup, country: 'CH' }], cities))
       .toBe('lime_us_app_san_francisco_000: Switzerland\'s open data gives its rider maps\' bikes; its other bikes come from a public feed or PubliBike\'s own station list (velospotStations)');

@@ -66,7 +66,7 @@ it('keeps a market\'s seasonal pause, for every one of its groups', () => {
   expect('seasonal' in result.systems[1]).toBe(false);
 });
 
-it('marks a market of e-bikes alone, as Dresden\'s, for every one of its groups', () => {
+it('marks a market of e-bikes alone, as Barcelona\'s, for every one of its groups', () => {
   const market = { country: 'DE', city: 'Dresden', center: [.015, .015], timeZone: 'Europe/Berlin', regionToken: 'dresden', bikesOnly: true,
     serviceAreas: [{ polygon: '???ozDozD??nzDnzD?' }], sourceDocuments: ['https://assets.lime.bike/zones_attributes/example.json'] };
   const result = limeAppCatalogs({ verifiedOn: '2026-11-30', markets: [market, { ...market, city: 'Leipzig', bikesOnly: undefined }] },
@@ -107,7 +107,7 @@ it('reads a scooter town\'s e-bikes past its scooter zone, as London\'s, in a ma
     if (lat > .03 && lat < .09 && lng > .03 && lng < .09) continue;
     expect(tiles.some(tile => boundsContainPoint(tile, lat, lng))).toBe(true);
   }
-  // A town of e-bikes alone keeps its own name, as Dresden's.
+  // A town of e-bikes alone keeps its own name, as Barcelona's.
   const alone = limeAppCatalogs({ verifiedOn: '2026-11-30', markets: [{ ...bikes, city: 'Potters Bar' }] }, [{ code: 'GB', catalog: 'gb.json' }],
     () => ({ systems: [] }), { decodeLimeArea, limeAreaGrid }).get('gb.json').systems;
   expect(alone.map(system => system.id)).toEqual(['lime_gb_app_potters_bar']);

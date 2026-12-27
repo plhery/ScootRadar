@@ -1554,6 +1554,497 @@
       },
       "discoveryUrl": "https://api.ridecheck.app/gbfs/v3/schiedam/gbfs.json",
       "bikesOnly": true
+    },
+    {
+      "id": "lime_nl_crow",
+      "country": "NL",
+      "provider": "lime",
+      "city": "Utrecht",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        52.0907,
+        5.1107
+      ],
+      "bounds": {
+        "south": 51.531,
+        "north": 52.591,
+        "west": 4.201,
+        "east": 6.215
+      },
+      "discoveryUrl": "https://api.datadeelmobiliteit.nl/vehicles",
+      "crowVehicles": true,
+      "areas": [
+        {
+          "city": "Utrecht",
+          "center": [
+            52.0907,
+            5.1107
+          ],
+          "bounds": {
+            "south": 52.0458,
+            "north": 52.1448,
+            "west": 4.9658,
+            "east": 5.1994
+          }
+        },
+        {
+          "city": "Rotterdam",
+          "center": [
+            51.9234,
+            4.4697
+          ],
+          "bounds": {
+            "south": 51.8576,
+            "north": 51.9766,
+            "west": 4.3871,
+            "east": 4.5817
+          }
+        },
+        {
+          "city": "Den Haag",
+          "center": [
+            52.0813,
+            4.323
+          ],
+          "bounds": {
+            "south": 52.0123,
+            "north": 52.1253,
+            "west": 4.201,
+            "east": 4.3777
+          }
+        },
+        {
+          "city": "Zwolle",
+          "center": [
+            52.5058,
+            6.0909
+          ],
+          "bounds": {
+            "south": 52.438,
+            "north": 52.591,
+            "west": 5.9992,
+            "east": 6.215
+          }
+        },
+        {
+          "city": "Tilburg",
+          "center": [
+            51.5602,
+            5.0864
+          ],
+          "bounds": {
+            "south": 51.531,
+            "north": 51.6001,
+            "west": 4.9616,
+            "east": 5.1291
+          }
+        },
+        {
+          "city": "Zeist",
+          "center": [
+            52.0891,
+            5.2397
+          ],
+          "bounds": {
+            "south": 52.0637,
+            "north": 52.1611,
+            "west": 5.1884,
+            "east": 5.3291
+          }
+        },
+        {
+          "city": "Nieuwegein",
+          "center": [
+            52.0336,
+            5.0893
+          ],
+          "bounds": {
+            "south": 51.995,
+            "north": 52.066,
+            "west": 5.0582,
+            "east": 5.1358
+          }
+        },
+        {
+          "city": "Bilthoven",
+          "center": [
+            52.1295,
+            5.2051
+          ],
+          "bounds": {
+            "south": 52.0824,
+            "north": 52.1824,
+            "west": 5.1176,
+            "east": 5.2342
+          },
+          "aliases": [
+            "De Bilt"
+          ]
+        },
+        {
+          "city": "Schiedam",
+          "center": [
+            51.9215,
+            4.4077
+          ],
+          "bounds": {
+            "south": 51.8942,
+            "north": 51.9512,
+            "west": 4.3524,
+            "east": 4.424
+          }
+        },
+        {
+          "city": "Maarssen",
+          "center": [
+            52.1357,
+            5.0314
+          ],
+          "bounds": {
+            "south": 52.1143,
+            "north": 52.1573,
+            "west": 4.9623,
+            "east": 5.112
+          },
+          "aliases": [
+            "Stichtse Vecht"
+          ]
+        },
+        {
+          "city": "Woerden",
+          "center": [
+            52.0854,
+            4.8928
+          ],
+          "bounds": {
+            "south": 52.0665,
+            "north": 52.1315,
+            "west": 4.8208,
+            "east": 5.0094
+          }
+        },
+        {
+          "city": "Delft",
+          "center": [
+            52.0065,
+            4.3574
+          ],
+          "bounds": {
+            "south": 51.9738,
+            "north": 52.0288,
+            "west": 4.3144,
+            "east": 4.3995
+          }
+        },
+        {
+          "city": "Bunnik",
+          "center": [
+            52.0634,
+            5.1959
+          ],
+          "bounds": {
+            "south": 52.018,
+            "north": 52.0823,
+            "west": 5.1487,
+            "east": 5.2568
+          }
+        },
+        {
+          "city": "Vianen",
+          "center": [
+            51.989,
+            5.0936
+          ],
+          "bounds": {
+            "south": 51.9649,
+            "north": 52.0059,
+            "west": 5.06,
+            "east": 5.1406
+          },
+          "aliases": [
+            "Vijfheerenlanden"
+          ]
+        },
+        {
+          "city": "Capelle aan den IJssel",
+          "center": [
+            51.938,
+            4.5672
+          ],
+          "bounds": {
+            "south": 51.9075,
+            "north": 51.9687,
+            "west": 4.5309,
+            "east": 4.6015
+          }
+        }
+      ],
+      "bikesOnly": true
+    },
+    {
+      "id": "dott_nl_crow",
+      "country": "NL",
+      "provider": "dott",
+      "city": "Eindhoven",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        51.4422,
+        5.4803
+      ],
+      "bounds": {
+        "south": 51.4023,
+        "north": 53.2572,
+        "west": 5.3556,
+        "east": 6.6653
+      },
+      "discoveryUrl": "https://api.datadeelmobiliteit.nl/vehicles",
+      "crowVehicles": true,
+      "areas": [
+        {
+          "city": "Eindhoven",
+          "center": [
+            51.4422,
+            5.4803
+          ],
+          "bounds": {
+            "south": 51.4023,
+            "north": 51.508,
+            "west": 5.3556,
+            "east": 5.5378
+          },
+          "aliases": [
+            "Veldhoven"
+          ]
+        },
+        {
+          "city": "Groningen",
+          "center": [
+            53.2116,
+            6.5665
+          ],
+          "bounds": {
+            "south": 53.1585,
+            "north": 53.2572,
+            "west": 6.4923,
+            "east": 6.6653
+          }
+        }
+      ],
+      "bikesOnly": true
+    },
+    {
+      "id": "voi_nl_crow",
+      "country": "NL",
+      "provider": "voi",
+      "city": "Groningen",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        53.2116,
+        6.5665
+      ],
+      "bounds": {
+        "south": 52.1078,
+        "north": 53.2687,
+        "west": 5.0114,
+        "east": 6.6863
+      },
+      "discoveryUrl": "https://api.datadeelmobiliteit.nl/vehicles",
+      "crowVehicles": true,
+      "areas": [
+        {
+          "city": "Groningen",
+          "center": [
+            53.2116,
+            6.5665
+          ],
+          "bounds": {
+            "south": 53.1576,
+            "north": 53.2687,
+            "west": 6.4582,
+            "east": 6.6863
+          }
+        },
+        {
+          "city": "Amersfoort",
+          "center": [
+            52.1529,
+            5.3748
+          ],
+          "bounds": {
+            "south": 52.1099,
+            "north": 52.2189,
+            "west": 5.3021,
+            "east": 5.4698
+          }
+        },
+        {
+          "city": "Hilversum",
+          "center": [
+            52.2263,
+            5.1808
+          ],
+          "bounds": {
+            "south": 52.1753,
+            "north": 52.2883,
+            "west": 5.0977,
+            "east": 5.2234
+          }
+        },
+        {
+          "city": "Loosdrecht",
+          "center": [
+            52.2034,
+            5.1384
+          ],
+          "bounds": {
+            "south": 52.1674,
+            "north": 52.2884,
+            "west": 5.02,
+            "east": 5.1516
+          },
+          "aliases": [
+            "Wijdemeren",
+            "Kortenhoef"
+          ]
+        },
+        {
+          "city": "Soest",
+          "center": [
+            52.1677,
+            5.2996
+          ],
+          "bounds": {
+            "south": 52.1078,
+            "north": 52.2088,
+            "west": 5.2388,
+            "east": 5.3555
+          }
+        },
+        {
+          "city": "Huizen",
+          "center": [
+            52.2954,
+            5.2501
+          ],
+          "bounds": {
+            "south": 52.2522,
+            "north": 52.3156,
+            "west": 5.1804,
+            "east": 5.3072
+          },
+          "aliases": [
+            "Blaricum"
+          ]
+        },
+        {
+          "city": "Bussum",
+          "center": [
+            52.2813,
+            5.1579
+          ],
+          "bounds": {
+            "south": 52.2533,
+            "north": 52.3423,
+            "west": 5.0114,
+            "east": 5.2361
+          },
+          "aliases": [
+            "Gooise Meren",
+            "Naarden"
+          ]
+        },
+        {
+          "city": "Baarn",
+          "center": [
+            52.2079,
+            5.2822
+          ],
+          "bounds": {
+            "south": 52.1629,
+            "north": 52.2299,
+            "west": 5.2077,
+            "east": 5.3394
+          }
+        },
+        {
+          "city": "Eemnes",
+          "center": [
+            52.253,
+            5.2573
+          ],
+          "bounds": {
+            "south": 52.2096,
+            "north": 52.286,
+            "west": 5.1845,
+            "east": 5.3202
+          },
+          "aliases": [
+            "Laren"
+          ]
+        }
+      ],
+      "bikesOnly": true
+    },
+    {
+      "id": "bolt_nl_crow",
+      "country": "NL",
+      "provider": "bolt",
+      "city": "Nijmegen",
+      "timeZone": "Europe/Amsterdam",
+      "center": [
+        51.8428,
+        5.8534
+      ],
+      "bounds": {
+        "south": 51.7961,
+        "north": 52.3004,
+        "west": 5.7674,
+        "east": 6.9831
+      },
+      "discoveryUrl": "https://api.datadeelmobiliteit.nl/vehicles",
+      "crowVehicles": true,
+      "areas": [
+        {
+          "city": "Nijmegen",
+          "center": [
+            51.8428,
+            5.8534
+          ],
+          "bounds": {
+            "south": 51.7961,
+            "north": 51.8891,
+            "west": 5.7674,
+            "east": 5.9029
+          }
+        },
+        {
+          "city": "Enschede",
+          "center": [
+            52.2217,
+            6.8898
+          ],
+          "bounds": {
+            "south": 52.1822,
+            "north": 52.2545,
+            "west": 6.8195,
+            "east": 6.9831
+          }
+        },
+        {
+          "city": "Hengelo",
+          "center": [
+            52.2624,
+            6.7936
+          ],
+          "bounds": {
+            "south": 52.2395,
+            "north": 52.3004,
+            "west": 6.7532,
+            "east": 6.8357
+          }
+        }
+      ],
+      "bikesOnly": true
     }
   ]
 }

@@ -14,7 +14,7 @@ const sameGrid = (kept, grid) => kept && kept.cells === grid.cells &&
  * one entry, its grid of local views, which src/lib/limeGrid.ts splits into the refresh groups,
  * its town's seasonal pause where a standing rule sets one, as Laval's by-law, and the other
  * towns its service area takes in that count on their own, as Garden City in Boise's. A market whose
- * zones are its e-bikes', with no scooter zone (bikesOnly, Dresden's since 30 November 2026), is read for
+ * zones are its e-bikes', with no scooter zone (bikesOnly, Barcelona's since 30 November 2026), is read for
  * its e-bikes alone, in a town the catalogs have for other operators' scooters (bikesOnlyProblem). A
  * scooter town's e-bike zones beyond its scooters' (London's) are such a market beside the town's own,
  * whose id takes `_bikes` and whose views leave out those its scooter zones hold whole.

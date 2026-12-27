@@ -326,6 +326,21 @@ function dockedBikes(system, feedTypes, information, status) {
   return { available, lastUpdated: status.last_updated ?? status.lastUpdatedOther ?? status.last_update };
 }
 
+// CROW's list of the Netherlands' shared vehicles, not a GBFS discovery (crowVehicles, src/lib/crowVehicles.ts): the bikes
+// of the entry's operator free to rent in its areas, as of the list's time.
+async function crowVehicles(system, result) {
+  const answer = await json(system.discoveryUrl);
+  if (!Array.isArray(answer?.data?.vehicles)) throw new Error('CROW vehicle list is missing');
+  const availableBikes = answer.data.vehicles.filter(({ system_id, form_factor, is_reserved, is_disabled, lat, lon }) =>
+    system_id === system.provider && form_factor === 'bicycle' && is_reserved === false && is_disabled === false &&
+    system.areas.some(({ bounds }) => lat >= bounds.south && lat <= bounds.north && lon >= bounds.west && lon <= bounds.east)).length;
+  const updatedAt = Date.parse(answer.last_updated);
+  const ageSeconds = Math.round((Date.now() - updatedAt) / 1000);
+  if (!Number.isFinite(updatedAt) || ageSeconds > 900 || ageSeconds < -300) throw new Error('Status timestamp missing or out of date');
+  return { ...result, state: 'ok', version: 'crow-vehicles', availableBikes, withBattery: 0, withRange: 0, withRentalLink: 0,
+    updatedAt: new Date(updatedAt).toISOString(), ageSeconds };
+}
+
 async function inspect(system) {
   const result = { system: system.id, country: system.country, city: system.city, provider: system.provider, discoveryUrl: system.discoveryUrl };
   try {
@@ -334,6 +349,7 @@ async function inspect(system) {
     if (system.urbanSharingDockGroups) return await dockGroups(system, result);
     if (system.bordeauxVcub) return await vcubStations(system, result);
     if (system.stadtradStations) return await stadtradStations(system, result);
+    if (system.crowVehicles) return await crowVehicles(system, result);
     if (isAppMap(system) && apps === 'cache') return cachedFeed(system, result, 'app-map (cache)');
     if (behindToken(system) && apps === 'cache') return cachedFeed(system, result, 'gbfs (cache)');
     if (isAppMap(system)) {
