@@ -620,7 +620,7 @@
       "kickscooters[].alliance": "which app shares the vehicle; provider says whose",
       "kickscooters[].manufacture_by": "maker, not shown",
       "kickscooters[].img_url": "picture of the pin in the operator's app",
-      "kickscooters[].badges": "labels the operator's app puts on a few vehicles; their words are not known, and the map shows none",
+      "kickscooters[].badges[].**": "labels the operator's app puts on a few vehicles; their words are not known, and the map shows none",
       "service_area_centers[].**": "centres of the operator's areas",
       "nodes[].**": "parking spots of the operator's map"
     }
