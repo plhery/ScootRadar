@@ -236,7 +236,8 @@ same, as its [service page](https://luup.sc/service/) says (26 December 2026). I
 Tokyo's wards beyond the Arakawa (Edogawa, Katsushika and Adachi) a minute costs
 ¥15: LUUP [opened there](https://luup.sc/news/2026-02-05-tokyo-east/) at that price in
 February 2026 and left it so when Tokyo's [rose](https://luup.sc/news/2026-07-31-tokyo/)
-on 1 September; five boxes along the river stand for them. Since February LUUP may also
+on 1 September. LUUP's map says of each port which of its two Tokyo regions it is in, and
+those of `tokyo-east` get that price. Since February LUUP may also
 take up to its whole price more or less for a ride, late at night or where a port has too
 few or too many vehicles, and says so in its app before the ride: the map can't. Bird publishes no prices on
 its sites, and Lime only for New York and San Francisco, so most of their systems

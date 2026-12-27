@@ -2197,6 +2197,20 @@ hold none but paused feeds, and can end the same way.
   scooters on 24 December against about 650 in October, with no reason found.
   Bird's own [list of cities](https://bird.co/) still names it, and no longer
   names Phoenix, Mesa or Scottsdale.
+- **Mid-January 2027, then 1 April:** Lime in Minneapolis and St. Paul
+  (`lime_us_app_minneapolis`, `lime_us_app_st_paul`), paused from 23 December
+  2026 until the streets are clear: 396 and 77 scooters on 22 December, none in
+  any of their 41 groups of local views read since 18:48 UTC on the 23rd, the
+  day of the snowstorm for which both cities declared a snow emergency ([Fox
+  9](https://fox9.com/news/minneapolis-snow-emergency-parking-rules-dec-23-2026)).
+  Neither Lime nor the cities say that they are away: last winter Lime kept
+  1,000 to 1,500 scooters out in Minneapolis ([Better Bike Share
+  Partnership](https://betterbikeshare.org/2025/12/11/a-look-at-shared-micromobility-in-the-winter/)),
+  so they may be back in weeks, and the map shows them by itself when they are.
+  Back in January, take the pause out: it stood on one snowstorm, and would
+  come again each 23 December. In St. Paul the season cannot run past 31
+  December, and starts again about 15 April. Milwaukee, all year round, went
+  from 1,211 scooters on 22 December to 664 on the 27th and is not paused.
 - **2 January 2027:** Ludwigsburg. The city's contracts with Dott and Zeus end
   with 2026, and Lime and Voi replace them from 1 January 2027, at most 200
   scooters each
@@ -2524,8 +2538,12 @@ hold none but paused feeds, and can end the same way.
   day: see whether either has vehicles again.
 - **February 2027:** Helsinki drafts its 2027 permit terms from this
   season's data: see whether they ask operators for a public feed.
-- **23 January 2027:** Neuron's scooters in Wollongong: the trial ends on the
-  22nd, and the town leaves the catalog if they are gone.
+- **22 January 2027, then the 23rd:** Neuron's scooters in Wollongong: the trial
+  ends on the 22nd, and the town leaves the catalog if they are gone. It is also
+  the town the map opens on for a device on Sydney's time, Canberra's too, that
+  shares no place (`src/generated/startCities.ts`): without it the next
+  `npm run generate:providers` gives them Canberra again. If it stays in the
+  catalog without scooters, they must open on Canberra all the same.
 - **February 2027:** New South Wales's scooter trials (Wollongong and
   Forster-Tuncurry) end on 22 January 2027 and the state decides what
   follows: look for a public feed, and check Flamingo `sydney` sooner than
@@ -2755,19 +2773,6 @@ hold none but paused feeds, and can end the same way.
   each year. Read them from March: the day a feed is back gives its `until`,
   one still empty in May is retired if its operator has left, and in autumn
   2027 `from` moves if the feed empties on another day.
-- **1 April 2027:** Lime in Minneapolis and St. Paul (`lime_us_app_minneapolis`,
-  `lime_us_app_st_paul`), paused from 23 December 2026 until the streets are
-  clear: 396 and 77 scooters on 22 December, none in any of their 41 groups of
-  local views read since 18:48 UTC on the 23rd, the day of the snowstorm for
-  which both cities declared a snow emergency
-  ([Fox 9](https://fox9.com/news/minneapolis-snow-emergency-parking-rules-dec-23-2026)).
-  Neither Lime nor the cities say that they are away: last winter Lime kept
-  1,000 to 1,500 scooters out in Minneapolis ([Better Bike Share
-  Partnership](https://betterbikeshare.org/2025/12/11/a-look-at-shared-micromobility-in-the-winter/)),
-  so they may be back in weeks, and the map shows them by itself when they are.
-  In St. Paul the season cannot run past 31 December, and starts again about
-  15 April. Milwaukee, all year round, went from 1,211 scooters on 22 December
-  to 664 on the 27th and is not paused.
 - **1 April 2027:** two more towns paused since 23 December 2026, whose closing
   is written down, so they did not wait for three empty days:
   - Voi Helsinki (`voi_fi_app_49`), taken in by steps from 2,906 scooters on 8

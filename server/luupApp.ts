@@ -3,6 +3,7 @@ import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { feedFields } from '../src/lib/feedFields';
 import { boundsContainPoint, haversineM } from '../src/lib/geo';
+import { withListedPricing } from '../src/lib/listedPrices';
 import { spotShownTo, stationName, type KeptSpot } from '../src/lib/parking';
 import type { RegionalScooterSystem } from '../src/lib/regionalScooterSystems';
 import type { CollectableScooterFeed, SourceVehicles } from '../src/lib/scooterFeeds';
@@ -209,7 +210,7 @@ function portOpen(port: Record<string, unknown>, now: number): boolean {
   return allowed(day) && (opens.Hol == null && closes.Hol == null || allowed('Hol'));
 }
 
-interface Port { id: string; lat: number; lng: number; name: unknown; scooters: number; ebikes: number; takes: readonly VehicleKind[] }
+interface Port { id: string; cityId: string; lat: number; lng: number; name: unknown; scooters: number; ebikes: number; takes: readonly VehicleKind[] }
 
 const list = (value: unknown): unknown[] => Array.isArray(value) ? value : [];
 const labelsOf = (port: Record<string, unknown>) => list(port.labels).map(label => String(object(label)?.label ?? ''));
@@ -270,20 +271,24 @@ function openPorts(payload: unknown, system: RegionalScooterSystem, now: number)
       !Number.isSafeInteger(count) || (count as number) < 0 || (count as number) > 500) throw new Error('Invalid LUUP port');
     const open = port.isAvailable && portOpen(port, now) && boundsContainPoint(system.bounds, location.latitude, location.longitude) &&
       !PRIVATE_NOTE.test(noteOf(port)) && !labelsOf(port).some(label => PRIVATE_LABEL.test(label) && !PRICE_LABEL.test(label));
-    ports.set(port.portId, open ? { id: port.portId, lat: location.latitude, lng: location.longitude, name: port.name,
+    ports.set(port.portId, open ? { id: port.portId, cityId: port.cityId, lat: location.latitude, lng: location.longitude, name: port.name,
       scooters: count as number, ebikes: ebikesAt(port), takes: ridesEndingAt(port) } : undefined);
   }
   return [...ports.values()].filter(port => port !== undefined);
 }
 
-/** The scooters and e-bikes of a port, each at its very point. A scooter's id is what it was before the e-bikes were read. */
-const vehiclesAt = (ports: readonly Port[], system: RegionalScooterSystem): Vehicle[] => ports.flatMap(port => {
+/**
+ * The scooters and e-bikes of a port, each at its very point. A scooter's id is what it was before the e-bikes were read.
+ * They get their price here, where LUUP's own region of the port is known: a minute costs less in `tokyo-east` than in the
+ * rest of Tokyo (data/listed-prices.json).
+ */
+const vehiclesAt = (ports: readonly Port[], system: RegionalScooterSystem, now: number): Vehicle[] => ports.flatMap(port => {
   const each = (count: number, id: string, kind?: Pick<Vehicle, 'vehicle_type'>) => Array.from({ length: count }, (_, index): Vehicle => ({
     provider: 'luup', vehicle_id: `${id}:${index + 1}`, ...kind,
     lat: port.lat, lng: port.lng, battery: null, range_m: null, deep_link: null, distance_m: null,
   }));
   const id = `${system.id}:station:${port.id}`;
-  return [...each(port.scooters, id), ...each(port.ebikes, `${id}:ebike`, { vehicle_type: 'ebike' })];
+  return withListedPricing(system, [...each(port.scooters, id), ...each(port.ebikes, `${id}:ebike`, { vehicle_type: 'ebike' })], now, port.cityId);
 });
 
 /**
@@ -298,7 +303,7 @@ const spotsAt = (ports: readonly Port[], system: RegionalScooterSystem): KeptSpo
 });
 
 export const parseLuupPorts = (payload: unknown, system: RegionalScooterSystem, now = Date.now()): Vehicle[] =>
-  vehiclesAt(openPorts(payload, system, now), system);
+  vehiclesAt(openPorts(payload, system, now), system, now);
 
 // Tokyo's, Kawasaki's and Yokohama's circles overlap, and each of their reads took over 20 seconds, of largely
 // the same ports (29 October 2026). They are read as one circle around the three, come due together, and share
@@ -373,7 +378,7 @@ export async function collectLuupRegion(system: RegionalScooterSystem, read = sh
   // a rider starts.
   const locations = spotsAt(ports, system);
   countLuupPorts(payload, system, observedAt, locations.filter(spot => spotShownTo(SCOOTERS_ONLY, spot)).length);
-  return { observedAt, stale: false, vehicles: vehiclesAt(ports, system), parking: { locations, observedAt, stale: false } };
+  return { observedAt, stale: false, vehicles: vehiclesAt(ports, system, observedAt), parking: { locations, observedAt, stale: false } };
 }
 
 export function withLuupAppCollectors(feeds: CollectableScooterFeed[], systems: readonly RegionalScooterSystem[]) {

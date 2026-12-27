@@ -907,38 +907,7 @@
       "systems": [
         "luup_jp_shibuya"
       ],
-      "bounds": [
-        {
-          "south": 35.646,
-          "west": 139.855,
-          "north": 35.890346,
-          "east": 140.005906
-        },
-        {
-          "south": 35.722,
-          "west": 139.837,
-          "north": 35.890346,
-          "east": 140.005906
-        },
-        {
-          "south": 35.731,
-          "west": 139.831,
-          "north": 35.890346,
-          "east": 140.005906
-        },
-        {
-          "south": 35.736,
-          "west": 139.815,
-          "north": 35.890346,
-          "east": 140.005906
-        },
-        {
-          "south": 35.763,
-          "west": 139.763,
-          "north": 35.890346,
-          "east": 140.005906
-        }
-      ],
+      "area": "tokyo-east",
       "currency": "JPY",
       "unlock_fee_minor_units": 5000,
       "minute_fee_minor_units": 1500,
@@ -953,38 +922,7 @@
         "luup_jp_shibuya"
       ],
       "vehicle_type": "ebike",
-      "bounds": [
-        {
-          "south": 35.646,
-          "west": 139.855,
-          "north": 35.890346,
-          "east": 140.005906
-        },
-        {
-          "south": 35.722,
-          "west": 139.837,
-          "north": 35.890346,
-          "east": 140.005906
-        },
-        {
-          "south": 35.731,
-          "west": 139.831,
-          "north": 35.890346,
-          "east": 140.005906
-        },
-        {
-          "south": 35.736,
-          "west": 139.815,
-          "north": 35.890346,
-          "east": 140.005906
-        },
-        {
-          "south": 35.763,
-          "west": 139.763,
-          "north": 35.890346,
-          "east": 140.005906
-        }
-      ],
+      "area": "tokyo-east",
       "currency": "JPY",
       "unlock_fee_minor_units": 5000,
       "minute_fee_minor_units": 1500,

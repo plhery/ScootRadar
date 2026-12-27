@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import { collectSnapshotFeed, smoothedCollectionMs } from './collectFeed';
-import { buildCityOverview, querySnapshot, type FeedSnapshot } from '../src/lib/scooterSnapshots';
+import { backInPause, bikesRunInPause, buildCityOverview, querySnapshot, type FeedSnapshot } from '../src/lib/scooterSnapshots';
 import type { ParkingSnapshot } from '../src/lib/parking';
 import { StatusTimestampError } from '../src/lib/feedValidation';
 import { LimeAccountError } from './limeApp';
@@ -92,7 +92,7 @@ it('reads no parking of a feed on its seasonal break until it lists vehicles aga
   warning.mockRestore();
 });
 
-it('lists nothing in a break while the whole fleet stands in one yard, and all of it once some are out', async () => {
+it('lists nothing of Veo\'s in a break while the whole fleet stands in one yard, and all of it once some are out', async () => {
   const now = Date.now();
   const bounds = { south: 43.1, west: -77.7, north: 43.3, east: -77.5 };
   const scooter = (index: number, lat: number) => ({ provider: 'veo', vehicle_id: `v${index}`, lat, lng: -77.624, battery: 80, range_m: null,
@@ -111,6 +111,25 @@ it('lists nothing in a break while the whole fleet stands in one yard, and all o
   // Out of a break one spot says too little.
   expect(await listed(yard, false)).toBe(40);
 });
+
+it.each([['round one station', 12, 0], ['along the streets', 12, 0.005], ['nine at one station', 9, 0]])(
+  "shows what another operator's feed lists in a break, which ends with it: %s", async (_, count, apart) => {
+    const now = Date.parse('2027-01-20T17:00:00Z');
+    const definition = { id: 'canada:bird_ca_ottawa', provider: 'bird' as const, source: 'canada' as const, host: 'test',
+      coverage: [{ south: 45.2, west: -75.9, north: 45.6, east: -75.4 }] };
+    const back = async (vehicle_type?: 'ebike') => {
+      let record!: FeedSnapshot;
+      const vehicles = Array.from({ length: count }, (_, index) => ({ provider: 'bird', vehicle_id: `v${index}`, lat: 45.42 + index * apart + index % 3 * 0.0004,
+        lng: -75.69 + index % 4 * 0.0004, battery: 80, range_m: null, distance_m: null, deep_link: null, ...vehicle_type && { vehicle_type } }));
+      await collectSnapshotFeed({ ...definition, collect: async () => ({ vehicles, observedAt: now, stale: false }) }, undefined,
+        published => { record = published; }, undefined, true);
+      return record;
+    };
+    const scooters = await back();
+    expect([scooters.vehicles.length, backInPause(scooters)]).toEqual([count, true]);
+    const bikes = await back('ebike');
+    expect([bikes.vehicles.length, bikesRunInPause(bikes)]).toEqual([count, true]);
+  });
 
 it('keeps a region closed for the season closed through a failed collection', async () => {
   const now = Date.now();

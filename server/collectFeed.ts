@@ -45,8 +45,9 @@ export const smoothedCollectionMs = (previous: number | undefined, took: number)
  * Collects the feed and publishes its record. A feed in its seasonal pause (`paused`, snapshotPaused) is expected to
  * fail: nextbike's small towns answer 404 all winter, Frýdek-Místek's from 7 December 2026 to its season in March, and
  * its retries logged 144 failures a day. In a pause only the first failure of a run is logged, marked paused. And a feed
- * that still lists its fleet in the storehouse as free lists nothing then, until scooters stand elsewhere again: all 331
- * of Veo's in Rochester stood in one yard on 27 December 2026.
+ * of Veo's, which lists a fleet in the storehouse as free, lists nothing then, until scooters stand elsewhere again: all
+ * 331 in Rochester stood in one yard on 27 December 2026. Of Veo's alone: another operator's feed is empty, as a rule,
+ * while its scooters are in store, and the first ones it puts back may well all wait round one station.
  */
 export async function collectSnapshotFeed(
   definition: CollectableScooterFeed,
@@ -61,7 +62,7 @@ export async function collectSnapshotFeed(
   const started = performance.now();
   try {
     const result = await definition.collect();
-    const vehicles = paused && inStorehouse(result.vehicles) ? [] : result.vehicles;
+    const vehicles = paused && definition.provider === 'veo' && inStorehouse(result.vehicles) ? [] : result.vehicles;
     const kinds = askedKinds(result.kinds);
     // A collection of scooters alone keeps the bikes the last one that asked for them read, to stand faded.
     const kept = kinds && !kinds.includes('bike') && !result.skipped ? keptBikes(old) : undefined;

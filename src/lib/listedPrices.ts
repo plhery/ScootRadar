@@ -17,8 +17,10 @@ export interface ListedPrice {
   systems: string[];
   /** The kind of bike this price is for; none for the scooters', which a bike never gets. */
   vehicle_type?: 'ebike' | 'bike';
-  /** Where a system's towns charge differently: the part of it this price is for, in one box or several. */
-  bounds?: MapBounds | MapBounds[];
+  /** Where a system's towns charge differently: the part of it this price is for. */
+  bounds?: MapBounds;
+  /** The same by the operator's own name for that part, where its app tells which of them a vehicle is in: LUUP's "tokyo-east". */
+  area?: string;
   /**
    * The days this price is for, where the operator charges differently on them and its feed gives
    * the same price every day: Beryl's Brighton feed gives its weekday 20p at weekends too. On those
@@ -56,13 +58,13 @@ export function listedPriceAge(entry: Pick<ListedPrice, 'checked'>, now: number)
 }
 
 type ListedPriceLookup = (
-  systemId: string, lat: number, lng: number, now: number, feedPricing?: RidePricing, kind?: string
+  systemId: string, lat: number, lng: number, now: number, feedPricing?: RidePricing, kind?: string, area?: string
 ) => RidePricing | undefined;
 
 /**
  * Looks up a vehicle's price among those entries, leaving out any older than staleAfterDays: its
  * listed price for the day, else the feed's, else its listed price for every day. Of its own kind
- * alone, "scooter" when not given.
+ * alone, "scooter" when not given. A price for an operator's area is for the vehicles said to be in it.
  */
 export function listedPriceLookup(entries: ListedPrice[], staleAfterDays: number): ListedPriceLookup {
   const bySystem = new Map<string, { entry: ListedPrice; pricing: RidePricing }[]>();
@@ -78,13 +80,13 @@ export function listedPriceLookup(entries: ListedPrice[], staleAfterDays: number
     for (const system of entry.systems) {
       const prices = bySystem.get(system) ?? [];
       // A price for part of a system goes before the system's own.
-      prices.splice(entry.bounds ? 0 : prices.length, 0, { entry, pricing });
+      prices.splice(entry.bounds || entry.area ? 0 : prices.length, 0, { entry, pricing });
       bySystem.set(system, prices);
     }
   }
-  return (systemId, lat, lng, now, feedPricing, kind = 'scooter') => {
+  return (systemId, lat, lng, now, feedPricing, kind = 'scooter', area) => {
     const here = bySystem.get(systemId)?.filter(({ entry }) => (entry.vehicle_type ?? 'scooter') === kind &&
-      (!entry.bounds || [entry.bounds].flat().some(box => boundsContainPoint(box, lat, lng)))) ?? [];
+      (!entry.bounds || boundsContainPoint(entry.bounds, lat, lng)) && (!entry.area || entry.area === area)) ?? [];
     const today = here.find(({ entry }) => entry.days?.includes(WEEKDAYS[localClock(now, entry.timeZone ?? 'UTC').weekday]));
     const match = today ?? (feedPricing ? undefined : here.find(({ entry }) => !entry.days));
     if (!match) return feedPricing;
@@ -108,15 +110,16 @@ const LISTED_SYSTEMS = new Set(LISTED_PRICES.flatMap(entry => entry.systems));
 /**
  * A collection's scooters with their system's listed price, where they have none: the app maps,
  * Voi's, Lime's, Dott's or Bolt's, carry no price, so their scooters get the one the operator or
- * the city publishes, as a feed's do in scooterFeeds.ts.
+ * the city publishes, as a feed's do in scooterFeeds.ts. `area` is the operator's name for where these ones are, if its app
+ * gives one.
  */
-export function withListedPricing(system: { id: string; limeMapTiles?: unknown }, vehicles: Vehicle[], now: number): Vehicle[] {
+export function withListedPricing(system: { id: string; limeMapTiles?: unknown }, vehicles: Vehicle[], now: number, area?: string): Vehicle[] {
   const id = listedPriceSystem(system);
   if (!LISTED_SYSTEMS.has(id)) return vehicles;
   return vehicles.map(vehicle => {
     if (vehicle.pricing) return vehicle;
     // A bike never gets the scooters' (docs/bikes-beta.md).
-    const pricing = listedPricing(id, vehicle.lat, vehicle.lng, now, undefined, vehicle.vehicle_type);
+    const pricing = listedPricing(id, vehicle.lat, vehicle.lng, now, undefined, vehicle.vehicle_type, area);
     return pricing ? { ...vehicle, pricing } : vehicle;
   });
 }

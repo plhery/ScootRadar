@@ -27,7 +27,9 @@ than observed individual vehicle identities.
 Nagoya, Kawasaki, Yokohama, Sendai, Fukuoka, Hiroshima, Kobe, Utsunomiya,
 Takamatsu, Hamamatsu, Sapporo, Kitakyushu, Tsu, Naha, Onojo and Okazaki.
 Tokyo combines the app's `shibuya` and `tokyo-east` regions; Osaka combines
-`osaka` and `yodogawa`. Bounds enclose the app's service-area polygons, with a
+`osaka` and `yodogawa`. A minute costs less in `tokyo-east`, and a vehicle there
+gets that price by its port's `cityId`, wherever the port stands (`area` in
+`data/listed-prices.json`). Bounds enclose the app's service-area polygons, with a
 small margin. A circumscribed circle covers each complete city in one read.
 Tokyo, Kawasaki and Yokohama share one: a circle 42 km in radius around the
 three, collected for all of them at once and shared out by city id. Read

@@ -75,6 +75,19 @@ describe('LUUP station counts', () => {
     }
   });
 
+  it.each([
+    // Three ports of LUUP's eastern region that a line drawn along the Arakawa left out, and one at Nishiarai Station.
+    ['tokyo-east', '906800205', 35.761785, 139.8098016, 1500], ['tokyo-east', '906800163', 35.7618944, 139.76907, 1500],
+    ['tokyo-east', '906800235', 35.7778579, 139.7629446, 1500], ['tokyo-east', 'nishiarai', 35.7774, 139.7903, 1500],
+    // One of its main region at Kita-Senju Station, and at Nishiarai's place.
+    ['shibuya', 'kita-senju', 35.7497, 139.8049, 2500], ['shibuya', 'far-bank', 35.7774, 139.7903, 2500],
+  ])("prices the vehicles of a port of %s (%s) as LUUP's region does, wherever it stands", (cityId, id, latitude, longitude, minute) => {
+    const vehicles = parseLuupPorts([port(id, { cityId, location: { latitude, longitude }, availableKickboardCount: 1, availableCycleCount: 1 })],
+      region, Date.parse('2026-12-27T03:00:00Z'));
+    expect(vehicles.map(({ vehicle_type, pricing }) => [vehicle_type, pricing?.unlock_fee_minor_units, pricing?.minute_fee_minor_units]))
+      .toEqual([[undefined, 5000, minute], ['ebike', 5000, minute]]);
+  });
+
   it('deduplicates ports, keeps stable ordinal ids when counts fall, and supports large real ports', () => {
     expect(parseLuupPorts([port(), port()], region, now)).toHaveLength(2);
     const smaller = parseLuupPorts([port('1', { availableKickboardCount: 1 })], region, now);

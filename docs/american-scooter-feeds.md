@@ -851,8 +851,8 @@ when Veo came back in 2026
 [Toledo](https://toledo.oh.gov/news/2026/03/09/city-and-university-of-toledo-launch-2026-veo-e-scooter-season),
 9 March), Cedar Rapids until 1 April, its season's first day, and New Brunswick
 until the streets are clear, as no season of its was found. In a pause the map
-leaves out a fleet that stands in one spot, and shows it again as soon as some of
-it stands elsewhere (`inStorehouse`, `server/mapChecks.ts`). Syracuse,
+leaves out a fleet of Veo's that stands in one spot, and shows it again as soon as
+some of it stands elsewhere (`inStorehouse`, `server/mapChecks.ts`). Syracuse,
 Cleveland, Carbondale and Urbana keep some scooters in the street, and run on.
 
 ## GCOO

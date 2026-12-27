@@ -958,9 +958,10 @@ before and names what is new. It is part of the daily check.
   Toledo, Bird's Eau Claire, nextbike in Kosovo and Banja Luka, and Zippy's Langebaan. It
   misses a yard that holds less than half, as Veo's in Columbus with a fifth.
   "Storehouse on the map" tells of each new one after a day. Pause the town if its season is
-  over: in a pause a feed with nine in ten of its vehicles in one spot, and at least 10, lists
-  nothing, until some stand elsewhere (`inStorehouse`, `server/collectFeed.ts`). A fleet on its
-  way in or out passes by itself.
+  over: in a pause a feed of Veo's with nine in ten of its vehicles in one spot, and at least
+  10, lists nothing, until some stand elsewhere (`inStorehouse`, `server/collectFeed.ts`).
+  Another operator's paused feed shows what it lists: if its yard shows too, add the operator
+  there. A fleet on its way in or out passes by itself.
 - **Feeds standing still.** Asked for more than a day without new data. The map says there
   is none, which is right, but "feed stopped" ends after three and a half days and the feed
   was then forgotten. "Feed standing still" stays until the data moves or somebody silences

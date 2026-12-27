@@ -64,6 +64,12 @@ describe('listedPriceLookup', () => {
     expect(lookup('bird_il_israel', 32.08, 34.78, now)?.plus_tax).toBeUndefined();
   });
 
+  it("gives a price for an operator's own area to the vehicles said to be in it, wherever they are", () => {
+    const areas = listedPriceLookup([{ ...CHICAGO, area: 'south-side', minute_fee_minor_units: 25 }, CHICAGO], 180);
+    const rate = (area?: string) => areas('lime_us_chicago', 41.88, -87.63, at('2026-10-18T12:00:00Z'), undefined, 'scooter', area)?.minute_fee_minor_units;
+    expect([rate('south-side'), rate('loop'), rate()]).toEqual([25, 39, 39]);
+  });
+
   it('drops a price once it is older than the limit', () => {
     expect(lookup('lime_us_chicago', 41.88, -87.63, at('2027-04-16T23:59:00Z'))).toBeDefined();
     expect(lookup('lime_us_chicago', 41.88, -87.63, at('2027-04-17T00:00:00Z'))).toBeUndefined();
@@ -236,10 +242,10 @@ describe('data/listed-prices.json', () => {
     }
   });
 
-  const luup = (id: string, lat: number, lng: number, vehicle_type?: 'ebike') => {
+  const luup = (id: string, lat: number, lng: number, vehicle_type?: 'ebike', area?: string) => {
     const vehicle: Vehicle = { provider: 'luup', vehicle_id: `${id}:station:port:1`, lat, lng, battery: null, range_m: null,
       deep_link: null, distance_m: null, ...vehicle_type && { vehicle_type } };
-    const [{ pricing }] = withListedPricing({ id }, [vehicle], at('2026-12-27T00:00:00Z'));
+    const [{ pricing }] = withListedPricing({ id }, [vehicle], at('2026-12-27T00:00:00Z'), area);
     expect(pricing, id).toMatchObject({ currency: 'JPY', unlock_fee_minor_units: 5000, listed_on: expect.any(String) });
     expect(formatRidePrice(pricing!.unlock_fee_minor_units, 'JPY', 'en', 'US')).toBe('¥50');
     return formatRidePrice(pricing!.minute_fee_minor_units, 'JPY', 'en', 'US');
@@ -253,15 +259,14 @@ describe('data/listed-prices.json', () => {
     expect(new Set(Object.values(others))).toEqual(new Set(['¥15']));
   });
 
-  it.each([undefined, 'ebike'] as const)("keeps LUUP's lower price for Tokyo's wards beyond the Arakawa (%s)", kind => {
-    const tokyo = (lat: number, lng: number) => luup('luup_jp_shibuya', lat, lng, kind);
-    // Kameari, Nishiarai, Kasai and Shin-Koiwa stations; then, on the near bank, Kita-Senju, Hirai, Akabane and Minami-Sunamachi.
-    expect([tokyo(35.7667, 139.8476), tokyo(35.7774, 139.7903), tokyo(35.6635, 139.8726), tokyo(35.717, 139.8577)]).toEqual(Array(4).fill('¥15'));
-    expect([tokyo(35.7497, 139.8049), tokyo(35.7063, 139.8424), tokyo(35.778, 139.7209), tokyo(35.6687, 139.8307)]).toEqual(Array(4).fill('¥25'));
+  it.each([undefined, 'ebike'] as const)("keeps LUUP's lower price for the ports it says are in its region of Tokyo's east (%s)", kind => {
+    // At Nishiarai Station, on the far bank of the Arakawa: the place alone never gives the lower price.
+    const tokyo = (area?: string) => luup('luup_jp_shibuya', 35.7774, 139.7903, kind, area);
+    expect([tokyo('tokyo-east'), tokyo('shibuya'), tokyo()]).toEqual(['¥15', '¥25', '¥25']);
   });
 
   it('gives each system at most one price for the whole of it, for each kind of vehicle', () => {
-    const whole = LISTED_PRICES.filter(entry => !entry.bounds && !entry.days)
+    const whole = LISTED_PRICES.filter(entry => !entry.bounds && !entry.area && !entry.days)
       .flatMap(entry => entry.systems.map(system => `${system} ${entry.vehicle_type ?? 'scooter'}`));
     expect(whole.length).toBe(new Set(whole).size);
   });
