@@ -3143,7 +3143,7 @@ extension ScooterModelsTests {
         // and Highland Park until the streets are clear.
         // Lime's Minneapolis and St. Paul from 23 December, the day of a snowstorm, until the streets are clear.
         // Międzyzdroje and Rewal from 18 November, Kos from the 3rd and Zakynthos from 27 October pause until spring, as
-        // do Panevėžys, Lviv, Ivano-Frankivsk, Knarvik, Askøy and Turku, emptied in December with no snow on the ground.
+        // do Panevėžys, Lviv, Ivano-Frankivsk, Odesa, Knarvik, Askøy and Turku, emptied in December with no snow on the ground.
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
                        ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien",
                         "no:Tromsø", "no:Arendal", "no:Moss", "no:Grimstad", "no:Lillesand", "no:Askøy", "no:Knarvik", "no:Sotra", "is:Dalvík", "is:Egilsstaðir",
@@ -3153,7 +3153,7 @@ extension ScooterModelsTests {
                         "pl:Świnoujście", "pl:Tarnowskie Góry", "pl:Zawiercie", "pl:Bielsko-Biała", "pl:Tarnów", "gr:Kos", "gr:Zakynthos", "fi:Mariehamn", "fi:Helsinki", "fi:Hyvinkää",
                         "fi:Järvenpää", "fi:Pietarsaari", "fi:Espoo", "fi:Kerava", "fi:Kirkkonummi", "fi:Kokkola", "fi:Kouvola", "fi:Lahti",
                         "fi:Lappeenranta", "fi:Nokia", "fi:Nurmijärvi", "fi:Porvoo", "fi:Rauma", "fi:Riihimäki", "fi:Salo", "fi:Tampere", "fi:Vaasa",
-                        "fi:Vantaa", "fi:Turku", "fi:Jyväskylä", "ua:Lviv", "ua:Zaporizhzhia", "ua:Vinnytsia", "ua:Ivano-Frankivsk", "ua:Bila Tserkva", "ua:Zhytomyr", "ua:Rivne", "ua:Cherkasy", "ua:Uzhhorod",
+                        "fi:Vantaa", "fi:Turku", "fi:Jyväskylä", "ua:Lviv", "ua:Odesa", "ua:Zaporizhzhia", "ua:Vinnytsia", "ua:Ivano-Frankivsk", "ua:Bila Tserkva", "ua:Zhytomyr", "ua:Rivne", "ua:Cherkasy", "ua:Uzhhorod",
                         "us:in:Bloomington", "us:mn:Mankato", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn", "us:ia:Cedar Rapids", "us:in:West Lafayette", "us:ny:Rochester", "us:oh:Toledo", "us:nj:New Brunswick", "us:nj:Piscataway", "us:nj:Highland Park", "us:mi:Lansing",
                         "us:ca:South Lake Tahoe", "us:mn:Minneapolis", "us:mn:St. Louis Park", "us:mn:St. Paul", "us:mn:Rochester",
                         "ca:ab:Edmonton", "ca:on:Hamilton", "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton",

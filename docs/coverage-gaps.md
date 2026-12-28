@@ -2871,8 +2871,8 @@ hold none but paused feeds, and can end the same way.
   where its feed lists it. "None for three days" had missed them, and so did
   the "feed empty" alert until 23 December, which now counts a stray or two as
   none ([Empty feeds](OBSERVABILITY.md#empty-feeds)).
-- **1 April 2027:** six towns emptied in December 2026 with no snow on the
-  ground, paused since the 26th by the same rule, but until spring (`"until":
+- **1 April 2027:** seven towns emptied in December 2026 with no snow on the
+  ground, paused since the 26th (Odesa since the 28th) by the same rule, but until spring (`"until":
   "spring"`, 1 May at the latest): "until the streets are clear" would be untrue
   where they are.
   - Bolt Panevėžys (`bolt_lt_app_455`), at most four scooters since our first
@@ -2889,6 +2889,12 @@ hold none but paused feeds, and can end the same way.
     season began on 12 March in 2026 (The Village, above).
     It may bring scooters back in a mild week, as it did on 19 December: the map
     shows them from the next read.
+  - Bolt Odesa (`bolt_ua_app_498`), 46 scooters on 18 December, 3 on the 21st, 2 on
+    the 23rd, 1 on the 24th and none from the evening of the 25th to the 28th, at 3
+    to 11 °C: from the 24th. Bolt named Odesa among the 12 Ukrainian cities it opened
+    again "after the winter break" in March 2026
+    ([RetailersUA](https://retailers.ua/news/partneryi/bolt-perezapuskaye-sezon-elektrosamokativ-u-12-mistah-ukrayini));
+    no notice of this winter's end was found.
   - Voi Knarvik (`voi_no_app_412`), 81 scooters on the morning of 21 December and
     one or none since noon, from the 22nd, and Voi Askøy (`voi_no_app_411`), 87 on
     the morning of 22 December and one or none since that afternoon, from the 23rd.
@@ -2897,10 +2903,6 @@ hold none but paused feeds, and can end the same way.
     the 22nd, one on the 23rd and none since, from the 24th. By the city's agreement
     the winter season ends on 31 March, though Voi was back early in March 2025
     ([Yle, 3 March 2025](https://yle.fi/a/74-20147184)).
-- **28 December 2026:** Bolt Odesa (`bolt_ua_app_498`), 46 scooters on 18
-  December, 3 on the 21st, 2 on the 23rd, 1 on the 24th and none from the evening
-  of the 25th, at 3 to 11 °C: pause it from the 24th, as Lviv, if it still lists
-  no more than a stray.
 - **4 January 2027:** two feeds empty for ten days without a winter around
   them, each its town's only scooters: BinBin in Pristina
   (`binbin_xk_pristina`, 49 until 11 December, none since the 13th, while its

@@ -851,12 +851,13 @@ describe('German and Italian scooter coverage', () => {
     }
   });
 
-  it('takes six towns off until spring that emptied in December 2026 with no snow on the ground', () => {
+  it('takes seven towns off until spring that emptied in December 2026 with no snow on the ground', () => {
     const winter = Date.UTC(2026, 11, 26, 12);
     for (const [feed, city, start] of [
       ['lithuania:bolt_lt_app_455', 'Panevėžys', Date.UTC(2026, 11, 6, 22)],
       ['ukraine:bolt_ua_app_496', 'Lviv', Date.UTC(2026, 11, 21, 22)],
       ['ukraine:bolt_ua_app_990', 'Ivano-Frankivsk', Date.UTC(2026, 11, 21, 22)],
+      ['ukraine:bolt_ua_app_498', 'Odesa', Date.UTC(2026, 11, 23, 22)],
       ['norway:voi_no_app_412', 'Knarvik', Date.UTC(2026, 11, 21, 23)],
       ['norway:voi_no_app_411', 'Askøy', Date.UTC(2026, 11, 22, 23)],
       ['finland:voi_fi_app_122', 'Turku', Date.UTC(2026, 11, 23, 22)],

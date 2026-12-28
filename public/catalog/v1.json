@@ -1,5 +1,5 @@
 {
-"revision": "9b492870874bcdf8",
+"revision": "567c5c47c327b82d",
 "schema": 1,
 "providers": [
 {"key":"bolt","name":"Bolt","initials":"B","color":"#0b6e4f","app":{"link":"https://bolt.sng.link/Epy3j/o9sr","appStoreId":675033630,"googlePlayId":"ee.mtakso.client"},"systemIds":{"exact":[],"prefixes":["bolt"]},"rental":{"schemes":["bolt"],"hosts":["bolt.eu","bolt.com"]},"switzerland":true},
@@ -5432,7 +5432,7 @@
 {"id":"hr:Rijeka","name":"Rijeka","countryCode":"HR","center":[45.327,14.4425],"bounds":[45.3081,14.353,45.3587,14.4896],"feeds":[{"id":"croatia:hoppy_hr_rijeka"}]},
 {"id":"ua:Kyiv","name":"Kyiv","countryCode":"UA","center":[50.444,30.518],"bounds":[50.359,30.3519,50.5298,30.6785],"feeds":[{"id":"ukraine:zelectra_ua_kyiv","pause":{"from":"11-25","until":"clear","timeZone":"Europe/Kyiv"}},{"id":"ukraine:bolt_ua_app_158"}]},
 {"id":"ua:Lviv","name":"Lviv","countryCode":"UA","center":[49.83826,24.02324],"bounds":[49.7692,23.9392,49.8878,24.0928],"pauses":[{"from":"12-22","until":"spring","timeZone":"Europe/Kyiv"}],"feeds":[{"id":"ukraine:bolt_ua_app_496","pause":{"from":"12-22","until":"spring","timeZone":"Europe/Kyiv"}}]},
-{"id":"ua:Odesa","name":"Odesa","countryCode":"UA","center":[46.48572,30.74383],"bounds":[46.3779,30.6886,46.5025,30.7788],"feeds":[{"id":"ukraine:bolt_ua_app_498"}]},
+{"id":"ua:Odesa","name":"Odesa","countryCode":"UA","center":[46.48572,30.74383],"bounds":[46.3779,30.6886,46.5025,30.7788],"pauses":[{"from":"12-24","until":"spring","timeZone":"Europe/Kyiv"}],"feeds":[{"id":"ukraine:bolt_ua_app_498","pause":{"from":"12-24","until":"spring","timeZone":"Europe/Kyiv"}}]},
 {"id":"ua:Zaporizhzhia","name":"Zaporizhzhia","countryCode":"UA","center":[47.85167,35.11714],"bounds":[47.7982,35.0834,47.8709,35.195],"pauses":[{"from":"12-13","until":"clear","timeZone":"Europe/Kyiv"}],"feeds":[{"id":"ukraine:bolt_ua_app_500","pause":{"from":"12-13","until":"clear","timeZone":"Europe/Kyiv"}}]},
 {"id":"ua:Vinnytsia","name":"Vinnytsia","countryCode":"UA","center":[49.2322,28.46871],"bounds":[49.1962,28.3827,49.2738,28.538],"pauses":[{"from":"12-05","until":"clear","timeZone":"Europe/Kyiv"}],"feeds":[{"id":"ukraine:bolt_ua_app_501","pause":{"from":"12-05","until":"clear","timeZone":"Europe/Kyiv"}}]},
 {"id":"ua:Ivano-Frankivsk","name":"Ivano-Frankivsk","countryCode":"UA","center":[48.92312,24.71248],"bounds":[48.8935,24.6717,48.9557,24.7584],"pauses":[{"from":"12-22","until":"spring","timeZone":"Europe/Kyiv"}],"feeds":[{"id":"ukraine:bolt_ua_app_990","pause":{"from":"12-22","until":"spring","timeZone":"Europe/Kyiv"}}]},
