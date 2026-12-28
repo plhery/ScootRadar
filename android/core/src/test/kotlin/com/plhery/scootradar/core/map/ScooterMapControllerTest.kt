@@ -3645,6 +3645,39 @@ class ScooterMapControllerTest {
         assertFalse(slow.isLocating.value)
     }
 
+    /** The approximate location is never good enough: the card says that, not that the rider was not found. */
+    @Test
+    fun withTheApproximateLocationOnlyTheCardSaysThePreciseOneIsNeeded() = runTest {
+        val manager = FakeLocationManager(status = ScooterAuthorizationStatus.AuthorizedWhenInUse)
+        manager.isApproximateOnly = true
+        val model = makeController(
+            StubScooterAPI(ScooterResponse(vehicles = emptyList())),
+            locationManager = manager,
+            locationTimeout = 50.milliseconds,
+        )
+        val point = GeoPoint(47.3769, 8.5417)
+
+        model.start()
+        model.locationsUpdated(listOf(ScooterLocationFix(point, horizontalAccuracy = 2_000.0, timestamp = Instant.now())))
+        assertTrue(waitUntil { model.locationIssue.value == ScooterLocationIssue.Imprecise })
+        assertFalse(model.isLocating.value)
+        assertNull(model.userLocation.value)
+
+        // Another attempt takes the card away until it fails as well.
+        model.focusOnUser()
+        assertNull(model.locationIssue.value)
+        assertTrue(waitUntil { model.locationIssue.value == ScooterLocationIssue.Imprecise })
+
+        // The precise one allowed, from Try again's dialog or in Settings: the card goes at once, and the rider is found.
+        manager.isApproximateOnly = false
+        model.authorizationChanged()
+        assertNull(model.locationIssue.value)
+        assertTrue(model.isLocating.value)
+        model.locationsUpdated(listOf(ScooterLocationFix(point, horizontalAccuracy = 25.0, timestamp = Instant.now())))
+        assertEquals(point, model.userLocation.value)
+        assertNull(model.locationIssue.value)
+    }
+
     @Test
     fun locatingWithoutAFixInTimeReportsNotFoundUntilDismissedOrRetried() = runTest {
         val manager = FakeLocationManager(status = ScooterAuthorizationStatus.AuthorizedWhenInUse)

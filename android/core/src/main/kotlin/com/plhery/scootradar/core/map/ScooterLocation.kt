@@ -151,6 +151,12 @@ enum class ScooterLocationError {
 interface ScooterLocationManager {
     val authorizationStatus: ScooterAuthorizationStatus
 
+    /**
+     * Whether the rider allowed the approximate location only, as CLLocationManager's accuracyAuthorization says on
+     * the iPhone: its fixes, 2 km wide or more, are never good enough.
+     */
+    val isApproximateOnly: Boolean get() = false
+
     /** The last position the service kept, as at a relaunch; null when it has none. */
     val location: ScooterLocationFix?
 

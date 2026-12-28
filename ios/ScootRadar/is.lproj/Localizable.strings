@@ -241,6 +241,8 @@
 "Location is off" = "Slökkt er á staðsetningu";
 "Turn it on in Settings, or search a place instead." = "Kveiktu á henni í stillingum, eða leitaðu frekar að stað.";
 "Location is restricted on this device. Search a place instead." = "Aðgangur að staðsetningu er takmarkaður á þessu tæki. Leitaðu frekar að stað.";
+"Precise location is off" = "Slökkt er á nákvæmri staðsetningu";
+"ScootRadar needs it to find you. Turn it on in Settings, or search a place instead." = "ScootRadar þarf hana til að finna þig. Kveiktu á henni í stillingum, eða leitaðu frekar að stað.";
 "Open Settings" = "Opna stillingar";
 "Search a place" = "Leita að stað";
 "Couldn’t find your location." = "Ekki tókst að finna staðsetninguna þína.";

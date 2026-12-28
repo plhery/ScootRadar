@@ -167,7 +167,7 @@ class AndroidLocationManager(
         }
 
     /** Whether the rider gave approximate location only: its fixes, 2 km wide or more, are never good enough. */
-    val isApproximateOnly: Boolean
+    override val isApproximateOnly: Boolean
         get() = hasPermission(Manifest.permission.ACCESS_COARSE_LOCATION) &&
             !hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)
 

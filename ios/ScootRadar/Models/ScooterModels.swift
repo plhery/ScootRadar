@@ -3203,22 +3203,31 @@ enum ScooterLocationIssue: Equatable, Sendable {
     case denied
     /// Restricted on this device: Search a place only.
     case restricted
+    /// Allowed without Precise Location, whose fixes are too wide to use:
+    /// Open Settings and Search a place. Trying again finds no better one.
+    case imprecise
     /// No position in time: Try again.
     case notFound
 
     var title: String? {
-        self == .denied ? String(localized: "Location is off") : nil
+        switch self {
+        case .denied: String(localized: "Location is off")
+        case .imprecise: String(localized: "Precise location is off")
+        case .restricted, .notFound: nil
+        }
     }
 
     var message: String {
         switch self {
         case .denied: String(localized: "Turn it on in Settings, or search a place instead.")
         case .restricted: String(localized: "Location is restricted on this device. Search a place instead.")
+        case .imprecise:
+            String(localized: "ScootRadar needs it to find you. Turn it on in Settings, or search a place instead.")
         case .notFound: String(localized: "Couldn’t find your location.")
         }
     }
 
-    var canOpenSettings: Bool { self == .denied }
+    var canOpenSettings: Bool { self == .denied || self == .imprecise }
     var canSearchPlace: Bool { self != .notFound }
     var canRetry: Bool { self == .notFound }
 }

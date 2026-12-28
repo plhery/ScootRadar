@@ -2759,12 +2759,18 @@ extension ScooterModelsTests {
         XCTAssertFalse(ScooterLocationIssue.restricted.canOpenSettings)
         XCTAssertTrue(ScooterLocationIssue.restricted.canSearchPlace)
 
+        XCTAssertNotNil(ScooterLocationIssue.imprecise.title)
+        XCTAssertNotEqual(ScooterLocationIssue.imprecise.title, ScooterLocationIssue.denied.title)
+        XCTAssertTrue(ScooterLocationIssue.imprecise.canOpenSettings)
+        XCTAssertTrue(ScooterLocationIssue.imprecise.canSearchPlace)
+        XCTAssertFalse(ScooterLocationIssue.imprecise.canRetry)
+
         XCTAssertNil(ScooterLocationIssue.notFound.title)
         XCTAssertTrue(ScooterLocationIssue.notFound.canRetry)
         XCTAssertFalse(ScooterLocationIssue.notFound.canSearchPlace)
 
-        let messages = [ScooterLocationIssue.denied, .restricted, .notFound].map(\.message)
-        XCTAssertEqual(Set(messages).count, 3)
+        let messages = [ScooterLocationIssue.denied, .restricted, .imprecise, .notFound].map(\.message)
+        XCTAssertEqual(Set(messages).count, 4)
     }
 
     func testSearchBarStatesHaveTheirOwnLines() {

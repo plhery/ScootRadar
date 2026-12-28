@@ -2453,9 +2453,11 @@ class ScooterMapController(
     private val isLocationAuthorized: Boolean get() = locationManager.authorizationStatus.isAuthorized
 
     private fun requestLocationAccess() {
-        // A new attempt brings a dismissed card back and retires the last "not found".
+        // A new attempt brings a dismissed card back and retires the last "not found", or "not precise".
         setLocationIssueDismissed(false)
-        if (locationProblem == ScooterLocationIssue.NotFound) setLocationProblem(null)
+        if (locationProblem == ScooterLocationIssue.NotFound || locationProblem == ScooterLocationIssue.Imprecise) {
+            setLocationProblem(null)
+        }
         placeChoicesAtLocate = placeChoices
 
         when (locationManager.authorizationStatus) {
@@ -2641,9 +2643,11 @@ class ScooterMapController(
     }
 
     private fun finishLocationAttemptWithoutFix() {
-        // Allowed, and still no position in time.
+        // Allowed, and still no position in time: with the approximate location alone, no other attempt finds one.
         if (locationProblem == null && userLocation.value == null && isLocationAuthorized) {
-            setLocationProblem(ScooterLocationIssue.NotFound)
+            setLocationProblem(
+                if (locationManager.isApproximateOnly) ScooterLocationIssue.Imprecise else ScooterLocationIssue.NotFound,
+            )
         }
         analytics?.track("location_result", result = if (locationProblem == ScooterLocationIssue.Denied) "denied" else "unavailable")
         keepsMapOnFirstFix = false

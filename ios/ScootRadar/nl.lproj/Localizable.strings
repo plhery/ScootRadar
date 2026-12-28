@@ -241,6 +241,8 @@
 "Location is off" = "Locatie staat uit";
 "Turn it on in Settings, or search a place instead." = "Zet je locatie aan in Instellingen, of zoek een plaats.";
 "Location is restricted on this device. Search a place instead." = "Toegang tot je locatie is op dit apparaat beperkt. Zoek een plaats.";
+"Precise location is off" = "Exacte locatie staat uit";
+"ScootRadar needs it to find you. Turn it on in Settings, or search a place instead." = "ScootRadar heeft die nodig om je te vinden. Zet je exacte locatie aan in Instellingen, of zoek een plaats.";
 "Open Settings" = "Instellingen openen";
 "Search a place" = "Plaats zoeken";
 "Couldn’t find your location." = "Je locatie kon niet worden bepaald.";

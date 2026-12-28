@@ -3131,9 +3131,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     private func requestLocationAccess() {
-        // A new attempt brings a dismissed card back and retires the last "not found".
+        // A new attempt brings a dismissed card back and retires the last "not found", or "not precise".
         locationIssueDismissed = false
-        if locationProblem == .notFound { locationProblem = nil }
+        if locationProblem == .notFound || locationProblem == .imprecise { locationProblem = nil }
         placeChoicesAtLocate = placeChoices
 
         switch locationManager.authorizationStatus {
@@ -3181,6 +3181,9 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         switch status {
         case .authorizedAlways, .authorizedWhenInUse:
             locationProblem = nil
+            // Precise Location taken back in Settings: no later fix is good
+            // enough, so the last one is not kept, as when location is refused.
+            if userLocation != nil, manager.accuracyAuthorization == .reducedAccuracy { forgetUserLocation() }
             manager.startUpdatingLocation()
             startHeadingUpdates()
             // With a position already in hand there is nothing to wait for.
@@ -3326,9 +3329,10 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     private func finishLocationAttemptWithoutFix() {
-        // Allowed, and still no position in time.
+        // Allowed, and still no position in time: without Precise Location no
+        // other attempt finds one.
         if locationProblem == nil, userLocation == nil, isLocationAuthorized {
-            locationProblem = .notFound
+            locationProblem = locationManager.accuracyAuthorization == .reducedAccuracy ? .imprecise : .notFound
         }
         ScooterAnalytics.shared.track("location_result", result: locationProblem == .denied ? "denied" : "unavailable")
         keepsMapOnFirstFix = false

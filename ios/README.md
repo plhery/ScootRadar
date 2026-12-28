@@ -177,8 +177,11 @@ all hours. Who sets the cities' zones is credited once each, small, at its
 foot, linked to where they say so.
 
 **Location problems.** A card under the search bar: **Location is off** with
-**Open Settings** and **Search a place**; restricted on this device; or not
-found, with **Try again**. It stays dismissed until the next attempt.
+**Open Settings** and **Search a place**; **Precise location is off**, for a
+rider who allowed the approximate location only, with the same two (Android has
+**Try again** in place of the second, and asks for the precise one);
+restricted on this device; or not found, with **Try again**. It stays
+dismissed until the next attempt.
 
 **Links from the website.** A link to the map on scootradar.com, such as a
 city's **Open the map** in a guide, opens in the app when it is installed

@@ -75,3 +75,5 @@
 "Open in Maps (Google Maps)" = "Open in Maps";
 "Open Settings (Android)" = "Open Settings";
 "Turn it on in Settings (Android)" = "Turn it on in Settings, or search a place instead.";
+"Precise location is off (Android)" = "Precise location is off";
+"Turn precise location on in Settings (Android)" = "ScootRadar needs it to find you. Turn it on in Settings, or try again and allow it.";

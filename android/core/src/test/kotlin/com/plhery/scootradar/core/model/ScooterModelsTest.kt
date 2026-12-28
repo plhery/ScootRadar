@@ -2297,12 +2297,17 @@ class ScooterModelsTest {
         assertFalse(ScooterLocationIssue.Restricted.canOpenSettings)
         assertTrue(ScooterLocationIssue.Restricted.canSearchPlace)
 
+        assertNotNull(ScooterLocationIssue.Imprecise.title)
+        assertNotEquals(ScooterLocationIssue.Denied.title, ScooterLocationIssue.Imprecise.title)
+        assertTrue(ScooterLocationIssue.Imprecise.canOpenSettings)
+        assertTrue(ScooterLocationIssue.Imprecise.canRetry)
+        assertFalse(ScooterLocationIssue.Imprecise.canSearchPlace)
+
         assertNull(ScooterLocationIssue.NotFound.title)
         assertTrue(ScooterLocationIssue.NotFound.canRetry)
         assertFalse(ScooterLocationIssue.NotFound.canSearchPlace)
 
-        val messages = listOf(ScooterLocationIssue.Denied, ScooterLocationIssue.Restricted, ScooterLocationIssue.NotFound).map { it.message }
-        assertEquals(3, messages.toSet().size)
+        assertEquals(4, ScooterLocationIssue.entries.map { it.message }.toSet().size)
     }
 
     @Test

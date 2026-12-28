@@ -1455,6 +1455,7 @@ private final class WalkLocationManager: CLLocationManager {
     }
 
     override var authorizationStatus: CLAuthorizationStatus { status }
+    override var accuracyAuthorization: CLAccuracyAuthorization { .fullAccuracy }
     override var location: CLLocation? { nil }
     override func requestWhenInUseAuthorization() {}
     override func startUpdatingLocation() {}

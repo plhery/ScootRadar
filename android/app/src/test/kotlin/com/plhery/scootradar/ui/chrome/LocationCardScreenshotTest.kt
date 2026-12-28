@@ -79,9 +79,10 @@ class LocationCardScreenshotTest(private val issue: ScooterLocationIssue, privat
         val authorization = when (issue) {
             ScooterLocationIssue.Denied -> ScooterAuthorizationStatus.Denied
             ScooterLocationIssue.Restricted -> ScooterAuthorizationStatus.Restricted
-            ScooterLocationIssue.NotFound -> ScooterAuthorizationStatus.AuthorizedWhenInUse
+            ScooterLocationIssue.Imprecise, ScooterLocationIssue.NotFound -> ScooterAuthorizationStatus.AuthorizedWhenInUse
         }
-        val model = controllers.make(api, clock, locationManager = FakeLocationManager(authorization))
+        val location = FakeLocationManager(authorization).apply { isApproximateOnly = issue == ScooterLocationIssue.Imprecise }
+        val model = controllers.make(api, clock, locationManager = location)
         model.updateViewport(zurichRegion, zoom = 16)
         assertTrue(controllers.waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
         // Near me; with no fix, the card comes 5 s later.

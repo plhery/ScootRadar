@@ -258,7 +258,7 @@ class ScooterMapModelTest {
             }
         }
 
-        for (issue in listOf(ScooterLocationIssue.Denied, ScooterLocationIssue.Restricted, ScooterLocationIssue.NotFound)) {
+        for (issue in ScooterLocationIssue.entries) {
             renderer.assertRenders("location card: $issue") {
                 LocationIssueCard(issue = issue, onOpenSettings = {}, onSearchPlace = {}, onRetry = {}, onDismiss = {})
             }

@@ -504,6 +504,9 @@ enum class MatrixScene(
     LocationDenied(pictured = foldAndTablet, notices = true) {
         override fun make(controllers: TestControllers, clock: TestClock) = located(controllers, clock, ScooterLocationIssue.Denied)
     },
+    LocationImprecise(notices = true) {
+        override fun make(controllers: TestControllers, clock: TestClock) = located(controllers, clock, ScooterLocationIssue.Imprecise)
+    },
     LocationNotFound(notices = true) {
         override fun make(controllers: TestControllers, clock: TestClock) = located(controllers, clock, ScooterLocationIssue.NotFound)
     },
@@ -691,9 +694,10 @@ internal fun located(controllers: TestControllers, clock: TestClock, issue: Scoo
     val authorization = when (issue) {
         ScooterLocationIssue.Denied -> ScooterAuthorizationStatus.Denied
         ScooterLocationIssue.Restricted -> ScooterAuthorizationStatus.Restricted
-        ScooterLocationIssue.NotFound -> ScooterAuthorizationStatus.AuthorizedWhenInUse
+        ScooterLocationIssue.Imprecise, ScooterLocationIssue.NotFound -> ScooterAuthorizationStatus.AuthorizedWhenInUse
     }
-    val model = controllers.make(api, clock, locationManager = FakeLocationManager(authorization))
+    val location = FakeLocationManager(authorization).apply { isApproximateOnly = issue == ScooterLocationIssue.Imprecise }
+    val model = controllers.make(api, clock, locationManager = location)
     model.updateViewport(zurichRegion, zoom = 16)
     assertTrue(controllers.waitUntil { api.calls == 1 && model.lastUpdated.value != null && !model.isLoading.value })
     // Near me; with no fix, the card comes 5 s later.

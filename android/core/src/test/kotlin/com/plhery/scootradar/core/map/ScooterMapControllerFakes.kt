@@ -207,6 +207,9 @@ internal class FakeLocationManager(
     /** The fix the location service keeps from before, as at a relaunch. */
     var cachedLocation: ScooterLocationFix? = null
 
+    /** The rider allowed the approximate location alone. */
+    override var isApproximateOnly: Boolean = false
+
     var authorizationRequests = 0
         private set
     var locationStarts = 0

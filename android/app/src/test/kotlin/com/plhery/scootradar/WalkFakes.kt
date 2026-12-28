@@ -21,6 +21,9 @@ class FakeLocationManager(
     var authorization: ScooterAuthorizationStatus = ScooterAuthorizationStatus.AuthorizedWhenInUse,
 ) : ScooterLocationManager {
     override val authorizationStatus: ScooterAuthorizationStatus get() = authorization
+
+    /** The rider allowed the approximate location alone. */
+    override var isApproximateOnly: Boolean = false
     override val location: ScooterLocationFix? = null
     override val isHeadingAvailable: Boolean = false
     override var headingOrientation: ScooterDeviceOrientation = ScooterDeviceOrientation.Portrait

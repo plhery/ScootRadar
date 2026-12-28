@@ -241,6 +241,8 @@
 "Location is off" = "Position désactivée";
 "Turn it on in Settings, or search a place instead." = "Activez-la dans Réglages ou recherchez plutôt un lieu.";
 "Location is restricted on this device. Search a place instead." = "L’accès à la position est restreint sur cet appareil. Recherchez plutôt un lieu.";
+"Precise location is off" = "Position exacte désactivée";
+"ScootRadar needs it to find you. Turn it on in Settings, or search a place instead." = "ScootRadar en a besoin pour vous localiser. Activez-la dans Réglages ou recherchez plutôt un lieu.";
 "Open Settings" = "Ouvrir Réglages";
 "Search a place" = "Rechercher un lieu";
 "Couldn’t find your location." = "Impossible de trouver votre position.";

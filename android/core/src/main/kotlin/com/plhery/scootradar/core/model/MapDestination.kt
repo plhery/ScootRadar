@@ -50,22 +50,35 @@ enum class ScooterLocationIssue {
     /** Restricted on this device: Search a place only. */
     Restricted,
 
+    /**
+     * Allowed, but only the approximate location, whose fixes are too wide to use: "Precise location is off", with
+     * Open Settings and Try again, which asks for the precise one until Android asks no more. The iPhone's card has
+     * Search a place in Try again's stead: that app asks only once.
+     */
+    Imprecise,
+
     /** No position in time: Try again. */
     NotFound,
     ;
 
-    val title: String? get() = if (this == Denied) localized("Location is off") else null
+    val title: String?
+        get() = when (this) {
+            Denied -> localized("Location is off")
+            Imprecise -> localized("Precise location is off (Android)")
+            Restricted, NotFound -> null
+        }
 
     val message: String
         get() = when (this) {
             Denied -> localized("Turn it on in Settings (Android)")
             Restricted -> localized("Location is restricted on this device. Search a place instead.")
+            Imprecise -> localized("Turn precise location on in Settings (Android)")
             NotFound -> localized("Couldn’t find your location.")
         }
 
-    val canOpenSettings: Boolean get() = this == Denied
-    val canSearchPlace: Boolean get() = this != NotFound
-    val canRetry: Boolean get() = this == NotFound
+    val canOpenSettings: Boolean get() = this == Denied || this == Imprecise
+    val canSearchPlace: Boolean get() = this == Denied || this == Restricted
+    val canRetry: Boolean get() = this == NotFound || this == Imprecise
 }
 
 /** What the collapsed search bar shows. */

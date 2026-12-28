@@ -71,3 +71,5 @@
 "Open in Maps (Google Maps)" = "Opna í Google Maps";
 "Open Settings (Android)" = "Opna stillingar";
 "Turn it on in Settings (Android)" = "Kveiktu á henni í stillingum, eða leitaðu frekar að stað.";
+"Precise location is off (Android)" = "Slökkt er á nákvæmri staðsetningu";
+"Turn precise location on in Settings (Android)" = "ScootRadar þarf hana til að finna þig. Kveiktu á henni í stillingum, eða reyndu aftur og leyfðu hana.";

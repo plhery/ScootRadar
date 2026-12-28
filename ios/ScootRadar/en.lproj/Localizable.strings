@@ -241,6 +241,8 @@
 "Location is off" = "Location is off";
 "Turn it on in Settings, or search a place instead." = "Turn it on in Settings, or search a place instead.";
 "Location is restricted on this device. Search a place instead." = "Location is restricted on this device. Search a place instead.";
+"Precise location is off" = "Precise location is off";
+"ScootRadar needs it to find you. Turn it on in Settings, or search a place instead." = "ScootRadar needs it to find you. Turn it on in Settings, or search a place instead.";
 "Open Settings" = "Open Settings";
 "Search a place" = "Search a place";
 "Couldn’t find your location." = "Couldn’t find your location.";

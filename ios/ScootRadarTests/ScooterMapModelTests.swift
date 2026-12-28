@@ -1439,7 +1439,11 @@ private final class StubLocationManager: CLLocationManager {
     /// The fix Core Location keeps from before, as at a relaunch.
     var cachedLocation: CLLocation?
 
+    /// Without Precise Location, the approximate one only.
+    var accuracy = CLAccuracyAuthorization.fullAccuracy
+
     override var authorizationStatus: CLAuthorizationStatus { status }
+    override var accuracyAuthorization: CLAccuracyAuthorization { accuracy }
     override var location: CLLocation? { cachedLocation }
     override func requestWhenInUseAuthorization() {}
     override func startUpdatingLocation() {}
@@ -4209,6 +4213,56 @@ extension ScooterMapModelTests {
         let timedOut = await waitUntil { slow.locationIssue == .notFound }
         XCTAssertTrue(timedOut)
         XCTAssertFalse(slow.isLocating)
+    }
+
+    /// The approximate location is never good enough: the card says that, not that the rider was not found.
+    func testWithoutPreciseLocationTheCardSaysItIsNeeded() async {
+        let manager = StubLocationManager(status: .authorizedWhenInUse)
+        manager.accuracy = .reducedAccuracy
+        let model = ScooterMapModel(
+            api: StubScooterAPI(response: ScooterResponse(vehicles: [])),
+            locationManager: manager,
+            defaults: isolatedDefaults(),
+            locationTimeout: .milliseconds(50)
+        )
+        func fix(accuracy: CLLocationAccuracy) -> CLLocation {
+            CLLocation(
+                coordinate: CLLocationCoordinate2D(latitude: 47.3769, longitude: 8.5417),
+                altitude: 0,
+                horizontalAccuracy: accuracy,
+                verticalAccuracy: 10,
+                timestamp: Date()
+            )
+        }
+
+        model.start()
+        model.locationManager(manager, didUpdateLocations: [fix(accuracy: 3_000)])
+        let said = await waitUntil { model.locationIssue == .imprecise }
+        XCTAssertTrue(said)
+        XCTAssertFalse(model.isLocating)
+        XCTAssertNil(model.userLocation)
+
+        // Another attempt takes the card away until it fails as well.
+        model.focusOnUser()
+        XCTAssertNil(model.locationIssue)
+        let saidAgain = await waitUntil { model.locationIssue == .imprecise }
+        XCTAssertTrue(saidAgain)
+
+        // Turned on in Settings: the card goes at once, and the rider is found.
+        manager.accuracy = .fullAccuracy
+        model.locationManagerDidChangeAuthorization(manager)
+        XCTAssertNil(model.locationIssue)
+        XCTAssertTrue(model.isLocating)
+        model.locationManager(manager, didUpdateLocations: [fix(accuracy: 25)])
+        XCTAssertNotNil(model.userLocation)
+        XCTAssertNil(model.locationIssue)
+
+        // Turned off again: the dot does not stay where the rider was.
+        manager.accuracy = .reducedAccuracy
+        model.locationManagerDidChangeAuthorization(manager)
+        XCTAssertNil(model.userLocation)
+        let saidOnceMore = await waitUntil { model.locationIssue == .imprecise }
+        XCTAssertTrue(saidOnceMore)
     }
 
     func testLocatingWithoutAFixInTimeReportsNotFoundUntilDismissedOrRetried() async {
