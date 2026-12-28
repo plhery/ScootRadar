@@ -16,8 +16,8 @@ AntiFeatures:
     en-US: It works with scootradar.com alone. The server is free software, in the same repository, but the app has to be
       built again to use another.
   NonFreeAdd:
-    en-US: '"Open in" hands each rental to its operator''s own app, which is not free software, or to that app''s store
-      page when it isn''t installed.'
+    en-US: '"Open in" hands each rental to its operator''s own app, which is not free software, or, when that app isn''t
+      installed, to the operator''s web page or the app''s store page.'
   Tracking:
     en-US: Sends which screens and actions are used to the project's own Umami analytics, with a random id made on the
       phone and replaced every 13 months, without your position or your searches; Umami works out a rough area from

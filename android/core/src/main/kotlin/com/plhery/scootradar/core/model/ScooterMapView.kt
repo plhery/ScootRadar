@@ -2,10 +2,7 @@ package com.plhery.scootradar.core.model
 
 import java.util.Locale
 import kotlin.math.abs
-import kotlin.math.atan
-import kotlin.math.cos
 import kotlin.math.pow
-import kotlin.math.sin
 
 // ScooterMapScalePolicy, ScooterMapCameraPolicy, ScooterScreenshotCamera and the coordinator's static rules
 // from ios/ScootRadar/Views/ScooterMapView.swift; the rest of that file is the map view.
@@ -207,16 +204,21 @@ object ScooterMapCameraPolicy {
      * MapLibre looks from one and a half times the map's height away, along which half of that height is a third on
      * either side. Tilted, it shows more ground ahead than behind, and the most across at the far edge. A panel or a
      * fold moves what is shown to one side, which this leaves out.
+     *
+     * R8 works out the sine and the cosine of a constant while it builds, and Math's differ in their last digit between
+     * a Mac and a Linux machine: F-Droid's build of 1.5.18 was one bit away from ours, and refused for it. StrictMath's
+     * are the same everywhere.
      */
     fun openingView(point: GeoPoint, meters: Double, size: ScreenSize): GeoBounds {
         val across = swiftMin(size.width, size.height)
         val metersPerPoint = meters * spanScale(across) / across
         val distance = 1.5 * size.height * metersPerPoint
-        val half = atan(1.0 / 3)
-        val tilt = Math.toRadians(openingPitch)
-        val ahead = distance * sin(half) / cos(half + tilt)
-        val behind = distance * sin(half) / cos(half - tilt)
-        val beside = size.width / 2 * metersPerPoint * (1 + ahead * sin(tilt) / distance)
+        val sine = StrictMath.sin(Math.toRadians(openingPitch))
+        val cosine = StrictMath.cos(Math.toRadians(openingPitch))
+        // The ray to an edge is a third off the line the camera looks along.
+        val ahead = distance / (3 * cosine - sine)
+        val behind = distance / (3 * cosine + sine)
+        val beside = size.width / 2 * metersPerPoint * (1 + ahead * sine / distance)
         val north = GeoBounds(MapRegion.around(point, latitudinalMeters = 2 * ahead, longitudinalMeters = 2 * beside))
         val south = GeoBounds(MapRegion.around(point, latitudinalMeters = 2 * behind, longitudinalMeters = 2 * beside))
         return GeoBounds(south = south.south, west = north.west, north = north.north, east = north.east)

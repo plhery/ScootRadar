@@ -58,6 +58,9 @@ if [ "$builtCode" != "$code" ] || [ "$builtName" != "$name" ]; then
   exit 1
 fi
 
+# F-Droid ships this APK only if its own build of the commit, on Linux, is the same.
+"$android/scripts/check-linux-build.sh" "$apk" "$target"
+
 # The release's tag is the commit it was built from, which has to be on GitHub's main already. It goes up through this
 # checkout's own remote: a ref on a commit that carries .github/workflows needs a credential that may write workflows,
 # which gh's token may lack. A tag of that name on another commit stops everything here, before anything is published.
