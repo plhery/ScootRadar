@@ -2313,7 +2313,8 @@ hold none but paused feeds, and can end the same way.
   Scottsdale, Yonkers, Innsbruck, Coimbra, Lisboa, Almada, Porto, Matosinhos and
   Oeiras, by the same rule and to the same day (Bird's list, now on
   [bird.co](https://bird.co/), read again on the 25th). Halifax is still on that
-  list, and Cherbourg's feed on one scooter: neither is listed as left.
+  list, so it is not listed as left. Cherbourg's feed had one scooter until the 24th:
+  it is listed as left since 30 December, to 13 January (Desk [880]).
   No notice found names Portugal, France or Switzerland, where Zürich's
   feed fell from 801 to 33 and Basel's from 203 to 30 (`bird-zurich`,
   `bird-basel`, Bird's own feeds on `mds.bird.co`). Zürich's then stopped

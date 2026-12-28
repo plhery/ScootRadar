@@ -124,7 +124,7 @@ describe('the providers gone from a town', () => {
       }
       expect(birdGone(lat, lng, Date.parse('2027-01-05T00:00:00Z')), city).toEqual([]);
     }
-    expect(DEPARTED_AREAS.filter(area => area.until && !OVER_NEW_YEAR[area.id]).map(area => area.city)).toEqual(towns.map(([city]) => city));
+    expect(DEPARTED_AREAS.filter(area => area.until && !OVER_NEW_YEAR[area.id] && area.id !== 'bird_fr_cherbourg').map(area => area.city)).toEqual(towns.map(([city]) => city));
   });
 
   // Their emptied feeds are read until then: thirty days would have ended on 31 December, and left them at 0 without a word.
@@ -135,6 +135,14 @@ describe('the providers gone from a town', () => {
     spin_us_app_sdsu: ['2027-01-04', 32.7757, -117.0719], spin_us_san_diego: ['2027-01-04', 32.8801, -117.234],
     spin_us_davis: ['2027-01-04', 38.5449, -121.7405],
   };
+
+  it('says that Bird has left Cherbourg, whose last scooter stayed in its feed until 24 December', () => {
+    const view = { south: 49.5924, north: 49.6924, west: -1.6579, east: -1.5909 };
+    for (const now of [at('2026-12-28'), Date.parse('2027-01-13T23:59:59Z')]) {
+      expect(departedProvidersForViewport(view, now)).toEqual([{ provider: 'bird', city: 'Cherbourg-en-Cotentin', left: '2026-12-01' }]);
+    }
+    expect(departedProvidersForViewport(view, Date.parse('2027-01-14T00:00:00Z'))).toEqual([]);
+  });
 
   it('names Bird and Spin in nine places they left on 1 December until their feeds come out, over New Year too', () => {
     for (const [id, [until, lat, lng]] of Object.entries(OVER_NEW_YEAR)) {

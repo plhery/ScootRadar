@@ -285,6 +285,22 @@
           "note": "Bird’s own feed listed its last scooter here on 2 December 2026, and none since; Bird’s list of its towns (bird.co/map) no longer names Châlons-en-Champagne. Both read on 23 December 2026; no notice found."
         },
         {
+          "id": "bird_fr_cherbourg",
+          "city": "Cherbourg-en-Cotentin",
+          "country": "FR",
+          "bounds": {
+            "south": 49.584,
+            "west": -1.7346,
+            "north": 49.6874,
+            "east": -1.5299
+          },
+          "left": "2026-12-01",
+          "until": "2027-01-13",
+          "source": "https://www.ici.fr/emissions/l-info-d-ici-ici-cotentin/le-service-de-trottinettes-en-libre-service-bird-s-arrete-a-cherbourg-en-cotentin-2279491",
+          "checked": "2026-12-28",
+          "note": "Bird stopped its service here on 1 December 2026, and the town hall wants no other scooter operator (ICI Cotentin, 4 December 2026; the city’s own page says so of the stop). One scooter stayed in Bird’s own feed until 24 December, and Bird’s list of its towns (bird.co) no longer names Cherbourg. Read on 28 December 2026."
+        },
+        {
           "id": "bird_fr_laval",
           "city": "Laval",
           "country": "FR",
