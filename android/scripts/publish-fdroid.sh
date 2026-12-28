@@ -9,6 +9,11 @@
 # of <commit>, the commit on main the release was built from, which its GitHub release and tag,
 # android-<versionName>-<versionCode>, point at. SCOOTRADAR_FDROID_DIR names the repository's folder on this Mac, made by `fdroid init`, whose config.yml and key
 # stay outside every git tree. The repository keeps the newest release alone; the older ones stay on GitHub Releases.
+#
+# F-Droid's own catalog has the app since 28 December 2026 and needs nothing more than the tag: its bot finds it, adds the
+# version to the recipe (metadata/com.plhery.scootradar.yml in https://gitlab.com/fdroid/fdroiddata), builds the commit on
+# Linux and ships the APK of the GitHub release, signed with the upload key, if its own is the same. No release is pushed to
+# fdroiddata or to our fork of it; only a change to the recipe itself, as its anti-features, needs a merge request there.
 set -euo pipefail
 
 apk=$1
@@ -108,6 +113,8 @@ if [ -f "$dir/repo/index-v2.json" ]; then
   python3 "$check" "$code" "$sha256" < "$dir/repo/index-v2.json" ||
     { echo "Stopped at the index in $dir/repo, which a run cut off may have left unpushed: nothing was pushed or published" >&2; exit 1; }
 fi
+# F-Droid's bot follows this tag and then downloads the APK from the GitHub release below: a run cut off in between has to
+# be run again the same day.
 git -C "$android" push -q origin "$target:refs/tags/$tag"
 
 # The index, signed with the repository's key. The site's icon is the repository's and the app's.

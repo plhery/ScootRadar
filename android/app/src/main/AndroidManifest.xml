@@ -41,8 +41,9 @@
                  /map, and "/", where the map was before the landing page. MainActivity hands a "/" without an origin
                  on to the browser, as the iPhone's apple-app-site-association leaves it on the web. Verified by the
                  site's public/.well-known/assetlinks.json, which names Play App Signing's certificate and the upload
-                 key's: copies from Google Play and the fdroid build on the beta's F-Droid repository and GitHub open
-                 these links, a build signed with another key (F-Droid's catalog, debug) leaves them to the browser. -->
+                 key's: copies from Google Play and the fdroid build, on ScootRadar's F-Droid repository, F-Droid's
+                 catalog and GitHub alike, open these links, a build signed with another key (debug) leaves them to the
+                 browser. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
