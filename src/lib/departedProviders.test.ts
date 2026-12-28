@@ -88,6 +88,16 @@ describe('the providers gone from a town', () => {
     expect(departedProvidersForViewport(about(49.3501, 8.1389), day)).toEqual([]);
   });
 
+  it('says that Dott has gone from Gladbeck, whose free-floating scooters end before the city\'s stations begin, and not from the towns around', () => {
+    const phone = (lat: number, lng: number) => ({ south: lat - 0.05, north: lat + 0.05, west: lng - 0.0335, east: lng + 0.0335 });
+    const gone = [{ provider: 'dott', city: 'Gladbeck', left: '2026-12-24' }];
+    expect(departedProvidersForViewport(phone(51.5683, 6.999), at('2026-12-23'))).toEqual([]);
+    expect(departedProvidersForViewport(phone(51.5683, 6.999), at('2026-12-30'))).toEqual(gone);
+    expect(departedProvidersForViewport(phone(51.5683, 6.999), at('2027-01-25'))).toEqual([]);
+    // Herten and Recklinghausen, where Dott goes on.
+    for (const [lat, lng] of [[51.5942, 7.1386], [51.6141, 7.1979]]) expect(departedProvidersForViewport(phone(lat, lng), at('2026-12-30'))).toEqual([]);
+  });
+
   it('names Bird in its 27 towns emptied since 28 November 2026 until they are read again on 4 January', () => {
     const phone = (lat: number, lng: number) => ({ south: lat - 0.05, north: lat + 0.05, west: lng - 0.0335, east: lng + 0.0335 });
     const towns = [

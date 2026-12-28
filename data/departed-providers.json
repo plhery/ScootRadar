@@ -861,6 +861,24 @@
           "note": "Dott took its scooters out of Brussels ahead of the Region’s ban on shared scooters from 1 January 2027: its own feed fell from 764 (7 December 2026) to 243 (14 December), 20 (17 December) and none from 14:00 UTC on 18 December, while it still lists its e-bikes (1,945 on 21 December), which stay on the map."
         },
         {
+          "id": "dott_de_gladbeck",
+          "city": "Gladbeck",
+          "country": "DE",
+          "bounds": {
+            "south": 51.5376,
+            "west": 6.9602,
+            "north": 51.5978,
+            "east": 7.0307
+          },
+          "left": "2026-12-24",
+          "emptyNearby": [
+            "dott_de_essen"
+          ],
+          "source": "https://gladbeck.transparent.ruhr/papers/260909100460",
+          "checked": "2026-12-28",
+          "note": "The city’s paper 26/0461 (9 September 2026) ends free parking: about 200 fixed stations and at most 300 scooters from the beginning of 2027, their operators chosen by a selection procedure, and the old offer taken down before. Dott’s own feed fell from 146 scooters on 21 December 2026 to none on the 24th. The box of its feed in Essen, where it goes on, reaches into a view of Gladbeck, so this area names it. It stays in the catalog: if Dott is chosen, its scooters show as soon as it lists them."
+        },
+        {
           "id": "dott_il_tel_aviv-holon",
           "city": "Holon",
           "country": "IL",

@@ -2940,6 +2940,16 @@ hold none but paused feeds, and can end the same way.
     the 22nd, one on the 23rd and none since, from the 24th. By the city's agreement
     the winter season ends on 31 March, though Voi was back early in March 2025
     ([Yle, 3 March 2025](https://yle.fi/a/74-20147184)).
+- **15 January 2027:** Dott Gladbeck (`dott_de_gladbeck`), 146 scooters on 21
+  December, 16 on the morning of the 24th and none or one since, while Herten, Herne
+  and Recklinghausen go on. No winter break: the scooters were used all last winter
+  (the city's paper [26/0101](https://gladbeck.transparent.ruhr/papers/261802100100)).
+  Paper [26/0461](https://gladbeck.transparent.ruhr/papers/260909100460) puts about 200
+  fixed stations in the place of free parking, with at most 300 scooters and
+  operators chosen by a selection procedure, "zu Beginn des Jahres 2027", the old
+  offer taken down before. The map says that Dott has left since 24 December
+  (`data/departed-providers.json`). Who was chosen? If Dott, its feed shows the
+  scooters by itself: take the area out. If another, add its feed and retire Dott's.
 - **4 January 2027:** two feeds empty for ten days without a winter around
   them, each its town's only scooters: BinBin in Pristina
   (`binbin_xk_pristina`, 49 until 11 December, none since the 13th, while its
