@@ -833,9 +833,10 @@ mid-November each year"
 and its 2026 agreements with Lime and Spin
 ([RES 26-676](https://stpaul.legistar.com/LegislationDetail.aspx?ID=7991127&GUID=786A6CED-7BA6-4E53-A74B-971980C199DE),
 6 May 2026) estimate the end "on or around November 15th", which the City may
-extend to 31 December. Lime's scooters left it, and Minneapolis, whose programme
-runs all year, in the snowstorm of 23 December 2026: both pause from that day
-until the streets are clear. Cedar Rapids' runs from 1 April to 31 October but "could extend through
+extend to 31 December: Lime's St. Paul pauses from 1 January until the streets
+are clear. Minneapolis's programme runs all year, and has no pause: the snowstorm
+of 23 December 2026 took Lime's scooters off both cities, and they were back in
+both on the 28th. Cedar Rapids' runs from 1 April to 31 October but "could extend through
 November, depending on weather conditions" (KWWL, 12 March 2026). Rochester's
 Veo fleet goes into storage "in mid-December" and comes back about mid-March
 (city release, November 2025), the University of Toledo's from mid-November,

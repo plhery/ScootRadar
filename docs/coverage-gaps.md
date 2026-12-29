@@ -2220,20 +2220,15 @@ hold none but paused feeds, and can end the same way.
   scooters on 24 December against about 650 in October, with no reason found.
   Bird's own [list of cities](https://bird.co/) still names it, and no longer
   names Phoenix, Mesa or Scottsdale.
-- **Mid-January 2027, then 1 April:** Lime in Minneapolis and St. Paul
-  (`lime_us_app_minneapolis`, `lime_us_app_st_paul`), paused from 23 December
-  2026 until the streets are clear: 396 and 77 scooters on 22 December, none in
-  any of their 41 groups of local views read since 18:48 UTC on the 23rd, the
-  day of the snowstorm for which both cities declared a snow emergency ([Fox
-  9](https://fox9.com/news/minneapolis-snow-emergency-parking-rules-dec-23-2026)).
-  Neither Lime nor the cities say that they are away: last winter Lime kept
-  1,000 to 1,500 scooters out in Minneapolis ([Better Bike Share
-  Partnership](https://betterbikeshare.org/2025/12/11/a-look-at-shared-micromobility-in-the-winter/)),
-  so they may be back in weeks, and the map shows them by itself when they are.
-  Back in January, take the pause out: it stood on one snowstorm, and would
-  come again each 23 December. In St. Paul the season cannot run past 31
-  December, and starts again about 15 April. Milwaukee, all year round, went
-  from 1,211 scooters on 22 December to 664 on the 27th and is not paused.
+- **2 January, then 15 April 2027:** Lime in St. Paul (`lime_us_app_st_paul`),
+  paused from 1 January until the streets are clear, as its season cannot run
+  past 31 December and starts again about 15 April. The snowstorm of 23 December
+  2026 took all its 77 scooters off, and Minneapolis's 396
+  (`lime_us_app_minneapolis`); 37 and 382 were back on the 28th, five days later.
+  Neither Lime nor the cities had said a word, so a town emptied by one snowstorm
+  waits a week for its pause. If scooters still stand in St. Paul in January, the
+  map shows them, and the City let them stay: take the pause out. Milwaukee, all
+  year round, went from 1,211 scooters on 22 December to 664 on the 27th.
 - **2 January 2027:** Ludwigsburg. The city's contracts with Dott and Zeus end
   with 2026, and Lime and Voi replace them from 1 January 2027, at most 200
   scooters each

@@ -3808,12 +3808,7 @@
       ],
       "sourceDocuments": [
         "https://assets.lime.bike/zones_attributes/Minneapolis,_MN_2518_exclude_new_type.json"
-      ],
-      "seasonal": {
-        "from": "12-23",
-        "until": "clear",
-        "timeZone": "America/Chicago"
-      }
+      ]
     },
     {
       "country": "US",
@@ -3981,7 +3976,7 @@
         "https://assets.lime.bike/zones_attributes/St._Paul,_MN_1829_exclude_new_type.json"
       ],
       "seasonal": {
-        "from": "12-23",
+        "from": "01-01",
         "until": "clear",
         "timeZone": "America/Chicago"
       }
