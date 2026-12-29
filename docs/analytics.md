@@ -253,7 +253,9 @@ read-only data source as the returning riders', and shows counts only.
   on the website and in the apps from 1.5.12 at once, from 23 December 2026
   (docs/bikes-catalog-plan.md, "Then: StadtRAD Hamburg and the first wave of brands"), and
   Neuron's scooters in nine Australian towns, on the website and in the apps from 1.5.12 at once,
-  from the end of December 2026 (docs/beam-app-map.md, "Neuron"). The panel was "Rental taps by bike brand" until MOIN, its first scooter brand, on
+  from the end of December 2026 (docs/beam-app-map.md, "Neuron"), and Long Beach Bike Share
+  likewise from 30 December 2026 (docs/bikes-catalog-plan.md, "Then: Long Beach and
+  Westminster"). The panel was "Rental taps by bike brand" until MOIN, its first scooter brand, on
   16 December 2026. Shown: the brand's scooter, bike and station cards opened
   (`vehicle_select`, `station_select`). Used: `rental_open` with the brand, a tap on Open in, per client
   (web, iPhone, Android), the sessions that tapped and the taps per card opened. The last
