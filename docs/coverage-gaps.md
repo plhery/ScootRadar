@@ -2677,12 +2677,13 @@ hold none but paused feeds, and can end the same way.
   that day until the streets are clear, with no season found. If scooters are out
   when Rutgers' term starts, it was the winter break: give it those days. The map
   shows them by itself.
-- **16 March 2027:** Veo Rochester and Toledo (`veo_us_rochester`,
-  `veo_us_toledo`), paused from 25 December until 15 March, and on 2 April Veo
+- **16 March 2027:** Veo Rochester, Toledo and Syracuse (`veo_us_rochester`,
+  `veo_us_toledo`, `veo_us_syracuse`), paused from 25 December, Syracuse from the
+  29th, until 15 March, and on 2 April Veo
   Cedar Rapids (`veo_us_cedar_rapids`), until 1 April
   ([guide](american-scooter-feeds.md)). A fleet still in its yard is on the map
-  again from that day: move the end if the cities say so. The day they went in is
-  not known, only that they were in on the 25th: take next winter's from the
+  again from that day: move the end if the cities say so. The day the first
+  two went in is not known, only that they were in on the 25th: take next winter's from the
   "Storehouse on the map" alert.
 - **16 March 2027:** Bird Bloomington (`bird_us_app_bloomington`), paused from
   24 November until 15 March as last winter, and Spin East Lansing

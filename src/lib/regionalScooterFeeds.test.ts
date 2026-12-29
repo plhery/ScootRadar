@@ -818,11 +818,12 @@ describe('German and Italian scooter coverage', () => {
     expect(activeSeasonalPause(town('West Lafayette, IN').center, Date.UTC(2026, 11, 23, 12))).toEqual({ city: 'West Lafayette, IN', from: '12-16' });
   });
 
-  it('takes four of Veo\'s towns off from 25 December 2026, their fleets in one yard each: three to a day in March or April, New Brunswick until the streets are clear', () => {
+  it('takes five of Veo\'s towns off from 25 or 29 December 2026, their fleets in one yard each: four to a day in March or April, New Brunswick until the streets are clear', () => {
     const winter = Date.UTC(2027, 0, 15, 12);
     for (const [feed, city, start, back] of [
       ['us:veo_us_cedar_rapids', 'Cedar Rapids, IA', Date.UTC(2026, 11, 25, 6), '2027-04-01'],
       ['us:veo_us_rochester', 'Rochester, NY', Date.UTC(2026, 11, 25, 5), '2027-03-15'],
+      ['us:veo_us_syracuse', 'Syracuse, NY', Date.UTC(2026, 11, 29, 5), '2027-03-15'],
       ['us:veo_us_toledo', 'Toledo, OH', Date.UTC(2026, 11, 25, 5), '2027-03-15'],
     ] as const) {
       expect(feedPaused(feed, start - 1_800_000), feed).toBe(false);

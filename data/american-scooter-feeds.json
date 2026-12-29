@@ -3418,7 +3418,12 @@
         "west": -76.212,
         "east": -76.0577
       },
-      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/syr/gbfs"
+      "discoveryUrl": "https://cluster-prod.veoride.com/api/shares/name/syr/gbfs",
+      "seasonal": {
+        "from": "12-29",
+        "until": "03-15",
+        "timeZone": "America/New_York"
+      }
     },
     {
       "id": "veo_us_toledo",

@@ -853,8 +853,12 @@ when Veo came back in 2026
 9 March), Cedar Rapids until 1 April, its season's first day, and New Brunswick
 until the streets are clear, as no season of its was found. In a pause the map
 leaves out a fleet of Veo's that stands in one spot, and shows it again as soon as
-some of it stands elsewhere (`inStorehouse`, `server/mapChecks.ts`). Syracuse,
-Cleveland, Carbondale and Urbana keep some scooters in the street, and run on.
+some of it stands elsewhere (`inStorehouse`, `server/mapChecks.ts`). Syracuse's
+fleet went in by steps, 76 scooters and e-bikes still out on 25 December and 2 of
+425 on the 29th: it pauses from that day until 15 March, as Veo's "planned winter
+reduction" ended on [9 March 2026](https://www.waer.org/2026-03-11/theyre-back-veo-scooters-and-bikes-for-hire-return-to-syracuse-streets).
+Cleveland, Columbus and Carbondale keep some in the street, and run on, and so does
+Urbana-Champaign, whose bikes stand in two yards, 70 of 75, with five outside.
 
 ## GCOO
 
