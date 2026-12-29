@@ -128,8 +128,8 @@
     "id": "ch:illnau-effretikon",
     "city": "Illnau-Effretikon",
     "center": [
-      47.44,
-      8.73
+      47.424,
+      8.691
     ],
     "bounds": {
       "south": 47.33,

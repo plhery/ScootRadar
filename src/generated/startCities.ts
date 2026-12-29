@@ -70,7 +70,7 @@ export const START_CITIES: readonly (readonly [latitude: number, longitude: numb
   [50.45008, -104.6178, "America/Atikokan America/Regina America/Winnipeg America/Coral_Harbour America/Rainy_River Canada/Central Canada/East-Saskatchewan Canada/Saskatchewan"], // ca:sk:Regina
   [52.13238, -106.66892, "America/Rankin_Inlet"], // ca:sk:Saskatoon
   [25.2048, 55.2708, "Asia/Dubai"], // ae:Dubai
-  [24.7136, 46.6753, "Asia/Riyadh"], // sa:Riyadh
+  [24.6975, 46.6868, "Asia/Riyadh"], // sa:Riyadh
   [31.7977, 34.653, "Asia/Gaza Asia/Hebron"], // il:Ashdod
   [32.0878, 34.886, "Asia/Amman"], // il:Petah Tikva
   [32.027, 34.863, "Asia/Jerusalem Asia/Tel_Aviv Israel"], // il:Or Yehuda
@@ -98,7 +98,7 @@ export const START_CITIES: readonly (readonly [latitude: number, longitude: numb
   [41.26465, 69.21627, "Asia/Tashkent"], // uz:Tashkent
   [40.0844, 65.3792, "Asia/Samarkand"], // uz:Navoiy
   [40.406212, 49.883767, "Asia/Baku"], // az:Baku
-  [41.6941, 44.8337, "Asia/Tbilisi"], // ge:Tbilisi
+  [41.703, 44.7897, "Asia/Tbilisi"], // ge:Tbilisi
   [6.243534, -75.579226, "America/Bogota"], // co:Medellín
   [53.902284, 27.561831, "Europe/Minsk"], // by:Minsk
   [-33.04695, 18.0427, "Africa/Johannesburg"], // za:Langebaan

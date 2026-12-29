@@ -558,7 +558,7 @@ catalogs give as the middle of the operator's area or as the point of one zone.
 On 25 December 2026 the 1,778 towns found by name in GeoNames were compared with
 it: 558 lay over 1 km off, a phone's width at street level. Each of those was
 asked once of OpenStreetMap's Nominatim, and the vehicles standing in a phone's
-view of each point were counted. `data/town-centres.json` moves the 222 whose
+view of each point were counted. `data/town-centres.json` moves the 243 whose
 centre shows vehicles enough. On 25 December the 153 where both gazetteers agree
 and no fewer stand there: Wien from Erdberg to Stephansplatz, Duisburg by 3 km,
 Joinville by 4 km from a place with none in view. On the 26th 69 more, counted by
@@ -566,9 +566,16 @@ scooters in a scooter town, where at least half as many stand there as before:
 Frankfurt from the west end to the Römer, Bottrop from a place with one bike in
 view to 30. A few are set by hand: Tokyo
 opens at Shinjuku station, Salvador and Fortaleza at the beach where their
-scooters are, Usedom in Heringsdorf. The others stay: where few or none stand in
-the centre (Santiago, Seoul, Perth, Mersin, Coventry's scooters, Klosterneuburg's,
-where only e-bikes do), where the centre
+scooters are, Usedom in Heringsdorf. On the 29th 21 more, and Illnau-Effretikon in
+`data/swiss-scooter-areas.json`: those the count of towns that open on nothing named
+([observability](docs/OBSERVABILITY.md), "Towns that open on nothing") and whose own
+vehicles stand together elsewhere. Each opens by hand in the part of town where they
+stand: Tbilisi at Rustaveli, with 187 scooters in view, from a hill in Avlabari with
+none, Riyadh in Al Olaya, Serra in Laranjeiras, Tuscaloosa at the university,
+Montgomery County in Silver Spring, and Perak, a state, in Seri Iskandar. The others
+stay: where few or none stand in the centre (Santiago, Seoul, Perth, Mersin,
+Coventry's scooters, Klosterneuburg's, where only e-bikes do, and Lille's), where the
+vehicles in the town's box are a neighbour's (Cascais, Eschborn, Windsor), where the centre
 lies outside the town's own area, where the town opens in its centre whatever the
 gazetteers' point (Thessaloniki by the White Tower, Budapest in Erzsébetváros),
 and where the two differ. The points are OpenStreetMap's (ODbL), or GeoNames'
