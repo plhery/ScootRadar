@@ -69,6 +69,25 @@ app builds from before see no provider down: they still show the operator with
 none until riders update. The use counters are `departed_view`,
 `departed_open`, `on_break_view` and `on_break_open` ([analytics](analytics.md)).
 
+## Who decides
+
+Since 29 December 2026 (Desk [880]) nobody is asked when a town loses its
+scooters, or its last operator: whoever finds it lists the departure, or the
+seasonal break, and retires the town when the message's time is over. What it
+takes stays the same:
+
+- the feed has been empty for days, and answers on time;
+- the operator's own page or list of towns was read, and the city's or the local
+  news: one of them says the service ended, or the town is gone from the list. An empty
+  feed alone, in a town the operator still names, isn't proof;
+- the next look has a date in
+  [coverage gaps](coverage-gaps.md#dates-to-check-again);
+- the feed stays in the catalogs while the end isn't certain, so scooters that
+  come back show by themselves.
+
+Still asked first: taking out a whole provider that has scooters, and
+anything that needs an account or a payment.
+
 ## Adding a town
 
 Add an area under its provider in `data/departed-providers.json` with `left`

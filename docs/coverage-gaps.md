@@ -2188,7 +2188,8 @@ hold none but paused feeds, and can end the same way.
   scooters are gone for three days, pause it from the first of them.
 - **2 January 2027, and again on the 10th:** three towns whose only operator's
   permit is for 2026, with no word found on 24 December of what follows. The
-  end of any is a departure, the owner's call.
+  end of any is a departure: list it by
+  [the rule](departed-providers.md#who-decides).
   - Spokane: Lime's contract ends on 31 December unless extended (guide
     `e-scooters-spokane`); read its scooters in Spokane Valley too.
   - Uster: Lime's contract ends with the year, and the next tender is planned
@@ -2549,8 +2550,13 @@ hold none but paused feeds, and can end the same way.
   empty" alert, firing from 20 December, is silenced in Grafana until 16
   January 2027, 08:00 UTC (`3e2b3b0d`), and Providence's until the same hour. Check that the city publishes terms
   for 2027, add their hours if they set any, and take the feed out if the
-  program ends; if both towns are still empty, pausing or retiring them is
-  the user's call. UC San Diego's fleet, ridden after midnight on 21 October
+  program ends; if both towns are still empty, pause them or list Spin as
+  left, by what the city, the press or Spin says by then
+  ([the rule](departed-providers.md#who-decides)). On 29 December
+  [Spin's own list](https://www.spin.app/) still named both, and the
+  [SF Standard, 1 December](https://sfstandard.com/2026/12/01/spin-ends-san-francisco-scooter-operations-plans-exit-california/),
+  counts Providence among the cities where Spin goes on, so neither is listed as
+  left. UC San Diego's fleet, ridden after midnight on 21 October
   despite the city code's ban from midnight to 02:30, needs no recheck.
 - **17 January 2027:** Dott Bruxelles (`dott_be_bruxelles`). Dott took its
   scooters out of Brussels ahead of the Region's ban on shared scooters from
@@ -2955,8 +2961,14 @@ hold none but paused feeds, and can end the same way.
   them, each its town's only scooters: BinBin in Pristina
   (`binbin_xk_pristina`, 49 until 11 December, none since the 13th, while its
   Skopje and Sarajevo go on) and Swing in Dangjin (`swing_kr_dangjin`, 60,
-  none since the 14th, while its other Korean towns go on). Retire each if it
-  is still empty and its operator no longer names the town.
+  none since the 14th, while its other Korean towns go on). On 29
+  December neither was proven gone, so the map lists neither as left
+  ([the rule](departed-providers.md#who-decides)): no news of an end found, in
+  Albanian, Turkish or Korean, and
+  [BinBin's page of places](https://www.binbin.tech/lokasyonlar/) names no town of
+  Kosovo, but did not in July either, when scooters stood there. If a feed is still
+  empty on 4 January, look for the operator's word or the town's again, and list it as left
+  if either says so.
 - **1 April 2027:** Voi's towns on Norway's south coast and around Bergen,
   which Voi took in a few scooters at a time from 13 December 2026:
   Kristiansand / Vennesla (`voi_no_kristiansand_vennesla`, from Entur; 1,320
