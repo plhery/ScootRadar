@@ -10,15 +10,15 @@ const guide: Guide = {
   headline: 'Alquiler de patinete eléctrico en Gijón: Bird se ha ido y llega Hoppy, casco y por dónde circular',
   lede: 'El alquiler de patinete eléctrico en Gijón está parado: Bird, el operador que había, dejó España en diciembre de 2026. Lo relevará la belga Hoppy, con unos 300 patinetes que llegarán «en cuestión de días», según miGijón (18 de diciembre de 2026). Mientras, quedan las bicis eléctricas de GijónBici. Para alquilar un Hoppy en España necesitas 18 años y, desde el 1 de octubre de 2026, casco, que llevas tú. Gijón no tiene ordenanza de patinetes, pero la ley y su ordenanza de circulación prohíben ir en cualquier vehículo por aceras y zonas peatonales: el paseo del Muro y las calles peatonales de Cimadevilla, a pie.',
   published: '2026-10-24',
-  updated: '2026-12-22',
+  updated: '2026-12-29',
   city: 'es:Gijón',
   sections: [
     {
       heading: '¿Qué patinetes de alquiler hay en Gijón?',
       blocks: [
         '**Ahora mismo, ninguno.** **Bird** dejó España: su web ya no lista ninguna ciudad de España (TechCrunch, 2 de diciembre de 2026), y dejaba de operar el 15 de diciembre de 2026, según fuentes de la empresa que cita OKDIARIO. El servicio está suspendido y sus patinetes, almacenados, según miGijón (18 de diciembre de 2026).',
-        '**Quién viene: Hoppy.** Movivia, la empresa que gestiona el servicio en Gijón, traerá «en cuestión de días» unos 300 patinetes de la belga Hoppy, según el mismo diario. Mientras, quedan las bicis eléctricas de GijónBici, de las que hablamos más abajo.',
-        'Si el [mapa de Gijón](map:es:Gijón) todavía te muestra algún Bird, no cuentes con él: el 22 de diciembre de 2026, los datos abiertos de Bird aún listaban unos pocos.',
+        '**Quién viene: Hoppy.** Movivia, la empresa que gestiona el servicio en Gijón, traerá «en cuestión de días» unos 300 patinetes de la belga Hoppy, según el mismo diario. El 29 de diciembre de 2026, la web de Hoppy aún no incluía Gijón en su lista de ciudades. Mientras, quedan las bicis eléctricas de GijónBici, de las que hablamos más abajo.',
+        'Si el [mapa de Gijón](map:es:Gijón) todavía te muestra algún Bird, no cuentes con él: el 29 de diciembre de 2026, los datos abiertos de Bird aún listaban uno.',
         '**La zona.** Según sus datos abiertos, la de Bird iba de La Calzada y El Arbeyal a la Universidad Laboral, el hospital de Cabueñes y el Parque Científico Tecnológico, y por el sur hasta Roces y Contrueces. La de Hoppy todavía no la conocemos.',
         '**La ordenanza anulada.** En 2021, el Ayuntamiento quería adjudicar el servicio por concurso con su nueva ordenanza de movilidad, pero el Tribunal Superior de Justicia de Asturias la declaró nula, en una sentencia firme que el BOPA publicó el 10 de noviembre de 2023.',
       ],
@@ -168,6 +168,7 @@ const guide: Guide = {
     { title: 'miGijón: Hoppy sustituirá a Bird y traerá 300 patinetes eléctricos a Gijón (18 de diciembre de 2026)', url: 'https://migijon.com/hoppy-patinetes-electricos-gijon-sustituye-bird/' },
     { title: 'Gijón Radio TV: Gijón prevé mantener 250 patinetes de alquiler tras la salida de Bird (14 de diciembre de 2026)', url: 'https://www.gijonradiotv.com/2026/12/14/gijon-preve-mantener-250-patinetes-electricos-de-alquiler-tras-la-salida-de-bird/' },
     { title: 'Hoppy: condiciones generales, con las de España', url: 'https://behoppy.eu/es/terminos-y-condiciones/' },
+    { title: 'Hoppy: ciudades donde está (consultado el 29 de diciembre de 2026)', url: 'https://behoppy.eu/es/partners/ciudades/' },
     { title: 'Hoppy: tarifas del sur de Tenerife (GBFS)', url: 'https://hoppy.rideatom.com/gbfs/1193/v3.0/system_pricing_plans' },
     { title: 'Hoppy: tarifas de Corralejo (GBFS)', url: 'https://hoppy.rideatom.com/gbfs/1477/v3.0/system_pricing_plans' },
     { title: 'Google Play: Hoppy Mobility', url: 'https://play.google.com/store/apps/details?id=eu.behoppy.spain' },

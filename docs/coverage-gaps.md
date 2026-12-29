@@ -2097,12 +2097,11 @@ hold none but paused feeds, and can end the same way.
 - **When Hoppy starts in Gijón, expected in late December 2026:** the Gijón
   guide (`alquiler-patinete-electrico-gijon`), which says nobody rents there and
   Hoppy is coming, and Gijón's row in `alquilar-patinete-electrico`: Hoppy's
-  price, its zone and its app, each from Hoppy's or the city's page. Look for
-  its start with Yonkers on 29 December, then with Brussels on the 31st.
-- **29 December 2026:** Yonkers (`e-scooters-yonkers`). Bird had one scooter
-  left there on 22 December, and its guide says not to count on it. If Bird's
-  feed is empty, say that nobody rents there; if the scooters are back, say so.
-  The guides of towns without an operator stay.
+  price, its zone and its app, each from Hoppy's or the city's page. On 29
+  December it had not started that anyone said: miGijón's piece, updated on the
+  21st, still called the service suspended, and [Hoppy's list of
+  towns](https://behoppy.eu/es/partners/ciudades/) named no town in Asturias.
+  Look again with Brussels on the 31st.
 - **30 December 2026:** New Year's Eve, on which Bolt has rented no scooter in
   whole countries: Poland from 22:00 to 08:00 in 2024
   ([Wrocław](https://www.wroclaw.pl/dla-mieszkanca/hulajnogi-bolt-ponownie-wylaczone-w-sylwestra-dla-bezpieczenstwa-ruchu))

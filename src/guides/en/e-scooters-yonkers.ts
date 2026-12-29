@@ -6,18 +6,18 @@ const guide: Guide = {
   topic: 'yonkers',
   name: 'E-scooters in Yonkers, New York',
   title: 'E-scooters in Yonkers 2026: Bird’s end and NY rules',
-  description: 'E-scooters in Yonkers: Bird’s have all but gone and no one else rents here. The City’s 2025 scooter code and New York’s rules on age, helmets and trails.',
-  headline: 'E-scooters in Yonkers: Bird’s have all but gone, New York’s rules, and where you can ride',
-  lede: 'Don’t count on renting an e-scooter in Yonkers now. Bird, which began New York State’s first shared e-scooter pilot here in August 2020, has all but gone: the map showed one of its scooters on 22 December 2026, against about 780 on 29 October, and no other company rents here. On your own scooter, state law and the City’s own code, adopted in February 2025, set the rules: 16 or older, a helmet at 16 and 17, 15 mph at most, bike lanes and streets posted at 30 mph or less, and never the sidewalk.',
+  description: 'E-scooters in Yonkers: Bird has gone and no company rents here now. The City’s 2025 scooter code and New York’s rules on age, helmets and trails.',
+  headline: 'E-scooters in Yonkers: Bird has gone, New York’s rules, and where you can ride',
+  lede: 'You can’t rent an e-scooter in Yonkers now. Bird, which began New York State’s first shared e-scooter pilot here in August 2020, has gone: about 780 of its scooters were on the map on 29 October 2026, the last one on 21 December and none since, and no other company rents here. On your own scooter, state law and the City’s own code, adopted in February 2025, set the rules: 16 or older, a helmet at 16 and 17, 15 mph at most, bike lanes and streets posted at 30 mph or less, and never the sidewalk.',
   published: '2026-10-29',
-  updated: '2026-12-22',
+  updated: '2026-12-29',
   city: 'us:ny:Yonkers',
   sections: [
     {
-      heading: 'Electric scooter rental in Yonkers: who runs it?',
+      heading: 'Electric scooter rental in Yonkers: who ran it?',
       blocks: [
-        '**Bird** has rented scooters in Yonkers since August 2020. On 31 July 2020 Mayor Mike Spano named it the City’s partner for a one-year pilot, the first in New York State: Bird would start with up to 200 scooters in southwest Yonkers, the Downtown-Waterfront area included, with room for up to 500 if riders wanted them. In June 2023 the Yonkers Times, reporting on the City’s Climate Action Plan, wrote that Yonkers “currently hosts” the state’s first dockless shared e-scooter programme.',
-        'Bird was still renting here in October 2026, across almost the whole city: on 29 October the [Yonkers map](map:us:ny:Yonkers) showed about 780 of its scooters. Early in December Bird pulled out of dozens of markets, New York City among them, TechCrunch reported, and in Yonkers the map showed four of its scooters from the 7th and one on the 22nd.',
+        '**No company rents e-scooters in Yonkers now.** **Bird** did from August 2020 to December 2026. On 31 July 2020 Mayor Mike Spano named it the City’s partner for a one-year pilot, the first in New York State: Bird would start with up to 200 scooters in southwest Yonkers, the Downtown-Waterfront area included, with room for up to 500 if riders wanted them. In June 2023 the Yonkers Times, reporting on the City’s Climate Action Plan, wrote that Yonkers “currently hosts” the state’s first dockless shared e-scooter programme.',
+        'Bird was still renting here in October 2026, across almost the whole city: on 29 October the [Yonkers map](map:us:ny:Yonkers) showed about 780 of its scooters. Early in December Bird pulled out of dozens of markets, New York City among them, TechCrunch reported. In Yonkers the map showed four of its scooters from the 7th, the last one on the 21st and none since, and on 29 December Bird’s own list of its cities didn’t name Yonkers.',
         'On 29 October the map also showed 11 or 12 Lime scooters standing in Yonkers just north of the Bronx line. **Renting elsewhere?** See [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -107,7 +107,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which scooter companies operate in Yonkers?',
-      answer: 'None you can count on now. Bird, which the City chose for its pilot in 2020, had about 780 scooters on the [Yonkers map](map:us:ny:Yonkers) on 29 October 2026 and one on 22 December, after leaving New York City early that month. No other company rents scooters here.',
+      answer: 'None now. Bird, which the City chose for its pilot in 2020, had about 780 scooters on the [Yonkers map](map:us:ny:Yonkers) on 29 October 2026 and its last one there on 21 December, after leaving New York City early that month. No other company rents scooters here.',
     },
     {
       question: 'How much did a Bird scooter cost in Yonkers?',
@@ -135,6 +135,7 @@ const guide: Guide = {
     { title: 'Yonkers Times: Westchester County Police on trailways, 18 August 2024', url: 'https://yonkerstimes.com/westchester-county-police-crack-down-on-illegal-scooters-and-mopeds/' },
     { title: 'Yonkers Times: E-bike complaints to Yorktown Police on the rise, 21 October 2026', url: 'https://yonkerstimes.com/e-bike-complaints-to-yorktown-police-on-the-rise/' },
     { title: 'TechCrunch: Uber rival Bolt to acquire Bird and Spin assets, 2 December 2026', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
+    { title: 'Bird: the cities it operates in, read on 29 December 2026', url: 'https://bird.co/' },
     { title: 'New York State: 2020 budget law adding the VTL’s e-scooter rules, §§ 114-e and 1280–1289 (S7508-B, Part XX)', url: 'https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S07508&term=2019&Summary=Y&Text=Y' },
     { title: 'New York State DMV: Electric scooters and bicycles', url: 'https://dmv.ny.gov/registration/electric-scooters-and-bicycles-and-other-unregistered-vehicles' },
     { title: 'New York State Governor’s Traffic Safety Committee: Micromobility', url: 'https://trafficsafety.ny.gov/micromobility' },
