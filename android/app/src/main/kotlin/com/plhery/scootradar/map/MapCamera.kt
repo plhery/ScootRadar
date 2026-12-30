@@ -124,7 +124,8 @@ class MapCamera(
 
     /**
      * The viewport last told to the controller. MapLibre's idle for a move's last step comes after the move has
-     * told it, and tells it the same again: the iPhone's regionDidChange comes once a move (MAP-053).
+     * told it, and tells it the same again: the iPhone's regionDidChange comes once a move (MAP-053). Forgotten as a
+     * place is asked for (applyFocus).
      */
     private var lastViewport: Triple<MapRegion, Int, Double>? = null
 
@@ -269,6 +270,9 @@ class MapCamera(
         // The request waits for the layout; the first region change then applies it (MAP-040).
         if (view.width == 0 || view.height == 0) return
         memory.focusToken = request.token
+        // With the request the controller may have set its own viewport around the place (focusAndLoad): where the map
+        // lands is told again, also where it already was, as at a start on the last position with the rider still there.
+        lastViewport = null
         focusUnderWay = FocusUnderWay(request, margins)
         move(request)
     }

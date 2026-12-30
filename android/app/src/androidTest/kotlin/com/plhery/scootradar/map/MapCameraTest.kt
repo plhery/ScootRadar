@@ -261,6 +261,31 @@ class MapCameraTest {
         assertFlies(phone, camera, controller)
     }
 
+    /**
+     * A start on the phone's last position, then the fresh one at the very same place: the controller goes back to the
+     * 350 m around the rider, and the map, which has nowhere to go, tells it again all it shows, or the count and the
+     * chips would stay at those 350 m until a hand moved the map. While the map opens, and once it is drawn.
+     */
+    @Test
+    fun aMapAlreadyAtThePlaceAskedForSaysAgainWhatItShows() {
+        for (drawn in listOf(false, true)) {
+            opening(asked = false) { phone, camera, controller ->
+                phone.onMain { camera.applyFocus(MapFocusRequest(bern, token = 100, latitudinalMeters = 350.0, longitudinalMeters = 350.0)) }
+                settle()
+                if (drawn) drawGround(phone)
+                val shown = phone.onMain { controller.viewport.value to controller.viewportZoomLevel.value }
+                phone.onMain {
+                    controller.locationsUpdated(listOf(ScooterLocationFix(bern, horizontalAccuracy = 5.0, timestamp = Instant.now())))
+                    val asked = controller.viewport.value
+                    assertTrue("taller than the 350 m: $shown, $asked", shown.first.north - shown.first.south > 1.5 * (asked.north - asked.south))
+                    camera.applyFocus(controller.focusRequest.value)
+                }
+                settle()
+                phone.onMain { assertEquals("drawn: $drawn", shown, controller.viewport.value to controller.viewportZoomLevel.value) }
+            }
+        }
+    }
+
     /** The camera of a map that opens on Zürich, as ScooterMap has it open, with Bern `asked` for before it is made or nothing. */
     private fun opening(asked: Boolean, test: (PhoneMap, MapCamera, ScooterMapController) -> Unit) = withPhoneMap { phone ->
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
