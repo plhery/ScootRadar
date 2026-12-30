@@ -2120,15 +2120,29 @@ hold none but paused feeds, and can end the same way.
   21st, still called the service suspended, and [Hoppy's list of
   towns](https://behoppy.eu/es/partners/ciudades/) named no town in Asturias.
   Look again with Brussels on the 31st.
-- **30 December 2026:** New Year's Eve, on which Bolt has rented no scooter in
-  whole countries: Poland from 22:00 to 08:00 in 2024
-  ([Wrocław](https://www.wroclaw.pl/dla-mieszkanca/hulajnogi-bolt-ponownie-wylaczone-w-sylwestra-dla-bezpieczenstwa-ruchu))
-  and Estonia from 21:00 to 08:00 in 2025
-  ([ERR, 23 December 2025](https://www.err.ee/1609893622/bolt-peatab-aastavahetusel-autode-ja-kergliikurite-rentimise)).
-  No notice for 2026 was found on 23 December. Look again, for Voi, Dott and
-  Lime too, and for a Brussels order (last year's was signed on 19 December).
-  Bolt's scooters in those countries falling to none that evening is then no
-  outage.
+- **31 December 2026, 21:00 UTC, to 1 January 2027, about 09:00:** New Year's Eve, on which
+  Bolt rents no scooter in some countries. Falling to none there is no outage, and the map
+  needs no word for a stop of a few hours. Read on 30 December:
+  - Lithuania: from 00:00 to 08:00 on 1 January, by Bolt
+    ([Atvira Klaipėda, 29 December 2026](https://www.atviraklaipeda.lt/2026/12/29/issinuomoti-bolt-automobiliu-ir-paspirtuku-naujuju-metu-nakti-nepavyks/)).
+  - Poland: nothing announced for 2026 yet, but it was so each year, last from 22:00 to
+    06:00 ([Częstochowa, 31 December 2025](https://www.czestochowa.pl/hulajnogi-bolt-wylaczone-w-sylwestra2)).
+    Latvia: the cars this year, by the press so far; the scooters too in 2025.
+  - Estonia: Bolt's scooters are off the streets for the winter already
+    ([ERR, December 2026](https://rus.err.ee/1610234980/v-novogodnjuju-noch-nelzja-budet-vzjat-v-arendu-avtomobili-bolt)).
+  - Brussels: no e-scooter may be ridden, private ones included, from noon on the 31st to
+    09:00 on the 1st, and the shared ones had to be off the streets by the 30th
+    ([Bruxelles Today, 24 December 2026](https://www.bruxellestoday.be/actualite/nouvel-an-bruxelles-trottinettes-interdites1.html)).
+  - Nothing was found for Voi, Dott, Lime or Ryde, nor for France, Germany, Italy, Norway or
+    Sweden.
+- **Early February 2027:** shared bikes in Brussels. New operators may run them until the
+  spring of 2028, 2,500 each, and two more firms are said to come beside Bolt, Dott and Voi
+  ([L'Avenir, 29 December 2026](https://www.lavenir.net/regions/bruxelles/2026/12/29/les-trottinettes-partagees-bannies-des-rues-de-bruxelles-des-ce-vendredi-1er-janvier-2027-une-mesure-pro-securite-routiere-CYOR7XRE2JEETDWP6SWM6FGRTI/)):
+  look for them.
+- **End of March 2027:** Rome. A commission of the mayor's says within 90 days of late
+  December 2026 whether the city keeps shared scooters
+  ([RomaIT, 26 December 2026](https://www.romait.it/roma-monopattini-e-biciclette-gualtieri-istituisce-una-commissione-allo-studio-anche-lo-stop-allo-sharing.html)).
+  Nothing is decided.
 - **30 December 2026, also:** Dott Santa Cruz de Tenerife
   (`dott_es_santa_cruz_de_tenerife`) fell from 92 scooters on 9 December to 26
   on the 23rd, one to three fewer each day, where the city authorises 646. No
