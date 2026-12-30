@@ -2143,10 +2143,17 @@ hold none but paused feeds, and can end the same way.
   December 2026 whether the city keeps shared scooters
   ([RomaIT, 26 December 2026](https://www.romait.it/roma-monopattini-e-biciclette-gualtieri-istituisce-una-commissione-allo-studio-anche-lo-stop-allo-sharing.html)).
   Nothing is decided.
-- **30 December 2026, also:** Dott Santa Cruz de Tenerife
-  (`dott_es_santa_cruz_de_tenerife`) fell from 92 scooters on 9 December to 26
-  on the 23rd, one to three fewer each day, where the city authorises 646. No
-  notice was found. If it is empty, look for one, then treat it as a departure.
+- **4 January 2027, also:** Dott Santa Cruz de Tenerife
+  (`dott_es_santa_cruz_de_tenerife`) fell from 92 scooters on 9 December 2026 to 26
+  on the 23rd and 7 on the 30th, one to three fewer each day, where the city authorises 646.
+  No notice was found on either day. Once it is empty, look for one, then treat it as a
+  departure ([the rule](departed-providers.md#who-decides)).
+- **2 January 2027, also:** Bird Eau Claire (`bird_us_eau_claire`): 111 scooters on 26
+  December 2026, 30 on the 29th, all in one yard, none since 08:00 UTC on the 30th. Its last
+  winter break ended in mid-March
+  ([715 Newsroom, 18 March 2025](https://715newsroom.com/2025/03/18/bird-scooters-fly-back-to-eau-claire/)),
+  and its 2026 season was a good one, by the press. If it still lists none, pause it from the
+  30th until 15 March, with the release of the 4th.
 - **31 December 2026:** the seven guides that say Bolt still rents in Brussels
   until the 30th say that no shared scooter does: `trottinette-electrique-bruxelles`,
   `deelstep-brussel`, `e-scooters-brussels`, `louer-trottinette-electrique`,
@@ -2238,7 +2245,7 @@ hold none but paused feeds, and can end the same way.
   paused from 1 January until the streets are clear, as its season cannot run
   past 31 December and starts again about 15 April. The snowstorm of 23 December
   2026 took all its 77 scooters off, and Minneapolis's 396
-  (`lime_us_app_minneapolis`); 37 and 382 were back on the 28th, five days later.
+  (`lime_us_app_minneapolis`); 37 and 382 were back on the 28th, five days later, and 86 in St. Paul on the 30th.
   Neither Lime nor the cities had said a word, so a town emptied by one snowstorm
   waits a week for its pause. If scooters still stand in St. Paul in January, the
   map shows them, and the City let them stay: take the pause out. Milwaukee, all
