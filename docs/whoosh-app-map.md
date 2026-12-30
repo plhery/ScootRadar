@@ -162,6 +162,11 @@ from 15:21 UTC on 16 December, and the feed expired at 20:01 UTC. Its east bound
 went from -46.55206 to -46.55048, the area's edge and the 0.001 degrees its
 other sides have.
 
+Santiago's (`whoosh_cl_scl`) ride area went west to -70.77971 on 29 December
+2026, 601 m past its reviewed coverage, seen at 21:11 UTC; its other sides stayed
+inside. Its west bound went from -70.77325 to -70.78071 the same way on 30 December,
+before the area reached the kilometre at which its sweep fails.
+
 Since 18 December 2026 a ride area that crosses the reviewed coverage by up to
 1 km no longer fails the sweep. Of the six redraws above, three were that
 small and each took its region off the map for a day or more: Recife's 445 m
