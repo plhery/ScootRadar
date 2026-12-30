@@ -692,8 +692,8 @@
             "bird_il_israel"
           ],
           "source": "https://www.news08.net/holon-shared-electric-scooters-end-january-2027/",
-          "checked": "2026-12-25",
-          "note": "Holon ends shared scooters with 2026: Lime, Dott and Bird may rent there until 31 December, and the shared bikes stay (also kipa.co.il, 1 December 2026). Their feed goes on in Tel Aviv, Bat Yam and the other towns around, so this area has an id of its own and names that feed. Its box is the city's by OpenStreetMap, without the strip in which Bat Yam lies beside it."
+          "checked": "2026-12-30",
+          "note": "Holon ends shared scooters with 2026: Lime, Dott and Bird may rent there until 31 December, and the shared bikes stay (also kipa.co.il, 1 December 2026; the court rejected the petition against it, 13tv.co.il). Their feed goes on in Tel Aviv, Bat Yam and the other towns around, so this area has an id of its own and names that feed. Its box is the city's by OpenStreetMap, without the strip in which Bat Yam lies beside it."
         }
       ]
     },
@@ -852,8 +852,8 @@
           },
           "left": "2027-01-01",
           "source": "https://www.yahoo.com/news/us/articles/tampa-drops-spin-makes-lime-205606162.html",
-          "checked": "2026-12-25",
-          "note": "The city ends Spin’s contract, and Lime is Tampa’s only operator from 1 January 2027 (article updated 24 December 2026). Spin’s feed still listed 471 scooters on 25 December: the map shows those for as long as it lists any in view, and this only once it lists none."
+          "checked": "2026-12-30",
+          "note": "The city ends Spin’s contract, and Lime is Tampa’s only operator from 1 January 2027 (article updated 24 December 2026). Spin’s feed still listed 471 scooters on 25 December and 468 on the 30th: the map shows those for as long as it lists any in view, and this only once it lists none."
         }
       ]
     },
@@ -909,8 +909,8 @@
             "dott_il_tel_aviv"
           ],
           "source": "https://www.news08.net/holon-shared-electric-scooters-end-january-2027/",
-          "checked": "2026-12-25",
-          "note": "Holon ends shared scooters with 2026: Lime, Dott and Bird may rent there until 31 December, and the shared bikes stay (also kipa.co.il, 1 December 2026). Their feed goes on in Tel Aviv, Bat Yam and the other towns around, so this area has an id of its own and names that feed. Its box is the city's by OpenStreetMap, without the strip in which Bat Yam lies beside it."
+          "checked": "2026-12-30",
+          "note": "Holon ends shared scooters with 2026: Lime, Dott and Bird may rent there until 31 December, and the shared bikes stay (also kipa.co.il, 1 December 2026; the court rejected the petition against it, 13tv.co.il). Their feed goes on in Tel Aviv, Bat Yam and the other towns around, so this area has an id of its own and names that feed. Its box is the city's by OpenStreetMap, without the strip in which Bat Yam lies beside it."
         }
       ]
     },
@@ -953,8 +953,8 @@
           ],
           "bikesStay": true,
           "source": "https://www.news08.net/holon-shared-electric-scooters-end-january-2027/",
-          "checked": "2026-12-25",
-          "note": "Holon ends shared scooters with 2026: Lime, Dott and Bird may rent there until 31 December, and the shared bikes stay (also kipa.co.il, 1 December 2026). Their feed goes on in Tel Aviv, Bat Yam and the other towns around, so this area has an id of its own and names that feed. Its box is the city's by OpenStreetMap, without the strip in which Bat Yam lies beside it."
+          "checked": "2026-12-30",
+          "note": "Holon ends shared scooters with 2026: Lime, Dott and Bird may rent there until 31 December, and the shared bikes stay (also kipa.co.il, 1 December 2026; the court rejected the petition against it, 13tv.co.il). Their feed goes on in Tel Aviv, Bat Yam and the other towns around, so this area has an id of its own and names that feed. Its box is the city's by OpenStreetMap, without the strip in which Bat Yam lies beside it."
         },
         {
           "id": "lime_se_uppsala",
@@ -968,8 +968,8 @@
           },
           "left": "2027-01-01",
           "source": "https://www.unt.se/nyheter/uppsala/artikel/uppsala-kommun-stoppar-limes-elsparkcyklar/rkygd5vj",
-          "checked": "2026-12-25",
-          "note": "The municipality refused Lime a new permit (2 December 2026), and its scooters must be gone by the turn of the year (nu.se, 6 December 2026). Lime’s own feed fell from 93 on 10 December to 4 on the 26th."
+          "checked": "2026-12-30",
+          "note": "The municipality refused Lime a new permit (2 December 2026), and its scooters must be gone by the turn of the year (nu.se, 6 December 2026). Lime’s own feed fell from 93 on 10 December to 4 on the 26th and 1 on the 30th."
         }
       ]
     },
@@ -989,8 +989,8 @@
           "left": "2027-01-01",
           "bikesStay": true,
           "source": "https://www.vrt.be/vrtnws/nl/2026/06/11/brussel-verbiedt-deelsteps-vanaf-2027/",
-          "checked": "2026-12-26",
-          "note": "Brussels bans shared scooters from 1 January 2027. Bolt’s own feed fell from 2,412 scooters on 21 December 2026 to 677 on the 26th, while it still lists its e-bikes (2,218), which stay on the map."
+          "checked": "2026-12-30",
+          "note": "Brussels bans shared scooters from 1 January 2027. Bolt’s own feed fell from 2,412 scooters on 21 December 2026 to 677 on the 26th and 12 on the 30th, by when the Region wanted them off the streets, while it still lists its e-bikes (1,476), which stay on the map."
         }
       ]
     }
