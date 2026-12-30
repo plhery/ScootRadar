@@ -2261,7 +2261,10 @@ hold none but paused feeds, and can end the same way.
   `bird_us_app_mesa`, `bird_us_app_scottsdale`, `bird_us_st_louis`); Spin Santa
   Monica, SDSU, UC San Diego and Davis (`spin_us_app_santa_monica`,
   `spin_us_app_sdsu`, `spin_us_san_diego`, `spin_us_davis`; Spin's own San
-  Diego feed listed none on 5 December); Bird Palermo (up to 1,388), Getafe,
+  Diego feed listed none on 5 December, and since 29 December 143 in one spot on
+  UC San Diego's campus, a stored fleet the map leaves out, as
+  [the university](https://transportation.ucsd.edu/campus/shared.html) says that
+  Spin ended its operations in California and looks for a docked system instead); Bird Palermo (up to 1,388), Getafe,
   Oviedo and Pájara (`bird_it_palermo`, `bird_es_app_getafe`,
   `bird_es_app_oviedo`, `bird_es_pajara`); Bird Coimbra, Maia and Covilhã
   (`bird_pt_coimbra`, `bird_pt_maia`, `bird_pt_app_covilha`); and Bird Agen and
@@ -2957,6 +2960,15 @@ hold none but paused feeds, and can end the same way.
   offer taken down before. The map says that Dott has left since 24 December
   (`data/departed-providers.json`). Who was chosen? If Dott, its feed shows the
   scooters by itself: take the area out. If another, add its feed and retire Dott's.
+- **2 January 2027, and on the 4th before the release:** Hopp in Pécs
+  (`hopp_hu_pecs`), whose 214 scooters went from 28 to 29 December 2026 in five
+  steps, by day, the last at about 16:00 UTC, its feed answering on time;
+  Békéscsaba keeps its 127. Neither a season nor an end was found on the 30th:
+  [the city's page](https://pecs.hu/e-roller/) still describes the service, no
+  news names it. New rules for e-scooters begin in Hungary on 1 January (Decree
+  682/2026: from 14 years of age, a helmet under 18, shared ones at most 20
+  km/h), so they may be in for that. If it is still empty and the city or Hopp says why, pause
+  it or list it as left ([the rule](departed-providers.md#who-decides)).
 - **4 January 2027:** two feeds empty for ten days without a winter around
   them, each its town's only scooters: BinBin in Pristina
   (`binbin_xk_pristina`, 49 until 11 December, none since the 13th, while its

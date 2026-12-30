@@ -760,9 +760,9 @@
           },
           "left": "2026-12-01",
           "until": "2027-01-04",
-          "source": "https://sfstandard.com/2026/12/01/spin-ends-san-francisco-scooter-operations-plans-exit-california/",
-          "checked": "2026-12-15",
-          "note": "Spin plans to leave California; its feed here emptied from 28 November to 2 December 2026, and Spin’s own San Diego feed listed none on 5 December."
+          "source": "https://transportation.ucsd.edu/campus/shared.html",
+          "checked": "2026-12-30",
+          "note": "The university says that Spin's new parent company ended its operations in California; its feed here emptied from 28 November to 2 December 2026. On 29 December it listed 143 scooters again, all in one spot: a stored fleet, kept off the map."
         },
         {
           "id": "spin_us_davis",

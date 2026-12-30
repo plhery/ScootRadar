@@ -112,6 +112,26 @@ it('lists nothing of Veo\'s in a break while the whole fleet stands in one yard,
   expect(await listed(yard, false)).toBe(40);
 });
 
+it("lists nothing of a town its operator has left while the whole fleet stands in one spot, and all of it once some are out", async () => {
+  vi.useFakeTimers({ now: Date.parse('2026-12-30T12:00:00Z'), toFake: ['Date'] });
+  const scooter = (index: number, lat: number) => ({ provider: 'spin', vehicle_id: `s${index}`, lat, lng: -117.22, battery: 80, range_m: null,
+    distance_m: null, deep_link: null });
+  const stored = Array.from({ length: 143 }, (_, index) => scooter(index, 32.8805 + index % 5 * 0.00001));
+  const out = Array.from({ length: 20 }, (_, index) => scooter(200 + index, 32.86 + index * 0.002));
+  const listed = async (id: string, vehicles: typeof stored) => {
+    let record!: FeedSnapshot;
+    await collectSnapshotFeed({ id, provider: 'spin', source: 'us', host: 'test', coverage: [{ south: 32.8, west: -117.3, north: 33, east: -117.1 }],
+      collect: async () => ({ vehicles, observedAt: Date.now(), stale: false }) }, undefined, published => { record = published; });
+    return record.vehicles.length;
+  };
+  try {
+    expect(await listed('us:spin_us_san_diego', stored)).toBe(0);
+    expect(await listed('us:spin_us_san_diego', [...stored, ...out])).toBe(163);
+    // Where Spin goes on, one spot says too little.
+    expect(await listed('us:spin_us_lexington', stored)).toBe(143);
+  } finally { vi.useRealTimers(); }
+});
+
 it.each([['round one station', 12, 0], ['along the streets', 12, 0.005], ['nine at one station', 9, 0]])(
   "shows what another operator's feed lists in a break, which ends with it: %s", async (_, count, apart) => {
     const now = Date.parse('2027-01-20T17:00:00Z');

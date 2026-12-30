@@ -51,6 +51,13 @@ its feeds is still read (Bird in Basel), unless the area names that feed as
 empty too (`emptyNearby`: Bird's Porto and Matosinhos feeds, whose boxes a view
 of Maia meets). Scooters only: bikes are not affected.
 
+A fleet in store isn't back: while next to all the vehicles of a feed in this
+file stand in one spot of 180 m, ten or more of them, the cache lists none
+(`collectSnapshotFeed`), and it lists all again once some stand elsewhere. Spin's
+143 scooters at UC San Diego came back into its feed on 29 December 2026 within 15 m
+of each other, four weeks after it left. The cache's counts say 0 then, so read
+the operator's feed itself before retiring it.
+
 Its ride and parking zones go with it: from the day it left, the cache reads no
 zones of a feed in this file (`zonesLeft` in `server/zoneStore.ts`), unless its
 bikes stay, or the feed still lists 50 scooters or more, which the map shows: a

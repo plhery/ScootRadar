@@ -1,6 +1,7 @@
 import type { CollectableScooterFeed } from '../src/lib/scooterFeeds';
 import type { FeedSnapshot } from '../src/lib/scooterSnapshots';
 import type { ParkingSnapshot } from '../src/lib/parking';
+import { feedLeft } from '../src/lib/departedProviders';
 import { statusAge } from '../src/lib/feedValidation';
 import { limeAccount } from './limeApp';
 import { inStorehouse } from './mapChecks';
@@ -47,7 +48,9 @@ export const smoothedCollectionMs = (previous: number | undefined, took: number)
  * its retries logged 144 failures a day. In a pause only the first failure of a run is logged, marked paused. And a feed
  * of Veo's, which lists a fleet in the storehouse as free, lists nothing then, until scooters stand elsewhere again: all
  * 331 in Rochester stood in one yard on 27 December 2026. Of Veo's alone: another operator's feed is empty, as a rule,
- * while its scooters are in store, and the first ones it puts back may well all wait round one station.
+ * while its scooters are in store, and the first ones it puts back may well all wait round one station. So does the feed
+ * of any operator that has left the town (data/departed-providers.json): Spin's at UC San Diego, empty since it left on 1
+ * December 2026, listed 143 scooters within 15 m of each other on the 29th, while the university says it is gone.
  */
 export async function collectSnapshotFeed(
   definition: CollectableScooterFeed,
@@ -62,7 +65,8 @@ export async function collectSnapshotFeed(
   const started = performance.now();
   try {
     const result = await definition.collect();
-    const vehicles = paused && definition.provider === 'veo' && inStorehouse(result.vehicles) ? [] : result.vehicles;
+    const away = (paused && definition.provider === 'veo') || feedLeft(definition.id, Date.now());
+    const vehicles = away && inStorehouse(result.vehicles) ? [] : result.vehicles;
     const kinds = askedKinds(result.kinds);
     // A collection of scooters alone keeps the bikes the last one that asked for them read, to stand faded.
     const kept = kinds && !kinds.includes('bike') && !result.skipped ? keptBikes(old) : undefined;

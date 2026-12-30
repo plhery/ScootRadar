@@ -60,7 +60,8 @@ export function fullestSpot(vehicles: CheckedFeed['vehicles'], atLeast = HEAP_MI
 /**
  * Whether a feed's vehicles are its fleet in the storehouse: next to all of them in one spot. In a season's break they are
  * not to rent, whatever the feed says: Veo's lists its fleet in store as free all winter (collectFeed.ts, which asks this
- * of Veo's alone). Out of a break it says too little to hide them, as ten scooters may well wait at one railway station.
+ * of Veo's then, and of any feed whose operator has left the town). Otherwise it says too little to hide them, as ten
+ * scooters may well wait at one railway station.
  */
 export const inStorehouse = (vehicles: CheckedFeed['vehicles']): boolean => vehicles.length >= TAKEN_IN_MIN
   && fullestSpot(vehicles, TAKEN_IN_MIN).heap >= vehicles.length * TAKEN_IN_SHARE;
