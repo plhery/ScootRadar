@@ -60,6 +60,7 @@ iPhone's map model, and `zones_error`, which the iPhone doesn't: where a row say
 | Live catalog (iOS, Android, from 1.5.12) | `catalog_update`; `kind: live` on `vehicle_select`, `station_select` and `rental_open` | `catalog_update`: `result` `saved` (a new copy of scootradar.com/catalog/v1.json kept for the next launch, the brands it adds as `value`) or `invalid` (a file the app's checks refused); `kind: live`: the brand is one the app learned from that file rather than was built with (docs/live-catalog.md) |
 | Price tools (iOS, Android) | `ride_duration`, `ride_pass_change` | duration, provider; never pass expiry or financial details |
 | Android test (web) | `invite_view`, `invite_open`, `invite_group`, `invite_optin`, `invite_install`, `invite_dismiss`, `invite_never` | `place`: where the invitation to test the Android app on Google Play was: `map` (the chip under the map's search bar), `guide` (the card under a guide's headline), `landing` (the landing page's Android app button) or `settings` (the map's Settings › About › Android app, which sends `invite_open` only) |
+| Android app on F-Droid (web) | `fdroid_view`, `fdroid_open` | `place`: where the link to the app's page in F-Droid's catalog was: `footer` (the foot of every page but the map) or `settings` (the map's Settings › About, under Google Play's row) |
 | Providers no longer shown | `unsupported_view`, `unsupported_open` | `provider`: an operator that still runs in the view but ScootRadar no longer shows there (data/unsupported-providers.json, Ryde's 64 towns read through the Mac's bridge until Ryde blocked it on 14 December 2026), listed greyed in the dock and in Filters. `unsupported_view`: its greyed chip shown, once a visit (on the website, a page load; in the apps, an app start) for each provider; `unsupported_open`: a tap on the chip, or on the website on its row in Filters too, which opens why. On the website from 14 December 2026, in the iPhone and Android apps from their next releases |
 | Brands not on ScootRadar yet | `not_yet_view`, `not_yet_open` | `provider`: a brand known to rent scooters in the view whose scooters ScootRadar doesn't show there yet (data/not-yet-providers.json, each town with a first-party source), by its id: a provider key where ScootRadar shows it elsewhere, otherwise the brand's own. Listed greyed as "Not on ScootRadar yet" in the dock and in Filters. `not_yet_view`: its greyed chip shown, once a visit for each brand; `not_yet_open`: a tap on the chip, or on the website on its row in Filters too, which says its scooters are in its own app. A measure of which brand riders look for most. On the website from 14 December 2026, in the iPhone and Android apps from their next releases |
 | Providers gone or on a break | `departed_view`, `departed_open`, `on_break_view`, `on_break_open` | `provider`: an operator listed greyed in the dock and in Filters with an emoji in place of a count, from the answer's `meta.departed` and `meta.onBreak`. `departed_*`: it left the view's town within about a month (data/departed-providers.json, as Bird Zürich on 7 December 2026), with a waving hand (👋), and a tap says the day it left. `on_break_*`: it put its scooters away for the season (a seasonal pause of the catalogs, or a feed its operator closed for the season), with a snowman (☃️), the whole break when the day they come back is known and its first month otherwise, and a tap says the month they come back, or that it is not known. `*_view`: its chip shown, once a visit for each provider; `*_open`: a tap on the chip, or on the website on its row in Filters too. On the website from 15 December 2026, in the iPhone and Android apps from their next releases |
@@ -156,6 +157,11 @@ What the events mean on the web:
   `place: landing` jumps that day. It is neither shown nor counted where the
   browser says it runs an Android older than 12, on which the app does not
   install.
+- `fdroid_view` is the link to the app's page in F-Droid's catalog come into
+  view, once a page for each place: the foot of every page is there on every
+  device, computers and iPhones included, and Settings' row on Android only, as
+  Google Play's. `fdroid_open` is the link followed, not an install: F-Droid
+  counts none.
 - Not sent at all: opening the location help, closing a parking bay's card, the
   ride length chosen for the price estimate, a "Closest cities" chip, hover tips.
 
@@ -300,6 +306,14 @@ read-only data source as the returning riders', and shows counts only.
   that release. The last rows: every such brand, then `catalog_update` (`result: saved`, a new
   copy of the file kept for the next launch, with the brands learned as `value`; `result: invalid`,
   a file the app's checks refused, which should stay 0) per app.
+
+- **Android app on F-Droid** ([panel](https://grafana.plhery.com/d/scootradar-features?viewPanel=panel-18),
+  the website from 31 December 2026, the day after F-Droid published the app: its page in F-Droid's
+  own catalog, linked in the foot of every page but the map and, on Android, in Settings › About
+  under Google Play's row). Shown: `fdroid_view`, the link come into view, once a page for each
+  place. Used: `fdroid_open`, the link followed, as taps, as sessions and as a share of the
+  sessions shown, by place. The last row is Google Play's invitation (`invite_view`,
+  `invite_install`), for scale.
 
 - **Cargo bikes** (docs/bikes-beta.md, "Cargo bikes": a cargo bike's card says Cargo e-bike or
   Cargo bike, and a station's card how many cargo bikes are among its bikes; asked by a rider for

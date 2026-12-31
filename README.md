@@ -36,7 +36,7 @@ map, so the nearest one is simply the nearest one.
 It's free, with no account and no ads. Use it in the browser, install it as a
 web app, or get the app: on the [App Store](https://apps.apple.com/app/id6823614854)
 for the iPhone, and on [Google Play](https://play.google.com/store/apps/details?id=com.plhery.scootradar)
-or [F-Droid](#android-app) for Android.
+or [F-Droid](https://f-droid.org/packages/com.plhery.scootradar/) for Android.
 
 ## What it tells you
 
@@ -122,11 +122,16 @@ iOS 26 or newer. To build it yourself, open `ios/ScootRadar.xcodeproj` in Xcode
 
 ## Android app
 
-The app is on [Google Play](https://play.google.com/store/apps/details?id=com.plhery.scootradar),
-for Android 12 or newer.
+The app is on [Google Play](https://play.google.com/store/apps/details?id=com.plhery.scootradar)
+and on [F-Droid](https://f-droid.org/packages/com.plhery.scootradar/), for
+Android 12 or newer.
 
-The same app, built without Google's libraries and signed with ScootRadar's own key, is in [ScootRadar's F-Droid repository](https://raw.githubusercontent.com/plhery/ScootRadar/fdroid/repo?fingerprint=682DDF19FD7F9CD56882825B4ABCE3254ED5B528C6D1D95E06D54791B4F8CCA0)
-and on [GitHub Releases](https://github.com/plhery/ScootRadar/releases).
+F-Droid's is built without Google's libraries and signed with ScootRadar's own key.
+The same APK is in [ScootRadar's F-Droid repository](https://raw.githubusercontent.com/plhery/ScootRadar/fdroid/repo?fingerprint=682DDF19FD7F9CD56882825B4ABCE3254ED5B528C6D1D95E06D54791B4F8CCA0)
+and on [GitHub Releases](https://github.com/plhery/ScootRadar/releases),
+which get each version some days before F-Droid does; a copy from one of the
+three updates from the others. Google Play's copy is signed by Google Play, so
+it has to be uninstalled before one of these goes on.
 To add the repository, open the F-Droid app, go to Settings → Repositories → +,
 and paste the whole address, `?fingerprint=…` included:
 
@@ -150,7 +155,9 @@ how to measure the map's smoothness.
 Once a release reaches Google Play, the same commit's `fdroid`
 build, signed with the upload key, goes to the F-Droid repository and GitHub
 Releases. Play's own copies don't: Play protects the copies it signs, and they
-refuse to open on a phone without the Play Store.
+refuse to open on a phone without the Play Store. F-Droid's catalog follows by
+itself: it finds the release's tag, builds the commit, and ships the APK of
+GitHub Releases once its own build is the same.
 
 ```sh
 ./gradlew :app:assembleFdroidRelease -Pscootradar.uploadKey=<path>   # in android/

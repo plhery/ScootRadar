@@ -147,7 +147,7 @@ cp "$apk" "$site/scootradar-$name-$code.apk"
   printf 'ScootRadar for Android %s (%s), built from %s without Google'"'"'s libraries and signed with ScootRadar'"'"'s own key.\n\n' \
     "$name" "$code" "$target"
   printf '%s\n\n' "$uninstall"
-  printf 'In F-Droid, add the repository %s\n' "$address"
+  printf 'It comes to F-Droid some days later: https://f-droid.org/packages/com.plhery.scootradar/. To have each version at once, add the repository %s in F-Droid.\n' "$address"
   if [ -n "$notes" ]; then printf '\n'; cat "$notes"; fi
 } > "$site/notes.md"
 "$android/scripts/publish-github-release.sh" "$github" "$tag" "$site/scootradar-$name-$code.apk" \

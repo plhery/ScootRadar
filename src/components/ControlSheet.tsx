@@ -21,9 +21,9 @@ import { providerSurfaceColor } from '@/lib/providerColor';
 import { selectionFeedback } from '@/lib/feedback';
 import { APP_STORE_ON, appStoreUrl } from '@/lib/appStore';
 import { useIPhone } from '@/lib/useIPhone';
-import { playStoreUrl } from '@/lib/playTest';
+import { FDROID_PAGE, playStoreUrl } from '@/lib/playTest';
 import { PLAY_TEST_COPY } from '@/lib/playTestCopy';
-import { playTest, usePlayTestAudience } from '@/lib/usePlayTest';
+import { playTest, useFdroidView, usePlayTestAudience } from '@/lib/usePlayTest';
 import Icon from './Icon';
 import { CreditsList } from './MapCredits';
 import ModalSheet from './ModalSheet';
@@ -579,6 +579,7 @@ export default function ControlSheet({
                   </span>
                 </a>
               )}
+              {android && FDROID_PAGE && <FdroidRow href={FDROID_PAGE} name={playCopy.app} />}
               <button ref={creditsRowRef} type="button" onClick={showView('credits')}>
                 {t('set.credits')}
                 <Icon name="chevron" size={16} strokeWidth={2.2} />
@@ -597,6 +598,24 @@ export default function ControlSheet({
         </>
       )}
     </ModalSheet>
+  );
+}
+
+/** The Android app's second row, under Google Play's: its page in F-Droid's catalog. */
+function FdroidRow({ href, name }: { href: string; name: string }) {
+  const row = useFdroidView('settings');
+  return (
+    <a ref={row} href={href} onClick={() => playTest.fdroidFollowed('settings')}>
+      <span className="app-row-name">
+        {/* eslint-disable-next-line @next/next/no-img-element -- The app's own icon, kept offline with the map. */}
+        <img className="app-row-icon" src="/icon-180.png" alt="" width={30} height={30} />
+        {name}
+      </span>
+      <span className="row-value">
+        F-Droid
+        <Icon name="chevron" size={16} strokeWidth={2.2} />
+      </span>
+    </a>
   );
 }
 

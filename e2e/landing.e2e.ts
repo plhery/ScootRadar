@@ -201,7 +201,7 @@ test('the landing page tells a search engine where each language is', async ({ p
   const described = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '');
   const types = described['@graph'].map((entity: { '@type': string }) => entity['@type']);
   expect(types).toEqual(['Organization', 'WebSite', 'WebApplication', 'MobileApplication', 'MobileApplication', 'FAQPage']);
-  // The iPhone app, on the App Store, and the Android app, on Google Play.
+  // The iPhone app, on the App Store, and the Android app, on Google Play and F-Droid.
   expect(described['@graph'][3]).toMatchObject({
     '@id': `${site}/#iphone-app`,
     installUrl: 'https://apps.apple.com/app/id6823614854',
@@ -211,6 +211,7 @@ test('the landing page tells a search engine where each language is', async ({ p
   expect(described['@graph'][4]).toMatchObject({
     '@id': `${site}/#android-app`,
     installUrl: 'https://play.google.com/store/apps/details?id=com.plhery.scootradar',
+    sameAs: ['https://f-droid.org/packages/com.plhery.scootradar/'],
     operatingSystem: 'Android 12 or later',
     offers: { '@type': 'Offer', price: '0' },
   });
@@ -246,6 +247,8 @@ test('the landing page leads to the map, and to the map of a city', async ({ pag
   await expect(cities.getByRole('link', { name: 'Roma', exact: true })).toHaveAttribute('href', /^\/map\?origin=41\.\d+,12\.\d+$/);
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Accessibility' })).toHaveAttribute('href', '/accessibility');
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Android app on F-Droid' }))
+    .toHaveAttribute('href', 'https://f-droid.org/packages/com.plhery.scootradar/');
 
   // The map is another document, with its own layout: the link loads it whole.
   await page.getByRole('link', { name: 'Open the map' }).first().click();

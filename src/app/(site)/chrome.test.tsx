@@ -2,6 +2,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { LANDING_LOCALES, landingPath, type LandingLocale } from '@/lib/landingCopy';
+import { SITE } from '@/lib/site';
 import { SiteBar, SiteFooter } from './chrome';
 
 const EVERY_LANGUAGE = LANDING_LOCALES.map(locale => ({ locale, href: landingPath(locale) }));
@@ -60,6 +61,16 @@ describe('the languages in the bar of the site', () => {
 
   it('are not there for a page in one language', () => {
     expect(bar('it', [{ locale: 'it', href: '/it/guide/catania' }]).querySelector('.langs')).toBeNull();
+  });
+});
+
+describe('the footer of the site', () => {
+  it('links the Android app on F-Droid beside the source, in the page’s language', () => {
+    const { container } = render(<SiteFooter locale="fr" languages={EVERY_LANGUAGE} />);
+    const links = [...container.querySelectorAll('.footer-about a')];
+    expect(links.at(-1)).toHaveTextContent('App Android sur F-Droid');
+    expect(links.at(-1)).toHaveAttribute('href', 'https://f-droid.org/packages/com.plhery.scootradar/');
+    expect(links.at(-2)).toHaveAttribute('href', SITE.SOURCE_URL);
   });
 });
 

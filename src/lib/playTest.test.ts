@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { isIPhone } from './appStore';
 import {
+  FDROID_PAGE,
   IPHONE_ATTRIBUTE,
   OLDER_ANDROID_ATTRIBUTE,
   PLAY_TEST_ATTRIBUTE,
@@ -11,6 +12,7 @@ import {
   PLAY_TEST_STORAGE_KEY,
   androidInUserAgent,
   androidVersionFromHints,
+  fdroidPage,
   playStoreUrl,
   playTestInvitation,
   readPlayTestMemory,
@@ -99,6 +101,11 @@ describe('who is invited', () => {
     expect(link.origin + link.pathname).toBe('https://play.google.com/store/apps/details');
     expect(link.searchParams.get('id')).toBe(app);
     expect(link.searchParams.get('referrer')).toBe('utm_source=website&utm_medium=link&utm_campaign=web-guide');
+  });
+
+  it('leads to this app in F-Droid\'s catalog, and a fork\'s own app nowhere there', () => {
+    expect(FDROID_PAGE).toBe('https://f-droid.org/packages/com.plhery.scootradar/');
+    expect(fdroidPage('org.example.scooters')).toBeNull();
   });
 });
 

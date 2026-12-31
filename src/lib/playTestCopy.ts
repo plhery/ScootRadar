@@ -21,6 +21,8 @@ export interface PlayTestCopy {
   neverShow: string;
   /** The row in Settings › About, beside the iPhone app's. */
   app: string;
+  /** The link to F-Droid's page in the foot of every page. */
+  fdroid: string;
 }
 
 export const PLAY_TEST_COPY: Record<LandingLocale, PlayTestCopy> = {
@@ -33,6 +35,7 @@ export const PLAY_TEST_COPY: Record<LandingLocale, PlayTestCopy> = {
     hidden: 'Hidden for a week',
     neverShow: 'Never show',
     app: 'Android app',
+    fdroid: 'Android app on F-Droid',
   },
 
   de: {
@@ -44,6 +47,7 @@ export const PLAY_TEST_COPY: Record<LandingLocale, PlayTestCopy> = {
     hidden: 'Eine Woche ausgeblendet',
     neverShow: 'Nie mehr zeigen',
     app: 'Android-App',
+    fdroid: 'Android-App auf F-Droid',
   },
 
   fr: {
@@ -55,6 +59,7 @@ export const PLAY_TEST_COPY: Record<LandingLocale, PlayTestCopy> = {
     hidden: 'Masqué pour une semaine',
     neverShow: 'Ne plus afficher',
     app: 'App Android',
+    fdroid: 'App Android sur F-Droid',
   },
 
   it: {
@@ -66,6 +71,7 @@ export const PLAY_TEST_COPY: Record<LandingLocale, PlayTestCopy> = {
     hidden: 'Nascosto per una settimana',
     neverShow: 'Non mostrare più',
     app: 'App per Android',
+    fdroid: 'App per Android su F-Droid',
   },
 
   nl: {
@@ -77,6 +83,7 @@ export const PLAY_TEST_COPY: Record<LandingLocale, PlayTestCopy> = {
     hidden: 'Een week verborgen',
     neverShow: 'Nooit meer tonen',
     app: 'Android-app',
+    fdroid: 'Android-app op F-Droid',
   },
 
   nb: {
@@ -88,6 +95,7 @@ export const PLAY_TEST_COPY: Record<LandingLocale, PlayTestCopy> = {
     hidden: 'Skjult i en uke',
     neverShow: 'Vis aldri',
     app: 'Android-app',
+    fdroid: 'Android-app på F-Droid',
   },
 
   pt: {
@@ -99,6 +107,7 @@ export const PLAY_TEST_COPY: Record<LandingLocale, PlayTestCopy> = {
     hidden: 'Oculto durante uma semana',
     neverShow: 'Não mostrar mais',
     app: 'App para Android',
+    fdroid: 'App para Android no F-Droid',
   },
 
   es: {
@@ -110,6 +119,7 @@ export const PLAY_TEST_COPY: Record<LandingLocale, PlayTestCopy> = {
     hidden: 'Oculto durante una semana',
     neverShow: 'No mostrar más',
     app: 'App para Android',
+    fdroid: 'App para Android en F-Droid',
   },
 
   is: {
@@ -121,5 +131,6 @@ export const PLAY_TEST_COPY: Record<LandingLocale, PlayTestCopy> = {
     hidden: 'Falið í viku',
     neverShow: 'Aldrei sýna',
     app: 'Android-app',
+    fdroid: 'Android-app á F-Droid',
   },
 };

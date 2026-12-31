@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { track } from '@/lib/analytics';
 import {
   androidInUserAgent,
@@ -91,7 +91,11 @@ export function useOlderAndroid(): boolean | null {
   return older;
 }
 
+/** Where the link to F-Droid is. */
+export type FdroidPlace = 'footer' | 'settings';
+
 const viewed = new Set<PlayTestPlace>();
+const fdroidViewed = new Set<FdroidPlace>();
 
 /** What the visitor does with the invitation: each is remembered, where it changes anything, and counted. */
 export const playTest = {
@@ -106,6 +110,17 @@ export const playTest = {
     remember({ followed: true });
     track('invite_install', { place });
   },
+  /** The link to F-Droid shown: counted once a page for each place. */
+  fdroidViewed(place: FdroidPlace) {
+    if (fdroidViewed.has(place)) return;
+    fdroidViewed.add(place);
+    track('fdroid_view', { place });
+  },
+  /** The link to F-Droid was followed: the app is not offered again, as after Google Play's. */
+  fdroidFollowed(place: FdroidPlace) {
+    remember({ followed: true });
+    track('fdroid_open', { place });
+  },
   /** ×: hidden for a week. */
   dismissed(place: PlayTestPlace) {
     remember({ until: Date.now() + PLAY_TEST_SNOOZE_MS });
@@ -118,9 +133,26 @@ export const playTest = {
   },
 };
 
+/** For the link to F-Droid: counts it as shown once it comes into view, for it is at the end of a page or of the Settings. */
+export function useFdroidView(place: FdroidPlace) {
+  const link = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    if (!link.current || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      playTest.fdroidViewed(place);
+    });
+    observer.observe(link.current);
+    return () => observer.disconnect();
+  }, [place]);
+  return link;
+}
+
 /** For tests: forget which places were counted as shown. */
 export function resetPlayTestViews() {
   raw = undefined;
   memory = {};
   viewed.clear();
+  fdroidViewed.clear();
 }

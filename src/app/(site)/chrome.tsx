@@ -7,8 +7,10 @@ import {
 } from '@/lib/landingCopy';
 import { guessLanguage } from '@/lib/languageGuess';
 import { MAP_PATH } from '@/lib/mapAddress';
+import { PLAY_TEST_COPY } from '@/lib/playTestCopy';
 import { SITE, SITE_NAME } from '@/lib/site';
 import { FooterGuides } from './guideLists';
+import { FdroidLink } from './playTest';
 
 // What every page of the site has around it, the landing page and the guides:
 // the bar at the top and the footer.
@@ -179,7 +181,8 @@ function languageNameIn(locale: LandingLocale, language: LandingLocale): string 
 
 /**
  * The foot of every page: its guides, every language of the site written out,
- * where someone looks when the bar is not in theirs, and what the site is. A
+ * where someone looks when the bar is not in theirs, and what the site is, with
+ * the Android app on F-Droid (src/lib/playTest.ts) among its links. A
  * language the page is not written in leads to the home page in it.
  */
 export function SiteFooter({ locale, languages }: { locale: LandingLocale; languages: readonly PageLanguage[] }) {
@@ -225,6 +228,7 @@ export function SiteFooter({ locale, languages }: { locale: LandingLocale; langu
           <AppLink href="/privacy" hrefLang="en">{copy.footer.privacy}</AppLink>
           <AppLink href="/accessibility" hrefLang="en">{copy.footer.accessibility}</AppLink>
           <a href={SOURCE_URL}>{copy.footer.source}</a>
+          <FdroidLink copy={PLAY_TEST_COPY[locale]} />
         </nav>
       </div>
       {/* Who makes ScootRadar, where the deployment says so (SITE_MAKER). */}

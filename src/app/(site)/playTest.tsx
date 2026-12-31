@@ -3,11 +3,12 @@
 import { useEffect, useId, useState } from 'react';
 import Icon from '@/components/Icon';
 import { isIPhone } from '@/lib/appStore';
-import { PLAY_TEST_ATTRIBUTE, playStoreUrl, playTestInvitation } from '@/lib/playTest';
+import { FDROID_PAGE, PLAY_TEST_ATTRIBUTE, playStoreUrl, playTestInvitation } from '@/lib/playTest';
 import type { PlayTestCopy } from '@/lib/playTestCopy';
 import {
   OLDER_ANDROID_ATTRIBUTE,
   playTest,
+  useFdroidView,
   useOlderAndroid,
   usePlayTestAudience,
   usePlayTestMemory,
@@ -18,7 +19,8 @@ import '@/components/playTest.css';
 // The invitation to install the Android app on the pages of the site
 // (src/lib/playTest.ts): a guide's card, shown by the attribute the head's
 // script sets, and the landing page's button, shown to all but an iPhone and an
-// Android the app does not install on. Both lead to the app on Google Play.
+// Android the app does not install on. Both lead to the app on Google Play. The
+// page's foot has the way without Google Play: the app on F-Droid.
 
 /** A guide's card, under its headline: the offer, and × to hide it for a week. */
 export function PlayTestCard({ copy }: { copy: PlayTestCopy }) {
@@ -70,6 +72,13 @@ export function PlayTestButton({ copy }: { copy: PlayTestCopy }) {
       </a>
     </span>
   );
+}
+
+/** The link to the app in F-Droid's catalog, in the foot of every page and on every device. */
+export function FdroidLink({ copy }: { copy: PlayTestCopy }) {
+  const link = useFdroidView('footer');
+  if (!FDROID_PAGE) return null;
+  return <a ref={link} href={FDROID_PAGE} onClick={() => playTest.fdroidFollowed('footer')}>{copy.fdroid}</a>;
 }
 
 /**

@@ -3,10 +3,11 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { track } from '@/lib/analytics';
-import { PLAY_TEST_ATTRIBUTE, PLAY_TEST_STORAGE_KEY, playStoreUrl } from '@/lib/playTest';
+import { FDROID_PAGE, PLAY_TEST_ATTRIBUTE, PLAY_TEST_STORAGE_KEY, playStoreUrl } from '@/lib/playTest';
 import { PLAY_TEST_COPY } from '@/lib/playTestCopy';
 import { OLDER_ANDROID_ATTRIBUTE, resetPlayTestViews } from '@/lib/usePlayTest';
-import { PlayTestButton, PlayTestCard, PlayTestSite } from './playTest';
+import { FdroidLink, PlayTestButton, PlayTestCard, PlayTestSite } from './playTest';
+import { watchedElements } from '@/test/intersection';
 
 vi.mock('@/lib/analytics', () => ({ track: vi.fn() }));
 // The invitation as it is when switched on, whatever the switch says.
@@ -26,6 +27,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   document.documentElement.removeAttribute(PLAY_TEST_ATTRIBUTE);
 });
 
@@ -149,5 +151,29 @@ describe('the landing page’s Android button', () => {
     await renderLanding(ANDROID);
     expect(older()).toBe(false);
     expect(track).toHaveBeenCalledWith('invite_view', { place: 'landing' });
+  });
+});
+
+describe('the link to F-Droid in the page’s foot', () => {
+  it('leads to the app in F-Droid’s catalog, counted as shown once it comes into view, and as followed', () => {
+    const page = watchedElements();
+    render(<FdroidLink copy={de} />);
+    const link = screen.getByRole('link', { name: 'Android-App auf F-Droid' });
+    expect(link).toHaveAttribute('href', FDROID_PAGE);
+    page.outside();
+    expect(track).not.toHaveBeenCalled();
+    page.inView();
+    page.inView();
+    expect(vi.mocked(track).mock.calls).toEqual([['fdroid_view', { place: 'footer' }]]);
+    fireEvent.click(link);
+    expect(track).toHaveBeenLastCalledWith('fdroid_open', { place: 'footer' });
+    // As after Google Play's link, the app is not offered again.
+    expect(remembered()).toEqual({ followed: true });
+  });
+
+  it('is there in a browser that can’t say what is in view, and only its taps count', () => {
+    render(<FdroidLink copy={de} />);
+    fireEvent.click(screen.getByRole('link'));
+    expect(vi.mocked(track).mock.calls).toEqual([['fdroid_open', { place: 'footer' }]]);
   });
 });

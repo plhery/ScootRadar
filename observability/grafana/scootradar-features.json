@@ -723,13 +723,55 @@
       ]
     },
     {
+      "id": 18,
+      "type": "table",
+      "title": "Android app on F-Droid: link seen and followed, by place",
+      "description": "The app's page in F-Droid's own catalog, linked from the website (src/lib/playTest.ts): in the foot of every page but the map, on every device, and on Android in the map's Settings › About, under Google Play's row. Shown: fdroid_view, the link come into view, once a page for each place. Followed: fdroid_open, a tap on the link, which is not an install: F-Droid counts none. Google Play, for scale: its invitation shown (invite_view: the map's chip, a guide's card, the landing page's button) and its link followed (invite_install), which Settings › About sends too. Over the dashboard's time range; visitors whose analytics is off are not counted.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "unfollowmonkey-umami"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 82,
+        "w": 24,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          },
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "unfollowmonkey-umami"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH website_event AS NOT MATERIALIZED (SELECT e.* FROM public.website_event e WHERE NOT EXISTS (SELECT 1 FROM ops_metrics.mostly_scripts m WHERE m.session_id = e.session_id)),\nev AS (\n  SELECT e.event_id, e.session_id,\n         CASE WHEN e.event_name LIKE 'fdroid%' THEN 'fdroid' ELSE 'play' END AS store,\n         e.event_name IN ('fdroid_open', 'invite_install') AS followed,\n         max(d.string_value) FILTER (WHERE d.data_key = 'place') AS place\n  FROM website_event e LEFT JOIN event_data d ON d.website_event_id = e.event_id\n  WHERE e.website_id = '6e60b4ab-b4ee-4785-9699-a7f32127b358'\n    AND e.event_name IN ('fdroid_view', 'fdroid_open', 'invite_view', 'invite_install')\n    AND e.created_at >= $__timeFrom()::timestamptz AND e.created_at < $__timeTo()::timestamptz\n  GROUP BY 1, 2, 3, 4),\nplaces(label, store, place, ord) AS (VALUES ('F-Droid: foot of a page', 'fdroid', 'footer', 1), ('F-Droid: Settings › About', 'fdroid', 'settings', 2), ('F-Droid: both', 'fdroid', NULL, 3), ('Google Play, for scale', 'play', NULL, 4))\nSELECT p.label AS \"Link\",\n       count(ev.event_id) FILTER (WHERE NOT ev.followed) AS \"Shown\",\n       count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.followed) AS \"Sessions shown\",\n       count(ev.event_id) FILTER (WHERE ev.followed) AS \"Followed\",\n       count(DISTINCT ev.session_id) FILTER (WHERE ev.followed) AS \"Sessions that followed\",\n       round(100.0 * count(DISTINCT ev.session_id) FILTER (WHERE ev.followed) / nullif(count(DISTINCT ev.session_id) FILTER (WHERE NOT ev.followed), 0), 1) AS \"Followed, % of sessions shown\"\nFROM places p LEFT JOIN ev ON ev.store = p.store AND (p.place IS NULL OR ev.place = p.place)\nGROUP BY p.label, p.ord ORDER BY p.ord"
+        }
+      ]
+    },
+    {
       "id": 12,
       "type": "row",
       "title": "As counted before 26 December 2026 (goes on 26 January 2027)",
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 82,
+        "y": 89,
         "w": 24,
         "h": 1
       },
@@ -745,7 +787,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 83,
+            "y": 90,
             "w": 24,
             "h": 10
           },
@@ -803,7 +845,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 93,
+            "y": 100,
             "w": 24,
             "h": 8
           },
@@ -861,7 +903,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 101,
+            "y": 108,
             "w": 24,
             "h": 8
           },
@@ -919,7 +961,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 109,
+            "y": 116,
             "w": 24,
             "h": 8
           },
@@ -977,7 +1019,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 117,
+            "y": 124,
             "w": 24,
             "h": 7
           },

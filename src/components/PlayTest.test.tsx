@@ -8,6 +8,7 @@ import { track } from '@/lib/analytics';
 import { I18nProvider } from '@/lib/i18n';
 import { PLAY_TEST_SNOOZE_MS, PLAY_TEST_STORAGE_KEY, playStoreUrl } from '@/lib/playTest';
 import { resetPlayTestViews } from '@/lib/usePlayTest';
+import { watchedElements } from '@/test/intersection';
 
 vi.mock('@/lib/analytics', () => ({ track: vi.fn() }));
 // The invitation as it is when switched on, whatever the switch says.
@@ -169,9 +170,25 @@ describe('Settings › About', () => {
     expect(remembered().followed).toBe(true);
   });
 
+  it('leads to the app on F-Droid in the next row, counted as shown once it comes into view, and as followed', async () => {
+    browser(ANDROID);
+    const sheet = watchedElements();
+    const about = await renderSettings();
+    const row = within(about).getAllByRole('link')[1];
+    expect(row).toHaveTextContent(/^Android appF-Droid$/);
+    expect(row).toHaveAttribute('href', 'https://f-droid.org/packages/com.plhery.scootradar/');
+    expect(track).not.toHaveBeenCalled();
+    sheet.inView();
+    expect(track).toHaveBeenLastCalledWith('fdroid_view', { place: 'settings' });
+    fireEvent.click(row);
+    expect(track).toHaveBeenLastCalledWith('fdroid_open', { place: 'settings' });
+    expect(remembered().followed).toBe(true);
+  });
+
   it('has no Android row elsewhere', async () => {
     browser(IPHONE);
     const about = await renderSettings();
     expect(within(about).queryByText('Android app')).toBeNull();
+    expect(within(about).queryByText('F-Droid')).toBeNull();
   });
 });

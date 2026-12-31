@@ -20,6 +20,9 @@ export type AnalyticsEvent =
   // button, or the map's Settings. Until 25 November 2026, the closed test's: also invite_open (its steps opened),
   // invite_group and invite_optin (the first two steps' links followed).
   | 'invite_view' | 'invite_install' | 'invite_dismiss' | 'invite_never'
+  // The link to the app's page in F-Droid's catalog: shown, once a page for each place, and followed. Each says where:
+  // the foot of a page, or the map's Settings.
+  | 'fdroid_view' | 'fdroid_open'
   // A provider ScootRadar no longer shows in the view (data/unsupported-providers.json): its greyed chip shown, once
   // a visit for each provider, and tapped for why, each time; with the provider.
   | 'unsupported_view' | 'unsupported_open' | 'not_yet_view' | 'not_yet_open'
@@ -31,7 +34,7 @@ export interface AnalyticsData {
   provider?: string; enabled?: boolean; source?: 'quick' | 'filters';
   value?: number; count?: number; result?: string; style?: string;
   language?: string; target?: 'vehicle' | 'parking' | 'station'; direction?: 'in' | 'out';
-  place?: 'map' | 'guide' | 'landing' | 'settings';
+  place?: 'map' | 'guide' | 'landing' | 'settings' | 'footer';
   /** Of provider_filter from the Filters sheet, the type whose tick it is (Desk [552]). */
   kind?: 'scooter' | 'bike';
   /**

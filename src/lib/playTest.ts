@@ -9,6 +9,10 @@
 // headline. The landing page names both apps to everyone (the user's choice on
 // 9 November 2026), and a phone only its own: on Android the iPhone app's
 // button gives way, on an iPhone the Android app's.
+//
+// F-Droid's own catalog has the app too, since 28 December 2026: the page's foot
+// links it, and Settings › About under Google Play's row. The buttons, the card
+// and the chip lead to Google Play alone, as Peek's do.
 
 import { SITE } from '@/lib/site';
 
@@ -26,6 +30,20 @@ export function playStoreUrl(campaign: PlayStoreCampaign): string {
   const referrer = encodeURIComponent(`utm_source=website&utm_medium=link&utm_campaign=${campaign}`);
   return `${PLAY_STORE_PAGE}&referrer=${referrer}`;
 }
+
+/**
+ * The packages F-Droid's own catalog lists: ScootRadar's, which F-Droid builds from its source and ships signed with
+ * ScootRadar's key, as ScootRadar's own F-Droid repository and GitHub Releases do, so each updates the others.
+ */
+const FDROID_PACKAGES: ReadonlySet<string> = new Set(['com.plhery.scootradar']);
+
+/** An app's page in F-Droid's catalog, or null where F-Droid doesn't list it, as a fork's own app. */
+export function fdroidPage(app: string): string | null {
+  return FDROID_PACKAGES.has(app) ? `https://f-droid.org/packages/${app}/` : null;
+}
+
+/** The app's page in F-Droid's catalog. */
+export const FDROID_PAGE = fdroidPage(SITE.ANDROID_APP_ID);
 
 /** The oldest Android the app installs on: its minSdk, 31. */
 export const MIN_ANDROID = 12;
@@ -87,7 +105,7 @@ export interface PlayTestMemory {
   until?: number;
   /** "Never show": nothing more, in this browser. */
   never?: boolean;
-  /** Its link to Google Play was followed: not offered again. */
+  /** Its link to Google Play was followed, or the one to F-Droid: not offered again. */
   followed?: boolean;
 }
 

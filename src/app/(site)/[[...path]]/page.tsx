@@ -29,7 +29,7 @@ import {
 import { DEFAULT_RIDE_DURATION, RIDE_DURATIONS, formatRidePrice, ridePriceQuote } from '@/lib/ridePrice';
 import type { RidePricing } from '@/lib/types';
 import { MAP_PATH } from '@/lib/mapAddress';
-import { MIN_ANDROID, PLAY_STORE_PAGE, PLAY_TEST_ON } from '@/lib/playTest';
+import { FDROID_PAGE, MIN_ANDROID, PLAY_STORE_PAGE, PLAY_TEST_ON } from '@/lib/playTest';
 import { PLAY_TEST_COPY, type PlayTestCopy } from '@/lib/playTestCopy';
 import { inkOn } from '@/lib/providerColor';
 import { OPEN_GRAPH_ALTERNATE_LOCALES, OPEN_GRAPH_LOCALES, SITE_NAME, SITE_URL, shareImage } from '@/lib/site';
@@ -137,7 +137,7 @@ function structuredData(locale: LandingLocale, copy: LandingCopy) {
         image: `${SITE_URL}${shareImage(locale)}`,
         publisher: { '@id': organization },
       },
-      // The iPhone app on the App Store, and the Android app on Google Play, where the site names them.
+      // The iPhone app on the App Store, and the Android app on Google Play and F-Droid, where the site names them.
       ...(APP_STORE_ON ? [{
         '@type': 'MobileApplication',
         '@id': `${SITE_URL}/#iphone-app`,
@@ -158,6 +158,7 @@ function structuredData(locale: LandingLocale, copy: LandingCopy) {
         name: SITE_NAME,
         url: PLAY_STORE_PAGE,
         installUrl: PLAY_STORE_PAGE,
+        ...(FDROID_PAGE ? { sameAs: [FDROID_PAGE] } : {}),
         applicationCategory: 'TravelApplication',
         operatingSystem: `Android ${MIN_ANDROID} or later`,
         isAccessibleForFree: true,
