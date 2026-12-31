@@ -295,6 +295,22 @@ async function lastGoodAnswer(store: LastGoodStore, kept: Kept, headers: Record<
   }
 }
 
+const SNAPSHOT_PATH = /^(\/api\/(?:scooters|zones))(\/?)$/;
+
+/**
+ * The request as proxyScooterSnapshot takes it, where it is for the map's scooters or zones; null for any other. A
+ * slash at the end changes nothing, as for Next's own routes: until 31 December 2026 the address with one missed the
+ * proxy, and Next's route answered it in its place.
+ */
+export function snapshotRequest(request: Request): Request | null {
+  const url = new URL(request.url);
+  const [, path, slash] = SNAPSHOT_PATH.exec(url.pathname) ?? [];
+  if (!path) return null;
+  if (!slash) return request;
+  url.pathname = path;
+  return new Request(url, request);
+}
+
 // Runs before Next.js: map requests do one small origin read and never fan out
 // to operator APIs inside a Cloudflare invocation.
 export async function proxyScooterSnapshot(request: Request, env: SnapshotProxyEnvironment, lastGood?: LastGoodStore): Promise<Response> {

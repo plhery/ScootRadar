@@ -19,7 +19,7 @@ import { answerMapPass, answerPassChallenge, MAP_PASS_PATH, PASS_CHALLENGE_PATH 
 import { MAP_PATH, movedMapRedirect } from './src/lib/mapAddress';
 import { pageRequest } from './src/lib/pageRequest';
 import { pageStyles } from './src/lib/pageStyles';
-import { proxyScooterSnapshot } from './src/lib/scooterProxy';
+import { proxyScooterSnapshot, snapshotRequest } from './src/lib/scooterProxy';
 import { bannedAnswer } from './src/lib/scooterBans';
 import { SITE_URL } from './src/lib/site';
 import { ZONE_INDEX_PATH, zoneIndexAnswer } from './src/lib/zoneIndex';
@@ -185,8 +185,9 @@ const scootRadarWorker = {
     // app ours (src/lib/mapPass.ts, src/lib/appPass.ts).
     if (pathname === MAP_PASS_PATH) return answerMapPass(request, env);
     if (pathname === PASS_CHALLENGE_PATH) return answerPassChallenge(request, env);
-    if ((pathname === '/api/scooters' || pathname === '/api/zones') && env.SCOOTER_SNAPSHOT_API_URL) {
-      return proxyScooterSnapshot(request, env, { cache: await caches.open('scooter-last-good'), waitUntil: promise => ctx.waitUntil(promise) });
+    const snapshot = env.SCOOTER_SNAPSHOT_API_URL ? snapshotRequest(request) : null;
+    if (snapshot) {
+      return proxyScooterSnapshot(snapshot, env, { cache: await caches.open('scooter-last-good'), waitUntil: promise => ctx.waitUntil(promise) });
     }
 
     const response = await openNextWorker.fetch(pageRequest(request), env, ctx);

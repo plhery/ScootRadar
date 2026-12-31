@@ -3,7 +3,7 @@ import { providersForViewport } from './catalogCoverage';
 import { departedProvidersForViewport } from './departedProviders';
 import { forgetAnnouncement } from './maintenance';
 import { issueMapPass, MAP_PASS_COOKIE } from './mapPass';
-import { proxyScooterSnapshot, type LastGoodStore } from './scooterProxy';
+import { proxyScooterSnapshot, snapshotRequest, type LastGoodStore } from './scooterProxy';
 
 const env = { SCOOTER_SNAPSHOT_API_TOKEN: 'test-service-token', SCOOTER_SNAPSHOT_API_URL: 'https://cache.example',
   SCOOTER_API_RATE_LIMITER: { limit: vi.fn(async () => ({ success: true })) } };
@@ -15,6 +15,27 @@ const departedIn = (box: { south: number; west: number; north: number; east: num
 };
 const SAFARI = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15';
 const request = () => new Request('https://map.example/api/scooters?south=45.72&west=4.79&north=45.8&east=4.9&zoom=13');
+
+describe('snapshotRequest', () => {
+  it('knows the two addresses of the map, with a slash at the end or without, as one', async () => {
+    const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({}));
+    for (const path of ['/api/scooters', '/api/zones']) for (const end of ['', '/']) for (const method of ['GET', 'POST']) {
+      const asked = snapshotRequest(new Request(`https://map.example${path}${end}?south=45.72&west=4.79&north=45.8&east=4.9&zoom=13`,
+        { method, headers: { 'User-Agent': SAFARI, 'X-Scooter-View': 'kept' } }));
+      expect(asked?.url).toBe(`https://map.example${path}?south=45.72&west=4.79&north=45.8&east=4.9&zoom=13`);
+      expect(asked?.method).toBe(method);
+      expect(asked?.headers.get('X-Scooter-View')).toBe('kept');
+      if (method === 'POST') continue;
+      await proxyScooterSnapshot(asked!, env);
+      expect(new URL(String(fetcher.mock.lastCall?.[0])).pathname).toBe(path);
+    }
+  });
+  it('leaves every other address to the pages and the other routes', () => {
+    for (const path of ['/', '/map', '/map/', '/api', '/api/', '/api/walk/', '/api/scooters/x', '/api/scooters//', '/api/%73cooters', '/api/scooter', '/x/api/zones/']) {
+      expect(snapshotRequest(new Request(`https://map.example${path}`)), path).toBeNull();
+    }
+  });
+});
 
 describe('edge snapshot proxy', () => {
   it('forwards only a bounded valid ephemeral view header', async () => {
