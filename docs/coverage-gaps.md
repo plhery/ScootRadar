@@ -2102,8 +2102,11 @@ hold none but paused feeds, and can end the same way.
   paused from 12 December until the streets are clear, as Asker's, and
   `voi_no_baerum_asker` is paused, without another card, once it has shown
   no scooters for three days in a row: a scheduled read checks it each
-  morning from 19 December. Its pause lets the dock say Bærum and Asker are
-  off season, where Ryde's alone shows only its chip.
+  morning from 19 December. It listed five at most until the 27th, two or one
+  on the 28th and none from the afternoon of the 29th, so it is paused from the
+  28th by the rule of the winter breaks of 2026 (a stray or two count as none,
+  below). The dock now says Bærum and Asker are off season while no scooter is
+  in view.
 - **Early December 2026:** Ryde Bodø, paused from 1 December to 1 April by
   the season Bodø kommune gave for 2025. If its scooters are still ridden
   after 1 December, the 2026 terms changed: drop the pause.

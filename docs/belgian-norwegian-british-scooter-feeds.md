@@ -543,8 +543,9 @@ stays open at night.
     Desk [738]); Asker still gave no date. Ryde's Bærum feed, down from 44
     scooters to 2 by 09:00 UTC on 12 December, is paused from that day the
     same way (Desk [743]), since Bærum's rules close the service while snow
-    and ice make it unsafe and give no date. Voi's Bærum / Asker feed has none
-    yet: it is paused once it has shown no scooters for three days in a row.
+    and ice make it unsafe and give no date. Voi's Bærum / Asker feed, 571
+    scooters on 30 November, two at most from 28 December and none from the
+    evening of the 29th, is paused from the 28th the same way.
   - Tromsø: 1 May through 1 November
     ([FOR-2025-09-03-1800](https://lovdata.no/dokument/LF/forskrift/2025-09-03-1800)
     § 2 f), so Ryde's feed pauses from 2 November to 1 May.

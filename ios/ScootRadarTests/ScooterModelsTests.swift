@@ -3140,8 +3140,8 @@ extension ScooterModelsTests {
         // Vernon from 19 November until 15 March, Târgoviște from 30 October until 1 April, Pietarsaari from 31 October until 1 April, Salo from
         // 11 December until 20 April, and Jyväskylä from 3 November until the streets are clear (Voi's, since the catalogs no longer list
         // the Ryde it had all year), each by its own clock. Hopp's Faliraki pauses from 31 October too,
-        // but Hoppy runs on there, and Ryde's Asker from 2 December until the streets are clear, but Voi's
-        // feed for Asker has no pause. Voi's Moss, Grimstad and Sotra and JET's Fergana and Urgench pause
+        // but Hoppy runs on there. Asker and Bærum pause from 28 December, when Voi's scooters had gone after
+        // Ryde's, until the streets are clear. Voi's Moss, Grimstad and Sotra and JET's Fergana and Urgench pause
         // from 15 to 20 December until the streets are clear, and Hopp's Egilsstaðir from 15 December until 1 May (Desk [778]).
         // The towns whose feeds emptied from 29 October to 19 December 2026 pause from that day until the streets are
         // clear, where no other operator runs on (docs/coverage-gaps.md, "Winter breaks of 2026").
@@ -3151,7 +3151,7 @@ extension ScooterModelsTests {
         // Międzyzdroje and Rewal from 18 November, Kos from the 3rd and Zakynthos from 27 October pause until spring, as
         // do Panevėžys, Lviv, Ivano-Frankivsk, Odesa, Knarvik, Askøy and Turku, emptied in December with no snow on the ground.
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
-                       ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien",
+                       ["fr:Tignes", "no:Stjørdal", "no:Trondheim", "no:Asker", "no:Bærum", "no:Bodø", "no:Lillestrøm", "no:Lørenskog", "no:Porsgrunn", "no:Skien",
                         "no:Tromsø", "no:Arendal", "no:Moss", "no:Grimstad", "no:Lillesand", "no:Askøy", "no:Knarvik", "no:Sotra", "is:Dalvík", "is:Egilsstaðir",
                         "is:Húsavík", "is:Ólafsvík", "is:Hellissandur", "is:Sauðárkrókur", "is:Stykkishólmur", "is:Vestmannaeyjar", "is:Vík",
                         "se:Kiruna", "se:Borås", "se:Falun", "se:Borlänge", "pl:Oświęcim", "pl:Knurów", "pl:Września", "pl:Brzeg", "pl:Chrzanów",

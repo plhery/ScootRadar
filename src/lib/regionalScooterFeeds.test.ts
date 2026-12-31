@@ -550,9 +550,11 @@ describe('German and Italian scooter coverage', () => {
     expect(feedPaused('norway:ryde_no_bodo', Date.UTC(2027, 0, 15, 12))).toBe(true);
     expect(feedPaused('norway:ryde_no_bodo', Date.UTC(2026, 9, 22, 12))).toBe(false);
   });
-  it('shows Ryde in Asker and Bærum beside Voi, Ryde paused until the streets are clear, from 2 December in Asker and 12 December in Bærum', () => {
+  it('shows Ryde in Asker and Bærum beside Voi, paused until the streets are clear, Ryde from 2 December in Asker and 12 December in Bærum, Voi from the 28th in both', () => {
     const winter = Date.UTC(2027, 0, 15, 12);
-    expect(feedPaused('norway:voi_no_baerum_asker', winter)).toBe(false);
+    expect(feedPaused('norway:voi_no_baerum_asker', Date.UTC(2026, 11, 27, 22, 30))).toBe(false);
+    expect(feedPaused('norway:voi_no_baerum_asker', Date.UTC(2026, 11, 27, 23, 30))).toBe(true);
+    expect(feedPaused('norway:voi_no_baerum_asker', Date.UTC(2027, 4, 1, 12))).toBe(false);
     // Asker set no date: Ryde held at most one scooter there from 2 December 2026. 23:30 on 1 December in Asker is
     // still in season; 00:30 on the 2nd is not; the pause holds to 1 May at the latest.
     expect(feedPaused('norway:ryde_no_asker', Date.UTC(2026, 11, 1, 22, 30))).toBe(false);
@@ -565,9 +567,10 @@ describe('German and Italian scooter coverage', () => {
     expect(feedPaused('norway:ryde_no_baerum', Date.UTC(2026, 11, 11, 23, 30))).toBe(true);
     expect(feedPaused('norway:ryde_no_baerum', winter)).toBe(true);
     expect(feedPaused('norway:ryde_no_baerum', Date.UTC(2027, 4, 1, 12))).toBe(false);
-    // Voi runs in both towns too, with no pause, so the dock calls neither off season: Ryde's chip says it.
-    expect(activeSeasonalPause([59.8337, 10.4349], winter)).toBeNull();
-    expect(activeSeasonalPause([59.8908, 10.5236], winter)).toBeNull();
+    // The dock calls the towns off season once Voi's scooters are away too.
+    expect(activeSeasonalPause([59.8337, 10.4349], Date.UTC(2026, 11, 20, 12))).toBeNull();
+    expect(activeSeasonalPause([59.8337, 10.4349], winter)).toEqual({ city: 'Asker', from: '12-28' });
+    expect(activeSeasonalPause([59.8908, 10.5236], winter)).toEqual({ city: 'Bærum', from: '12-28' });
     const system = (id: string) => REGIONAL_SCOOTER_SYSTEMS.find(entry => entry.id === id)!;
     expect(system('ryde_no_asker')).toMatchObject({ provider: 'ryde', city: 'Asker' });
     expect(system('ryde_no_baerum')).toMatchObject({ provider: 'ryde', city: 'Bærum' });

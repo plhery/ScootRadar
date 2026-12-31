@@ -531,6 +531,11 @@
         "east": 10.6494
       },
       "discoveryUrl": "https://api.entur.io/mobility/v2/gbfs/v3/voibaerum/gbfs",
+      "seasonal": {
+        "from": "12-28",
+        "until": "clear",
+        "timeZone": "Europe/Oslo"
+      },
       "areas": [
         {
           "city": "Bærum",
