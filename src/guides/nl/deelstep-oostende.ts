@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Deelstep Oostende: Hoppy, wat een rit kost, waar je parkeert en waar je step afremt of stilvalt',
   lede: 'Een deelstep in Oostende huur je bij Hoppy, sinds december 2025 de enige aanbieder met een vergunning van de stad. Je betaalt € 1 om te ontgrendelen en € 0,18, € 0,25 of € 0,30 per minuut, naargelang de step (prijs in november 2026). In het oude centrum, op de hele Zeedijk en in twee parken zet je de step in een vaste parkeerplaats, en op het Stationsplein valt hij stil. Een deelstep rijdt in Oostende hooguit 18 km/u, en van de paasvakantie tot eind september overdag 8 km/u op de dijk en in de winkelstraten. Je moet minstens 16 jaar zijn.',
   published: '2026-10-18',
-  updated: '2026-10-18',
+  updated: '2026-12-31',
   city: 'be:Oostende',
   sections: [
     {
@@ -138,7 +138,7 @@ const guide: Guide = {
         {
           list: [
             'Volgens het reglement kan de stad Hoppy op elk moment verplichten om alle deelsteps meteen van straat te halen, bijvoorbeeld als er **storm** op komst is.',
-            'Al in het eerste reglement voor deelsteps, van 2019, mocht een deelstep in Oostende niet sneller dan **18 km/u**. In Antwerpen en Brussel ligt de grens op 20 km/u.',
+            'Al in het eerste reglement voor deelsteps, van 2019, mocht een deelstep in Oostende niet sneller dan **18 km/u**. In Antwerpen ligt de grens op 20 km/u.',
             'De vergunning van Hoppy kan niet verlengd worden en loopt uiterlijk eind 2030 af. Wil Oostende daarna nog deelsteps, dan moet de stad opnieuw een aanbieder kiezen.',
           ],
         },

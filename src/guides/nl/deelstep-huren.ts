@@ -8,18 +8,18 @@ const guide: Guide = {
   title: 'Deelstep huren: zo huur je een elektrische step in België',
   description: 'Deelstep huren in België, stap voor stap: de app, leeftijd en id-scan, wat een rit kost, reserveren, parkeren met foto, ongevallen en huren in het buitenland.',
   headline: 'Deelstep huren in België: van de app tot het einde van je rit',
-  lede: 'Een deelstep huren gaat zo: je installeert de app van de aanbieder, maakt een account aan met je gsm-nummer en een betaalkaart, scant de QR-code op het stuur en rijdt weg. Op het einde zet je de step op een toegelaten plek, in Brussel en binnen de Antwerpse Leien in een dropzone, en neem je een foto. Bolt en Dott vragen 18 jaar, Hoppy in Kortrijk 16, en in Brussel scan je één keer je identiteitsbewijs. Je betaalt om te ontgrendelen en per minuut. In november 2026 kosten tien minuten € 3,49 bij Voi in Antwerpen, € 4,09 bij Bolt in Brussel (tot 30 december 2026) en € 4,50 bij Dott in Charleroi, en bij Hoppy € 2,75 tot € 3,95 in Kortrijk, naargelang de step.',
+  lede: 'Een deelstep huren gaat zo: je installeert de app van de aanbieder, maakt een account aan met je gsm-nummer en een betaalkaart, scant de QR-code op het stuur en rijdt weg. Op het einde zet je de step op een toegelaten plek, binnen de Antwerpse Leien in een dropzone, en neem je een foto. Bolt en Dott vragen 18 jaar, Hoppy in Kortrijk 16. In Brussel kan het niet meer: daar zijn deelsteps verboden vanaf 1 januari 2027. Je betaalt om te ontgrendelen en per minuut. In november 2026 kosten tien minuten € 3,49 bij Voi in Antwerpen en € 4,50 bij Dott in Charleroi, en bij Hoppy € 2,75 tot € 3,95 in Kortrijk, naargelang de step.',
   published: '2026-10-12',
-  updated: '2026-12-22',
+  updated: '2026-12-31',
   sections: [
     {
       heading: 'Deelstep huren: hoe werkt het, stap voor stap?',
       blocks: [
-        'Elke aanbieder heeft een eigen app, en je hebt een account nodig bij de aanbieder van je step. In Brussel kan je alleen nog bij Bolt huren, tot 30 december 2026: de Brusselse regering heeft beslist dat de deelsteps er vanaf 1 januari 2027 verdwijnen, en Dott heeft de zijne al weggehaald. Bij de meeste aanbieders gaat het zo:',
+        'Elke aanbieder heeft een eigen app, en je hebt een account nodig bij de aanbieder van je step. In [Brussel](guide:brussels) zijn deelsteps verboden vanaf 1 januari 2027, en Bolt en Dott hebben de hunne er weggehaald; elektrische deelfietsen huur je er nog wel. Bij de meeste aanbieders gaat het zo:',
         {
           steps: [
             '**Installeer de app en maak een account** met je gsm-nummer of je e-mailadres.',
-            '**Bewijs je leeftijd als de app erom vraagt.** In Brussel scan je bij Bolt je identiteitsbewijs voor je eerste rit.',
+            '**Bewijs je leeftijd als de app erom vraagt**, met een foto van je rijbewijs of identiteitsbewijs.',
             '**Voeg een betaalmiddel toe** (zie de tabel hieronder).',
             '**Bekijk de prijs:** tik op de step op de kaart of scan hem. Neem ook de korte uitleg in de app door.',
             '**Scan de QR-code** op het stuur. Lukt dat niet, typ dan het nummer dat eronder staat.',
@@ -41,13 +41,13 @@ const guide: Guide = {
             caption: 'Wat de aanbieders in België vragen (november 2026)',
             head: ['Aanbieder', 'Minimumleeftijd', 'Identiteit', 'Betalen'],
             rows: [
-              ['Bolt (onder meer Brussel en Antwerpen)', '18 jaar', 'Kan een foto van je rijbewijs of van een identiteitsbewijs van de overheid vragen; in Brussel verplicht', 'Krediet- of debetkaart, of een ander betaalmiddel dat de app ondersteunt'],
+              ['Bolt (onder meer Antwerpen)', '18 jaar', 'Kan een foto van je rijbewijs of van een identiteitsbewijs van de overheid vragen', 'Krediet- of debetkaart, of een ander betaalmiddel dat de app ondersteunt'],
               ['Dott (onder meer Charleroi)', '18 jaar', 'Identiteitsbewijs alleen op vraag', 'Kaart, PayPal, Apple Pay, Revolut Pay; afhankelijk van het land ook Bancontact'],
               ['Hoppy (Kortrijk)', '16 jaar, 18 voor een abonnement', 'Je verklaart zelf dat je oud genoeg bent', 'Krediet- of debetkaart; je Hoppy-wallet vult zich automatisch bij'],
             ],
           },
         },
-        'In Brussel scan je sinds december 2025 je identiteitsbewijs voor je eerste rit, meldden Bolt en Dott volgens The Brussels Times. Bij Voi en Lime in Antwerpen toont de app de minimumleeftijd en de betaalmiddelen.',
+        'Bij Voi en Lime in Antwerpen toont de app de minimumleeftijd en de betaalmiddelen.',
         'Wat de wet zegt over leeftijd, helm, voetpad en alcohol, lees je in [de regels voor de elektrische step in België](guide:belgian-rules).',
       ],
     },
@@ -60,7 +60,6 @@ const guide: Guide = {
             caption: 'Tarieven in november 2026, en wat een rit kost',
             head: ['Aanbieder en stad', 'Ontgrendelen', 'Per minuut', '10 minuten', '20 minuten'],
             rows: [
-              ['Bolt, Brussel', '€ 0,99', '€ 0,31', '€ 4,09', '€ 7,19'],
               ['Dott, Charleroi', '€ 1,00', '€ 0,35', '€ 4,50', '€ 8,00'],
               ['Voi, Antwerpen', '€ 0,99', '€ 0,25', '€ 3,49', '€ 5,99'],
               ['Hoppy, Kortrijk', '€ 0,95', '€ 0,18 tot € 0,30', '€ 2,75 tot € 3,95', '€ 4,55 tot € 6,95'],
@@ -69,7 +68,7 @@ const guide: Guide = {
             ],
           },
         },
-        '**En in Brussel?** Daar verhuurt alleen Bolt nog: tien minuten kosten er € 4,09. Op 7 november 2026 stonden alle deelsteps van Bolt in Brussel op dat tarief; een tweede tarief in de open data van Bolt, € 0,75 plus € 0,22 per minuut, gold voor geen enkele step. Bij Hoppy hangt de minuutprijs af van de step.',
+        '**En Bolt?** In Antwerpen rekent het per kilometer: € 0,99 om te ontgrendelen en € 1,13 per kilometer, zoals de stad die prijs in juli 2026 publiceerde. Twee kilometer kost er dus € 3,25. Bij Hoppy hangt de minuutprijs af van de step.',
         '**Een rekenvoorbeeld.** Je rijdt met een Dott in [Charleroi](map:be:Charleroi) 12 minuten en 20 seconden. Dat wordt 13 minuten: € 1 + 13 × € 0,35 = € 5,55. Zoek je daarna nog drie minuten naar een parkeerplek, dan betaal je € 6,60.',
         'De eindprijs zie je in de app voor je ontgrendelt.',
         '**Passen** lonen als je vaak rijdt. Dott verkoopt dag-, week- en maandpassen en een pas zonder ontgrendelprijs, Bolt week- en maandpassen; de prijzen staan in de apps.',
@@ -93,7 +92,7 @@ const guide: Guide = {
       heading: 'Je rit beëindigen: dropzone, foto en wat fout parkeren kost',
       blocks: [
         'De app toont zones. In een **no-go zone**, meestal rood, remt de step af tot hij stilstaat: duw hem eruit. In een **trage zone**, meestal geel, rijdt hij trager. In een **parkeerverbod** kan je je rit niet beëindigen.',
-        'In België eindig je vaak in een **dropzone**: in het hele Brussels Gewest sinds 1 februari 2024, binnen de Antwerpse Leien sinds 1 juli 2025, met 129 dropzones. In Kortrijk heeft Hoppy ongeveer 200 parkeerzones. Hoe het in de hoofdstad werkt tot 30 december 2026, lees je in [een deelstep huren in Brussel](guide:brussels).',
+        'In België eindig je vaak in een **dropzone**: binnen de Antwerpse Leien sinds 1 juli 2025, met 129 dropzones. In Kortrijk heeft Hoppy ongeveer 200 parkeerzones. In Brussel geldt het ook voor [deelfietsen](guide:brussels).',
         { note: 'Zolang de app je rit niet beëindigt, betaal je. Sta je in een parkeerverbod of buiten het werkgebied, dan lopen de minuten door tot je de step naar een toegelaten plek brengt.' },
         'Zet de step rechtop op zijn standaard, zonder een voetpad, ingang of oprit te blokkeren, en neem de foto.',
         {
@@ -145,7 +144,7 @@ const guide: Guide = {
       heading: 'De dichtstbijzijnde deelstep vinden, van welke aanbieder ook',
       blocks: [
         'Elke app toont alleen zijn eigen steps. [ScootRadar](/map) zet de steps van veel aanbieders op één kaart, met de tijd te voet; een knop opent de app van de aanbieder, waar je ontgrendelt en betaalt.',
-        'Deelsteps rijden onder meer in [Brussel](map:be:Bruxelles) (tot 30 december 2026), [Antwerpen](map:be:Antwerpen), [Charleroi](map:be:Charleroi) en [Kortrijk](map:be:Kortrijk).',
+        'Deelsteps rijden onder meer in [Antwerpen](map:be:Antwerpen), [Luik](map:be:Liège), [Charleroi](map:be:Charleroi) en [Kortrijk](map:be:Kortrijk).',
       ],
     },
   ],
@@ -164,7 +163,7 @@ const guide: Guide = {
     },
     {
       question: 'Is een helm verplicht op een deelstep?',
-      answer: 'Sinds 1 september 2026 is een helm verplicht op steps die sneller kunnen dan 20 km/u. Deelsteps zijn in Brussel en Antwerpen op 20 km/u begrensd, dus daar is hij niet verplicht. Draag er toch een: Dott is volgens zijn voorwaarden niet aansprakelijk voor hoofdletsel dat een helm had kunnen voorkomen, en Hoppy eist in zijn voorwaarden altijd een helm met CE-markering.',
+      answer: 'Sinds 1 september 2026 is een helm verplicht op steps die sneller kunnen dan 20 km/u. Deelsteps zijn in Antwerpen op 20 km/u begrensd, dus daar is hij niet verplicht. Draag er toch een: Dott is volgens zijn voorwaarden niet aansprakelijk voor hoofdletsel dat een helm had kunnen voorkomen, en Hoppy eist in zijn voorwaarden altijd een helm met CE-markering.',
     },
     {
       question: 'Wat als je gsm leeg is tijdens de rit?',
@@ -174,10 +173,10 @@ const guide: Guide = {
   sources: [
     { title: 'Bolt: Voorwaarden voor e-voertuigen in België (vanaf 1 december 2026)', url: 'https://bolt.eu/nl-be/legal/micromobility/new-terms-for-e-vehicles/' },
     { title: 'Bolt: e-steps huren in België', url: 'https://bolt.eu/nl-be/scooters/' },
-    { title: 'Bolt: tarieven en steps in Brussel (GBFS)', url: 'https://mds.bolt.eu/gbfs/3/336/gbfs' },
     { title: 'Dott: Algemene voorwaarden België (23 september 2025)', url: 'https://ridedott.com/nl/algemene-voorwaarden/belgie/' },
     { title: 'Dott: verzekering in België', url: 'https://ridedott.com/nl/verzekering/belgie/' },
     { title: 'Dott: tarieven in Charleroi (GBFS)', url: 'https://gbfs.api.ridedott.com/public/v2/charleroi/system_pricing_plans.json' },
+    { title: 'Brussels Hoofdstedelijk Gewest: Geen deelsteps meer in Brussel vanaf 1 januari 2027 (22 december 2026)', url: 'https://be.brussels/nl/transport-mobiliteit/geen-deelsteps-meer-brussel-vanaf-1-januari-2027' },
     { title: 'BRUZZ: Dott en Bolt halen op 30 december deelsteps weg uit Brussel (15 december 2026)', url: 'https://www.bruzz.be/actua/mobiliteit/dott-haalt-op-30-december-deelsteps-weg-uit-brussel-2026-12-15' },
     { title: 'Dott: gratis reserveren (Engels)', url: 'https://ridedott.com/reservations/' },
     { title: 'Dott Help: betaalmethoden (Engels)', url: 'https://help.ridedott.com/en/articles/209' },
@@ -195,7 +194,6 @@ const guide: Guide = {
     { title: 'Hoppy: tarieven in Mechelen (GBFS)', url: 'https://hoppy.rideatom.com/gbfs/1490/v3.0/gbfs' },
     { title: 'Hoppy: tarieven in Oostende (GBFS)', url: 'https://hoppy.rideatom.com/gbfs/1996/v3.0/gbfs' },
     { title: 'Slim naar Antwerpen: Deelsteps', url: 'https://www.slimnaarantwerpen.be/nl/deelmobiliteit/deelsteps' },
-    { title: 'The Brussels Times: id-controle voor deelsteps in Brussel (4 december 2025, Engels)', url: 'https://www.brusselstimes.com/brussels/1865985/mandatory-id-checks-for-e-scooter-users-in-brussels-from-now-on' },
     { title: 'Ryde: voorwaarden voor Noorwegen (Engels en Noors)', url: 'https://www.ryde-technology.com/terms-conditions-norway' },
     { title: 'Bolt: voorwaarden voor Noorwegen (vanaf 1 december 2026, Engels)', url: 'https://bolt.eu/en-no/legal/micromobility/tnc-e-vehicles/' },
   ],

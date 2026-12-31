@@ -789,7 +789,9 @@ banned shared scooters, and feeds that were empty when checked.
     from 18 December, and lists its e-bikes alone since (1,956 on 21
     December), which stay on the map. The map lists Dott as gone from
     Bruxelles until 16 January ([departed providers](departed-providers.md)).
-    Bolt's feed still held 2,412 scooters and 2,178 e-bikes on 21 December.
+    Bolt's feed still held 2,412 scooters and 2,178 e-bikes on 21 December, and
+    3 scooters and 1,550 e-bikes on the 31st: the map lists it as gone from 1
+    January, its e-bikes staying.
   - Pony publishes nothing for Brussels; its Brussels region, read with the
     key published for La Roche-sur-Yon, listed 4 scooters, all disabled.
   - Lime Kortrijk, Dott Ghent and Mons and Bolt Ghent list
@@ -2119,7 +2121,7 @@ hold none but paused feeds, and can end the same way.
   December it had not started that anyone said: miGijón's piece, updated on the
   21st, still called the service suspended, and [Hoppy's list of
   towns](https://behoppy.eu/es/partners/ciudades/) named no town in Asturias.
-  Look again with Brussels on the 31st.
+  The same on the 31st. Look again on 5 January 2027.
 - **31 December 2026, 21:00 UTC, to 1 January 2027, about 09:00:** New Year's Eve, on which
   Bolt rents no scooter in some countries. Falling to none there is no outage, and the map
   needs no word for a stop of a few hours. Read on 30 December:
@@ -2138,7 +2140,9 @@ hold none but paused feeds, and can end the same way.
 - **Early February 2027:** shared bikes in Brussels. New operators may run them until the
   spring of 2028, 2,500 each, and two more firms are said to come beside Bolt, Dott and Voi
   ([L'Avenir, 29 December 2026](https://www.lavenir.net/regions/bruxelles/2026/12/29/les-trottinettes-partagees-bannies-des-rues-de-bruxelles-des-ce-vendredi-1er-janvier-2027-une-mesure-pro-securite-routiere-CYOR7XRE2JEETDWP6SWM6FGRTI/)):
-  look for them.
+  look for them. Lime told BRUZZ it wants to be back with bikes by January, once the region
+  agrees ([15 December 2026](https://www.bruzz.be/actua/mobiliteit/dott-haalt-op-30-december-deelsteps-weg-uit-brussel-2026-12-15)):
+  the three Brussels guides name it so, and their table of bike prices is of 31 December.
 - **End of March 2027:** Rome. A commission of the mayor's says within 90 days of late
   December 2026 whether the city keeps shared scooters
   ([RomaIT, 26 December 2026](https://www.romait.it/roma-monopattini-e-biciclette-gualtieri-istituisce-una-commissione-allo-studio-anche-lo-stop-allo-sharing.html)).
@@ -2154,11 +2158,6 @@ hold none but paused feeds, and can end the same way.
   ([715 Newsroom, 18 March 2025](https://715newsroom.com/2025/03/18/bird-scooters-fly-back-to-eau-claire/)),
   and its 2026 season was a good one, by the press. If it still lists none, pause it from the
   30th until 15 March, with the release of the 4th.
-- **31 December 2026:** the seven guides that say Bolt still rents in Brussels
-  until the 30th say that no shared scooter does: `trottinette-electrique-bruxelles`,
-  `deelstep-brussel`, `e-scooters-brussels`, `louer-trottinette-electrique`,
-  `deelstep-huren`, `elektrische-step-regels-belgie` and
-  `e-scooter-rules-belgium`. Read Bolt's feed first.
 - **1 January 2027:** four departures of the turn of the year are in
   [`data/departed-providers.json`](../data/departed-providers.json) already, dated 1
   January: the map says so from that day, and only where the operator lists no scooter in

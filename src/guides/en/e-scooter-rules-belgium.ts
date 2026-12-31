@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooter rules in Belgium 2026: helmet, age and fines',
   description: 'Belgian e-scooter rules in 2026: age 16, 25 km/h max, helmet above 20 km/h from 1 Sep 2026, insurance over 25 kg, fines, Brussels 2027 ban, June 2027 code.',
   headline: 'E-scooter rules in Belgium: helmet above 20 km/h, age 16, insurance, fines and 2027 changes',
-  lede: 'In Belgium an e-scooter rider follows the cyclists’ rules: you must be 16, ride on the cycle path or the road rather than the pavement in built-up areas, and ride alone, on a scooter built for at most 25 km/h. Since 1 September 2026 a helmet is compulsory on scooters built for more than 20 km/h, which leaves out most shared scooters. Riding offences cost from €64 plus a €10.67 surcharge, shared scooters leave Brussels on 1 January 2027, and a new road code starts on 1 June 2027.',
+  lede: 'In Belgium an e-scooter rider follows the cyclists’ rules: you must be 16, ride on the cycle path or the road rather than the pavement in built-up areas, and ride alone, on a scooter built for at most 25 km/h. Since 1 September 2026 a helmet is compulsory on scooters built for more than 20 km/h, which leaves out most shared scooters. Riding offences cost from €64 plus a €10.67 surcharge, shared e-scooters are banned in Brussels from 1 January 2027, and a new road code starts on 1 June 2027.',
   published: '2026-12-08',
-  updated: '2026-12-22',
+  updated: '2026-12-31',
   city: 'be:Bruxelles',
   sections: [
     {
@@ -92,12 +92,12 @@ const guide: Guide = {
         'Cities add their own rules for shared scooters:',
         {
           list: [
-            '**Brussels:** a regional decree of 13 July 2023 limits shared scooters to **20 km/h**, and to **8 km/h** in pedestrian zones, parks where cycling is allowed and other special-status spaces; they must be parked upright in a **dropzone** (**Arts. 19 and 23**). The Brussels government decided on 11 June 2026 to ban shared e-scooters, and an ordinance the Brussels Parliament approved in November 2026 confirms it: they go on **1 January 2027**. Bolt takes its scooters away on 30 December 2026, and Dott has had none for rent since 18 December. Shared bikes stay, and your own scooter remains legal. See our [Brussels guide](guide:brussels).',
+            '**Brussels:** shared e-scooters are banned from **1 January 2027**. The Brussels government decided it on 11 June 2026, an ordinance the Brussels Parliament approved in November confirmed it, and Bolt and Dott have taken their scooters away. Shared bikes stay, and must be parked upright in a **dropzone** (Brussels decree of 13 July 2023, **Art. 23**). Your own scooter remains legal. See our [Brussels guide](guide:brussels).',
             '**Antwerp:** the city’s rules, in force since 1 October 2026, limit shared scooters to **20 km/h**. Since **1 July 2025** you can end a ride inside the Leien only in a **dropzone**, which you find within 150 m in busy shopping streets and 250 m elsewhere. In the no-go zones (nature areas, cemeteries, Antwerpen-Centraal station and the Brabant tunnel entrances) the scooter brakes to a stop, and on the Meir and the Grote Markt it slows to **8 km/h** from 11:00 to 19:00. The city lets you ride from 16. See our [Antwerp guide](guide:antwerp).',
             '**Kortrijk:** the shared scooters are Hoppy’s, parked in about 200 zones, and on the Grote Markt and the lowered Leie banks (Verlaagde Leieboorden) they slow to **6 km/h**.',
           ],
         },
-        'To find a shared scooter, open the map in [Antwerp](map:be:Antwerpen), [Charleroi](map:be:Charleroi), [Liège](map:be:Liège), [Namur](map:be:Namur) or [Kortrijk](map:be:Kortrijk), or in [Brussels](map:be:Bruxelles) until 30 December; it opens the operator’s app, where you unlock and pay.',
+        'To find a shared scooter, open the map in [Antwerp](map:be:Antwerpen), [Charleroi](map:be:Charleroi), [Liège](map:be:Liège), [Namur](map:be:Namur) or [Kortrijk](map:be:Kortrijk); it opens the operator’s app, where you unlock and pay.',
       ],
     },
     {
@@ -120,9 +120,9 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**666 injured, 25 shootings:** in 2025, 666 people were hurt in e-scooter crashes in the Brussels-Capital Region, over a quarter more than in 2024, and Brussels prosecutor Julien Moinil said shared scooters had been used in 25 shootings in the capital that year.',
+            '**666 injured, 25 shootings:** in 2025, 666 people were hurt in e-scooter crashes in the Brussels-Capital Region, over a quarter more than in 2024, and Brussels prosecutor Julien Moinil said shared scooters had been used in 25 shootings in the capital that year. The region banned shared scooters from 2027.',
             '**A court ruling set the 25 kg limit:** in January 2021 the Constitutional Court (ruling 15/2021) found that exempting every vehicle limited to 25 km/h from compulsory insurance, whatever its weight, breached the constitution’s equality clauses. The law of 17 March 2024 added the weight limit.',
-            '**An ID card before the first ride:** since 3 December 2025, Bolt and Dott have made riders in Brussels scan an official ID card and take a selfie in the app, a measure against drug trafficking.',
+            '**An ID card before the first ride:** in their last year in Brussels, from 3 December 2025, Bolt and Dott made scooter riders scan an official ID card and take a selfie in the app, a measure against drug trafficking.',
           ],
         },
       ],
@@ -166,6 +166,7 @@ const guide: Guide = {
     { title: 'VRT NWS: Brussels bans shared e-scooters from 2027 (11 June 2026, Dutch)', url: 'https://www.vrt.be/vrtnws/nl/2026/06/11/brussel-verbiedt-deelsteps-vanaf-2027/' },
     { title: 'BRUZZ: Dott and Bolt take their shared scooters out of Brussels on 30 December (15 December 2026, Dutch)', url: 'https://www.bruzz.be/actua/mobiliteit/dott-haalt-op-30-december-deelsteps-weg-uit-brussel-2026-12-15' },
     { title: 'Nieuwsfiets.nu: Brussels Parliament approves the shared-mobility ordinance; shared e-scooters banned from 1 January 2027 (24 November 2026, Dutch)', url: 'https://nieuwsfiets.nu/2026/11/24/brussel-legt-nieuw-kader-voor-deelfietsen-vast/' },
+    { title: 'Brussels-Capital Region: no more shared electric scooters in Brussels from 1 January 2027 (22 December 2026)', url: 'https://be.brussels/en/transport-mobility/no-more-shared-electric-scooters-brussels-1-january-2027' },
     { title: 'VRT NWS: ID scan and selfie on Bolt and Dott in Brussels from 3 December 2025 (French)', url: 'https://www.vrt.be/vrtnws/fr/2025/12/03/lutte-contre-le-narcotrafic-les-utilisateurs-de-trottinettes-p/' },
     { title: 'Slim naar Antwerpen: shared e-scooters, zones and age (Dutch)', url: 'https://www.slimnaarantwerpen.be/nl/deelmobiliteit/deelsteps' },
     { title: 'Slim naar Antwerpen: micromobility rules for operators, in force since 1 October 2026 (Dutch)', url: 'https://www.slimnaarantwerpen.be/nl/mobiliteitsaanbieders/reglement-micromobiliteit' },

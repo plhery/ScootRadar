@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'How to rent an e-scooter: steps, costs, parking (2026)',
   description: 'How to rent an e-scooter, step by step: the app, ID and licence checks, age, what a ride costs as of November 2026, where to ride, parking, the photo, abroad.',
   headline: 'How to rent an e-scooter: from the app to the end of your ride',
-  lede: 'How to rent an e-scooter, in short: install the operator’s app, sign up with your phone number, add a card, and scan your ID or driving licence if the app asks: every UK operator wants your licence, and in Brussels, Rome and Turin every rider scans an ID. Then scan the QR code on the handlebar and ride; to finish, park where the app allows, tap End ride and take the photo. You pay an unlock fee plus a rate per minute, shown in the app before you unlock: as of November 2026 ten minutes cost CHF 5.20 with Voi in Bern (CHF 1 + CHF 0.42 a minute), £3.50 with Bolt in Liverpool (£1 + 25p) and, in December 2026, €2.89 with Voi in Stuttgart (€0.49 + €0.24 a minute). Almost every operator rents only to riders aged 18 or over; in Norway, Bolt, Voi and Ryde rent from 16. Ride in cycle lanes or on the road, never on the pavement: that is the law in the UK, Germany and Switzerland, and the last two make you use the cycle lane where there is one.',
+  lede: 'How to rent an e-scooter, in short: install the operator’s app, sign up with your phone number, add a card, and scan your ID or driving licence if the app asks: every UK operator wants your licence, and in Rome and Turin every rider scans an ID. Then scan the QR code on the handlebar and ride; to finish, park where the app allows, tap End ride and take the photo. You pay an unlock fee plus a rate per minute, shown in the app before you unlock: as of November 2026 ten minutes cost CHF 5.20 with Voi in Bern (CHF 1 + CHF 0.42 a minute), £3.50 with Bolt in Liverpool (£1 + 25p) and, in December 2026, €2.89 with Voi in Stuttgart (€0.49 + €0.24 a minute). Almost every operator rents only to riders aged 18 or over; in Norway, Bolt, Voi and Ryde rent from 16. Ride in cycle lanes or on the road, never on the pavement: that is the law in the UK, Germany and Switzerland, and the last two make you use the cycle lane where there is one.',
   published: '2026-10-12',
-  updated: '2026-12-24',
+  updated: '2026-12-31',
   sections: [
     {
       heading: 'How to rent (or hire) an e-scooter, step by step',
@@ -49,7 +49,7 @@ const guide: Guide = {
               ['Germany', '18', 'None', 'PayPal at Bolt (Germany only)'],
               ['France', '18; 16 at Pony', 'ID at Dott in Lyon', 'Pony: refundable deposit of €0–25'],
               ['Italy', '18', 'ID with every operator in Rome and Turin; at Dott also in Milan and more', 'Satispay at Dott'],
-              ['Belgium', '18; 16 at Hoppy and Pony', 'Brussels: one-time ID scan', 'Bancontact at Dott'],
+              ['Belgium', '18; 16 at Hoppy and Pony', 'An ID scan if the app asks', 'Bancontact at Dott'],
               ['Norway', '16 at Bolt, Voi and Ryde', 'Ryde verifies your card by 3-D Secure or Mobile BankID', 'Vipps at Ryde'],
             ],
           },
@@ -137,7 +137,7 @@ const guide: Guide = {
           list: [
             '**Passes stay in one country.** Dott’s passes work only in the country where you bought them, and Bolt’s only in the city.',
             '**Credit stays in one currency.** At Bird and Dott you need a new wallet for each currency, and Bolt Balance works only in the currency it was issued in.',
-            '**Rules change at the border.** The UK wants a driving licence: a full EU or EEA one, or another country’s full licence if you entered the UK in the last 12 months, never a foreign provisional one. Brussels makes you scan your ID once, Italy requires a helmet you bring yourself, and Oslo stops rentals from 23:00 to 05:00.',
+            '**Rules change at the border.** The UK wants a driving licence: a full EU or EEA one, or another country’s full licence if you entered the UK in the last 12 months, never a foreign provisional one. Italy requires a helmet you bring yourself, Oslo stops rentals from 23:00 to 05:00, and [Brussels](guide:brussels) bans shared e-scooters altogether from 1 January 2027.',
             '**Cards:** Bolt takes American Express only in euro-zone countries.',
           ],
         },
@@ -161,7 +161,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Do you need a driving licence to rent an e-scooter?',
-      answer: 'In the UK, yes: every operator wants a full or provisional driving licence, scanned in the app. In Switzerland, Germany and most other countries you need none, though some apps ask you to scan an ID to check your age, and in Brussels everyone does so once before the first ride.',
+      answer: 'In the UK, yes: every operator wants a full or provisional driving licence, scanned in the app. In Switzerland, Germany and most other countries you need none, though some apps ask you to scan an ID to check your age, and in Rome and Turin everyone does.',
     },
     {
       question: 'How old do you have to be to rent an e-scooter?',

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Noleggio monopattino elettrico: come noleggiare un monopattino in sharing',
   lede: 'Per noleggiare un monopattino elettrico in sharing in Italia scarichi l’app dell’operatore, ti iscrivi con numero di telefono e carta, carichi un documento d’identità se l’app lo chiede (a Roma e a Torino lo chiedono tutti), inquadri il QR code sul manubrio e parti; a fine corsa parcheggi dove l’app lo consente e scatti la foto, obbligatoria per legge. A Roma, a Palermo, a Milano e a Verona trovi Dott e Lime; a Torino, in proroga, Dott, Lime e Voi; a Napoli Voi (Bird ha lasciato l’Italia il 30 novembre 2026); a Bari Bit Mobility, Dott e Lime; a Catania Elerent e Lime; a Reggio Emilia Dott e Voi; a Padova, Bergamo e Ferrara Dott; a Rimini Lime. Paghi uno sblocco più una tariffa al minuto, che l’app ti mostra prima di sbloccare: a novembre 2026 Voi chiede 1 euro più 0,28 al minuto a Napoli e 1 euro più 0,27 a Reggio Emilia; a dicembre Elerent chiede 1 euro più 0,28 a Catania. Quasi tutti gli operatori chiedono 18 anni, anche se la legge permette di guidare dai 14, e nessuno la patente. Il casco è obbligatorio per tutti dal 14 dicembre 2024 e lo porti tu; contrassegno (dal 17 maggio 2026) e assicurazione (dal 16 luglio 2026) spettano all’operatore. Si guida solo su strade urbane con limite fino a 50 km/h e sulle piste ciclabili, a 20 km/h al massimo (6 nelle aree pedonali), mai sul marciapiede.',
   published: '2026-10-12',
-  updated: '2026-12-24',
+  updated: '2026-12-31',
   sections: [
     {
       heading: 'Noleggio monopattino elettrico: come funziona, passo per passo',
@@ -126,7 +126,7 @@ const guide: Guide = {
           list: [
             '**I pass valgono in un solo Paese.** I pass di Dott funzionano solo nel Paese dove li hai comprati, quelli di Bolt solo nella città.',
             '**Il credito resta nella sua valuta.** Dott apre un nuovo portafoglio nella valuta locale, e il saldo Bolt vale solo nella sua valuta: un credito in franchi non paga una corsa in Italia.',
-            '**Le regole cambiano al confine.** In Italia casco per tutti, 20 km/h e solo strade urbane con limite fino a 50 km/h: vedi le [regole del monopattino in Italia](guide:italian-rules). In Svizzera niente casco obbligatorio, ma luci accese anche di giorno: vedi le [regole in Svizzera](guide:swiss-rules). A Bruxelles devi scansionare il documento, e a Oslo non si noleggia dalle 23 alle 5.',
+            '**Le regole cambiano al confine.** In Italia casco per tutti, 20 km/h e solo strade urbane con limite fino a 50 km/h: vedi le [regole del monopattino in Italia](guide:italian-rules). In Svizzera niente casco obbligatorio, ma luci accese anche di giorno: vedi le [regole in Svizzera](guide:swiss-rules). A Bruxelles i monopattini in sharing sono vietati dal 1° gennaio 2027, e a Oslo non si noleggia dalle 23 alle 5.',
           ],
         },
         'Iscriviti e aggiungi il pagamento prima di partire, non sul marciapiede.',

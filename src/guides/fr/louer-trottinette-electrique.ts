@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Louer une trottinette électrique en libre-service : le mode d’emploi, de l’app à la photo de fin',
   lede: 'Pour louer une trottinette électrique en libre-service en France, installez l’app de l’opérateur, créez un compte avec un moyen de paiement et scannez le QR code du guidon ; à l’arrivée, garez-vous là où l’app l’autorise et terminez la location, souvent avec une photo. Il n’y en a plus à Paris depuis le 1er septembre 2023, mais vous en trouverez à Lyon (Dott), à Bordeaux (Dott et Pony), à Marseille (Lime et Voi), à Grenoble et au Havre (Voi), dans la métropole lilloise hors Lille (Lime), autour de Paris et dans sept autres villes avec Pony, d’Angers à Perpignan ; Bird a quitté la France fin novembre 2026. Vous payez un déverrouillage puis la minute : en novembre 2026, 10 minutes coûtent 2,99 € chez Voi à Grenoble, 3,20 € chez Voi au Havre, 3,60 € chez Pony à Angers, 3,70 € chez Voi à Marseille et 3,90 € chez Dott à Lyon comme chez Dott et Pony à Bordeaux ; ailleurs, l’app affiche le prix avant le déverrouillage. Aucun permis n’est demandé, mais la plupart des opérateurs exigent 18 ans (Pony 16, sauf à Bordeaux). On roule seul, à 25 km/h au plus, sur la piste cyclable ou une route limitée à 50 km/h, jamais sur le trottoir (135 €), et le casque est obligatoire dans plusieurs départements, dont Paris, le Rhône et le Nord. En Suisse, Voi demande CHF 1 plus CHF 0.42 la minute à Zurich et à Berne (novembre 2026).',
   published: '2026-10-12',
-  updated: '2026-12-22',
+  updated: '2026-12-31',
   sections: [
     {
       heading: 'Où louer une trottinette électrique en France ?',
@@ -39,7 +39,7 @@ const guide: Guide = {
         {
           steps: [
             '**Installez l’app de l’opérateur** et créez un compte avec votre numéro de téléphone ou votre e-mail.',
-            '**Vérifiez votre âge** si l’app le demande : à Bruxelles, ou chez Dott à Lyon, il faut scanner une pièce d’identité.',
+            '**Vérifiez votre âge** si l’app le demande : chez Dott à Lyon, il faut scanner une pièce d’identité.',
             '**Ajoutez un moyen de paiement.**',
             '**Regardez le prix** : touchez la trottinette sur la carte de l’app, et le déverrouillage et la minute s’affichent.',
             '**Déverrouillez** en scannant le QR code du guidon, ou tapez le numéro imprimé dessous.',
@@ -63,7 +63,7 @@ const guide: Guide = {
             rows: [
               ['Suisse', 'Bolt, Voi, Dott, PubliBike', '18 ans', 'Scan d’une pièce d’identité là où c’est requis'],
               ['France', 'Dott', '18 ans', 'Pièce d’identité exigée chez Dott à Lyon'],
-              ['Bruxelles (jusqu’au 30 décembre 2026)', 'Bolt', '18 ans', 'Scan d’une pièce d’identité avant le premier trajet, depuis décembre 2025'],
+              ['Belgique', 'Bolt, Dott', '18 ans', 'Pièce d’identité si l’app la demande'],
               ['France et Belgique', 'Pony', '16 ans (18 à Bordeaux)', 'Caution de 0 à 25 € selon la ville, remboursable'],
             ],
           },
@@ -128,7 +128,7 @@ const guide: Guide = {
             '**hors de la zone de service** : la trottinette s’arrête, et vous ne pouvez terminer qu’en y revenant.',
           ],
         },
-        'Garez la trottinette debout, béquille baissée, sans bloquer le trottoir ni une entrée, puis prenez la photo : Dott la fait analyser par une intelligence artificielle. Dans la métropole lilloise, une Lime doit être rendue dans l’une des près de 1 400 stations ; à Bruxelles, dans une dropzone.',
+        'Garez la trottinette debout, béquille baissée, sans bloquer le trottoir ni une entrée, puis prenez la photo : Dott la fait analyser par une intelligence artificielle. Dans la métropole lilloise, une Lime doit être rendue dans l’une des près de 1 400 stations.',
         { note: 'Tant que l’app n’a pas confirmé la fin de la location, vous payez. Avant de vous éloigner, vérifiez que l’écran indique bien que le trajet est terminé.' },
         {
           table: {
@@ -167,7 +167,7 @@ const guide: Guide = {
           list: [
             '**Suisse** : 18 ans chez tous les opérateurs, feux allumés de jour comme de nuit, casque recommandé mais pas obligatoire.',
             '**France** : 25 km/h au plus, sur la piste cyclable ou une route limitée à 50 km/h ; trottoir, passager ou écouteurs coûtent 135 € chacun, et le casque est obligatoire dans plusieurs départements, dont Paris, le Rhône et le Nord, location comprise ([règles françaises](guide:french-rules)).',
-            '**Belgique** : scan d’identité à Bruxelles, où les trottinettes partagées sont interdites dès le 1er janvier 2027 : Dott a déjà retiré les siennes et Bolt fait de même le 30 décembre ([guide de Bruxelles](guide:brussels)).',
+            '**Belgique** : plus de trottinettes partagées à Bruxelles, où elles sont interdites à partir du 1er janvier 2027 ([guide de Bruxelles](guide:brussels)) ; il en reste à [Liège](guide:liege), à [Charleroi](guide:charleroi), à [Namur](guide:namur) et à Anvers, entre autres.',
             '**Italie** : casque obligatoire pour tous, même en libre-service, et les opérateurs n’en fournissent en général pas.',
             '**Royaume-Uni** : il faut un permis de conduire, scanné dans l’app.',
           ],
@@ -221,7 +221,7 @@ const guide: Guide = {
     { title: 'Pony : flux de données public (GBFS) de Lorient', url: 'https://proxy.transport.data.gouv.fr/resource/pony-lorient-gbfs/gbfs.json' },
     { title: 'Pony : flux de données public (GBFS) de Perpignan', url: 'https://proxy.transport.data.gouv.fr/resource/pony-perpignan-gbfs/gbfs.json' },
     { title: 'Pony : flux de données public (GBFS) de Poitiers', url: 'https://proxy.transport.data.gouv.fr/resource/pony-poitiers-gbfs/gbfs.json' },
-    { title: 'BRUZZ : Dott et Bolt retirent leurs trottinettes de Bruxelles le 30 décembre (15 décembre 2026, en néerlandais)', url: 'https://www.bruzz.be/actua/mobiliteit/dott-haalt-op-30-december-deelsteps-weg-uit-brussel-2026-12-15' },
+    { title: 'Région de Bruxelles-Capitale : fin des trottinettes électriques partagées à Bruxelles dès le 1er janvier 2027 (22 décembre 2026)', url: 'https://be.brussels/fr/transport-mobilite/fin-des-trottinettes-electriques-partagees-bruxelles-des-le-1er-janvier-2027' },
     { title: 'ICI Mayenne : Bird cesse son activité en France, arrêt immédiat à Laval (2 décembre 2026)', url: 'https://www.ici.fr/pays-de-la-loire/mayenne-53/laval/le-prestataire-bird-cesse-son-activite-en-france-arret-immediat-du-service-de-trottinettes-a-laval-1263622' },
     { title: 'Timy : les villes que Bird quitte en France (18 décembre 2026)', url: 'https://www.timy-mobility.fr/blog/bird-arret-trottinettes-france/' },
     { title: 'Ville de Winterthour : offres de partage, dont l’âge minimum de Voi (en allemand)', url: 'https://stadt.winterthur.ch/themen/mobilitaet/oev-taxi-sharing/sharing-angebote' },

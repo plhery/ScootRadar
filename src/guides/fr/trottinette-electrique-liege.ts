@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Trottinette électrique à Liège : Dott, Pony et Bolt, prix, stationnement et zones lentes en 2026',
   lede: 'Pour louer une trottinette électrique à Liège, vous avez **Dott**, **Pony** et **Bolt** : Dott et Bolt louent dès 18 ans, Pony dès 16 ans. Repérez une trottinette sur la [carte de Liège](map:be:Liège) ou dans l’app de l’opérateur, ajoutez un moyen de paiement et scannez le QR code. En novembre 2026, Dott demande 1 € au déverrouillage et 0,35 € la minute, Pony 1 € et 0,26 € : Pony est le moins cher, 3,60 € les 10 minutes contre 4,50 € chez Dott ; Bolt affiche son prix dans l’app avant le déverrouillage. Dans le centre (zone « Smartparking »), vous garez la trottinette à un emplacement dédié ou près d’arceaux vélos ; dans le piétonnier, vous roulez au pas.',
   published: '2026-10-25',
-  updated: '2026-10-25',
+  updated: '2026-12-31',
   city: 'be:Liège',
   sections: [
     {
@@ -122,7 +122,7 @@ const guide: Guide = {
             ],
           },
         },
-        'Vous venez de [Bruxelles](guide:brussels) ? Le gouvernement bruxellois a décidé de mettre fin aux trottinettes partagées le 1er janvier 2027 ; le Code de la route, lui, est le même dans tout le pays.',
+        'Vous venez de [Bruxelles](guide:brussels) ? Les trottinettes partagées y sont interdites à partir du 1er janvier 2027 ; le Code de la route, lui, est le même dans tout le pays.',
       ],
     },
   ],
