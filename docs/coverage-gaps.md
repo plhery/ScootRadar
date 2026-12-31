@@ -2780,14 +2780,15 @@ hold none but paused feeds, and can end the same way.
 - **1 April 2027, Winter breaks of 2026:** the 80 feeds the catalog pauses
   since 22 December 2026, each from its first local day without a scooter
   until the streets are clear, by the user's rule of 21 December (Desk [778],
-  "always"). They emptied from 29 October to 19 December, their feeds
+  "always"). They emptied from 29 October to 28 December, their feeds
   answering on time:
   - Bolt: Jonava (22 November); Bielsko-Biała (23 November); Kėdainiai (25
     November); Tarnów (26 November); Oradea, Târgu Mureș and Võru (28
     November); Almaty (30 November); Bila Tserkva and Cherkasy (2 December);
     Uzhhorod (3 December); Alytus and Rakvere (4 December); Zhytomyr (5
     December); Rivne (6 December); Sibiu and Viljandi (11 December); Haapsalu
-    and Pärnu (12 December); Zaporizhzhia (13 December); Tartu (19 December).
+    and Pärnu (12 December); Zaporizhzhia (13 December). Tartu's, paused from 19 December, ended on
+    the 30th: 483 charged scooters over the town, in a week without frost.
   - Dott in Finland: Vaasa (12 November); Hyvinkää and Kokkola (22 November);
     Järvenpää, Kouvola, Lahti, Lappeenranta, Nurmijärvi, Rauma and Riihimäki
     (24 November); Kirkkonummi (28 November); Porvoo (29 November); Nokia and
@@ -2807,7 +2808,8 @@ hold none but paused feeds, and can end the same way.
   - Voi: Borås (2 December); Tampere (11 December).
   - Others: Luup Sapporo and Qick Borlänge (16 November), zelectra Kyiv (25
     November), Qick Falun (26 November), and JET Almaty, Ride Mobility Riga
-    and Lime Edmonton, with St. Albert and Beaumont (2 December).
+    and Lime Edmonton, with St. Albert and Beaumont (2 December); Lime Calgary,
+    with Airdrie (28 December).
 
   Signs that they come back, read on 22 December: Helsinki licenses its
   scooters from 1 April to 30 November, a season that may run longer at either

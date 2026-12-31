@@ -8,9 +8,9 @@ const guide: Guide = {
   title: 'E-scooter Calgary 2026: Bird, Lime, rules, fines and season',
   description: 'E-scooter Calgary guide: Bird and Lime, where you may ride (sidewalk, bike lane, pathway, road), the fines, the season, the CTrain, YYC and the Stampede.',
   headline: 'E-scooters in Calgary: Bird and Lime, where you may ride, the fines and winter riding',
-  lede: 'You can rent an e-scooter in Calgary from Bird or Lime, the two companies the City permits as of November 2026; Lime took over Neuron’s Calgary scooters in July 2026. You rent one in the Bird or Lime app, which shows the price before you unlock, as each company sets its own fares. You must be 18, a helmet is optional, and you ride at up to 20 km/h on sidewalks, bike lanes, pathways and quiet roads without lane markings. The City’s 2021 rules allowed winter riding only at its discretion; on 6 November 2026 both companies still had scooters for rent.',
+  lede: 'You can rent an e-scooter in Calgary from Bird or Lime, the two companies the City permits as of November 2026; Lime took over Neuron’s Calgary scooters in July 2026. You rent one in the Bird or Lime app, which shows the price before you unlock, as each company sets its own fares. You must be 18, a helmet is optional, and you ride at up to 20 km/h on sidewalks, bike lanes, pathways and quiet roads without lane markings. Both have taken their scooters in for the winter: since 28 December 2026 neither lists one in Calgary.',
   published: '2026-10-16',
-  updated: '2026-11-03',
+  updated: '2026-12-31',
   city: 'ca:ab:Calgary',
   sections: [
     {
@@ -98,7 +98,7 @@ const guide: Guide = {
     {
       heading: 'When is e-scooter season in Calgary, and what about winter?',
       blocks: [
-        'The City’s 2021 permit rules ran the season from 16 March to 31 October, and let operators run from 1 November to 15 March only “if weather permits, and at the discretion of The City”. A 2024 City information sheet says the programme offers e-scooters and e-bikes year-round. On 6 November 2026 Bird’s and Lime’s open data still listed scooters for rent in Calgary; through the winter, check the app before you set out.',
+        'The City’s 2021 permit rules ran the season from 16 March to 31 October, and let operators run from 1 November to 15 March only “if weather permits, and at the discretion of The City”. A 2024 City information sheet says the programme offers e-scooters and e-bikes year-round. In the winter of 2026–27 the scooters went all the same: Bird took its own in on 22 November 2026, and Lime’s open data has listed none in Calgary since 28 December. Neither company has published a date for their return; the [map of Calgary](map:ca:ab:Calgary) shows them again once they are back.',
         'The City clears snow from about 400 km of paved regional pathways, usually within 24 hours of a snowfall.',
         '**When the scooters are gone.** Bird and Lime also rent e-bikes, which follow bicycle rules: any road a bike may use except Deerfoot Trail, and a helmet is compulsory. All year, an adult Calgary Transit fare is C$4.00 for 90 minutes.',
       ],
@@ -143,7 +143,7 @@ const guide: Guide = {
     },
     {
       question: 'Are e-scooters available in Calgary in winter?',
-      answer: 'The City’s 2021 rules ran the season from 16 March to 31 October, with winter riding only if the weather and the City allow; a 2024 City sheet says the programme runs year-round. On 6 November 2026 both Bird and Lime still had scooters for rent; check the app through the winter.',
+      answer: 'The City’s 2021 rules ran the season from 16 March to 31 October, with winter riding only if the weather and the City allow; a 2024 City sheet says the programme runs year-round. In the winter of 2026–27 Bird took its scooters in on 22 November, and Lime has listed none in Calgary since 28 December; neither has published a date for their return.',
     },
     {
       question: 'Can I ride my own e-scooter in Calgary?',

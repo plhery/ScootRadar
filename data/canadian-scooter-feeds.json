@@ -571,6 +571,11 @@
         "east": -113.9182
       },
       "discoveryUrl": "https://data.lime.bike/api/partners/v2/gbfs/calgary/gbfs.json",
+      "seasonal": {
+        "from": "12-28",
+        "until": "clear",
+        "timeZone": "America/Edmonton"
+      },
       "areas": [
         {
           "city": "Calgary",

@@ -779,7 +779,7 @@ describe('German and Italian scooter coverage', () => {
       [Date.UTC(2026, 11, 11, 22), ['estonia:bolt_ee_app_27', 'estonia:bolt_ee_app_6', 'finland:dott_fi_helsinki', 'finland:dott_fi_kerava',
         'finland:dott_fi_vantaa']],
       [Date.UTC(2026, 11, 12, 22), ['ukraine:bolt_ua_app_500']],
-      [Date.UTC(2026, 11, 18, 22), ['estonia:bolt_ee_app_2']],
+      [Date.UTC(2026, 11, 28, 6), ['canada:lime_ca_calgary']],
     ];
     expect(pauses.flatMap(([, feeds]) => feeds)).toHaveLength(80);
     const HALF_HOUR = 1_800_000;
@@ -792,7 +792,9 @@ describe('German and Italian scooter coverage', () => {
       }
     }
     const winter = Date.UTC(2027, 0, 15, 12);
-    expect(activeSeasonalPause(town('Tartu').center, winter)).toEqual({ city: 'Tartu', from: '12-19' });
+    expect(activeSeasonalPause(town('Pärnu').center, winter)).toEqual({ city: 'Pärnu', from: '12-12' });
+    // Bolt put 483 scooters back in Tartu on 30 December 2026, eleven days after it took them in.
+    expect(activeSeasonalPause(town('Tartu').center, winter)).toBeNull();
     // Lime runs on in Kraków, so the town is not away; Dott's chip says it is, its first month.
     expect(activeSeasonalPause(town('Kraków').center, winter)).toBeNull();
     expect(providersOnBreak(town('Kraków'), Date.UTC(2026, 11, 22, 12))).toEqual([{ provider: 'dott', city: 'Kraków', untilClear: true }]);

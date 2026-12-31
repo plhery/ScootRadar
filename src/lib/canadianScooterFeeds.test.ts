@@ -364,14 +364,16 @@ describe('Canada', () => {
     expect(activeSeasonalPause(vernon, Date.UTC(2027, 2, 15, 18))).toBeNull();
     expect(feedPaused('canada:bird_ca_app_vernon', winter)).toBe(true);
     // The other towns' winters are announced each year, or are the operator's own.
-    for (const [id, point] of [['ca:ab:Calgary', [51.0447, -114.0719]], ['ca:ns:Halifax', [44.6488, -63.5752]]] as const) {
-      expect(activeSeasonalPause([...point], winter), id).toBeNull();
-    }
+    expect(activeSeasonalPause([44.6488, -63.5752], winter), 'ca:ns:Halifax').toBeNull();
+    // Calgary's programme runs all year, but Bird took its scooters in on 22 November 2026 and Lime, with Airdrie's, by 28 December.
+    const calgary: [number, number] = [51.0447, -114.0719];
+    expect(activeSeasonalPause(calgary, Date.UTC(2026, 11, 27, 12))).toBeNull();
+    expect(activeSeasonalPause(calgary, winter)).toEqual({ city: 'Calgary, AB', from: '12-28' });
     expect(REGIONAL_SCOOTER_CITIES.filter(entry => entry.country === 'CA' && entry.pauses).map(entry => entry.id))
-      .toEqual(['ca:ab:Edmonton', 'ca:on:Hamilton', 'ca:ab:Leduc', 'ca:on:Ottawa', 'ca:on:Vaughan', 'ca:on:Windsor', 'ca:on:Brampton',
+      .toEqual(['ca:ab:Calgary', 'ca:ab:Edmonton', 'ca:on:Hamilton', 'ca:ab:Leduc', 'ca:on:Ottawa', 'ca:on:Vaughan', 'ca:on:Windsor', 'ca:on:Brampton',
         'ca:ab:Cochrane', 'ca:bc:Cranbrook', 'ca:bc:Kamloops', 'ca:ab:Lethbridge', 'ca:ab:Medicine Hat', 'ca:on:Mississauga',
         'ca:ab:Okotoks', 'ca:on:Oshawa', 'ca:bc:Penticton', 'ca:on:Pickering', 'ca:ab:Spruce Grove', 'ca:ab:St. Albert', 'ca:bc:Vernon',
-        'ca:ab:Beaumont', 'ca:nb:Moncton', 'ca:on:Ajax', 'ca:qc:Laval', 'ca:qc:Montréal', 'ca:ab:Blackfalds', 'ca:on:Waterloo Region',
+        'ca:ab:Airdrie', 'ca:ab:Beaumont', 'ca:nb:Moncton', 'ca:on:Ajax', 'ca:qc:Laval', 'ca:qc:Montréal', 'ca:ab:Blackfalds', 'ca:on:Waterloo Region',
         'ca:ab:Lacombe', 'ca:ab:Red Deer', 'ca:sk:Regina', 'ca:sk:Saskatoon']);
   });
 

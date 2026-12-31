@@ -269,7 +269,9 @@ time, listed none from that evening, with `last_updated` 0, and froze on one
 again on the evening of the 23rd. So that neither reports it, the catalog
 pauses Bird's Calgary from 22 November until the streets are clear, Edmonton
 time, its alerts muted until 1 May at the latest. Check when Bird's scooters
-come back.
+come back. Lime took its scooters in over December, 37 on the 22nd, 4 on the 27th
+and none, in Airdrie either, from the 28th: paused the same way from that day.
+Neither the city nor Lime has written that the programme stops for the winter.
 
 Penticton publishes no season either, but the city's
 [notice of 23 October 2026](https://www.penticton.ca/city-hall/news-alerts/seasonal-shutdown-citys-e-scooter-and-e-bike-service)

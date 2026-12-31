@@ -53,11 +53,6 @@
         "east": 26.8201
       },
       "discoveryUrl": "https://user.live.boltsvc.net/micromobility/search/getVehicles/v2",
-      "seasonal": {
-        "from": "12-19",
-        "until": "clear",
-        "timeZone": "Europe/Tallinn"
-      },
       "boltAppCity": "2",
       "boltAppCategories": [
         "75",

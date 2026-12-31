@@ -3147,7 +3147,7 @@ extension ScooterModelsTests {
         // clear, where no other operator runs on (docs/coverage-gaps.md, "Winter breaks of 2026").
         // Veo's Rochester and Toledo from 25 December, and Syracuse from the 29th, until 15 March, Cedar Rapids until 1 April, New Brunswick, Piscataway
         // and Highland Park until the streets are clear.
-        // Lime's St. Paul from 1 January until the streets are clear.
+        // Lime's St. Paul from 1 January, and its Calgary with Airdrie from 28 December, until the streets are clear.
         // Międzyzdroje and Rewal from 18 November, Kos from the 3rd and Zakynthos from 27 October pause until spring, as
         // do Panevėžys, Lviv, Ivano-Frankivsk, Odesa, Knarvik, Askøy and Turku, emptied in December with no snow on the ground.
         XCTAssertEqual(ScooterCityCatalog.cities.filter { !$0.pauses.isEmpty }.map(\.id),
@@ -3162,12 +3162,12 @@ extension ScooterModelsTests {
                         "fi:Vantaa", "fi:Turku", "fi:Jyväskylä", "ua:Lviv", "ua:Odesa", "ua:Zaporizhzhia", "ua:Vinnytsia", "ua:Ivano-Frankivsk", "ua:Bila Tserkva", "ua:Zhytomyr", "ua:Rivne", "ua:Cherkasy", "ua:Uzhhorod",
                         "us:in:Bloomington", "us:mn:Mankato", "us:mn:Winona", "us:mi:East Lansing", "us:fl:Tallahassee", "us:al:Auburn", "us:ia:Cedar Rapids", "us:in:West Lafayette", "us:ny:Rochester", "us:ny:Syracuse", "us:oh:Toledo", "us:nj:New Brunswick", "us:nj:Piscataway", "us:nj:Highland Park", "us:mi:Lansing",
                         "us:ca:South Lake Tahoe", "us:mn:St. Louis Park", "us:mn:St. Paul", "us:mn:Rochester",
-                        "ca:ab:Edmonton", "ca:on:Hamilton", "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton",
+                        "ca:ab:Calgary", "ca:ab:Edmonton", "ca:on:Hamilton", "ca:ab:Leduc", "ca:on:Ottawa", "ca:on:Vaughan", "ca:on:Windsor", "ca:on:Brampton",
                         "ca:ab:Cochrane", "ca:bc:Cranbrook", "ca:bc:Kamloops", "ca:ab:Lethbridge", "ca:ab:Medicine Hat", "ca:on:Mississauga",
                         "ca:ab:Okotoks", "ca:on:Oshawa", "ca:bc:Penticton", "ca:on:Pickering", "ca:ab:Spruce Grove", "ca:ab:St. Albert",
-                        "ca:bc:Vernon", "ca:ab:Beaumont", "ca:nb:Moncton", "ca:on:Ajax", "ca:qc:Laval", "ca:qc:Montréal", "ca:ab:Blackfalds",
+                        "ca:bc:Vernon", "ca:ab:Airdrie", "ca:ab:Beaumont", "ca:nb:Moncton", "ca:on:Ajax", "ca:qc:Laval", "ca:qc:Montréal", "ca:ab:Blackfalds",
                         "ca:on:Waterloo Region", "ca:ab:Lacombe", "ca:ab:Red Deer", "ca:sk:Regina", "ca:sk:Saskatoon", "jp:Sapporo", "uz:Fergana",
-                        "uz:Urgench", "ro:Arad", "ro:Oradea", "ro:Târgu Mureș", "ro:Botoșani", "ro:Târgoviște", "ee:Tallinn", "ee:Tartu",
+                        "uz:Urgench", "ro:Arad", "ro:Oradea", "ro:Târgu Mureș", "ro:Botoșani", "ro:Târgoviște", "ee:Tallinn",
                         "ee:Pärnu", "ee:Narva", "ee:Haapsalu", "ee:Viljandi", "ee:Rakvere", "ee:Kohtla-Järve", "ee:Jõhvi", "ee:Võru", "lt:Alytus", "lt:Jonava", "lt:Panevėžys", "lt:Kėdainiai"])
         let tignes = GeoPoint(latitude: 45.4687, longitude: 6.9063)
         XCTAssertEqual(ScooterSeasonalPause.active(at: tignes, on: january), ScooterSeasonalPause.Active(city: "Tignes", back: .month(6)))
