@@ -1,0 +1,1 @@
+• Si vous ouvrez l’app au même endroit que la dernière fois, le nombre de trottinettes, au total et par opérateur, vaut maintenant tout de suite pour toute la carte. Avant, il pouvait ne compter que les plus proches tant que vous n’aviez pas déplacé la carte.

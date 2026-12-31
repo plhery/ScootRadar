@@ -1,0 +1,1 @@
+• Se abrir a app no mesmo sítio da última vez, o número de trotinetes, no total e por operador, conta agora logo o mapa todo. Antes, podia contar só as mais próximas até mover o mapa.

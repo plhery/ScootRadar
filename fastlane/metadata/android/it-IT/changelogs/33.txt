@@ -1,0 +1,1 @@
+• Se apri l’app nello stesso posto dell’ultima volta, il numero di monopattini, in totale e per operatore, ora vale subito per tutta la mappa. Prima poteva contare solo i più vicini finché non spostavi la mappa.

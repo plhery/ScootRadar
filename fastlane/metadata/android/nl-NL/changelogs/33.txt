@@ -1,0 +1,1 @@
+• Open je de app op dezelfde plek als de vorige keer, dan klopt het aantal deelsteps, in totaal en per aanbieder, nu meteen voor de hele kaart. Eerder telden soms alleen de dichtstbijzijnde mee, tot je de kaart verschoof.

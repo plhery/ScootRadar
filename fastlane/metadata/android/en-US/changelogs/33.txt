@@ -1,0 +1,1 @@
+• If you open the app where you last used it, the number of scooters, in total and for each provider, now covers the whole map right away. Before, it could count only the ones closest to you until you moved the map.

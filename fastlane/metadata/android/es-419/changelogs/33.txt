@@ -1,0 +1,1 @@
+• Si abres la app en el mismo lugar que la última vez, el número de scooters, en total y por operador, cuenta ahora todo el mapa desde el principio. Antes podía contar solo los más cercanos hasta que movías el mapa.
