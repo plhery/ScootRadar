@@ -200,6 +200,12 @@ The same on the web, the iPhone and Android:
    `disabled-providers`); a device that kept one list before starts with its providers off for bikes too, and the
    apps save the bikes' list from the first change of either. The dock's All chip is selected only while every
    provider in view is on for both types.
+   One provider alone stays alone when the map adds another, its bikes as its scooters (the website since January 2027,
+   the apps from the version after 1.5.20): the one on is kept beside each list, for bikes under
+   `scooters-bike-provider-only` on the website and `only-bike-provider` in the apps. Before that the bikes of each
+   provider added came on beside the one chosen, and a tap on its chip then left the new ones alone, often an empty map.
+   A bikes' list kept then is read once for the choice it was made with (`providersOffByKind` in
+   src/lib/providerFilterStorage.ts, `providersChosen` in the iPhone app).
    Zones and parking bays follow the chosen type's ticks. With Both they follow the ticks of the types an app has in
    the town, by what it rents there rather than by the count of the minute: Bolt, which rents no bikes in Zürich, is
    off there once its scooters are, and one that rents both is on with either. With Bikes alone the bays are only

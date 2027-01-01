@@ -27,8 +27,8 @@ import { snapMinimumRange } from '@/lib/rangeSlider';
 import type { BikeStation, MapBounds, ParkingLocation, ScooterCluster, Vehicle } from '@/lib/types';
 import { PROVIDERS } from '@/lib/types';
 import {
-  BIKE_PROVIDERS_OFF_STORAGE_KEY, LEGACY_PROVIDERS_STORAGE_KEY, PROVIDER_ONLY_STORAGE_KEY, PROVIDERS_OFF_CHECKED_STORAGE_KEY, PROVIDERS_OFF_STORAGE_KEY,
-  providerOnlyToSave, providersOffToSave, savedBikeProvidersOff, savedProvidersOff,
+  BIKE_PROVIDER_ONLY_STORAGE_KEY, BIKE_PROVIDERS_OFF_CHECKED_STORAGE_KEY, BIKE_PROVIDERS_OFF_STORAGE_KEY, LEGACY_PROVIDERS_STORAGE_KEY,
+  PROVIDER_ONLY_STORAGE_KEY, PROVIDERS_OFF_CHECKED_STORAGE_KEY, PROVIDERS_OFF_STORAGE_KEY, providerOnlyToSave, providersOffByKind, providersOffToSave,
 } from '@/lib/providerFilterStorage';
 import { countClusterKinds, providersOn, tickedCluster, vehicleTicked, type ProviderGroup, type ProviderKind, type ProviderTicks } from '@/lib/providerKinds';
 import {
@@ -359,10 +359,9 @@ export default function Home() {
     initializedRef.current = true;
 
     try {
-      const off = savedProvidersOff(key => localStorage.getItem(key), Object.keys(PROVIDERS));
-      if (off) setEnabledProviders(new Set(Object.keys(PROVIDERS).filter(provider => !off.has(provider))));
-      const bikesOff = savedBikeProvidersOff(key => localStorage.getItem(key), Object.keys(PROVIDERS), off);
-      if (bikesOff) setEnabledBikeProviders(new Set(Object.keys(PROVIDERS).filter(provider => !bikesOff.has(provider))));
+      const { scooters, bikes } = providersOffByKind(key => localStorage.getItem(key), Object.keys(PROVIDERS));
+      if (scooters) setEnabledProviders(new Set(Object.keys(PROVIDERS).filter(provider => !scooters.has(provider))));
+      if (bikes) setEnabledBikeProviders(new Set(Object.keys(PROVIDERS).filter(provider => !bikes.has(provider))));
     } catch {}
     let located = false;
     try { located = localStorage.getItem(LOCATED_ONCE_STORAGE_KEY) === '1'; } catch {}
@@ -420,13 +419,16 @@ export default function Home() {
   useEffect(() => {
     if (!preferencesReady) return;
     try {
-      localStorage.setItem(PROVIDERS_OFF_STORAGE_KEY, providersOffToSave(Object.keys(PROVIDERS), enabledProviders));
-      const only = providerOnlyToSave(Object.keys(PROVIDERS), enabledProviders);
-      if (only) localStorage.setItem(PROVIDER_ONLY_STORAGE_KEY, only);
-      else localStorage.removeItem(PROVIDER_ONLY_STORAGE_KEY);
-      localStorage.setItem(PROVIDERS_OFF_CHECKED_STORAGE_KEY, '1');
+      const save = (enabled: ReadonlySet<string>, offKey: string, onlyKey: string, checkedKey: string) => {
+        localStorage.setItem(offKey, providersOffToSave(Object.keys(PROVIDERS), enabled));
+        const only = providerOnlyToSave(Object.keys(PROVIDERS), enabled);
+        if (only) localStorage.setItem(onlyKey, only);
+        else localStorage.removeItem(onlyKey);
+        localStorage.setItem(checkedKey, '1');
+      };
+      save(enabledProviders, PROVIDERS_OFF_STORAGE_KEY, PROVIDER_ONLY_STORAGE_KEY, PROVIDERS_OFF_CHECKED_STORAGE_KEY);
       localStorage.removeItem(LEGACY_PROVIDERS_STORAGE_KEY);
-      localStorage.setItem(BIKE_PROVIDERS_OFF_STORAGE_KEY, providersOffToSave(Object.keys(PROVIDERS), enabledBikeProviders));
+      save(enabledBikeProviders, BIKE_PROVIDERS_OFF_STORAGE_KEY, BIKE_PROVIDER_ONLY_STORAGE_KEY, BIKE_PROVIDERS_OFF_CHECKED_STORAGE_KEY);
     } catch {}
   }, [enabledBikeProviders, enabledProviders, preferencesReady]);
 

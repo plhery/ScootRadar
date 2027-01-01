@@ -138,6 +138,76 @@ it('turns off a chip\'s own provider alone when scooters and bikes have the same
   expect(drawn()).toBe('pb-bike pb-scooter');
 });
 
+/** Takes a brand out of the lists kept, as if they had been kept before the map had it. */
+function keptBefore(brand: string) {
+  for (const key of ['scooters-providers-off', 'scooters-bike-providers-off']) {
+    localStorage.setItem(key, JSON.stringify(saved(key).filter((provider: string) => provider !== brand)));
+  }
+}
+
+it.each([
+  ['Both', 'scooter,bike', 'voi-1 voi-bike', 'lime-1 pb-bike pb-scooter voi-1 voi-bike'],
+  ['Bikes', 'bike', 'voi-bike', 'pb-bike voi-bike'],
+])('keeps one brand alone with %s when the map adds a brand, and a tap on its chip then shows all', async (_, vehicles, alone, all) => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles }));
+  serve(() => data([...swiss().vehicles, bike('voi', 'voi-bike')]));
+  const first = render(<I18nProvider><Home /></I18nProvider>);
+  await settle();
+  await press(/^Voi, /);
+  expect(drawn()).toBe(alone);
+  expect(localStorage.getItem('scooters-bike-provider-only')).toBe('voi');
+  first.unmount();
+
+  // PubliBike comes on the map after that: its bikes stay off as its scooters do.
+  keptBefore('publibike');
+  await open();
+  expect(drawn()).toBe(alone);
+  expect(saved('scooters-bike-providers-off')).toContain('publibike');
+  await press(/^Voi, /);
+  expect(drawn()).toBe(all);
+  expect(localStorage.getItem('scooters-bike-provider-only')).toBeNull();
+  expect(saved('scooters-bike-providers-off')).toEqual([]);
+});
+
+/** The list kept by who left those given on before Long Beach Bike Share came on the map on 29 December 2026. */
+const offBeforeLongBeach = (...on: string[]) =>
+  JSON.stringify(Object.keys(PROVIDERS).filter(provider => provider !== 'long_beach_bike_share' && !on.includes(provider)).sort());
+const longBeach = () => data([at('voi', 'voi-1'), bike('voi', 'voi-bike'), at('lime', 'lime-1'), bike('long_beach_bike_share', 'beach-1')]);
+
+it('puts one brand alone back alone, whose bikes a brand added since had joined', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'scooter,bike' }));
+  localStorage.setItem('scooters-providers-off', allOffBut('voi'));
+  localStorage.setItem('scooters-provider-only', 'voi');
+  localStorage.setItem('scooters-providers-off-v2', '1');
+  localStorage.setItem('scooters-bike-providers-off', offBeforeLongBeach('voi'));
+  serve(longBeach);
+  await open();
+  expect(drawn()).toBe('voi-1 voi-bike');
+  expect(localStorage.getItem('scooters-bike-provider-only')).toBe('voi');
+  expect(localStorage.getItem('scooters-bike-providers-off-v2')).toBe('1');
+  expect(saved('scooters-bike-providers-off')).toEqual(JSON.parse(allOffBut('voi')));
+});
+
+it('shows every brand again to who was left with the new one alone by a tap on their own, once', async () => {
+  localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'scooter,bike' }));
+  localStorage.setItem('scooters-providers-off', allOffBut());
+  localStorage.setItem('scooters-providers-off-v2', '1');
+  localStorage.setItem('scooters-bike-providers-off', offBeforeLongBeach());
+  serve(longBeach);
+  const first = render(<I18nProvider><Home /></I18nProvider>);
+  await settle();
+  expect(drawn()).toBe('beach-1 lime-1 voi-1 voi-bike');
+  expect(saved('scooters-providers-off')).toEqual([]);
+  expect(saved('scooters-bike-providers-off')).toEqual([]);
+  first.unmount();
+
+  // The same lists kept since are a choice, and read as kept.
+  localStorage.setItem('scooters-providers-off', allOffBut());
+  localStorage.setItem('scooters-bike-providers-off', offBeforeLongBeach());
+  await open();
+  expect(drawn()).toBe('beach-1');
+});
+
 it('says the filters hide a town\'s bikes that are ticked off, with Both', async () => {
   localStorage.setItem('scooters-params', JSON.stringify({ vehicles: 'scooter,bike' }));
   localStorage.setItem('scooters-bike-providers-off', JSON.stringify(['publibike']));
