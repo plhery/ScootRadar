@@ -2179,8 +2179,8 @@ hold none but paused feeds, and can end the same way.
     city, beside 163 of Lime's e-bikes, and Lime's and Dott's zones close the whole of it to
     scooters. The guide says so since that day.
   - Tampa, Florida, ends Spin's contract, and Lime is the only operator (Yahoo News, 24
-    December 2026). Spin listed 471 scooters there on 25 December. The guide gives Spin's
-    contract to 5 November 2028.
+    December 2026), ahead of its end on 5 November 2028. Spin listed 471 scooters there on 25
+    December. The guide names Lime alone since 1 January.
   - Uppsala refused Lime a new permit, and its scooters must be gone by the turn of the year
     ([UNT, 2 December 2026](https://www.unt.se/nyheter/uppsala/artikel/uppsala-kommun-stoppar-limes-elsparkcyklar/rkygd5vj);
     nu.se, 6 December): 93 on 10 December, 4 on the 26th. Kick is said to come: add it only

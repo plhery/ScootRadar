@@ -5,35 +5,28 @@ const guide: Guide = {
   slug: 'e-scooters-tampa',
   topic: 'tampa',
   name: 'E-scooters in Tampa, Florida',
-  title: 'E-scooters in Tampa, Florida 2026: Lime, Spin and the rules',
-  description: 'E-scooters in Tampa: how to rent Lime and Spin, the Florida and City rules, corral-only parking, and where you can’t ride, from the Riverwalk to Bayshore.',
-  headline: 'E-scooters in Tampa: Lime and Spin, the rules, corral parking and where you can’t ride',
-  lede: 'You can rent an e-scooter in Tampa from Lime or Spin, the two companies under a City of Tampa contract that runs to 5 November 2028. Download either app, scan the QR code on a scooter to unlock it and end the trip in the app; the app shows the price before you unlock. The City says riders must be 16 or over and hold a driver’s licence or permit, though Florida law requires no licence, and Spin rents only to people aged 18 or over. Ride on the street, in the bike lane where there is one, end every ride in a designated corral, and never ride on the Tampa Riverwalk, Bayshore Boulevard or 7th Avenue in Ybor City.',
+  title: 'E-scooters in Tampa, Florida 2027: Lime only, and the rules',
+  description: 'E-scooters in Tampa: Lime is the only company since Spin’s contract ended. How to rent, the Florida and City rules, corral parking and where you can’t ride.',
+  headline: 'E-scooters in Tampa: Lime alone from 2027, the rules, corral parking and where you can’t ride',
+  lede: 'You can rent an e-scooter in Tampa from Lime, the City’s only company since 1 January 2027, when Spin’s contract ended. Download the Lime app, scan the QR code on a scooter to unlock it and end the trip in the app; the app shows the price before you unlock. The City says riders must be 16 or over and hold a driver’s licence or permit, though Florida law requires no licence. Ride on the street, in the bike lane where there is one, end every ride in a designated corral, and never ride on the Tampa Riverwalk, Bayshore Boulevard or 7th Avenue in Ybor City.',
   published: '2026-10-26',
-  updated: '2026-12-06',
+  updated: '2027-01-01',
   city: 'us:fl:Tampa',
   sections: [
     {
       heading: 'Which e-scooter apps work in Tampa?',
       blocks: [
-        'The City of Tampa’s Shared Micromobility Program has two companies, and both rent e-scooters and e-bikes:',
-        {
-          list: [
-            '**Lime**, in the Lime app.',
-            '**Spin**, in the Spin app. Spin has belonged to Bird since September 2023, Spin says, and its open data names Bird Rides, Inc. as operator and links the Bird app. On 2 December 2026 Third Lane Mobility, which owns both Bird and Spin, agreed to sell some of their North American markets to Bolt; where service goes on, the companies say, riders can keep using the apps.',
-          ],
-        },
-        'The City’s list of current contracts for October 2026 shows the programme under contract 25-P-00196, with two vendors, Neutron Holdings Inc. d/b/a Lime and Pheenix USH LLC, until 5 November 2028. Its programme page, last updated on 7 May 2025, names the two companies as Lime and Spin.',
-        'The [Tampa map](map:us:fl:Tampa) shows both companies’ scooters.',
-        'Both companies also rent e-bikes in their apps. Coast Bike Share is gone: HOPR, which ran it, says it has closed all its sites in Tampa and no longer operates in Florida.',
+        '**Lime**, in the Lime app. It is the sole provider of the City of Tampa’s Shared Micromobility Program from 1 January 2027, the City said in a statement to 10 Tampa Bay News, and rents e-scooters and e-bikes. The City said Lime will put out more vehicles to replace Spin’s.',
+        '**Spin is leaving.** The City ended its contract early, without giving a reason; it was to run to 5 November 2028. On the morning of 1 January the [Tampa map](map:us:fl:Tampa) still showed about 100 Spin scooters, against some 470 two days before. Don’t count on them.',
+        'Coast Bike Share is gone too: HOPR, which ran it, says it has closed all its sites in Tampa and no longer operates in Florida.',
       ],
     },
     {
-      heading: 'How do you rent a Lime or Spin scooter in Tampa?',
+      heading: 'How do you rent a Lime scooter in Tampa?',
       blocks: [
-        'The City’s programme page sets out the steps: download the Lime or Spin app, create an account with your email address, and scan the QR code on the scooter to unlock it. When you’re done, park it in a corral and end the trip in the app. Add a card before you set out; [how to rent an e-scooter](guide:how-to-rent) explains the rest.',
+        'The City’s programme page sets out the steps: download the app, create an account with your email address, and scan the QR code on the scooter to unlock it. When you’re done, park it in a corral and end the trip in the app. Add a card before you set out; [how to rent an e-scooter](guide:how-to-rent) explains the rest.',
         'When it made docks compulsory on 1 April 2024, the City said each company would charge an “out-of-hub fee” for a scooter left outside an approved dock, and reward a rider who returned a misplaced one to a dock with credit on their account.',
-        'Spin Access offers cheaper rides to people on limited incomes, and a way to ride for people without a smartphone or a credit card. Lime’s offers are in its app.',
+        'The app shows the price before you unlock, and Lime’s offers.',
       ],
     },
     {
@@ -42,10 +35,10 @@ const guide: Guide = {
         'Florida law gives a scooter rider a cyclist’s rights and duties and lets cities add rules; the City runs the programme; the companies’ terms come on top.',
         {
           table: {
-            caption: 'Shared e-scooter rules in Tampa as of November 2026, and who sets them',
+            caption: 'Shared e-scooter rules in Tampa, and who sets them',
             head: ['Rule', 'What applies', 'Set by'],
             rows: [
-              ['Age', 'Spin rents only to people aged 18 or over; check Lime’s app. The City’s page says riders must be 16 or over. Florida sets no minimum age, but since 1 July 2025 has let cities set one', 'Spin (terms); City of Tampa; Fla. Stat. § 316.2128(7)'],
+              ['Age', 'The City’s page says riders must be 16 or over; check Lime’s app for its own minimum. Florida sets no minimum age, but since 1 July 2025 has let cities set one', 'City of Tampa; Fla. Stat. § 316.2128(7)'],
               ['Licence', 'None in law: Florida requires no driver’s licence, registration or insurance for a scooter. The City’s page still says riders need “a valid driver’s license or permit”, so carry yours if you have one', 'Florida: § 316.2128(2)–(3); City of Tampa'],
               ['Helmet', 'Required under 16. The City encourages one for everyone', 'Florida: § 316.2065(3)(d); City of Tampa'],
               ['Speed', 'The City says shared scooters go up to about 15 mph', 'City of Tampa'],
@@ -67,14 +60,14 @@ const guide: Guide = {
         {
           list: [
             '**The Tampa Riverwalk.** Friends of the Riverwalk also says scooters are not permitted on it, though you can scoot to it.',
-            '**Bayshore Boulevard.** The City names the whole boulevard. Spin’s open data marks the path along its bay side, about 4 miles (6 km), as a no-ride zone.',
-            '**7th Avenue** in Ybor City. Spin’s open data marks it as no-ride from about Nuccio Parkway to just past 22nd Street.',
+            '**Bayshore Boulevard.** The City names the whole boulevard.',
+            '**7th Avenue** in Ybor City.',
           ],
         },
         'Our [Tampa map](map:us:fl:Tampa) draws all three as no-riding bands, credited to the City: the Riverwalk’s paths, Bayshore Boulevard from Platt Street to MacDill Air Force Base, and 7th Avenue across Ybor City, from Nebraska Avenue to 22nd Street.',
         'In April 2024 the City also named Hyde Park Village and Armature Works as places where shared scooters shall not be ridden: check the app before you ride there.',
         '**Gasparilla.** In 2026 the City set a no-ride zone for shared e-scooters and e-bikes around both Gasparilla parades, the children’s on 24 January and Pirate Fest on 31 January. Personal scooters were not allowed at either event. The 2027 parades are on 23 and 30 January: watch for the City’s notice.',
-        'Spin’s open data also marks small no-ride zones in and around downtown, and others over both universities, MacDill Air Force Base and both airports. At street zoom the [Tampa map](map:us:fl:Tampa) draws Spin’s no-ride and no-parking zones and the City’s multi-use hubs and public bike racks (CC0); Lime’s zones are in its app.',
+        'At street zoom the [Tampa map](map:us:fl:Tampa) draws the City’s multi-use hubs and public bike racks (CC0). Lime’s zones are in its app, which has the final word.',
         'Mind the streetcar tracks downtown and in Ybor City: the TECO Line Streetcar asks anyone with a bicycle or scooter to cross its tracks at a right angle, so the wheels don’t get stuck.',
       ],
     },
@@ -82,7 +75,7 @@ const guide: Guide = {
       heading: 'Parking a scooter in Tampa: corrals only',
       blocks: [
         { note: '**End every ride in a corral.** The City’s programme page says shared bikes and scooters should be placed in designated corrals. In April 2024 the City counted marked and virtual corrals, public bike and scooter racks and charging stations as docks, and said the company would charge a fee for a scooter left elsewhere.' },
-        'The apps show where you can and can’t park, the City said in 2024. Its programme page adds: park upright, never on private property, and keep at least four feet of sidewalk clear for people walking. Never block:',
+        'The app shows where you can and can’t park, the City said in 2024. Its programme page adds: park upright, never on private property, and keep at least four feet of sidewalk clear for people walking. Never block:',
         {
           list: [
             'a sidewalk, a curb ramp or a fire hydrant;',
@@ -91,7 +84,7 @@ const guide: Guide = {
             'the entrance to a business or a home.',
           ],
         },
-        'Spin’s open data marks almost its whole area as no-parking, so park only where the app shows a corral. To report a fallen or badly parked scooter, call the customer service number on it, or email the City at micromobilityreport@tampagov.net with its location; in an emergency, call 911.',
+        'Park only where the app shows a corral. To report a fallen or badly parked scooter, call the customer service number on it, or email the City at micromobilityreport@tampagov.net with its location; in an emergency, call 911.',
       ],
     },
     {
@@ -99,9 +92,9 @@ const guide: Guide = {
       blocks: [
         {
           list: [
-            '**University of South Florida.** Spin’s open data makes almost all of USF’s Tampa campus no-ride. USF’s safety page says e-scooters “are not allowed in buildings on any USF campus” and should be secured outside at a bike rack or in a designated corral.',
-            '**University of Tampa.** UT points students to the City’s programme with Spin and Lime, and says its bikes and scooters “can be found at corrals throughout the city and should be returned to a corral at the end of your ride”.',
-            '**Hillsborough Community College**’s Dale Mabry campus and **MacDill Air Force Base** are almost entirely no-ride in Spin’s data.',
+            '**University of South Florida.** USF’s safety page says e-scooters “are not allowed in buildings on any USF campus” and should be secured outside at a bike rack or in a designated corral.',
+            '**University of Tampa.** UT points students to the City’s programme, and says its bikes and scooters “can be found at corrals throughout the city and should be returned to a corral at the end of your ride”.',
+            '**Hillsborough Community College**’s Dale Mabry campus and **MacDill Air Force Base** were almost entirely no-ride in Spin’s data: check Lime’s app before you ride there.',
           ],
         },
       ],
@@ -111,7 +104,7 @@ const guide: Guide = {
       blocks: [
         '**HART** asks riders not to use scooters “on buses or HART facilities”, so end your ride at a corral near the stop. Bicycles that fold and “can be kept out of the aisles” may come aboard.',
         '**The TECO Line Streetcar** runs 2.7 miles between downtown, the Channel District and Ybor City. Its rules say “Bikes are not allowed on board”: end your ride before you board.',
-        '**Tampa International Airport** is mostly no-ride in Spin’s open data: don’t count on a scooter to catch a flight.',
+        '**Tampa International Airport** was mostly no-ride in Spin’s data: check Lime’s app, and don’t count on a scooter to catch a flight.',
       ],
     },
     {
@@ -120,7 +113,7 @@ const guide: Guide = {
         {
           list: [
             '**Hurricanes clear the streets.** Florida law makes rental companies secure every scooter in an area under a tropical storm or hurricane warning from the National Weather Service.',
-            '**Lime came back.** Lime launched e-scooters in Tampa in 2019, Creative Loafing reported, and in November 2023 Bay News 9 reported that the City was ending its contracts with Lime and Bird. Lime is now one of the programme’s two vendors.',
+            '**Lime came back.** Lime launched e-scooters in Tampa in 2019, Creative Loafing reported, and in November 2023 Bay News 9 reported that the City was ending its contracts with Lime and Bird. It is now the programme’s only vendor.',
             '**You can suggest a corral.** The City’s programme page links a public feedback survey where you can say where you’d like new corrals.',
           ],
         },
@@ -130,19 +123,19 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which scooter companies operate in Tampa?',
-      answer: 'Lime and Spin, under a City of Tampa contract that runs to 5 November 2028. Both rent e-scooters and e-bikes. Spin has belonged to Bird since September 2023, and its open data names Bird Rides, Inc. as operator. Spin’s owner, which also owns Bird, agreed on 2 December 2026 to sell some North American markets to Bolt; where service goes on, riders can keep using the apps, the companies say.',
+      answer: 'Lime, alone since 1 January 2027: the City ended Spin’s contract, which was to run to 5 November 2028. Lime rents e-scooters and e-bikes.',
     },
     {
       question: 'Can you ride an e-scooter on the Tampa Riverwalk?',
       answer: 'No. The City of Tampa says shared bikes and scooters may not be ridden on the Riverwalk, and Friends of the Riverwalk says scooters are not permitted there. Ride to it, end your ride in a corral and walk.',
     },
     {
-      question: 'Where can you park a Lime or Spin scooter in Tampa?',
-      answer: 'In a designated corral, the City’s programme page says, and the apps show where. In April 2024 the City also counted public bike and scooter racks and charging stations as docks, and said parking anywhere else would cost a fee from the company.',
+      question: 'Where can you park a Lime scooter in Tampa?',
+      answer: 'In a designated corral, the City’s programme page says, and the app shows where. In April 2024 the City also counted public bike and scooter racks and charging stations as docks, and said parking anywhere else would cost a fee from the company.',
     },
     {
       question: 'Do you need a licence to ride a scooter in Tampa?',
-      answer: 'Not under Florida law, which requires no driver’s licence for a scooter, and Spin rents to anyone aged 18 or over. The City’s programme page still says riders need “a valid driver’s license or permit”, so carry yours if you have one.',
+      answer: 'Not under Florida law, which requires no driver’s licence for a scooter. The City’s programme page still says riders need “a valid driver’s license or permit”, so carry yours if you have one.',
     },
     {
       question: 'Can you ride an e-scooter on the sidewalk in Tampa?',
@@ -154,6 +147,7 @@ const guide: Guide = {
     },
   ],
   sources: [
+    { title: '10 Tampa Bay News, on Yahoo: Tampa drops Spin, makes Lime its sole scooter and e-bike provider (24 December 2026)', url: 'https://www.yahoo.com/news/us/articles/tampa-drops-spin-makes-lime-205606162.html' },
     { title: 'City of Tampa: Shared Micromobility Program (updated 7 May 2025)', url: 'https://www.tampa.gov/tss-transportation/programs/shared-micromobility-program' },
     { title: 'City of Tampa: Don’t be an April Fool, follow the new eScooter rules! (1 April 2024)', url: 'https://www.tampa.gov/news/2024-04/dont-be-april-fool-follow-new-escooter-rules-146491' },
     { title: 'City of Tampa GeoHub: Micro Mobility Location, its multi-use hubs and public bike racks (open data, CC0; places last edited February 2024)', url: 'https://city-tampa.opendata.arcgis.com/datasets/fe264a7348b14167bbfbcff4653a226b_15/about' },
@@ -164,10 +158,6 @@ const guide: Guide = {
     { title: 'Florida Statutes § 316.008: Powers of local authorities', url: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.008.html' },
     { title: 'Florida Statutes § 316.2065: Bicycle regulations', url: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.2065.html' },
     { title: 'Florida Statutes § 318.18: Amount of penalties', url: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0318/Sections/0318.18.html' },
-    { title: 'Spin: Terms of use (US)', url: 'https://www.spin.app/policies/terms-us' },
-    { title: 'Spin: Spin Access', url: 'https://www.spin.app/spin-access' },
-    { title: 'Spin: Spin joins Bird, September 2023', url: 'https://www.spin.app/blog-posts/spin-joins-bird-will-continue-to-operate-as-independent-subsidiary-under-spin-brand' },
-    { title: 'TechCrunch: Uber rival Bolt to acquire Bird and Spin assets in North America expansion (2 December 2026)', url: 'https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/' },
     { title: 'Spin: Tampa open data (GBFS)', url: 'https://gbfs.spin.pm/api/gbfs/v2_3/tampa/gbfs' },
     { title: 'Friends of the Riverwalk: Parking and transportation', url: 'https://thetampariverwalk.com/visit/parking-transportation.html' },
     { title: 'University of South Florida EH&S: E-scooter safety', url: 'https://www.usf.edu/public-safety/environmental-health-safety/programs-services/e-scooter.aspx' },
