@@ -443,7 +443,12 @@ final class ScooterMapModelTests: XCTestCase {
         for (manager, calls) in [(vague, 0), (denied, 0), (StubLocationManager(status: .authorizedWhenInUse), 0), (good, 1)] {
             let api = StubScooterAPI(response: ScooterResponse(vehicles: []))
             ScooterMapModel(api: api, locationManager: manager, defaults: defaults, builtInZones: []).askAhead()
-            await settle()
+            if calls > 0 {
+                // Asked for off the main actor, which a busy Mac may start late.
+                _ = await waitUntil { await api.snapshot().calls >= calls }
+            } else {
+                await settle()
+            }
             let made = await api.snapshot().calls
             XCTAssertEqual(made, calls)
         }
