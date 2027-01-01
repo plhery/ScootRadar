@@ -2165,16 +2165,19 @@ hold none but paused feeds, and can end the same way.
   [`data/departed-providers.json`](../data/departed-providers.json) already, dated 1
   January: the map says so from that day, and only where the operator lists no scooter in
   view. Read again on 30 December, none has changed: no delay, and the court rejected the
-  petition against Holon's. On the 1st see which feeds have emptied, and take each area out
-  once its month is over (30 January), with its feed if nothing else is read from it.
+  petition against Holon's. On 1 January, 10:00 UTC: Holon, Brussels (3 Bolt scooters) and
+  Uppsala (none) are empty; Spin still lists 103 scooters in Tampa, 468 two days before. Look
+  at Tampa again on the 2nd, and take each area out once its month is over (30 January), with
+  its feed if nothing else is read from it.
   - Brussels's ban starts: Bolt (`bolt_be_bruxelles`, 2,412 scooters on 21 December and 677 on
     the 26th and 12 on the 30th, beside its e-bikes, which stay). Dott's scooters went on
     18 December (17 January, below).
   - Holon, Israel, ends shared scooters; Lime, Dott and Bird may rent until 31 December and
     the shared bikes, Lime's too, stay
     ([news08, 30 November 2026](https://www.news08.net/holon-shared-electric-scooters-end-january-2027/);
-    kipa.co.il, 1 December 2026). An earlier ban, from 17 September 2026, was frozen by the
-    court, and the guide still says so.
+    kipa.co.il, 1 December 2026). On 1 January five scooters were left in the middle of the
+    city, beside 163 of Lime's e-bikes, and Lime's and Dott's zones close the whole of it to
+    scooters. The guide says so since that day.
   - Tampa, Florida, ends Spin's contract, and Lime is the only operator (Yahoo News, 24
     December 2026). Spin listed 471 scooters there on 25 December. The guide gives Spin's
     contract to 5 November 2028.

@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Bat Yam: Dott and Bird, the City’s parking bays, the promenade, the licence rule and the Red Line',
   lede: 'You can rent e-scooters in Bat Yam with Dott or Bird, the two companies that won the City’s tender. As of November 2026 Dott charges ₪5 to unlock and ₪1.25 a minute; Bird shows its price in the app. On the promenade and Sderot HaAtzmaut, the City announced in February 2026, a ride ends only in a marked bay. Israeli rules let you ride from 16, with a helmet and a driving licence or a passed test, and never on the sidewalk, the Israeli news site Ice reported in 2024.',
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2027-01-01',
   city: 'il:Bat Yam',
   sections: [
     {
@@ -109,7 +109,7 @@ const guide: Guide = {
       blocks: [
         'Bat Yam runs into Tel Aviv-Yafo to the north, Holon to the east and Rishon LeZion to the south. National rules stay the same, but each town sets its own, so parking and zones change at the city line.',
         '**Tel Aviv-Yafo** began requiring marked bays for shared scooters in its centre in August 2019, between Ibn Gabirol Street and the sea, Maariv reported. See the [Tel Aviv guide](guide:tel-aviv) and the [Tel Aviv map](map:il:Tel Aviv).',
-        '**Holon**, to the east, sets its own rules for shared scooters, and there a Dott ride ends only in one of its bays almost everywhere. See the [Holon guide](guide:holon) and the [Holon map](map:il:Holon).',
+        '**Holon**, to the east, ended shared e-scooters on 1 January 2027, and Dott’s open data marks the whole of it as a no-ride zone: end your ride before you cross. See the [Holon guide](guide:holon).',
         '**Rishon LeZion**, to the south, is in Bird’s area but not Dott’s: take a Bird if you’re heading there.',
       ],
     },
