@@ -216,7 +216,9 @@ feeds hold at the moment, and the map their parking bays
 provider's scooters and bikes are shown by their own set, its bike stations by
 the bike set, and its zones and parking spots by the set of the vehicles chosen,
 either with Both; until one is changed, the bike set is the scooter set as it
-was (kept as `disabled-bike-providers` from the first change).
+was (kept as `disabled-bike-providers` from the first change). One provider alone
+in a set stays alone when the catalog adds others (`only-provider` and
+`only-bike-provider`).
 The dock's chips, All and
 Reset act on both sets with Both. A scooter whose feed gives a range needs that far.
 One that reports only its battery is judged pessimistically, by its battery

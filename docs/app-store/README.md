@@ -249,6 +249,13 @@ does anyone in Bonaire who has the app from another store.
 
 ## Build and upload
 
+First add the providers put on the map since the last release
+(`git log -p -- data/providers.json`) at the end of `providersSince5December2026`
+in ios/ScootRadar/ViewModels/ScooterMapModel.swift, one group a day, in order.
+The app reads a choice of one provider's bikes kept by 1.5.20 or earlier by it,
+and a day left out makes it take the newer providers for chosen ones. No longer
+needed once hardly anyone updates from those versions.
+
 ```sh
 ASC_KEY_ID=<key id> ASC_ISSUER_ID=<issuer id> scripts/upload-ios-app.sh
 ```

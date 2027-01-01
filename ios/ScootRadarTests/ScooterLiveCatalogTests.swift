@@ -621,6 +621,13 @@ final class ScooterLiveCatalogTests: XCTestCase {
         XCTAssertEqual(alone.visibleCount, 0)
         XCTAssertEqual(aloneDefaults.string(forKey: "only-provider"), "lime")
 
+        // Its bikes alone, as with Bikes: its bikes stay alone, and the brand's scooters are on.
+        let (bikesAlone, bikesAloneDefaults) = await model { $0.set("lime", forKey: "only-bike-provider") }
+        XCTAssertEqual(bikesAlone.enabledProviders, Set(ScooterProvider.allCases))
+        XCTAssertEqual(bikesAlone.enabledBikeProviders, [.lime])
+        XCTAssertEqual(bikesAloneDefaults.string(forKey: "only-bike-provider"), "lime")
+        XCTAssertEqual((bikesAloneDefaults.array(forKey: "disabled-bike-providers") as? [String])?.contains("zzz_test"), true)
+
         let (off, offDefaults) = await model { $0.set(["zzz_test"], forKey: "disabled-providers") }
         XCTAssertFalse(off.enabledProviders.contains(zzz))
         XCTAssertEqual(off.visibleCount, 0)

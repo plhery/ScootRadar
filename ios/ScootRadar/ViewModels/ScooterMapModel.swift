@@ -188,18 +188,7 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     /// for both kinds until bikes had their own, and keeps its keys and its rule for one app alone.
     private(set) var enabledProviders = Set(ScooterProvider.allCases) {
         didSet {
-            // The providers turned off, as Android keeps them: one the catalog adds later is on until turned off.
-            defaults.set(
-                ScooterProvider.allCases.filter { !enabledProviders.contains($0) }.map(\.rawValue).sorted(),
-                forKey: Self.disabledProvidersKey
-            )
-            // And the one on, where one alone is: a rider with one app keeps one app, those the catalog adds later
-            // staying off (Desk card 350, item 4; the website's scooters-provider-only).
-            if enabledProviders.count == 1, let only = enabledProviders.first {
-                defaults.set(only.rawValue, forKey: Self.onlyProviderKey)
-            } else {
-                defaults.removeObject(forKey: Self.onlyProviderKey)
-            }
+            Self.save(enabledProviders, disabledKey: Self.disabledProvidersKey, onlyKey: Self.onlyProviderKey, in: defaults)
             defaults.removeObject(forKey: Self.legacyEnabledProvidersKey)
             // The bike set is kept from the first change of either set, as it was read at launch.
             saveBikeProviders()
@@ -207,8 +196,8 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
         }
     }
     /// The bike set of the provider filter (Desk [552]): the providers whose bikes are shown, and their bike stations.
-    /// Kept as the providers whose bikes are off, so that one the catalog adds later has its bikes on; until either set
-    /// is changed, it is read at launch as a copy of the scooter set.
+    /// Kept as the scooter set is, a rider with one app's bikes alone keeping them alone; until either set is changed, it
+    /// is read at launch as a copy of the scooter set.
     private(set) var enabledBikeProviders = Set(ScooterProvider.allCases) {
         didSet {
             saveBikeProviders()
@@ -219,10 +208,19 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     @ObservationIgnored private var isSettingProviderSets = false
 
     private func saveBikeProviders() {
-        defaults.set(
-            ScooterProvider.allCases.filter { !enabledBikeProviders.contains($0) }.map(\.rawValue).sorted(),
-            forKey: Self.disabledBikeProvidersKey
-        )
+        Self.save(enabledBikeProviders, disabledKey: Self.disabledBikeProvidersKey, onlyKey: Self.onlyBikeProviderKey, in: defaults)
+    }
+
+    /// Keeps the providers turned off, as Android does: one the catalog adds later is on until turned off. And the one
+    /// on, where one alone is: a rider with one app keeps one app, those the catalog adds later staying off (Desk card
+    /// 350, item 4; the website's scooters-provider-only and scooters-bike-provider-only).
+    private static func save(_ enabled: Set<ScooterProvider>, disabledKey: String, onlyKey: String, in defaults: UserDefaults) {
+        defaults.set(ScooterProvider.allCases.filter { !enabled.contains($0) }.map(\.rawValue).sorted(), forKey: disabledKey)
+        if enabled.count == 1, let only = enabled.first {
+            defaults.set(only.rawValue, forKey: onlyKey)
+        } else {
+            defaults.removeObject(forKey: onlyKey)
+        }
     }
 
     /// Sets both provider sets, or one, and rebuilds the map once.
@@ -815,6 +813,11 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
     static let disabledBikeProvidersKey = "disabled-bike-providers"
     /// The provider on where it is the only one, kept beside those turned off since 10 November 2026.
     private static let onlyProviderKey = "only-provider"
+    /// The provider whose bikes are on where one's alone are, kept beside those off since the version after 1.5.20.
+    private static let onlyBikeProviderKey = "only-bike-provider"
+    /// Kept at each launch since that version: the bikes' list of a version before was read once for the choice it was
+    /// kept with (providersChosen).
+    private static let disabledBikeProvidersCheckedKey = "disabled-bike-providers-checked"
     /// Kept at each launch since 14 November 2026: the providers turned off were read once against the catalog's 40 of
     /// then (Desk [373] S-4).
     private static let disabledProvidersCheckedKey = "disabled-providers-checked"
@@ -866,6 +869,86 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             if on.count == 1, catalog.contains(on[0]) { return [on[0]] }
         }
         return Set(catalog).subtracting(disabled)
+    }
+    /// The catalog's providers on 5 December 2026, when the bikes' list began, then those added since, together, in order:
+    /// they tell the day a list was made. Up to January 2027 the same as the website's
+    /// (PROVIDERS_SINCE_5_DECEMBER_2026 in src/lib/providerFilterStorage.ts), which ends there. Here each release adds those
+    /// put on the map since the last, one group a day, in order (docs/app-store/README.md, "Build and upload"): a version before
+    /// only-bike-provider goes on keeping lists without it until its rider updates.
+    static let providersSince5December2026: [[String]] = [
+        [
+            "alpaca", "ba_ecobici", "beam", "beryl", "bicimad", "bicing", "bike_itau", "bike_share_toronto", "bikemi",
+            "binbin", "bird", "bixi", "bluebike", "bolt", "bolt_hopp", "callabike", "dart", "deer", "docomo", "donkey",
+            "dott", "ecobici", "elerent", "flamingo", "gcoo", "hellocycling", "hopp", "hoppy", "indego", "jet", "jolt",
+            "kickgoing", "lime", "luup", "lyft", "mevo", "mibici", "mobi", "molbubi", "move", "naolib", "nextbike",
+            "ovfiets", "pony", "publibike", "qick", "ride_mobility", "ridemovi", "ryde", "saham", "santander_cycles",
+            "sevici", "spin", "swabi", "swing", "tembici", "valenbisi", "velib", "velo_antwerpen", "velotoulouse",
+            "velov", "veo", "villo", "vlille", "voi", "whoosh", "xingxing", "yoio", "zelectra", "zeus", "zippy",
+        ],
+        ["felyx", "cooltra", "check", "dublinbikes", "veloh", "lovelo", "verona_bike", "oslo_bysykkel"],
+        ["metro_bike_share"],
+        ["tugo", "lundahoj", "bublr", "careem_bike", "hsl_city_bikes", "malmo_by_bike", "le_velo_tbm"],
+        ["moin"],
+        ["stadtrad_hamburg"],
+        ["carvelo", "pick_e_bike", "bleeper", "moby", "bcycle"],
+        ["lastenvelo", "esel", "whitebikes", "trondheim_bysykkel", "cyclocity_vilnius"],
+        ["levelo", "bizi", "aar_bike", "bilbaobizi", "kolumbus"],
+        ["bicikelj", "biki", "avelo", "mibicitubici", "vilvolt", "velivert"],
+        ["c_velo", "bicicoruna", "dbizi", "tanlib", "velonecy", "velo_star"],
+        ["sobi_hamilton", "mbajk", "pogoh", "monabike"],
+        ["neuron"],
+        ["long_beach_bike_share"],
+    ]
+
+    /// The providers on once a list of those off was made, before the catalog's later ones came on by themselves. Its day is
+    /// the one that asks for the fewest ticks by hand: all but those on then turned off at once, the later ones none. So a
+    /// later one turned off by itself doesn't make the list newer, nor one turned on again beside the first make it older.
+    private static func onWhenMade(_ disabled: [String], catalog: [String]) -> [String] {
+        let dated = Set(providersSince5December2026.joined())
+        let days = providersSince5December2026 + [catalog.filter { !dated.contains($0) }]
+        let inCatalog = Set(catalog), off = Set(disabled)
+        var on: [String] = []
+        var fewest = Int.max
+        for day in days.indices {
+            let then = days[...day].joined().filter { inCatalog.contains($0) && !off.contains($0) }
+            let ticks = then.count + days[(day + 1)...].joined().filter(off.contains).count
+            if ticks < fewest { (on, fewest) = (then, ticks) }
+        }
+        return on
+    }
+
+    /// Whether the provider is the only one the list leaves on of those the catalog had when it came.
+    private static func isAloneWhenItCame(_ provider: String, disabled: [String], catalog: [String]) -> Bool {
+        let day = providersSince5December2026.firstIndex { $0.contains(provider) }
+        let then = day.map { Array(providersSince5December2026[...$0].joined()) } ?? catalog
+        return then.filter { catalog.contains($0) && !disabled.contains($0) } == [provider]
+    }
+
+    /// The providers on that a bikes' list kept before only-bike-provider was made with, read once; nil for one to read as it
+    /// was kept. Until that version the bikes of every provider the catalog added came on beside the one a rider had alone,
+    /// and a tap on that one's chip left the new ones.
+    ///
+    /// One provider on then is alone again. None on then is a rider who tapped their own one off once a new one had joined
+    /// it: with Both an empty map but for the new ones, so every provider is on again, `scooters` too. But where the one on
+    /// for scooters is also the only one the bikes' list leaves on of those the catalog had when it came, it was chosen alone
+    /// for both. Two or more are as they were kept, and so is what was tapped with Bikes alone, which can't be told from a
+    /// choice. So are two or more on for scooters and bikes alike, however new one is: they were chosen with Both, since a
+    /// provider that joined one's bikes by itself is off for its scooters (providersOffByKind in
+    /// src/lib/providerFilterStorage.ts).
+    static func providersChosen(
+        disabledBikes: [String], disabledScooters: [String], onlyScooters: String?, catalog: [String]
+    ) -> (scooters: Set<String>?, bikes: Set<String>)? {
+        let on = onWhenMade(disabledBikes, catalog: catalog)
+        guard on.count < 2 else { return nil }
+        let bikes = Set(catalog).subtracting(disabledBikes)
+        if onlyScooters == nil, bikes.count > 1, bikes == Set(catalog).subtracting(disabledScooters) { return nil }
+        if let only = on.first { return (nil, [only]) }
+        let all = (Set(catalog), Set(catalog))
+        if let onlyScooters, catalog.contains(onlyScooters) {
+            if disabledBikes.contains(onlyScooters) { return nil }
+            return isAloneWhenItCame(onlyScooters, disabled: disabledBikes, catalog: catalog) ? (nil, [onlyScooters]) : all
+        }
+        return onWhenMade(disabledScooters, catalog: catalog).isEmpty ? all : nil
     }
     private static let rideEstimateMinutesKey = "ride-estimate-minutes-v1"
     private static let ridePassesKey = "provider-ride-passes-v1"
@@ -992,15 +1075,36 @@ final class ScooterMapModel: NSObject, @MainActor CLLocationManagerDelegate {
             }
         }
 
-        enabledProviders = scooterProviders
-
-        if let disabledBikeIDs = defaults.array(forKey: Self.disabledBikeProvidersKey) as? [String] {
-            enabledBikeProviders = Set(ScooterProvider.allCases).subtracting(disabledBikeIDs.compactMap(ScooterProvider.init(rawValue:)))
-        } else {
-            // Not kept yet, as before bikes had their own: what was off stays off for both kinds. It is kept from the
-            // first change of either set.
-            enabledBikeProviders = scooterProviders
+        // Not kept yet, as before bikes had their own: what was off stays off for both kinds. It is kept from the first
+        // change of either set.
+        var bikeProviders = scooterProviders
+        if let only = defaults.string(forKey: Self.onlyBikeProviderKey).flatMap(ScooterProvider.init(rawValue:)) {
+            // One app's bikes alone were on: those the catalog added since stay off.
+            bikeProviders = [only]
+        } else if let disabledBikeIDs = defaults.array(forKey: Self.disabledBikeProvidersKey) as? [String] {
+            bikeProviders = Set(ScooterProvider.allCases).subtracting(disabledBikeIDs.compactMap(ScooterProvider.init(rawValue:)))
+            if !defaults.bool(forKey: Self.disabledBikeProvidersCheckedKey) {
+                let chosen = Self.providersChosen(
+                    disabledBikes: disabledBikeIDs,
+                    disabledScooters: defaults.array(forKey: Self.disabledProvidersKey) as? [String] ?? [],
+                    onlyScooters: defaults.string(forKey: Self.onlyProviderKey),
+                    catalog: ScooterProvider.allCases.map(\.rawValue)
+                )
+                if let scooters = chosen?.scooters {
+                    scooterProviders = Set(scooters.compactMap(ScooterProvider.init(rawValue:)))
+                    Self.save(scooterProviders, disabledKey: Self.disabledProvidersKey, onlyKey: Self.onlyProviderKey, in: defaults)
+                }
+                if let bikes = chosen?.bikes { bikeProviders = Set(bikes.compactMap(ScooterProvider.init(rawValue:))) }
+                // One app's bikes alone are kept as the only ones from now on.
+                if chosen != nil || bikeProviders.count == 1 {
+                    Self.save(bikeProviders, disabledKey: Self.disabledBikeProvidersKey, onlyKey: Self.onlyBikeProviderKey, in: defaults)
+                }
+            }
         }
+        defaults.set(true, forKey: Self.disabledBikeProvidersCheckedKey)
+
+        enabledProviders = scooterProviders
+        enabledBikeProviders = bikeProviders
 
         super.init()
 

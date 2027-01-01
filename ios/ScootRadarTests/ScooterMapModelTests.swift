@@ -8600,7 +8600,7 @@ extension ScooterMapModelTests {
         defaults.set(["bolt", "gone"], forKey: "disabled-bike-providers")
         XCTAssertEqual(makeModel().enabledBikeProviders, all.subtracting([.bolt]))
 
-        // One app alone among the scooters: its bikes alone too, kept as the others off, without the rule for one app.
+        // One app alone among the scooters: its bikes alone too, until another's are ticked.
         let other = isolatedDefaults()
         other.set("lime", forKey: "only-provider")
         let alone = ScooterMapModel(
@@ -8617,6 +8617,168 @@ extension ScooterMapModelTests {
             Set(other.array(forKey: "disabled-bike-providers") as? [String] ?? []),
             Set(all.subtracting([.lime, .voi]).map(\.rawValue))
         )
+    }
+
+    /// One app alone stays alone when the catalog grows, its bikes as its scooters, with Both and with Bikes; a tap on its
+    /// chip then shows all.
+    func testARiderWithOneAppsBikesAloneKeepsThemAloneWhenTheCatalogGrows() {
+        let all = Set(ScooterProvider.allCases)
+        for choice in [ScooterVehicleChoice.both, .bikes] {
+            let defaults = isolatedDefaults()
+            func makeModel() -> ScooterMapModel {
+                ScooterMapModel(
+                    api: StubScooterAPI(response: ScooterResponse(vehicles: [])), locationManager: CLLocationManager(),
+                    defaults: defaults, builtInZones: []
+                )
+            }
+            /// As kept before PubliBike was in the catalog: the lists lack it.
+            func saveWithoutPubliBike() {
+                for key in ["disabled-providers", "disabled-bike-providers"] {
+                    defaults.set((defaults.array(forKey: key) as? [String] ?? []).filter { $0 != "publibike" }, forKey: key)
+                }
+            }
+            let first = makeModel()
+            first.chooseVehicles(choice)
+            first.toggleQuickProvider(.voi)
+            XCTAssertEqual(first.enabledBikeProviders, [.voi])
+            saveWithoutPubliBike()
+
+            let second = makeModel()
+            XCTAssertEqual(second.enabledBikeProviders, [.voi])
+            XCTAssertEqual(second.enabledProviders, choice == .both ? [.voi] : all)
+            XCTAssertEqual(defaults.string(forKey: "only-bike-provider"), "voi")
+            second.toggleQuickProvider(.voi)
+            XCTAssertEqual(second.enabledBikeProviders, all)
+            XCTAssertEqual(second.enabledProviders, all)
+            XCTAssertNil(defaults.string(forKey: "only-bike-provider"))
+
+            // Two on: one added since comes on, as before.
+            second.toggleQuickProvider(.voi)
+            second.toggle(provider: .lime, kind: .bike)
+            XCTAssertNil(defaults.string(forKey: "only-bike-provider"))
+            saveWithoutPubliBike()
+            XCTAssertEqual(makeModel().enabledBikeProviders, [.lime, .publibike, .voi])
+        }
+    }
+
+    /// The bikes' list of a version before only-bike-provider is read once for the choice it was kept with: Long Beach Bike
+    /// Share, in the catalog since 29 December 2026, had joined the bikes of every app shown alone until then.
+    func testABikeListKeptBeforeTheRuleForOneAppIsReadOnceForItsChoice() {
+        let all = Set(ScooterProvider.allCases)
+        func ids(_ providers: Set<ScooterProvider>) -> [String] { providers.map(\.rawValue).sorted() }
+        /// Starts twice on what a version before kept, and gives the sets of the first start, which the second has too.
+        func start(
+            scootersOff: Set<ScooterProvider>, only: String? = nil, bikesOff: [String]?
+        ) -> (scooters: Set<ScooterProvider>, bikes: Set<ScooterProvider>, defaults: UserDefaults) {
+            let defaults = isolatedDefaults()
+            defaults.set(true, forKey: "disabled-providers-checked")
+            defaults.set(ids(scootersOff), forKey: "disabled-providers")
+            if let only { defaults.set(only, forKey: "only-provider") }
+            if let bikesOff { defaults.set(bikesOff, forKey: "disabled-bike-providers") }
+            func makeModel() -> ScooterMapModel {
+                ScooterMapModel(
+                    api: StubScooterAPI(response: ScooterResponse(vehicles: [])), locationManager: CLLocationManager(),
+                    defaults: defaults, builtInZones: []
+                )
+            }
+            let first = makeModel()
+            XCTAssertTrue(defaults.bool(forKey: "disabled-bike-providers-checked"))
+            let second = makeModel()
+            XCTAssertEqual(second.enabledProviders, first.enabledProviders)
+            XCTAssertEqual(second.enabledBikeProviders, first.enabledBikeProviders)
+            return (first.enabledProviders, first.enabledBikeProviders, defaults)
+        }
+        /// A list of those off, kept before Long Beach Bike Share was in the catalog.
+        func offBeforeLongBeach(but on: Set<ScooterProvider>) -> [String] { ids(all.subtracting(on)).filter { $0 != "long_beach_bike_share" } }
+        guard let longBeach = ScooterProvider(rawValue: "long_beach_bike_share"), let neuron = ScooterProvider(rawValue: "neuron") else {
+            return XCTFail("Expected Neuron and Long Beach Bike Share in the catalog")
+        }
+
+        // Voi alone: alone again.
+        let one = start(scootersOff: all.subtracting([.voi]), only: "voi", bikesOff: offBeforeLongBeach(but: [.voi]))
+        XCTAssertEqual(one.scooters, [.voi])
+        XCTAssertEqual(one.bikes, [.voi])
+        XCTAssertEqual(one.defaults.string(forKey: "only-bike-provider"), "voi")
+        XCTAssertEqual(one.defaults.array(forKey: "disabled-bike-providers") as? [String], ids(all.subtracting([.voi])))
+
+        // Neuron alone, the newest when it was chosen, which its list doesn't say: as its scooters are.
+        let newest = start(
+            scootersOff: all.subtracting([neuron]), only: "neuron", bikesOff: offBeforeLongBeach(but: [neuron])
+        )
+        XCTAssertEqual(newest.bikes, [neuron])
+        XCTAssertEqual(newest.defaults.string(forKey: "only-bike-provider"), "neuron")
+
+        // Voi alone with Both, then tapped once Long Beach had joined it: the map was empty but for its bikes. All again.
+        let tapped = start(scootersOff: all, bikesOff: offBeforeLongBeach(but: []))
+        XCTAssertEqual(tapped.scooters, all)
+        XCTAssertEqual(tapped.bikes, all)
+        XCTAssertEqual(tapped.defaults.array(forKey: "disabled-providers") as? [String], [])
+        XCTAssertEqual(tapped.defaults.array(forKey: "disabled-bike-providers") as? [String], [])
+
+        // The same with Bikes alone can't be told from a choice: the scooters, all on or Voi's, and the bikes stay.
+        let bikesTapped = start(scootersOff: [], bikesOff: offBeforeLongBeach(but: []))
+        XCTAssertEqual(bikesTapped.scooters, all)
+        XCTAssertEqual(bikesTapped.bikes, [longBeach])
+        XCTAssertEqual(bikesTapped.defaults.string(forKey: "only-bike-provider"), "long_beach_bike_share")
+        let voisScooters = start(scootersOff: all.subtracting([.voi]), only: "voi", bikesOff: offBeforeLongBeach(but: []))
+        XCTAssertEqual(voisScooters.scooters, [.voi])
+        XCTAssertEqual(voisScooters.bikes, [longBeach])
+
+        // Lime and Long Beach, chosen with Both since: as kept, though one chosen alone before has Long Beach's bikes too.
+        let newestTwo = start(scootersOff: all.subtracting([.lime, longBeach]), bikesOff: ids(all.subtracting([.lime, longBeach])))
+        XCTAssertEqual(newestTwo.scooters, [.lime, longBeach])
+        XCTAssertEqual(newestTwo.bikes, [.lime, longBeach])
+        XCTAssertNil(newestTwo.defaults.string(forKey: "only-bike-provider"))
+
+        // Two on: as kept. So is a list that hides one app, and one that hides none.
+        let two = start(scootersOff: all.subtracting([.lime, .voi]), bikesOff: offBeforeLongBeach(but: [.lime, .voi]))
+        XCTAssertEqual(two.scooters, [.lime, .voi])
+        XCTAssertEqual(two.bikes, [.lime, longBeach, .voi])
+        XCTAssertNil(two.defaults.string(forKey: "only-bike-provider"))
+        XCTAssertEqual(start(scootersOff: [], bikesOff: ["publibike"]).bikes, all.subtracting([.publibike]))
+        XCTAssertEqual(start(scootersOff: all.subtracting([.voi]), only: "voi", bikesOff: []).bikes, all)
+
+        // None kept: the bikes take the scooters' choice, one alone included, and are kept from the first change.
+        let none = start(scootersOff: all.subtracting([.voi]), only: "voi", bikesOff: nil)
+        XCTAssertEqual(none.bikes, [.voi])
+        XCTAssertNil(none.defaults.array(forKey: "disabled-bike-providers"))
+    }
+
+    /// The catalog's providers since 5 December 2026, which date a list, each once, and what the lists say of their day.
+    func testABikeListIsReadForTheDayItWasMade() {
+        let groups = ScooterMapModel.providersSince5December2026
+        let all = groups.flatMap { $0 }
+        XCTAssertEqual(all.count, 122)
+        XCTAssertEqual(Set(all).count, 122)
+        XCTAssertEqual(all.filter { ScooterProvider(rawValue: $0) == nil }, [])
+        let later = all + ["newco"]
+        func upTo(_ newest: String) -> [String] { groups[...(groups.firstIndex { $0.contains(newest) } ?? 0)].flatMap { $0 } }
+        func chosen(bikesOff: [String], scootersOff: [String] = [], only: String? = nil) -> [Set<String>?]? {
+            ScooterMapModel.providersChosen(disabledBikes: bikesOff, disabledScooters: scootersOff, onlyScooters: only, catalog: later)
+                .map { [$0.scooters, $0.bikes] }
+        }
+
+        for newest in ["zippy", "moin", "neuron", "long_beach_bike_share"] {
+            XCTAssertEqual(chosen(bikesOff: upTo(newest).filter { $0 != "voi" }), [nil, ["voi"]])
+            XCTAssertNil(chosen(bikesOff: upTo(newest).filter { $0 != "voi" && $0 != "lime" }))
+        }
+        XCTAssertNil(chosen(bikesOff: []))
+        XCTAssertNil(chosen(bikesOff: ["newco"]))
+        // A new one turned off by hand since makes the list no newer, an older one on by hand no older.
+        for since in ["felyx", "neuron", "newco"] {
+            XCTAssertEqual(chosen(bikesOff: upTo("zippy").filter { $0 != "voi" } + [since]), [nil, ["voi"]])
+        }
+        XCTAssertNil(chosen(bikesOff: upTo("neuron").filter { $0 != "voi" && $0 != "moin" }))
+        // None left on: the scooters' one app where its bikes aren't off by name, else all where no scooters are on either.
+        XCTAssertEqual(chosen(bikesOff: upTo("monabike"), scootersOff: upTo("monabike"), only: "neuron"), [nil, ["neuron"]])
+        XCTAssertEqual(chosen(bikesOff: all, scootersOff: all, only: "newco"), [nil, ["newco"]])
+        XCTAssertNil(chosen(bikesOff: upTo("neuron"), scootersOff: upTo("monabike"), only: "neuron"))
+        // One that came since the tap, and so is the only one on for scooters, was not chosen.
+        XCTAssertEqual(chosen(bikesOff: upTo("moin"), scootersOff: all.filter { $0 != "neuron" }, only: "neuron"), [Set(later), Set(later)])
+        XCTAssertEqual(chosen(bikesOff: upTo("neuron"), scootersOff: all, only: "newco"), [Set(later), Set(later)])
+        XCTAssertEqual(chosen(bikesOff: upTo("neuron"), scootersOff: all), [Set(later), Set(later)])
+        XCTAssertNil(chosen(bikesOff: upTo("neuron"), scootersOff: all.filter { $0 != "bolt" }))
+        XCTAssertNil(chosen(bikesOff: upTo("neuron")))
     }
 
     /// Bike stations follow the bike set; parking spots the scooter set with Scooters, the bike set with Bikes, and with
