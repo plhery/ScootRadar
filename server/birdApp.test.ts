@@ -41,6 +41,9 @@ describe('Bird map replies', () => {
     expect(reply.scooters[2]).toMatchObject({ battery: null, range: null });
     expect(reply.completeM).toBeCloseTo(5_000 * 0.997 - 1);
     expect(parseBirdReply({ birds: [], cell_ids: [CELL] }, at.lat, at.lng, 5_000).scooters).toEqual([]);
+    expect(parseBirdReply({ birds: [], cell_ids: [CELL] }, at.lat, at.lng, 5_000)).not.toHaveProperty('unnamed');
+    // No vehicle, and no cell it answers for either.
+    expect(parseBirdReply({ birds: [], cell_ids: [] }, at.lat, at.lng, 5_000)).toMatchObject({ scooters: [], unnamed: true });
 
     const full = north(BIRD_PAGE);
     const last = full.at(-1)!.location;
@@ -525,6 +528,17 @@ describe('Bird sweeps resumed after a deploy', () => {
     await expect(collectBirdArea(austin, [], failed.api, undefined, checkpoints)).rejects.toThrow('HTTP 400');
     expect((failed.read.checkpoint?.discs as unknown[]).length).toBeGreaterThanOrEqual(2);
     await gone();
+  }, 30_000);
+
+  it('logs how many of its replies listed nothing and named no cell, and nothing of them when none did', async () => {
+    const empty = (cells: string[]) => ({ nearest: async (lat: number, lng: number, radiusM = 5_000) =>
+      parseBirdReply({ birds: [], cell_ids: cells }, lat, lng, radiusM) });
+    await collectBirdArea(austin, [], empty([CELL]), undefined, new BirdSweepCheckpoints({ directory }));
+    expect(logged.at(-1)).toMatchObject({ event: 'bird_sweep', scooters: 0 });
+    expect(logged.at(-1)).not.toHaveProperty('unnamed');
+    await collectBirdArea(austin, [], empty([]), undefined, new BirdSweepCheckpoints({ directory }));
+    const last = logged.at(-1) as { requests: number };
+    expect(last).toMatchObject({ event: 'bird_sweep', scooters: 0, unnamed: last.requests });
   }, 30_000);
 
   it('resumes a sweep a deploy stopped, from its start, for fewer requests, and starts again from a stale or broken one', async () => {

@@ -152,6 +152,19 @@ describe('Bird map scooters a public feed leaves out', () => {
     expect(reportError).toHaveBeenCalledWith('bird-supplement:bird_it_rome', expect.any(Error));
   });
 
+  it('logs how many of the sweep\'s replies listed nothing and named no cell', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      const nearest = vi.fn(async (_lat: number, _lng: number, radiusM = 5_000) => ({ scooters: [], completeM: radiusM, unnamed: true as const }));
+      const supplement = new BirdSupplement(system as RegionalScooterSystem & typeof system, [AREA], { nearest }, () => NOON);
+      await supplement.collect(feed([]));
+      await supplement.settled();
+      const line = JSON.parse(log.mock.calls.map(([text]) => String(text)).find(text => text.includes('bird_supplement_sweep'))!);
+      expect(line.unnamed).toBe(nearest.mock.calls.length);
+      expect(line.unnamed).toBe(line.requests);
+    } finally { log.mockRestore(); }
+  });
+
   it("adds to Rome's public feed only, with one supplement however often the cache rebuilds its feeds", () => {
     const feeds = independentCollectableFeeds();
     const kept = new Map<string, BirdSupplement>();

@@ -110,7 +110,8 @@ export interface BirdScooter {
   readAt?: number; id: string; brand: 'bird' | 'spin'; lat: number; lng: number; battery: number | null; range: number | null;
   vehicle_type?: 'ebike';
 }
-export interface BirdReply { scooters: BirdScooter[]; completeM: number }
+/** A reply's scooters, and how far they are complete; `unnamed`, one without a vehicle that names no cell it answers for. */
+export interface BirdReply { scooters: BirdScooter[]; completeM: number; unnamed?: true }
 interface Session { version: 1; deviceId: string; accessToken: string; refreshToken: string }
 interface ClientOptions {
   sessionPath?: string; fetch?: typeof fetch; now?: () => number;
@@ -183,7 +184,7 @@ export function parseBirdReply(payload: unknown, lat: number, lng: number, radiu
   }
   // A vehicle as far as the last may be the one left out. Less 0.3%, as BinBin's (parseBinbinReply).
   const reach = birds.length < BIRD_PAGE && reply?.reached_response_limit !== true ? radiusM : farthest;
-  return { scooters, completeM: Math.max(0, reach * 0.997 - 1) };
+  return { scooters, completeM: Math.max(0, reach * 0.997 - 1), ...!cells.length && { unnamed: true as const } };
 }
 
 async function jsonBody(response: Response, maxBytes: number): Promise<unknown> {
@@ -513,9 +514,13 @@ export async function collectBirdArea(system: RegionalScooterSystem, previous: r
   // When each scooter was last read, and the last reply: the scooters a long sweep read last show live when
   // it ends, those it read first faded (sweepRead).
   let lastReadAt: number | undefined;
+  // Its empty replies that named no cell, which Bird's map has done for no town so far: the log says how many, as an
+  // area read from them alone is not known to be empty.
+  let unnamed = 0;
   const reading = { nearest: async (lat: number, lng: number, radiusM?: number) => {
     const reply = await (paced ? withinCollection(paced, () => api.nearest(lat, lng, radiusM)) : api.nearest(lat, lng, radiusM));
     const readAt = Date.now();
+    if (reply.unnamed) unnamed++;
     lastReadAt = readAt;
     return { ...reply, scooters: reply.scooters.map(scooter => ({ ...scooter, readAt })) };
   } };
@@ -552,7 +557,7 @@ export async function collectBirdArea(system: RegionalScooterSystem, previous: r
   } finally { await checkpoint?.end(); }
   const bikes = sweep.scooters.filter(scooter => scooter.vehicle_type).length;
   console.log(JSON.stringify({ event: 'bird_sweep', system: system.id, scooters: sweep.scooters.length - bikes, bikes, requests: sweep.requests,
-    planned: sweep.planned, piles: sweep.piles, ...resume ? { resumed: true, resumedRequests: resume.requests } : {},
+    planned: sweep.planned, piles: sweep.piles, ...unnamed ? { unnamed } : {}, ...resume ? { resumed: true, resumedRequests: resume.requests } : {},
     seconds: Math.round((Date.now() - sweep.startedAt) / 1000) }));
   return { observedAt: sweep.startedAt, stale: false, vehicles: publishScooters(sweep.scooters) };
 }

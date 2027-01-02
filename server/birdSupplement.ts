@@ -115,9 +115,12 @@ export class BirdSupplement {
   private async sweep(now: number): Promise<void> {
     this.startedAt = now;
     try {
+      // Its empty replies that named no cell, as in collectBirdArea's log.
+      let unnamed = 0;
       const reading: Pick<BirdClient, 'nearest'> = { nearest: async (...args) => {
         const reply = await this.api.nearest(...args);
         const readAt = this.now();
+        if (reply.unnamed) unnamed++;
         return { ...reply, scooters: reply.scooters.map(scooter => ({ ...scooter, readAt })) };
       } };
       const sweep = await sweepBirdArea(reading, this.rings, this.scooters, SUPPLEMENT_LIMITS);
@@ -128,7 +131,7 @@ export class BirdSupplement {
       this.added = undefined;
       this.failures = 0;
       console.log(JSON.stringify({ event: 'bird_supplement_sweep', system: this.system.id, scooters: this.scooters.length,
-        requests: sweep.requests, seconds: Math.round((this.now() - now) / 1000) }));
+        requests: sweep.requests, ...unnamed ? { unnamed } : {}, seconds: Math.round((this.now() - now) / 1000) }));
     } catch (error) {
       this.failures++;
       console.warn(JSON.stringify({ event: 'bird_supplement_failed', system: this.system.id,
