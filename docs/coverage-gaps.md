@@ -2229,6 +2229,10 @@ hold none but paused feeds, and can end the same way.
     in force from about 26 December, and that Splash is gone.
   - Napoli: who applied by 31 December for the next three years.
   - Potsdam: whether the 39 parking places planned by the end of 2026 are there.
+  - Agreements that ran to 31 December 2026, still right as the guides write them, but the
+    next ones are to be named: Washington, D.C. (DDOT's permits for 2027–2028), Kansas City
+    (Bird's cooperative agreement), Raleigh (the new agreement, due by 1 January), Mannheim
+    (Voi, Dott and Bolt), and Modena's weekend closure of the centre.
   - Turkey: the police's list of the 2027 fines, for the guides of Istanbul and Antalya, which
     give those of 2026 and the rise of 27.83 % in force since 1 January.
   - Poland: a draft would let shared scooters be left only at marked points
