@@ -92,6 +92,12 @@ takes stays the same:
 - the feed stays in the catalogs while the end isn't certain, so scooters that
   come back show by themselves.
 
+An operator whose map empties in many towns at once, with no word of an end, is
+not listed as gone from any of them. The map says it has no data from the
+operator there ([`data/emptied-feeds.json`](../data/emptied-feeds.json), as
+[Bird in the United States](bird-app-map.md#no-scooter-in-the-united-states-since-1-january-2027)
+since 1 January 2027), until each town has proof of its own.
+
 Still asked first: taking out a whole provider that has scooters, and
 anything that needs an account or a payment.
 

@@ -214,6 +214,54 @@ listed 586 available scooters inside the same outline two minutes later; 582
 of them stood within 50 m of one the sweep found, 568 within 10 m. Only one
 scooter of Bird's public New York feed stood inside the Census Bureau's Yonkers line.
 
+## No scooter in the United States since 1 January 2027
+
+Between 01:51 and 03:52 UTC on 1 January 2027 Bird's map stopped listing any
+vehicle in the United States, Bird's or Spin's. The eleven towns read through
+it that still had scooters there fell from about 4,400 to none: Austin 2,734,
+Charlotte 840, Coral Gables 186, Spin Pullman 159, Knoxville 155, Kent,
+Greenwood Village, Greeley, Baton Rouge, Harrisonburg and Wilmington, NC.
+Nothing failed: each reply is a normal one that names its cells and lists no
+vehicle. What was found on 2 January:
+
+- **Not our reading.** The research session gets the same empty map in Austin,
+  Atlanta and San Antonio as the cache's, and 244 vehicles in Tel Aviv. A
+  session renewed as the newest app, 4.429.1, gets the same. That app asks the
+  same hosts and addresses, and has no word of Bolt or Hopp.
+- **Not the public feeds.** Atlanta and San Antonio, empty on the map, still
+  have theirs, with positions minutes old. The 28 public feeds of the United
+  States listed 5,873 Bird and 3,503 Spin scooters. The eleven towns have
+  none. Whether a rider can still rent the scooters the feeds list is not
+  known.
+- **No word of an end.** `GET /area/nearby` still gives Austin and Atlanta
+  their operating area, operational and not hidden. Bird's and Spin's sites
+  list their American towns as before. Bolt is buying part of both
+  ([coverage gaps](coverage-gaps.md)), and its own map had no market in
+  Austin, Atlanta, Charlotte, Coral Gables or Pullman yet.
+
+So no town of these is said to have left. The sweeps go on as before, and the
+scooters show again by themselves once the map lists them. Until then the map
+says "No data from Bird right now." (or Spin) there, rather than that there
+are no scooters: [`data/emptied-feeds.json`](../data/emptied-feeds.json) lists
+the eleven feeds with what each listed before, and the cache names one in its
+answers' `failedSources` while it lists fewer than a tenth of that
+([`src/lib/emptiedFeeds.ts`](../src/lib/emptiedFeeds.ts)). The website and
+both apps name an operator only where none of its scooters is in view: a view
+with the first one back loses the sentence at once, the others once a tenth
+are back. A street of a town beside one of these, where another feed of the
+same operator answers, as Akron beside Kent, does not get it. Where Lime runs
+as well (Austin, Charlotte, Knoxville), a street with neither operator's
+scooters also says that there are none here. Take a feed out of the list once
+its scooters are back, were they fewer than a tenth, or once its operator is
+known to have left ([departed providers](departed-providers.md)).
+
+A reply that lists nothing and names no cell either, which the map has not
+given so far, is still taken for an empty place: refusing it would hold every
+Bird request for 15 minutes. Since 2 January the `bird_sweep` line of a sweep
+that ends counts them (`unnamed`), as does Rome's `bird_supplement_sweep`. A
+sweep that a restart cut counts those since it went on: compare with `requests`
+less `resumedRequests`.
+
 ## Session
 
 The cache reads mode-0600 `/data/bird-session.json`, owned by its Node UID

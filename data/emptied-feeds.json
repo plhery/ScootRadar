@@ -1,0 +1,16 @@
+{
+  "about": "Feeds the cache reads as usual, and whose operator's own map stopped listing their scooters from one reading to the next, with no word from the operator of having left. Whether the scooters still stand there is not known, so the map says it has no data from the operator there, rather than no scooters: an answer names the feed among its failedSources while it lists fewer than a tenth of what it listed before (listed), and no longer once they are back. since is the day it emptied, checked the day it was last looked into. Take a feed out once its operator is known to have left (data/departed-providers.json) or its scooters are back.",
+  "feeds": [
+    { "id": "bird_us_app_austin", "listed": 2734, "since": "2027-01-01", "checked": "2027-01-02" },
+    { "id": "bird_us_app_charlotte", "listed": 840, "since": "2027-01-01", "checked": "2027-01-02" },
+    { "id": "bird_us_app_coral_gables", "listed": 186, "since": "2027-01-01", "checked": "2027-01-02" },
+    { "id": "bird_us_app_harrisonburg", "listed": 45, "since": "2027-01-01", "checked": "2027-01-02" },
+    { "id": "bird_us_app_knoxville", "listed": 155, "since": "2027-01-01", "checked": "2027-01-02" },
+    { "id": "bird_us_app_wilmington", "listed": 9, "since": "2027-01-01", "checked": "2027-01-02" },
+    { "id": "spin_us_app_baton_rouge", "listed": 48, "since": "2027-01-01", "checked": "2027-01-02" },
+    { "id": "spin_us_app_greeley", "listed": 60, "since": "2027-01-01", "checked": "2027-01-02" },
+    { "id": "spin_us_app_greenwood_village", "listed": 76, "since": "2027-01-01", "checked": "2027-01-02" },
+    { "id": "spin_us_app_kent", "listed": 85, "since": "2027-01-01", "checked": "2027-01-02" },
+    { "id": "spin_us_app_pullman", "listed": 159, "since": "2027-01-01", "checked": "2027-01-02" }
+  ]
+}

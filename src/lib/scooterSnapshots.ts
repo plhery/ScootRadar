@@ -5,6 +5,7 @@ import {
   isLimeGroupFeed, isRydeGroupFeed, isRegionalSource, regionalCityId, serviceAreas,
 } from '@/lib/regionalScooterSystems';
 import { boundsCenter, boundsContainPoint, crossesDateLine, haversineM } from '@/lib/geo';
+import { emptiedAmong } from '@/lib/emptiedFeeds';
 import { bikesAlone, feedRentsBikes, providersForViewport } from '@/lib/catalogCoverage';
 import { CITY_OVERVIEW_MAX_ZOOM } from '@/lib/mapCoverage';
 import { PARKING_MAX_AGE_MS, PARKING_MIN_ZOOM, spotShownTo, type ParkingSnapshot } from '@/lib/parking';
@@ -975,12 +976,31 @@ export interface SnapshotQueryOptions {
 }
 
 /**
+ * The answer with the feeds of its box whose operator's map has emptied without a word (emptiedFeeds.ts) among its
+ * failedSources: the map then says it has no data from the operator, rather than that no scooter stands there. It names
+ * only an operator with no scooter in view (dataHealth.ts). They were read, so partial and sources stay as they were.
+ * One beside the town in view is left out where another feed of its operator answers for the middle of the box: Akron's
+ * streets beside Kent have their own data from Spin.
+ */
+function withEmptied(response: ScooterResponse, snapshot: MobilitySnapshot, query: FeedQuery, zoom: number | null): ScooterResponse {
+  if (!(query.vehicleKinds ?? SCOOTERS_ONLY).has('scooter')) return response;
+  const feeds = feedsForQuery(snapshot, query, zoom), ids = new Set(emptiedAmong(feeds));
+  if (!ids.size) return response;
+  const middle = boundsCenter(query.bounds);
+  const answering = new Set(feeds.filter(feed => !ids.has(feed.id) && offPoint(feed, middle) === 0).map(feed => feed.provider));
+  const emptied = feeds.filter(feed => ids.has(feed.id) && (!answering.has(feed.provider) || offPoint(feed, middle) === 0)).map(feed => feed.id);
+  if (!emptied.length) return response;
+  return { ...response, meta: { ...response.meta, failedSources: [...new Set([...response.meta.failedSources, ...emptied])] } };
+}
+
+/**
  * The answer to the query from the snapshot, naming the providers ScootRadar no longer shows in its box
  * (withUnsupported), whose towns are outside coverage when no other operator runs there, as Ryde's in Umeå.
  */
 export function querySnapshot(snapshot: MobilitySnapshot, query: FeedQuery, zoom: number | null, now = Date.now(),
   options: SnapshotQueryOptions = {}): ScooterResponse {
-  const response = withUnsupported(answerSnapshot(snapshot, query, zoom, now, options), query.bounds, query.vehicleKinds, now);
+  const response = withUnsupported(withEmptied(answerSnapshot(snapshot, query, zoom, now, options), snapshot, query, zoom),
+    query.bounds, query.vehicleKinds, now);
   const onBreak = onBreakIn(snapshot, query.bounds, query.vehicleKinds, now, response.meta.availableProviders);
   return onBreak.length ? { ...response, meta: { ...response.meta, onBreak } } : response;
 }

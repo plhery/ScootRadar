@@ -2464,6 +2464,19 @@ hold none but paused feeds, and can end the same way.
   `src/guides/en/e-scooters-lisbon.ts`) and the Portuguese guide. If a feed
   still lists scooters just outside the municipality, narrow its bounds
   instead.
+- **11 January 2027, with a look each day before:** the eleven American towns
+  Bird's rider map emptied on 1 January 2027 (Bird Austin, Charlotte, Coral
+  Gables, Knoxville, Harrisonburg and Wilmington, NC; Spin Pullman, Kent,
+  Greenwood Village, Greeley and Baton Rouge), where the map says "No data from
+  Bird right now." ([what was found](bird-app-map.md#no-scooter-in-the-united-states-since-1-january-2027)).
+  Look whether Bird's map lists them again, and whether Bolt does, as `bolt` or
+  Hopp, its American name. Bolt's public Austin feed
+  (`mds.bolt.eu/gbfs/3/339`) listed none on 2 January, and its rider map had no
+  market in Austin, Atlanta, Charlotte, Coral Gables or Pullman. A town goes on
+  the map under Bolt once Bolt lists it. Nobody is said to have left one until
+  the operator or Bolt says so, Spin in Pullman included, whose council chose
+  Bolt for 2027 on 1 December 2026. Look too whether the scooters of Bird's and
+  Spin's 28 public American feeds still move.
 - **11 January 2027, and again on 10 February:** San Francisco's high-tide areas
   (`sanfranciscotides` in `data/city-zones.json`, drawn from 18 to 24 January
   and from 17 to 21 February by themselves). Read SFMTA's
