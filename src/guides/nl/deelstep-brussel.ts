@@ -85,7 +85,7 @@ const guide: Guide = {
         },
         '**De voetgangerszone** in het centrum omvat de Anspachlaan, de Beurs, de Grote Markt en de straten errond. Je rijdt er stapvoets en geeft voorrang aan voetgangers, anders riskeer je € 191.',
         '**Drugshotspots.** Een politiebesluit dat minister-president Boris Dilliès in oktober 2026 ondertekende, verbiedt elektrische steps, ook je eigen, in 19 hotspots van drugshandel, onder meer rond het Noordstation en het Zuidstation, de Hallepoort en Matongé, meldde VRT NWS. De burgemeesters bekijken de lijst om de drie maanden opnieuw.',
-        '**Oudejaarsnacht.** Van 31 december 2026 om 12 uur ’s middags tot 1 januari 2027 om 9 uur is elke elektrische step verboden in het hele gewest, ook je eigen, net als een jaar eerder. De boete gaat van € 200 tot € 20.000.',
+        '**Oudejaarsnacht.** Van 31 december 2026 om 12 uur ’s middags tot 1 januari 2027 om 9 uur was elke elektrische step verboden in het hele gewest, ook je eigen, net als een jaar eerder. De boete ging van € 200 tot € 20.000.',
         'Tussen de benedenstad (Beurs, Grote Markt) en de bovenstad (Kunstberg, Koningsplein, Zavel) gaat het steil bergop, vaak over kasseien. Tramsporen steek je zo haaks mogelijk over. In de metro vraagt de MIVB om niet te steppen in de gangen en op de perrons.',
         'Alle details en boetes staan in [de regels voor de elektrische step in België](guide:belgian-rules).',
       ],

@@ -90,7 +90,7 @@ const guide: Guide = {
         },
         '**The city centre.** The pedestrian zone, the piétonnier, covers Boulevard Anspach, the Bourse, the Grand-Place and the streets around them. The City of Brussels plans to close its north–south axis to bikes and e-scooters outside 4:00–11:00; on 16 October 2026 that still had no date, La DH reported: follow the signs.',
         '**Drug-dealing hotspots.** A police order signed in October 2026 by Minister-President Boris Dilliès bans e-scooters, private ones too, in 19 drug-dealing hotspots, among them the areas around Gare du Nord and Gare du Midi, Porte de Hal and Matongé, VRT NWS reported. The mayors review the list every three months.',
-        '**New Year’s Eve.** From noon on 31 December 2026 to 9:00 on 1 January 2027 every e-scooter, private ones included, is banned across the region, as a year earlier. The fine runs from €200 to €20,000.',
+        '**New Year’s Eve.** Every e-scooter, private ones included, was banned across the region from noon on 31 December 2026 to 9:00 on 1 January 2027, as a year earlier, with a fine of €200 to €20,000.',
         'Between the lower town (the Bourse, the Grand-Place) and the upper town (Mont des Arts, the Sablon), the streets climb steeply, often over cobblestones. Cross tram rails as close to a right angle as you can. In the metro, STIB asks you not to ride in corridors or on platforms.',
         'Insurance, parking and every fine: [e-scooter rules in Belgium](guide:belgian-rules).',
       ],

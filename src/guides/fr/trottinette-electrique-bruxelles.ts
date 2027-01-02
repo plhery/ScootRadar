@@ -90,7 +90,7 @@ const guide: Guide = {
         },
         '**Le piétonnier** comprend le boulevard Anspach, la Bourse, la Grand-Place et les rues voisines : roulez-y au pas et cédez le passage aux piétons.',
         '**Hotspots de la drogue.** Un arrêté de police signé en octobre 2026 par le ministre-président Boris Dilliès interdit les trottinettes électriques, même personnelles, dans 19 hotspots du trafic de drogue, dont les abords de la gare du Nord et de la gare du Midi, la porte de Hal et Matongé, selon VRT NWS. Les bourgmestres revoient la liste tous les trois mois.',
-        '**Nouvel An.** Du 31 décembre 2026 à midi au 1er janvier 2027 à 9 h, toutes les trottinettes, même personnelles, sont interdites dans toute la Région, comme un an plus tôt. L’amende va de 200 à 20 000 €.',
+        '**Nouvel An.** Du 31 décembre 2026 à midi au 1er janvier 2027 à 9 h, toutes les trottinettes, même personnelles, étaient interdites dans toute la Région, comme un an plus tôt, sous peine d’une amende de 200 à 20 000 €.',
         'Entre le bas de la ville (Bourse, Grand-Place) et le haut (Mont des Arts, place Royale, Sablon), les rues grimpent fort, souvent sur des pavés. Traversez les rails de tram à angle droit. Dans le métro, la STIB demande de ne pas rouler dans les couloirs ni sur les quais.',
       ],
     },
