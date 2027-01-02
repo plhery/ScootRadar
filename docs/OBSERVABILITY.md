@@ -732,6 +732,7 @@ The alert rules:
 | ScootRadar feed standing still | a feed outside its seasonal pause has had no new data for a day though it is asked: it answers with the same old data, or not at all; one alert per feed until it moves again, a warning in Grafana only (see [What a rider would see wrong](#what-a-rider-would-see-wrong)) |
 | ScootRadar towns newly empty | towns of an operator in a country have listed no available scooter for 3 days, or no more than a stray or two, and did in the 3 days before, outside their seasonal pause and not in a town it is known to have left (see [Empty feeds](#empty-feeds)); one alert per operator and country, with the number of towns in its label `towns`, for about 3 days; a warning in Grafana only. "Feed empty" until 24 December 2026 |
 | ScootRadar fleet dropped | of the feeds that answered an hour ago and still do, a provider lists at least 40% fewer scooters than an hour before, from 500 or more, for 25 minutes; one alert per provider, a warning in Grafana only. Several at once is a failure of the mobile networks, not ours (see [Fleets that fall together](#fleets-that-fall-together)) |
+| ScootRadar company gone from a country | all of an operator's towns in a country, by its public feeds or by its app's rider map, each apart, together list at most 2% of the scooters they did at this hour in the last three days, from 300 or more in three towns or more, for an hour, while the feeds answer; one alert per operator, country and way of reading, for up to three days, a warning in Grafana only (see [A company gone from a country](#a-company-gone-from-a-country)) |
 | ScootRadar town halved | a feed, or a town read in groups, that listed 200 scooters or more at this hour yesterday lists at most half of them, for 2 hours, while its feed answers; one alert per town, grouped by provider, a warning in Grafana only (see [Towns that lose half their scooters](#towns-that-lose-half-their-scooters)) |
 | ScootRadar storehouse on the map | half of a feed's free vehicles, and 30 or more, have stood within 180 m of each other for a day, and did not a week before; one alert per feed, grouped by provider, until the seventh day, a warning in Grafana only (see [What a rider would see wrong](#what-a-rider-would-see-wrong)) |
 | ScootRadar feed discovery stale | no successful discovery for 2 hours |
@@ -941,6 +942,35 @@ other hour of those days no provider of 500 scooters lost more than 11%, and lea
 paused and banned feeds in changed nothing. It does not see a slower fall, as Bolt's in
 Zürich that day, nor one town's among many, and it ends about an hour after the fall,
 whether or not the scooters are back: look in the alert's history in Grafana.
+
+### A company gone from a country
+
+On 1 January 2027 Bird's rider map emptied in the whole United States overnight: about
+4,000 scooters in Bird's towns on it and 450 in Spin's. "Towns newly empty" waits three
+days, "town halved" told of Austin and Charlotte as if each were a case of its own, and
+"fleet dropped" adds up an operator over the world and looks back one hour.
+
+"Company gone from a country" (since 2 January 2027) adds up an operator's towns in one
+country and compares them with the same hour of the three days before, each feed at its
+best, so that nights do not count. It fires when 2% or less is left, for an hour. Three
+things keep it quiet: 300 scooters or more in three towns or more, which leaves small
+countries, and operators with one or two feeds in a country, as Voi with its one for
+Switzerland, to "town halved" and "towns newly empty"; no feed that is expired, in its
+pause, under a night ban or left by its operator; and 2%, not 5%, since Voi's night bans
+in Norway left 3% of its scooters before the cache knew of Stavanger's. On 2 January 77
+operators and countries were large enough, with 93% of the scooters. When the mobile
+networks fail (see [Fleets that fall together](#fleets-that-fall-together)) it could tell
+of one too: on 21 December Ryde's public feeds in Norway fell to 5%, and were under 10%
+for forty minutes.
+
+It counts an operator's public feeds and its app's rider map apart (label `read`): Bird's
+public feeds went on naming thousands that night, and a sum of both would have hidden it.
+
+A rider map's town that nobody looks at is read once a day, and a group of Lime's or
+Ryde's once in 72 hours, so there it tells only after the last town is read. Bird's were
+read empty from 14:25 to 19:05 UTC that day; it would have fired at 20:05. Replayed over
+the 21 days to 2 January it fires three times: for Bird that day, for Spin an hour past
+midnight, and for Dott in Finland, whose four towns closed for the winter on 11 December.
 
 ### Towns that lose half their scooters
 
