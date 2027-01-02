@@ -5,12 +5,12 @@ const guide: Guide = {
   slug: 'e-scooters-campo-grande',
   topic: 'campo-grande',
   name: 'Renting an e-scooter in Campo Grande',
-  title: 'E-scooters Campo Grande 2026: JET, Whoosh, rules, parking',
-  description: 'E-scooters in Campo Grande, MS: JET and Whoosh in Agetran’s trial, what they cost, where you may ride and park, and the rules for riders in 2026.',
+  title: 'E-scooters Campo Grande 2027: JET, Whoosh, rules, parking',
+  description: 'E-scooters in Campo Grande, MS: JET and Whoosh in Agetran’s trial, what they cost, where you may ride and park, and the rules for riders.',
   headline: 'E-scooters in Campo Grande: JET and Whoosh, what they cost, where to ride and where to park',
-  lede: 'You can rent an e-scooter in Campo Grande, the capital of Mato Grosso do Sul, from JET, whose app in Brazil is Go Jet, or from Whoosh: the two firms that Agetran, the city’s transport and traffic agency, authorised in a trial that began on 7 July 2026. JET’s authorisation runs to 26 December 2026, and since 22 December a firm that wants to go on must ask for a new one, so check the map before you count on a ride. You must be 18, and each app shows its price before you ride. Agetran has opened the city’s cycle lanes to e-scooters on trial, and JET’s scooters top out at 20 km/h. Park only at the points your app shows, and never in the strip of pavement kept clear for people on foot.',
+  lede: 'You can rent an e-scooter in Campo Grande, the capital of Mato Grosso do Sul, from JET, whose app in Brazil is Go Jet, or from Whoosh: the two firms that Agetran, the city’s transport and traffic agency, authorised in a trial that began on 7 July 2026. Both were authorised again on 23 December 2026, for up to 180 days. You must be 18, and each app shows its price before you ride. Agetran has opened the city’s cycle lanes to e-scooters on trial, and JET’s scooters top out at 20 km/h. Park only at the points your app shows, and never in the strip of pavement kept clear for people on foot.',
   published: '2026-10-26',
-  updated: '2026-12-24',
+  updated: '2027-01-02',
   city: 'br:Campo Grande',
   sections: [
     {
@@ -23,8 +23,8 @@ const guide: Guide = {
             '**Whoosh**, in its own app, authorised from 2 October 2026.',
           ],
         },
-        'Both were authorised under Agetran’s Portaria 04 of 19 June 2026: a temporary, experimental scheme the city can revoke at any time, with no exclusive rights. The operators set their own prices. JET’s authorisation, signed on 30 June 2026, was extended in October for 90 days, from 28 September to 26 December 2026. Whoosh’s, signed on 30 September, runs for up to 90 days.',
-        '**A second trial since 22 December 2026.** Agetran’s Portaria 15 replaced Portaria 04 that day. It doesn’t extend the old authorisations: a firm has to file a new request and an operating plan, and a new authorisation lasts up to 180 days, can be renewed once and can then get 90 days more. On 24 December 2026 we had found no word of a new one for JET or Whoosh; each still had about 560 scooters on the [map of Campo Grande](map:br:Campo Grande).',
+        'Both were authorised under Agetran’s Portaria 04 of 19 June 2026: a temporary, experimental scheme the city can revoke at any time, with no exclusive rights. The operators set their own prices. JET’s first authorisation, signed on 30 June 2026 and extended in October, ran to 26 December 2026; Whoosh’s, signed on 30 September, was for up to 90 days.',
+        '**A second trial since 22 December 2026.** Agetran’s Portaria 15 replaced Portaria 04 that day. It doesn’t extend the old authorisations: a firm has to file a new request and an operating plan, and a new authorisation lasts up to 180 days, can be renewed once and can then get 90 days more. JET and Whoosh both have one, signed on 23 December 2026, A Crítica reported: it runs to about 21 June 2027. Both firms’ scooters are on the [map of Campo Grande](map:br:Campo Grande).',
         'JET started with 400 scooters in the Centro, Jardim dos Estados and Vila do Polonês and on stretches of the Parque Ecológico do Sóter, the Prefeitura (the city government) said at the launch; on 2 October JET put its fleet at about 600, A Crítica reported. The same day Agetran’s director-president, Ciro Vieira Ferreira, told Campo Grande News that Whoosh would start in the same area as JET and that a tender (licitação) should follow in early 2027; Portaria 15 speaks of a public hearing and a public call for operators, and gives no dates.',
         'New to shared e-scooters? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
@@ -139,7 +139,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which companies rent e-scooters in Campo Grande?',
-      answer: 'JET, in its Go Jet app, since 7 July 2026, and Whoosh, authorised from 2 October 2026, both on Agetran’s trial authorisations. JET’s runs to 26 December 2026, and each needs a new one to go on. Find both on the [map of Campo Grande](map:br:Campo Grande).',
+      answer: 'JET, in its Go Jet app, since 7 July 2026, and Whoosh, authorised from 2 October 2026, both on Agetran’s trial authorisations, renewed on 23 December 2026 for up to 180 days. Find both on the [map of Campo Grande](map:br:Campo Grande).',
     },
     {
       question: 'How much does an e-scooter cost in Campo Grande?',
@@ -169,6 +169,7 @@ const guide: Guide = {
     { title: 'Prefeitura de Campo Grande: shared e-scooters start (7 July 2026), Portuguese', url: 'https://www.campogrande.ms.gov.br/cgnoticias/noticia/patinetes-compartilhados-entram-em-operacao-na-capital/' },
     { title: 'Prefeitura de Campo Grande: Agetran’s safety session for riders (15 July 2026), Portuguese', url: 'https://www.campogrande.ms.gov.br/cgnoticias/noticia/agetran-realiza-acao-educativa-sobre-patinetes-neste-sabado/' },
     { title: 'A Crítica: Agetran opens a new trial phase, Portaria 15 (22 December 2026), Portuguese', url: 'https://acritica.net/cidades/agetran-nova-fase-testes-patinetes-bicicletas-eletricas-campo-grande-portaria-15/' },
+    { title: 'A Crítica: Whoosh and JET authorised for the new phase (29 December 2026), Portuguese', url: 'https://acritica.net/cidades/patinetes-whoosh-autorizacao-agetran-nova-fase-testes-campo-grande-jet/' },
     { title: 'Campo Grande News: firms must ask again for the new trial phase (22 December 2026), Portuguese', url: 'https://www.campograndenews.com.br/cidades/capital/agetran-quer-medir-impacto-dos-patinetes-eletricos-no-transito-da-capital' },
     { title: 'Prefeitura de Campo Grande: the trial extended (14 October 2026), Portuguese', url: 'https://www.campogrande.ms.gov.br/cgnoticias/noticia/prefeitura-prorroga-por-mais-90-dia-operacao-experimental-de-patinetes/' },
     { title: 'Prefeitura de Campo Grande: the bike-share law (24 January 2024), Portuguese', url: 'https://www.campogrande.ms.gov.br/cgnoticias/noticia/prefeitura-sanciona-lei-que-cria-sistema-de-compartilhamento-de-bicicletas-em-vias-publicas/' },

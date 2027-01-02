@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Trottinette électrique à Bruxelles : la location interdite dès le 1er janvier 2027, que louer à la place ?',
   lede: 'On ne peut plus louer de trottinette électrique à Bruxelles : la Région interdit les trottinettes partagées à partir du 1er janvier 2027, et Bolt et Dott, les deux derniers opérateurs, ont retiré les leurs. À la place, louez un vélo électrique partagé : 0,25 € la minute chez Bolt et 0,32 € chez Voi, sans frais de déverrouillage, ou 1 € puis 0,32 € la minute chez Dott (tarifs publiés, 31 décembre 2026), à rendre dans une dropzone. Votre trottinette personnelle reste autorisée, mais ne pourra dépasser 20 km/h nulle part dans la Région dès le 1er juin 2027.',
   published: '2026-10-12',
-  updated: '2026-12-31',
+  updated: '2027-01-02',
   city: 'be:Bruxelles',
   sections: [
     {

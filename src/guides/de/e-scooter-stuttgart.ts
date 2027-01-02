@@ -5,20 +5,20 @@ const guide: Guide = {
   slug: 'e-scooter-stuttgart',
   topic: 'stuttgart',
   name: 'E-Scooter Stuttgart: Anbieter, Preise, Parken',
-  title: 'E-Scooter Stuttgart 2026: Ausleihen, Preise, Regeln, Parken',
+  title: 'E-Scooter Stuttgart 2027: Ausleihen, Preise, Regeln, Parken',
   description: 'E-Scooter in Stuttgart ausleihen: Voi, Dott, Lime und Bolt, zehn Minuten ab 2,89 € (Stand Dezember 2026), die Regeln, Parken in der City, Bus und Bahn.',
   headline: 'E-Scooter Stuttgart: Anbieter, Preise, Parkzonen und was auf dem Wasen gilt',
-  lede: 'Einen E-Scooter in Stuttgart leihst du ab 18 und ohne Führerschein bei Voi, Dott (früher TIER), Lime oder Bolt, jeweils über deren App: Sie zeigt freie Scooter auf einer Karte, und mit ihr entsperrst du einen. Zehn Minuten kosten 2,89 € bei Voi, 3,19 € bei Bolt und 3,39 € bei Dott; Lime nennt 1,00 € plus 0,22 € pro Minute, zzgl. MwSt. (Stand 24. Dezember 2026). Bis 25 Minuten ist Voi am günstigsten, danach Bolt. In der City beendest du die Fahrt nur an markierten Flächen, in Fussgängerzonen, in Parks, am Flughafen und an der Messe gar nicht. Deinen eigenen Scooter nimmst du zusammengeklappt jederzeit kostenlos in Bus und Bahn des VVS mit, einen Leih-Scooter nie.',
+  lede: 'Einen E-Scooter in Stuttgart leihst du ab 18 und ohne Führerschein bei Voi, Lime oder Bolt, jeweils über deren App: Sie zeigt freie Scooter auf einer Karte, und mit ihr entsperrst du einen. Zehn Minuten kosten 2,89 € bei Voi, 3,19 € bei Bolt und 3,39 € bei Dott; Lime nennt 1,00 € plus 0,22 € pro Minute, zzgl. MwSt. (Stand 24. Dezember 2026). Bis 25 Minuten ist Voi am günstigsten, danach Bolt. In der City beendest du die Fahrt nur an markierten Flächen, in Fussgängerzonen, in Parks, am Flughafen und an der Messe gar nicht. Deinen eigenen Scooter nimmst du zusammengeklappt jederzeit kostenlos in Bus und Bahn des VVS mit, einen Leih-Scooter nie.',
   published: '2026-10-13',
-  updated: '2026-12-24',
+  updated: '2027-01-02',
   city: 'de:Stuttgart',
   sections: [
     {
       heading: 'Welche E-Scooter-Anbieter gibt es in Stuttgart?',
       blocks: [
-        'In Stuttgart vermieten vier Anbieter E-Scooter, alle mit einer Erlaubnis der Stadt: **Voi**, **Dott**, **Lime** und **Bolt**. Dott hiess früher TIER; wer TIER fuhr, nutzt seit Oktober 2024 die Dott-App. Die Seiten der Stadt nennen noch «Tier» oder «TIER/DOTT», gemeint ist derselbe Anbieter.',
+        'In Stuttgart hatten bis zum 31. Dezember 2026 vier Anbieter eine Erlaubnis der Stadt: **Voi**, **Dott**, **Lime** und **Bolt**. Am 2. Januar 2027 standen Scooter von Voi, Lime und Bolt auf der Strasse; Dotts eigene Daten nennen seit dem 1. Januar keinen mehr. Dott hiess früher TIER; wer TIER fuhr, nutzt seit Oktober 2024 die Dott-App. Die Seiten der Stadt nennen noch «Tier» oder «TIER/DOTT», gemeint ist derselbe Anbieter.',
         'Gemietet wird in der App des Anbieters, ab 18, obwohl das Gesetz E-Scooter schon ab 14 erlaubt. Du brauchst ein Smartphone mit Internet: Die Karte in der App zeigt freie Scooter, du entsperrst einen per App und beendest dort auch die Fahrt. Laut Stadt weist du zu Beginn der Miete mit einem Test nach, dass du fahrtüchtig bist, und lädst nach der Fahrt ein Foto des abgestellten Scooters hoch. Schritt für Schritt: [So mietest du einen E-Scooter](guide:how-to-rent).',
-        'ScootRadar zeigt die Scooter aller vier auf der [Karte rund um Stuttgart](map:de:Stuttgart). Die Stadt erlaubt höchstens 6000.',
+        'Wessen Scooter gerade frei sind, zeigt die [Karte rund um Stuttgart](map:de:Stuttgart). Die Stadt erlaubt höchstens 6000.',
         'Mit «E-Roller» sind oft auch Elektro-Mopeds gemeint, wie sie etwa stella vermietet: Für die brauchst du Führerschein und Helm, um sie geht es hier nicht.',
       ],
     },
@@ -135,7 +135,7 @@ const guide: Guide = {
       blocks: [
         'Seit Januar 2024 brauchen die Anbieter nach einem Beschluss des Gemeinderats vom 22. Juni 2023 eine Sondernutzungserlaubnis der Stadt. Erlaubt sind höchstens 6000 Leih-Scooter, 1500 je Anbieter, davon je Anbieter höchstens 800 in den Innenstadtbezirken und 100 in der Kernstadt. Pro Scooter und angefangenem Monat zahlen sie laut dem seit Januar 2026 geltenden Gebührenverzeichnis 7,50 € in der Kernstadt, 6 € in den übrigen Innenstadtbezirken und 4,50 € im Rest der Stadt, damit die Scooter auch in die Stadtteile kommen.',
         'Nach zwei Jahren zog die Stadt im Oktober 2026 eine positive Bilanz: Je Scooter stieg die Nutzung 2025 um zehn Prozent, bei der Stadt und bei den Anbietern gingen weniger Beschwerden ein. Die meisten Fahrten führen zu den Zeiten des Berufsverkehrs von einer Haltestelle von Bus und Bahn bis zum Ziel.',
-        'Die aktuellen Erlaubnisse vergab die Stadt im Dezember 2024 nach einem Auswahlverfahren; sie gelten vom 1. Januar 2025 bis zum 31. Dezember 2026. Die nächsten vergibt die Stadt laut einer Antwort an den Landtag vom September 2025 in einem neuen Auswahlverfahren, bei dem sich bisherige und neue Anbieter aus ganz Deutschland bewerben können. Ein Ergebnis haben wir bis zum 24. Dezember 2026 nicht gefunden: Welche Apps im neuen Jahr Scooter haben, zeigt die Karte.',
+        'Die aktuellen Erlaubnisse vergab die Stadt im Dezember 2024 nach einem Auswahlverfahren; sie galten vom 1. Januar 2025 bis zum 31. Dezember 2026. Die nächsten vergibt die Stadt laut einer Antwort an den Landtag vom September 2025 in einem neuen Auswahlverfahren, bei dem sich bisherige und neue Anbieter aus ganz Deutschland bewerben können. Ein Ergebnis haben wir bis zum 2. Januar 2027 nicht gefunden: Welche Apps Scooter haben, zeigt die Karte.',
         'Ab 1. März 2027 ist das gewerbliche Aufstellen von Leih-Scootern laut Strassenverkehrs-Ordnung kein Parken mehr, sodass die Städte es als Sondernutzung erlauben können; Stuttgart behandelt es schon heute so.',
       ],
     },
@@ -155,7 +155,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Wie leihe ich in Stuttgart einen E-Scooter aus?',
-      answer: 'Über die App von Voi, Dott (früher TIER), Lime oder Bolt, den vier Anbietern mit einer Erlaubnis der Stadt. Du musst 18 sein, einen Führerschein brauchst du nicht. Die App zeigt freie Scooter auf einer Karte, du entsperrst einen per App und beendest dort auch die Fahrt, in der City nur auf markierten Flächen. Freie Scooter aller vier zeigt die [Live-Karte von Stuttgart](map:de:Stuttgart).',
+      answer: 'Über die App von Voi, Lime oder Bolt; Dott (früher TIER) hatte am 2. Januar 2027 keine Scooter mehr in der Stadt. Du musst 18 sein, einen Führerschein brauchst du nicht. Die App zeigt freie Scooter auf einer Karte, du entsperrst einen per App und beendest dort auch die Fahrt, in der City nur auf markierten Flächen. Freie Scooter zeigt die [Live-Karte von Stuttgart](map:de:Stuttgart).',
     },
     {
       question: 'Welcher E-Scooter-Anbieter ist in Stuttgart am günstigsten?',

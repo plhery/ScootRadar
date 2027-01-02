@@ -8,15 +8,15 @@ const guide: Guide = {
   title: 'E-scooters in Stuttgart: Voi, Bolt, Lime, Dott and rules',
   description: 'E-scooters in Stuttgart: Voi, Bolt, Lime and Dott, ten minutes from €2.89, where to park, the Königstraße and the parks, the Wasen, VVS and fines.',
   headline: 'E-scooters in Stuttgart: Voi, Bolt, Lime and Dott, prices, parking, the Wasen and VVS',
-  lede: 'To rent an e-scooter in Stuttgart, use the Voi, Bolt, Lime or Dott app: you must be 18 but need no driving licence. Voi charges €0.49 to unlock and €0.24 a minute (as of 24 December 2026), so ten minutes cost €2.89. Ride on the cycle path or the road, never on the pavement or the Königstraße. At the busiest spots you may park only on a marked bay, and never in a park. VVS takes your own folded e-scooter free at any time, but never a rental.',
+  lede: 'To rent an e-scooter in Stuttgart, use the Voi, Bolt or Lime app: you must be 18 but need no driving licence. Voi charges €0.49 to unlock and €0.24 a minute (as of 24 December 2026), so ten minutes cost €2.89. Ride on the cycle path or the road, never on the pavement or the Königstraße. At the busiest spots you may park only on a marked bay, and never in a park. VVS takes your own folded e-scooter free at any time, but never a rental.',
   published: '2026-12-06',
-  updated: '2026-12-24',
+  updated: '2027-01-02',
   city: 'de:Stuttgart',
   sections: [
     {
       heading: 'Which e-scooter apps work in Stuttgart?',
       blocks: [
-        'Renting out e-scooters on Stuttgart’s streets needs a special-use permit from the city. Four operators hold one from **1 January 2025 to 31 December 2026**: **Voi**, **Bolt**, **Lime** and **Dott**, formerly TIER, which some city pages still call “Tier” or “TIER/DOTT”. The [Stuttgart map](map:de:Stuttgart) shows the scooters of all four.',
+        'Renting out e-scooters on Stuttgart’s streets needs a special-use permit from the city. Four operators held one from **1 January 2025 to 31 December 2026**: **Voi**, **Bolt**, **Lime** and **Dott**, formerly TIER, which some city pages still call “Tier” or “TIER/DOTT”. On the [Stuttgart map](map:de:Stuttgart) you see those of Voi, Bolt and Lime; Dott’s own data has listed none since 1 January 2027.',
         'You must be 18 to rent one, although German law lets you ride your own e-scooter from 14, and you need no driving licence. The city makes the operators check their riders: before a ride you show in a test in the app that you are fit to ride, and afterwards you upload a photo of the parked scooter, which the operator checks with AI. First time? Read [how to rent an e-scooter](guide:how-to-rent).',
       ],
     },
@@ -104,7 +104,7 @@ const guide: Guide = {
       blocks: [
         'The council adopted the rules on 22 June 2023, and they have applied since January 2024: at most 6,000 rental scooters in the city and 1,500 per operator, of which each may place at most 800 in the inner districts and 100 in the central city. Operators pay the city a fee per scooter and month: €7.50 in the core zone, €6 in the other inner districts and €4.50 elsewhere, a scale meant to bring more scooters to the neighbourhoods outside the core zone.',
         'Reviewing the rules on 20 October 2026, the city reported fewer complaints and 10% more use per scooter in 2025 than in 2024. Most rides cover the last mile from a bus or train stop, at commuting times.',
-        'The permits end on 31 December 2026. The city said in 2025 that new ones would follow a selection on minimum and award criteria, open to operators from all over Germany; we had found no result by 24 December 2026, so check the map for the apps that have scooters in the new year.',
+        'The permits ran to 31 December 2026. The city said in 2025 that new ones would follow a selection on minimum and award criteria, open to operators from all over Germany; we had found no result by 2 January 2027. That day Voi, Bolt and Lime had scooters out and Dott had none, so check the map for the apps that do.',
       ],
     },
     {
@@ -123,7 +123,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which e-scooter apps work in Stuttgart?',
-      answer: 'Voi, Bolt, Lime and Dott (formerly TIER), which hold the city’s permits until 31 December 2026. You must be 18 to rent, and you need no driving licence.',
+      answer: 'Voi, Bolt and Lime had scooters out on 2 January 2027; Dott (formerly TIER) had none left. The four held the city’s permits until 31 December 2026, and we have found no word yet on who gets the next ones. You must be 18 to rent, and you need no driving licence.',
     },
     {
       question: 'Which e-scooter is cheapest in Stuttgart?',

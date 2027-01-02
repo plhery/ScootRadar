@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Brussels: shared ones are banned from 1 January 2027, and what to ride instead',
   lede: 'You can no longer rent an e-scooter in Brussels: the region bans shared e-scooters from 1 January 2027, and Bolt and Dott, the last two operators, have taken theirs away. Ride a shared e-bike instead: Bolt charges €0.25 a minute and Voi €0.32, both without an unlock fee, and Dott €1 to unlock plus €0.32 a minute (published rates, 31 December 2026). You end the ride in a drop zone. Your own e-scooter stays legal, but from 1 June 2027 it may not go faster than 20 km/h anywhere in the region.',
   published: '2026-10-13',
-  updated: '2026-12-31',
+  updated: '2027-01-02',
   city: 'be:Bruxelles',
   sections: [
     {

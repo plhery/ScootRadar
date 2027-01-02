@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'E-scooters in Nashville: Bird, Spin and Lime, the rules, the midnight curfew and where you can’t ride',
   lede: 'E-scooters in Nashville come from three companies, Bird, Spin and Lime, under Metro permits. Metro intends to give a new contract to Lime alone, but on 22 October 2026 that award was still pending. The app shows the price before you unlock. You must be 18 or over, scooters stop from midnight to 5 am, and you may not ride on the sidewalk in a business district, nor on the Vanderbilt and Belmont campuses.',
   published: '2026-10-22',
-  updated: '2026-12-08',
+  updated: '2027-01-02',
   city: 'us:tn:Nashville',
   sections: [
     {
@@ -24,7 +24,7 @@ const guide: Guide = {
             '**Lime**, in the Lime app. Metro lists it, and in September 2026 it asked the TLC for 50 more scooters.',
           ],
         },
-        'The line-up may change. On 8 June 2026, after scoring five bids, Metro gave notice that it intends to award a new contract to Lime alone. Two bidders protested, a hearing followed on 22 July, and the TLC put off its decision in June, July and August. The award was on its agenda again on 20 October 2026, and on 22 October it was still pending; the TLC’s agenda for 17 November listed an update on it. Once an award is final, the TLC rules end the older permits that have reached their last extension. Bird has also asked Metro to transfer its permit to Bolt, which has agreed to buy Bird’s and Spin’s operations in “select” North American markets, TechCrunch reported on 2 December 2026.',
+        'The line-up may change. On 8 June 2026, after scoring five bids, Metro gave notice that it intends to award a new contract to Lime alone. Two bidders protested, a hearing followed on 22 July, and the TLC put off its decision in June, July and August. The award was on its agenda again on 20 October 2026, and on 22 October it was still pending; the TLC’s agenda for 17 November listed an update on it. Once an award is final, the TLC rules end the older permits that have reached their last extension. Bird and Spin have also asked Metro to hand their contracts to Bolt, which has agreed to buy their operations in “select” North American markets. Both requests were on the TLC’s agenda for 15 December 2026, but that meeting was cancelled for lack of a quorum; the next one is on 19 January 2027.',
         'The [Nashville map](map:us:tn:Nashville) shows Spin and Bird scooters across the city.',
         '**Visiting?** Install an app and add a payment card before you set out. Bird may ask you to verify your ID before your first ride: Metro makes the companies check that riders are 18. New to this? See [how to rent an e-scooter](guide:how-to-rent).',
       ],
@@ -141,7 +141,7 @@ const guide: Guide = {
   faq: [
     {
       question: 'Which scooter companies operate in Nashville?',
-      answer: 'Bird, Spin and Lime, under permits from Metro’s TLC. Metro intends to award a new contract to Lime alone, but that award was still pending on 22 October 2026, and Bird has asked Metro to transfer its permit to Bolt, TechCrunch reported on 2 December. Find Bird’s and Spin’s scooters on the [Nashville map](map:us:tn:Nashville), and Lime’s in the Lime app.',
+      answer: 'Bird, Spin and Lime, under permits from Metro’s TLC. Metro intends to award a new contract to Lime alone, but that award was still pending on 22 October 2026, and Bird and Spin have asked Metro to hand their contracts to Bolt: the TLC next meets on 19 January 2027. Find Bird’s and Spin’s scooters on the [Nashville map](map:us:tn:Nashville), and Lime’s in the Lime app.',
     },
     {
       question: 'What time do scooters stop in Nashville?',
@@ -177,6 +177,8 @@ const guide: Guide = {
     { title: 'Metro Parks: Greenways resources and rules', url: 'https://www.nashville.gov/departments/parks/greenways-and-open-space/resources-and-rules' },
     { title: 'Vanderbilt University, MoveVU: Scooter', url: 'https://www.vanderbilt.edu/movevu/scooter/' },
     { title: 'Belmont University, Office of Campus Security: Building Access and Parking', url: 'https://www.belmont.edu/ocs/building-access-parking.html' },
+    { title: 'Transportation Licensing Commission: Agenda, 15 December 2026 (PDF)', url: 'https://www.nashville.gov/sites/default/files/2026-12/TLC_Agenda_DEC2026.pdf' },
+    { title: 'Transportation Licensing Commission: the meeting of 15 December 2026, cancelled', url: 'https://www.nashville.gov/departments/transportation/boards/transportation-licensing-commission/meetings/transportation-licensing-commission-meeting-3/2026-12-15' },
     { title: 'Bird: Terms of service', url: 'https://www.bird.co/terms/' },
     { title: 'Bird: How to ride', url: 'https://www.bird.co/how/' },
     { title: 'Bird: Access', url: 'https://www.bird.co/access/' },

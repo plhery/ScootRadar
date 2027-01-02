@@ -10,7 +10,7 @@ const guide: Guide = {
   headline: 'Deelstep Brussel: verboden vanaf 1 januari 2027, en wat je in de plaats huurt',
   lede: 'Een deelstep huren in Brussel kan niet meer: het gewest verbiedt deelsteps vanaf 1 januari 2027, en Bolt en Dott, de laatste twee aanbieders, hebben de hunne weggehaald. In de plaats huur je een elektrische deelfiets: € 0,25 per minuut bij Bolt en € 0,32 bij Voi, allebei zonder ontgrendelprijs, of € 1 plus € 0,32 per minuut bij Dott (tarieven van 31 december 2026). Je rit eindigt in een dropzone. Je eigen elektrische step blijft toegelaten, maar mag vanaf 1 juni 2027 nergens in het gewest sneller dan 20 km/u.',
   published: '2026-10-12',
-  updated: '2026-12-31',
+  updated: '2027-01-02',
   city: 'be:Bruxelles',
   sections: [
     {
