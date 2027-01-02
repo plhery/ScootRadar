@@ -2150,25 +2150,28 @@ hold none but paused feeds, and can end the same way.
   December 2026 whether the city keeps shared scooters
   ([RomaIT, 26 December 2026](https://www.romait.it/roma-monopattini-e-biciclette-gualtieri-istituisce-una-commissione-allo-studio-anche-lo-stop-allo-sharing.html)).
   Nothing is decided.
-- **4 January 2027, also:** Dott Santa Cruz de Tenerife
+- **11 January 2027, also:** Dott Santa Cruz de Tenerife
   (`dott_es_santa_cruz_de_tenerife`) fell from 92 scooters on 9 December 2026 to 26
-  on the 23rd and 7 on the 30th, one to three fewer each day, where the city authorises 646.
-  No notice was found on either day. Once it is empty, look for one, then treat it as a
+  on the 23rd, 7 on the 30th and 3 on 2 January, where the city authorises 646.
+  No notice was found, nor how long the authorisation lasts. Read the city's page, Diario
+  de Avisos and RTVC once Epiphany is over; if one of them says it ended, treat it as a
   departure ([the rule](departed-providers.md#who-decides)).
-- **2 January 2027, also:** Bird Eau Claire (`bird_us_eau_claire`): 111 scooters on 26
+- **4 January 2027, also:** Bird Eau Claire (`bird_us_eau_claire`): 111 scooters on 26
   December 2026, 30 on the 29th, all in one yard, none since 08:00 UTC on the 30th. Its last
   winter break ended in mid-March
   ([715 Newsroom, 18 March 2025](https://715newsroom.com/2025/03/18/bird-scooters-fly-back-to-eau-claire/)),
-  and its 2026 season was a good one, by the press. If it still lists none, pause it from the
-  30th until 15 March, with the release of the 4th.
+  and its 2026 season was a good one, by the press. It waits, as every town of Bird's and
+  Spin's in the United States
+  ([no scooter there since 1 January](bird-app-map.md#no-scooter-in-the-united-states-since-1-january-2027)):
+  nobody has said what becomes of them.
 - **1 January 2027:** four departures of the turn of the year are in
   [`data/departed-providers.json`](../data/departed-providers.json) already, dated 1
   January: the map says so from that day, and only where the operator lists no scooter in
   view. Read again on 30 December, none has changed: no delay, and the court rejected the
   petition against Holon's. On 1 January, 10:00 UTC: Holon, Brussels (3 Bolt scooters) and
-  Uppsala (none) are empty; Spin still lists 103 scooters in Tampa, 468 two days before. Look
-  at Tampa again on the 2nd, and take each area out once its month is over (30 January), with
-  its feed if nothing else is read from it.
+  Uppsala (none) are empty; Spin still lists 103 scooters in Tampa, 468 two days before, and
+  66 on the 2nd. Take each area out once its month is over (30 January), with its feed
+  if nothing else is read from it.
   - Brussels's ban starts: Bolt (`bolt_be_bruxelles`, 2,412 scooters on 21 December and 677 on
     the 26th and 12 on the 30th, beside its e-bikes, which stay). Dott's scooters went on
     18 December (17 January, below).
@@ -2183,8 +2186,8 @@ hold none but paused feeds, and can end the same way.
     December. The guide names Lime alone since 1 January.
   - Uppsala refused Lime a new permit, and its scooters must be gone by the turn of the year
     ([UNT, 2 December 2026](https://www.unt.se/nyheter/uppsala/artikel/uppsala-kommun-stoppar-limes-elsparkcyklar/rkygd5vj);
-    nu.se, 6 December): 93 on 10 December, 4 on the 26th. Kick is said to come: add it only
-    once it is there.
+    nu.se, 6 December): 93 on 10 December, 4 on the 26th. The refusal runs to 9 May 2027: look
+    for Lime again on the 10th. Kick is said to come: add it only once it is there.
 - **1 January 2027:** Münster's cap goes from 6,400 scooters to 4,000 and its
   fee doubles; Bolt, Dott, Qick and Voi listed 4,616 on 23 December. A drop
   there is no outage.
@@ -2195,41 +2198,39 @@ hold none but paused feeds, and can end the same way.
   `src/lib/useCityZones.test.tsx`. Guides: compare the price tables and every
   "isn't on the map" with what the cache holds. On 24 December Wien, Aachen
   and Hamburg did not answer and kept their last zones.
-- **2 January 2027:** Campo Grande. Agetran's
-  Portaria 15 of 22 December replaced the trial's first rules, and a firm must
-  file a new request to go on
-  ([A Crítica](https://acritica.net/cidades/agetran-nova-fase-testes-patinetes-bicicletas-eletricas-campo-grande-portaria-15/)).
-  JET's authorisation ran to 26 December and Whoosh's runs to the end of the
-  month. No new one was found on the 24th or the 27th, and both are still
-  there: on the 24th JET listed 563 scooters (`jet_br_campo-grande`) and
-  Whoosh 556 (`whoosh_br_cgr`), on the 27th 554 and 548. If either is
-  authorised again, put its dates in the guide (`e-scooters-campo-grande`); if
-  both go, nobody rents there.
+- **21 June 2027:** Campo Grande. Agetran authorised JET
+  (`jet_br_campo-grande`) and Whoosh (`whoosh_br_cgr`) again on 23 December 2026, for up to
+  180 days, renewable once
+  ([A Crítica, 29 December](https://acritica.net/cidades/patinetes-whoosh-autorizacao-agetran-nova-fase-testes-campo-grande-jet/)).
+  A public call for operators is to follow, without a date. Put what comes next in the guide
+  (`e-scooters-campo-grande`).
 - **3 January 2027 to mid-February:** Veo in Columbus had no scooter out from
   27 December to 16 February last winter
   ([WOSU, 19 February 2026](https://www.wosu.org/politics-government/2026-02-19/columbus-dept-of-public-service-releases-report-on-shared-mobility-services)).
   Nothing was announced for this one. Its scooters go down by steps, from 374 on
   23 December to 185 on the 27th, its e-bikes hardly, from 628 to 543. If the
   scooters are gone for three days, pause it from the first of them.
-- **2 January 2027, and again on the 10th:** three towns whose only operator's
-  permit is for 2026, with no word found on 24 December of what follows. The
-  end of any is a departure: list it by
+- **11 January 2027:** three towns whose only operator's
+  permit was for 2026, with no word found on 24 December or 2 January of what follows. All
+  three still had their scooters on the 2nd. The end of any is a departure: list it by
   [the rule](departed-providers.md#who-decides).
-  - Spokane: Lime's contract ends on 31 December unless extended (guide
-    `e-scooters-spokane`); read its scooters in Spokane Valley too.
-  - Uster: Lime's contract ends with the year, and the next tender is planned
+  - Spokane (753 scooters): Lime's contract ended on 31 December unless extended; the city's
+    own papers provide for two more years, twice
+    ([Spokesman-Review, 14 May 2026](https://www.spokesman.com/stories/2026/may/14/lime-scooter-hopes-to-expand-in-spokane-makes-prom/);
+    guide `e-scooters-spokane`). Read its scooters in Spokane Valley too.
+  - Uster (92): Lime's contract ended with the year, and the next tender is planned
     for 2027
     ([blue News, 19 November 2026](https://www.bluewin.ch/en/news/swiss-city-is-now-cracking-down-on-illegal-parkers-li.3678848)).
-  - Rheine: Dott's permit is "für das Jahr 2026"
+  - Rheine (237): Dott's permit is "für das Jahr 2026"
     ([Stadt Rheine](https://www.rheine.de/stadtentwicklung-wirtschaft/mobilitaet-und-verkehr/mobilitts---verkehrsplanung/mobilitaet/10570.E-Tretroller-in-Rheine.html));
     the guide (`e-scooter-rheine`) gives that year.
-- **Early January 2027:** facts in guides that the new year settles.
+- **Mid-January 2027:** facts in guides that the new year settles. None was found on 2 January.
   - București: which operators hold the city's authorisation under the rules
     in force from about 26 December, and that Splash is gone.
   - Napoli: who applied by 31 December for the next three years.
   - Potsdam: whether the 39 parking places planned by the end of 2026 are there.
-  - Turkey: the 2027 fines, in the guides of Istanbul and Antalya, which give
-    those of 2026 and the rise of 27.83 % set in November.
+  - Turkey: the police's list of the 2027 fines, for the guides of Istanbul and Antalya, which
+    give those of 2026 and the rise of 27.83 % in force since 1 January.
   - Poland: a draft would let shared scooters be left only at marked points
     "od 1 stycznia 2027"; on 12 October it was still being written
     ([Instalki](https://www.instalki.pl/news/internet/hulajnogi-elektryczne-zakaz-parkowania-nowe-przepisy/)),
@@ -2246,29 +2247,51 @@ hold none but paused feeds, and can end the same way.
   scooters on 24 December against about 650 in October, with no reason found.
   Bird's own [list of cities](https://bird.co/) still names it, and no longer
   names Phoenix, Mesa or Scottsdale.
-- **2 January, then 15 April 2027:** Lime in St. Paul (`lime_us_app_st_paul`),
+- **5 January, then 15 April 2027:** Lime in St. Paul (`lime_us_app_st_paul`),
   paused from 1 January until the streets are clear, as its season cannot run
   past 31 December and starts again about 15 April. The snowstorm of 23 December
   2026 took all its 77 scooters off, and Minneapolis's 396
   (`lime_us_app_minneapolis`); 37 and 382 were back on the 28th, five days later, and 86 in St. Paul on the 30th.
   Neither Lime nor the cities had said a word, so a town emptied by one snowstorm
-  waits a week for its pause. If scooters still stand in St. Paul in January, the
-  map shows them, and the City let them stay: take the pause out. Milwaukee, all
+  waits a week for its pause. 81 stood in St. Paul on 2 January, and the map shows them: if they
+  are still there on the 5th, the City let them stay, and the pause comes out. Milwaukee, all
   year round, went from 1,211 scooters on 22 December to 664 on the 27th.
-- **2 January 2027:** Ludwigsburg. The city's contracts with Dott and Zeus end
+- **7 January 2027:** Ludwigsburg. The city's contracts with Dott and Zeus ended
   with 2026, and Lime and Voi replace them from 1 January 2027, at most 200
   scooters each
   ([Stadt Ludwigsburg, 16 November 2026](https://www.ludwigsburg.de/start/rathaus+und+service/neue+anbieter+fuer+e-scooter-sharing+ab+2027.html)).
   Zeus's own feed (`zeus_de_ludwigsburg`) has listed its 162 scooters as all
-  disabled since 28 November 2026, none reporting after 24 November, and its
-  ATOM id 82 and MobiData BW's copy list none: frozen or withdrawn a month
-  early. Its "feed empty" alert is silenced in Grafana until 2 January 2027,
-  08:00 UTC. Then retire Zeus Ludwigsburg and Dott Ludwigsburg
-  (`dott_de_ludwigsburg`) once each is empty. Voi's arrive on the map
-  through MobiData BW's state feed (`voi_de_bw`), whose bounds cover the
-  town; Lime has no German market feed near it, so look for Lime's Ludwigsburg
-  market and add it. Update the guide (`src/guides/de/e-scooter-ludwigsburg.ts`)
-  with what each app shows.
+  disabled since 28 November 2026, and Dott's (`dott_de_ludwigsburg`) none on 2 January, when
+  no scooter of Lime's or Voi's stood in the town yet. Both have left: the map says so from
+  the release of 5 January. Voi's arrive on the map through MobiData BW's state feed
+  (`voi_de_bw`), whose bounds cover the town; Lime has no German market feed near it, so look
+  for Lime's Ludwigsburg market and add it. Once they are there, write the guide again
+  (`src/guides/de/e-scooter-ludwigsburg.ts`) with what each app shows.
+- **7 January 2027:** Dott Stuttgart (`dott_de_stuttgart`), 877 scooters in the last days of
+  December 2026 and none since 13:00 UTC on 1 January. The city's permits, Dott's among them,
+  ended on 31 December, and nobody has said who holds the next ones: read the city's press
+  page, the council's papers and the Stuttgarter Zeitung once the offices are open again. If
+  Dott is not among them, it has left
+  ([the rule](departed-providers.md#who-decides)). Both guides (`e-scooter-stuttgart`,
+  `e-scooters-stuttgart`) say that it has no scooter left, and still give its price.
+- **20 January 2027:** Nashville. Bird and Spin asked to hand their contracts to "Bolt Services
+  US, Inc."; the commission's meeting of 15 December 2026 was cancelled, and the next is on 19
+  January ([its page](https://www.nashville.gov/departments/transportation/boards/transportation-licensing-commission)).
+  Spin's list there fell from 477 scooters to 321 around the turn of the year and Bird's from 195 to 112.
+- **5 and 9 January 2027:** Deer in Asan (276 scooters on 24 December 2026, 7 on 2 January),
+  Incheon (345 and 48) and Hoengseong (22, none since 31 December), taken away by day. Deer's
+  app is being merged into Swing's
+  ([App Store](https://apps.apple.com/kr/app/id1455718957)), and nothing names a town. Does
+  Swing's count rise in the same towns?
+- **9 January 2027:** towns that emptied around the turn of the year with no word from the
+  operator, the city or the press on 2 January: nextbike Banja Luka (bikes, none since 31
+  December), Bolt Cluj-Napoca and Lime Sibiu (none since 30 December), Lime Nyíregyháza (121,
+  then 5 since 1 January; the city has banned scooters from its narrow centre since 28
+  November), Dott Cagliari (2; its concession runs to about April 2028), Bolt Reykjavík (7; in
+  January 2025 it took them in for a time for the weather), Felyx Nijmegen (e-bikes, none since
+  1 January), Voi Kristiansand and Vennesla (63; in December they came back after a week), MoVe
+  in New Brunswick (none since 31 December; a winter break is likely, and not announced) and JET
+  Namangan (1). Each waits for its proof, and shows again by itself if its scooters return.
 - **4 January 2027:** Bird's and Spin's departures. Bolt is buying Spin, which
   leaves California with the deal, pending approval
   ([SF Standard, 1 December 2026](https://sfstandard.com/2026/12/01/spin-ends-san-francisco-scooter-operations-plans-exit-california/)),
@@ -2987,15 +3010,15 @@ hold none but paused feeds, and can end the same way.
   offer taken down before. The map says that Dott has left since 24 December
   (`data/departed-providers.json`). Who was chosen? If Dott, its feed shows the
   scooters by itself: take the area out. If another, add its feed and retire Dott's.
-- **2 January 2027, and on the 4th before the release:** Hopp in Pécs
+- **4 January 2027, and again on the 11th:** Hopp in Pécs
   (`hopp_hu_pecs`), whose 214 scooters went from 28 to 29 December 2026 in five
-  steps, by day, the last at about 16:00 UTC, its feed answering on time;
-  Békéscsaba keeps its 127. Neither a season nor an end was found on the 30th:
-  [the city's page](https://pecs.hu/e-roller/) still describes the service, no
-  news names it. New rules for e-scooters begin in Hungary on 1 January (Decree
-  682/2026: from 14 years of age, a helmet under 18, shared ones at most 20
-  km/h), so they may be in for that. If it is still empty and the city or Hopp says why, pause
-  it or list it as left ([the rule](departed-providers.md#who-decides)).
+  steps, by day, the last at about 16:00 UTC, its feed answering on time, and in Békéscsaba,
+  whose 127 went on 31 December by 11:00 UTC. Neither a season nor an end was found on the 30th
+  or on 2 January: [Pécs's page](https://pecs.hu/e-roller/) still describes the service, planned
+  as one for the whole year, and no news names either town. New rules for e-scooters began in
+  Hungary on 1 January (Decree 682/2026: from 14 years of age, a helmet under 18, shared ones at
+  most 20 km/h), so they may be in for that. If they are still empty and the city or Hopp says why,
+  pause them or list them as left ([the rule](departed-providers.md#who-decides)).
 - **4 January 2027:** two feeds empty for ten days without a winter around
   them, each its town's only scooters: BinBin in Pristina
   (`binbin_xk_pristina`, 49 until 11 December, none since the 13th, while its
