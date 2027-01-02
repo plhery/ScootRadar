@@ -33,6 +33,14 @@ answered and at once after an update, and saves a new copy in `filesDir/LiveCata
 map meets that the app doesn't know is asked for at once and added to the catalog in use, alone (`learn`). A failure
 leaves the build's catalog, or the copy, as it was. The JVM tests run `TestScooterApplication`, which asks nothing.
 
+## Releases
+
+Before a release, add the providers put on the map since the last one (`git log -p -- data/providers.json`) at the end
+of `PROVIDERS_SINCE_5_DECEMBER_2026` in
+`core/src/main/kotlin/com/plhery/scootradar/core/map/BikeProviderChoice.kt`, one group a day, in order. The app reads a
+choice of one provider's bikes kept by 1.5.20 or earlier by it, and a day left out makes it take the newer providers for
+chosen ones. No longer needed once hardly anyone updates from those versions.
+
 ## Rating
 
 The build for Google Play asks for a rating as the iPhone's does (ios/README.md, "Rating"): with Google Play's card

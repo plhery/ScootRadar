@@ -4069,8 +4069,8 @@ class ScooterMapControllerTest {
             "minimum-range", "apple-map-style", "map-zones", "appearance", "disabled-providers",
             "ride-estimate-minutes-v1", "provider-ride-passes-v1", "has-located-once", "only-provider",
             "providers-one-app-checked", "map-parking", "review-use-days", "review-last-use-day", "review-bad-day", "review-asked-version", "review-asked-day",
-            // The providers whose bikes are off, apart from their scooters since Desk [552].
-            "disabled-bike-providers",
+            // The providers whose bikes are off, apart from their scooters since Desk [552], and the one on alone.
+            "disabled-bike-providers", "only-bike-provider", "disabled-bike-providers-checked",
         )
         val keys = defaults.writes.map { it.substringBefore(" = ") }.toSet()
         assertTrue("Stored: $keys", allowed.containsAll(keys))

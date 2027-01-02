@@ -371,6 +371,7 @@ class ScooterMapController(
 
     init {
         keepOneAppOfEarlierBuilds(defaults, providersOfEarlierBuilds)
+        readBikeChoiceOfEarlierBuilds(defaults)
     }
 
     /** The providers whose scooters are shown: the Filters' providers with Scooters, and their Scooters group with Both. */
@@ -379,9 +380,9 @@ class ScooterMapController(
 
     /**
      * The providers whose bikes are shown, apart from those whose scooters are (Desk [552]), so that a rider can hide
-     * PubliBike's bikes and keep its scooters: the Filters' providers with Bikes, and their Bikes group with Both. Those
-     * turned off are kept, one a later catalog adds showing, and no app is kept as the only one. Until either set first
-     * changes, they are those turned off for the scooters, which the builds before kept for both.
+     * PubliBike's bikes and keep its scooters: the Filters' providers with Bikes, and their Bikes group with Both. Kept
+     * as the scooters' are, a rider with one app's bikes alone keeping them alone. Until either set first changes, they
+     * are those turned off for the scooters, which the builds before kept for both.
      */
     private val _enabledBikeProviders = MutableStateFlow(savedBikeProviders(defaults) ?: _enabledProviders.value)
     val enabledBikeProviders: StateFlow<Set<ScooterProvider>> = _enabledBikeProviders.asStateFlow()
@@ -1089,14 +1090,9 @@ class ScooterMapController(
     private fun setEnabledProviders(value: Set<ScooterProvider>, bikes: Set<ScooterProvider> = enabledBikeProviders.value) {
         _enabledProviders.value = value
         _enabledBikeProviders.value = bikes
-        // The providers turned off, as the iPhone keeps them since 17118b3b: one a later catalog adds shows.
-        defaults.set((ScooterProvider.entries - value).map { it.rawValue }.sorted(), forKey = DISABLED_PROVIDERS_KEY)
-        // And the one on, where one alone is: a rider with one app keeps one app, those a later catalog adds staying
-        // off (Desk card 350, item 4; the iPhone's only-provider, the website's scooters-provider-only).
-        val only = value.singleOrNull()
-        if (only != null) defaults.set(only.rawValue, forKey = ONLY_PROVIDER_KEY) else defaults.removeObject(forKey = ONLY_PROVIDER_KEY)
-        // Those whose bikes are off, saved from the first change of either, after which the two go their own ways.
-        defaults.set((ScooterProvider.entries - bikes).map { it.rawValue }.sorted(), forKey = DISABLED_BIKE_PROVIDERS_KEY)
+        saveProviders(defaults, value, disabledKey = DISABLED_PROVIDERS_KEY, onlyKey = ONLY_PROVIDER_KEY)
+        // Those of the bikes, saved from the first change of either, after which the two go their own ways.
+        saveProviders(defaults, bikes, disabledKey = DISABLED_BIKE_PROVIDERS_KEY, onlyKey = ONLY_BIKE_PROVIDER_KEY)
         rebuildMapScooters()
         rebuildMapClusters()
         rebuildMapLastSeen()
@@ -2722,6 +2718,10 @@ class ScooterMapController(
         internal const val DISABLED_BIKE_PROVIDERS_KEY = "disabled-bike-providers"
         /** The provider on where it is the only one, kept beside those turned off since 10 November 2026. */
         private const val ONLY_PROVIDER_KEY = "only-provider"
+        /** The provider whose bikes are on where one's alone are, kept beside those off since the version after 1.5.20. */
+        private const val ONLY_BIKE_PROVIDER_KEY = "only-bike-provider"
+        /** True once the bikes' list of a build before only-bike-provider was read for the choice it was kept with. */
+        private const val BIKE_PROVIDERS_CHECKED_KEY = "disabled-bike-providers-checked"
         /** True once the providers turned off were read against those of the builds before only-provider. */
         private const val ONE_APP_CHECKED_KEY = "providers-one-app-checked"
 
@@ -2753,6 +2753,44 @@ class ScooterMapController(
             val only = (earlier - off.toSet()).singleOrNull()?.let { ScooterProvider.fromRawValue(it) } ?: return
             defaults.set(only.rawValue, forKey = ONLY_PROVIDER_KEY)
         }
+
+        /**
+         * The bikes' list of a build before only-bike-provider, read for the choice it was kept with ([providersChosen]),
+         * and what is then on kept: once, at the first launch of a build with it, after [keepOneAppOfEarlierBuilds], so
+         * that a list kept since, which leaves out a provider turned on beside one, is not cut back to that one.
+         */
+        private fun readBikeChoiceOfEarlierBuilds(defaults: ScooterDefaults) {
+            if (defaults.bool(forKey = BIKE_PROVIDERS_CHECKED_KEY)) return
+            defaults.set(true, forKey = BIKE_PROVIDERS_CHECKED_KEY)
+            if (defaults.string(forKey = ONLY_BIKE_PROVIDER_KEY) != null) return
+            val off = defaults.stringArray(forKey = DISABLED_BIKE_PROVIDERS_KEY) ?: return
+            val chosen = providersChosen(
+                bikesOff = off.toSet(),
+                scootersOff = defaults.stringArray(forKey = DISABLED_PROVIDERS_KEY).orEmpty().toSet(),
+                onlyScooters = defaults.string(forKey = ONLY_PROVIDER_KEY),
+                catalog = ScooterProvider.entries.map { it.rawValue }.toSet(),
+            )
+            fun providers(of: Set<String>) = of.mapNotNull { ScooterProvider.fromRawValue(it) }.toSet()
+            chosen?.scooters?.let {
+                saveProviders(defaults, providers(it), disabledKey = DISABLED_PROVIDERS_KEY, onlyKey = ONLY_PROVIDER_KEY)
+            }
+            val bikes = chosen?.let { providers(it.bikes) } ?: savedBikeProviders(defaults).orEmpty()
+            // As it was kept, only one app's bikes alone are kept anew, as the only ones from now on.
+            if (chosen != null || bikes.size == 1) {
+                saveProviders(defaults, bikes, disabledKey = DISABLED_BIKE_PROVIDERS_KEY, onlyKey = ONLY_BIKE_PROVIDER_KEY)
+            }
+        }
+
+        /**
+         * Keeps the providers turned off, as the iPhone does since 17118b3b: one a later catalog adds shows. And the one
+         * on, where one alone is: a rider with one app keeps one app, those a later catalog adds staying off (Desk card
+         * 350, item 4; the website's scooters-provider-only and scooters-bike-provider-only).
+         */
+        private fun saveProviders(defaults: ScooterDefaults, on: Set<ScooterProvider>, disabledKey: String, onlyKey: String) {
+            defaults.set((ScooterProvider.entries - on).map { it.rawValue }.sorted(), forKey = disabledKey)
+            val only = on.singleOrNull()
+            if (only != null) defaults.set(only.rawValue, forKey = onlyKey) else defaults.removeObject(forKey = onlyKey)
+        }
         private const val RIDE_ESTIMATE_MINUTES_KEY = "ride-estimate-minutes-v1"
         private const val RIDE_PASSES_KEY = "provider-ride-passes-v1"
         private const val HAS_LOCATED_ONCE_KEY = "has-located-once"
@@ -2778,9 +2816,11 @@ class ScooterMapController(
 
         /**
          * The saved choice of bikes: every provider but those whose bikes were turned off, of which one this version
-         * doesn't know is passed over. Null until either set first changes: the bikes then take the scooters' choice.
+         * doesn't know is passed over; or the one whose bikes alone were on, where this version knows it. Null until
+         * either set first changes: the bikes then take the scooters' choice.
          */
         private fun savedBikeProviders(defaults: ScooterDefaults): Set<ScooterProvider>? {
+            defaults.string(forKey = ONLY_BIKE_PROVIDER_KEY)?.let { ScooterProvider.fromRawValue(it) }?.let { return setOf(it) }
             val disabledIDs = defaults.stringArray(forKey = DISABLED_BIKE_PROVIDERS_KEY) ?: return null
             return ScooterProvider.entries.toSet() - disabledIDs.mapNotNull { ScooterProvider.fromRawValue(it) }.toSet()
         }

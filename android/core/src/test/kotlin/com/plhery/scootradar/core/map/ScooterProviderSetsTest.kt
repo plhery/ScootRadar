@@ -105,14 +105,144 @@ class ScooterProviderSetsTest {
         assertEquals(all - Dott, model.enabledBikeProviders.value)
         assertEquals(all - Lime, model.enabledProviders.value)
 
-        // One app's bikes alone: no app is kept as the only one, so one added later comes on.
+        // Two apps' bikes: one added later comes on beside them.
         model.setVehicleKinds(Bikes)
-        model.showProviders(setOf(Lime))
-        assertEquals(setOf(Lime), model.enabledBikeProviders.value)
+        model.showProviders(setOf(Dott, Lime))
+        assertEquals(setOf(Dott, Lime), model.enabledBikeProviders.value)
         assertEquals(all - Lime, model.enabledProviders.value)
         val disabled = defaults.stringArray(forKey = "disabled-bike-providers").orEmpty()
         defaults.set(disabled - "voi", forKey = "disabled-bike-providers")
-        assertEquals(setOf(Lime, Voi), idle(defaults).enabledBikeProviders.value)
+        assertEquals(setOf(Dott, Lime, Voi), idle(defaults).enabledBikeProviders.value)
+    }
+
+    /**
+     * One app alone stays alone when the catalog grows, its bikes as its scooters, with Both and with Bikes; a tap on its
+     * chip then shows all. Found with Long Beach Bike Share, on the map since 27 December 2026: its bikes came on beside
+     * Voi alone, and the tap left them as the only ones on, an empty map.
+     */
+    @Test
+    fun aRiderWithOneAppsBikesAloneKeepsThemAloneWhenTheCatalogGrows() = runTest {
+        for (kinds in listOf(Both, Bikes)) {
+            val defaults = InMemoryScooterDefaults()
+            /** As kept before PubliBike was in the catalog: the lists lack it. */
+            fun saveWithoutPublibike() {
+                for (key in listOf("disabled-providers", "disabled-bike-providers")) {
+                    defaults.set(defaults.stringArray(forKey = key).orEmpty() - "publibike", forKey = key)
+                }
+            }
+            val first = idle(defaults)
+            first.setVehicleKinds(kinds)
+            first.toggleQuickProvider(Voi)
+            assertEquals(setOf(Voi), first.enabledBikeProviders.value)
+            assertEquals("voi", defaults.string(forKey = "only-bike-provider"))
+            saveWithoutPublibike()
+
+            val second = idle(defaults)
+            second.setVehicleKinds(kinds)
+            assertEquals(setOf(Voi), second.enabledBikeProviders.value)
+            assertEquals(if (kinds == Both) setOf(Voi) else all, second.enabledProviders.value)
+            second.toggleQuickProvider(Voi)
+            assertEquals(all, second.enabledBikeProviders.value)
+            assertEquals(all, second.enabledProviders.value)
+            assertNull(defaults.string(forKey = "only-bike-provider"))
+
+            // Two on: one added since comes on, as before.
+            second.toggleQuickProvider(Voi)
+            second.toggle(Lime, Bikes)
+            assertNull(defaults.string(forKey = "only-bike-provider"))
+            saveWithoutPublibike()
+            assertEquals(setOf(Lime, Publibike, Voi), idle(defaults).enabledBikeProviders.value)
+        }
+    }
+
+    /**
+     * The bikes' list of a build before only-bike-provider is read once for the choice it was kept with: Long Beach Bike
+     * Share had joined the bikes of every app shown alone until then.
+     */
+    @Test
+    fun aBikeListKeptBeforeTheRuleForOneAppIsReadOnceForItsChoice() = runTest {
+        class Start(val scooters: Set<ScooterProvider>, val bikes: Set<ScooterProvider>, val defaults: InMemoryScooterDefaults)
+        fun ids(providers: Set<ScooterProvider>) = providers.map { it.rawValue }.sorted()
+        /** Starts twice on what a build before kept, and gives the sets of the first start, which the second has too. */
+        fun start(scootersOff: Set<ScooterProvider>, bikesOff: List<String>?, only: String? = null): Start {
+            val defaults = InMemoryScooterDefaults()
+            defaults.set(true, forKey = "providers-one-app-checked")
+            defaults.set(ids(scootersOff), forKey = "disabled-providers")
+            if (only != null) defaults.set(only, forKey = "only-provider")
+            if (bikesOff != null) defaults.set(bikesOff, forKey = "disabled-bike-providers")
+            val first = idle(defaults)
+            assertTrue(defaults.bool(forKey = "disabled-bike-providers-checked"))
+            val kept = defaults.stringArray(forKey = "disabled-bike-providers")
+            val second = idle(defaults)
+            assertEquals(first.enabledProviders.value, second.enabledProviders.value)
+            assertEquals(first.enabledBikeProviders.value, second.enabledBikeProviders.value)
+            assertEquals(kept, defaults.stringArray(forKey = "disabled-bike-providers"))
+            return Start(first.enabledProviders.value, first.enabledBikeProviders.value, defaults)
+        }
+        val longBeach = checkNotNull(ScooterProvider.fromRawValue("long_beach_bike_share"))
+        val neuron = checkNotNull(ScooterProvider.fromRawValue("neuron"))
+        /** A list of those off, kept before Long Beach Bike Share was in the catalog. */
+        fun offBeforeLongBeach(vararg on: ScooterProvider) = ids(all - on.toSet() - longBeach)
+
+        // Voi alone with Both: alone again. With Bikes too, the scooters all on.
+        val one = start(scootersOff = all - Voi, only = "voi", bikesOff = offBeforeLongBeach(Voi))
+        assertEquals(setOf(Voi), one.scooters)
+        assertEquals(setOf(Voi), one.bikes)
+        assertEquals("voi", one.defaults.string(forKey = "only-bike-provider"))
+        assertEquals(ids(all - Voi), one.defaults.stringArray(forKey = "disabled-bike-providers"))
+        val bikesAlone = start(scootersOff = emptySet(), bikesOff = offBeforeLongBeach(Voi))
+        assertEquals(all, bikesAlone.scooters)
+        assertEquals(setOf(Voi), bikesAlone.bikes)
+
+        // Neuron alone, the newest when it was chosen, which its list doesn't say: as its scooters are.
+        val newest = start(scootersOff = all - neuron, only = "neuron", bikesOff = offBeforeLongBeach(neuron))
+        assertEquals(setOf(neuron), newest.bikes)
+        assertEquals("neuron", newest.defaults.string(forKey = "only-bike-provider"))
+
+        // Voi alone with Both, then tapped once Long Beach had joined it: the map was empty but for its bikes. All again.
+        val tapped = start(scootersOff = all, bikesOff = offBeforeLongBeach())
+        assertEquals(all, tapped.scooters)
+        assertEquals(all, tapped.bikes)
+        assertEquals(emptyList<String>(), tapped.defaults.stringArray(forKey = "disabled-providers"))
+        assertEquals(emptyList<String>(), tapped.defaults.stringArray(forKey = "disabled-bike-providers"))
+        // The same once Neuron had joined it, then Long Beach came, the only one on for scooters: nobody chose it.
+        val joined = start(scootersOff = all - longBeach, only = "long_beach_bike_share", bikesOff = ids(all - neuron - longBeach))
+        assertEquals(all, joined.scooters)
+        assertEquals(all, joined.bikes)
+        assertNull(joined.defaults.string(forKey = "only-provider"))
+
+        // With Bikes alone it can't be told from a choice: the scooters, all on or Voi's, and the bikes stay.
+        val bikesTapped = start(scootersOff = emptySet(), bikesOff = offBeforeLongBeach())
+        assertEquals(all, bikesTapped.scooters)
+        assertEquals(setOf(longBeach), bikesTapped.bikes)
+        assertEquals("long_beach_bike_share", bikesTapped.defaults.string(forKey = "only-bike-provider"))
+        val voisScooters = start(scootersOff = all - Voi, only = "voi", bikesOff = offBeforeLongBeach())
+        assertEquals(setOf(Voi), voisScooters.scooters)
+        assertEquals(setOf(longBeach), voisScooters.bikes)
+
+        // Lime and Long Beach, chosen with Both since: as kept, though Lime chosen alone before has Long Beach's bikes too.
+        val newestTwo = start(scootersOff = all - Lime - longBeach, bikesOff = ids(all - Lime - longBeach))
+        assertEquals(setOf(Lime, longBeach), newestTwo.scooters)
+        assertEquals(setOf(Lime, longBeach), newestTwo.bikes)
+        assertNull(newestTwo.defaults.string(forKey = "only-bike-provider"))
+
+        // Two on: as kept. So is a list that hides one app, and one that hides none.
+        val two = start(scootersOff = all - Lime - Voi, bikesOff = offBeforeLongBeach(Lime, Voi))
+        assertEquals(setOf(Lime, Voi), two.scooters)
+        assertEquals(setOf(Lime, longBeach, Voi), two.bikes)
+        assertNull(two.defaults.string(forKey = "only-bike-provider"))
+        assertEquals(all - Publibike, start(scootersOff = emptySet(), bikesOff = listOf("publibike")).bikes)
+        assertEquals(all, start(scootersOff = all - Voi, only = "voi", bikesOff = emptyList()).bikes)
+
+        // None kept: the bikes take the scooters' choice, one alone included, and are kept from the first change.
+        val none = start(scootersOff = all - Voi, only = "voi", bikesOff = null)
+        assertEquals(setOf(Voi), none.bikes)
+        assertNull(none.defaults.stringArray(forKey = "disabled-bike-providers"))
+
+        // Once only: Long Beach's bikes turned on beside Voi's stay at the next launch.
+        val beside = idle(one.defaults)
+        beside.toggle(longBeach, Bikes)
+        assertEquals(setOf(longBeach, Voi), idle(one.defaults).enabledBikeProviders.value)
     }
 
     /** An app whose scooters are off was shown as on through the ticks of bikes it does not rent here. */

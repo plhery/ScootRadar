@@ -205,7 +205,7 @@ The same on the web, the iPhone and Android:
    `scooters-bike-provider-only` on the website and `only-bike-provider` in the apps. Before that the bikes of each
    provider added came on beside the one chosen, and a tap on its chip then left the new ones alone, often an empty map.
    A bikes' list kept then is read once for the choice it was made with (`providersOffByKind` in
-   src/lib/providerFilterStorage.ts, `providersChosen` in the iPhone app).
+   src/lib/providerFilterStorage.ts, `providersChosen` in the apps).
    Zones and parking bays follow the chosen type's ticks. With Both they follow the ticks of the types an app has in
    the town, by what it rents there rather than by the count of the minute: Bolt, which rents no bikes in Zürich, is
    off there once its scooters are, and one that rents both is on with either. With Bikes alone the bays are only

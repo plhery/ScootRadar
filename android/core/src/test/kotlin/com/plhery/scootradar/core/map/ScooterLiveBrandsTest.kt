@@ -268,6 +268,12 @@ class ScooterLiveBrandsTest {
         assertEquals(0, alone.visibleCount)
         assertEquals("lime", aloneKept.string(forKey = "only-provider"))
 
+        // So do one app's bikes, beside every app's scooters.
+        val (bikesAlone, bikesAloneKept) = model { it.set("lime", forKey = "only-bike-provider") }
+        assertEquals(setOf(Lime), bikesAlone.enabledBikeProviders.value)
+        assertEquals(ScooterProvider.entries.toSet(), bikesAlone.enabledProviders.value)
+        assertEquals("lime", bikesAloneKept.string(forKey = "only-bike-provider"))
+
         // Turned off at an earlier launch that knew it, it stays off.
         val (off, offKept) = model { it.set(listOf(TEST_KEY), forKey = "disabled-providers") }
         assertFalse(zzz in off.enabledProviders.value)
